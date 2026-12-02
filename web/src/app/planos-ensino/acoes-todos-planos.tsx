@@ -17,7 +17,13 @@ import { classesBotao } from "@/components/botao";
  * passa por um modal sobreposto de duas etapas: a primeira explica o que será
  * apagado, a segunda é o "tem certeza?" final. Só a segunda dispara a action.
  */
-export function AcoesTodosPlanos({ cursoId }: { cursoId: string }) {
+export function AcoesTodosPlanos({
+  cursoId,
+  semestreId,
+}: {
+  cursoId: string;
+  semestreId: string;
+}) {
   const [aberto, setAberto] = useState(false);
   // 0 = modal fechado; 1 = primeira confirmação; 2 = confirmação final.
   const [etapa, setEtapa] = useState<0 | 1 | 2>(0);
@@ -25,7 +31,7 @@ export function AcoesTodosPlanos({ cursoId }: { cursoId: string }) {
   const botaoRef = useRef<HTMLButtonElement>(null);
   const menuRef = useRef<HTMLDivElement>(null);
   const [estado, reinicializar, reinicializando] = useActionState(
-    reinicializarTodosPreenchimentos.bind(null, cursoId),
+    reinicializarTodosPreenchimentos.bind(null, cursoId, semestreId),
     null,
   );
 

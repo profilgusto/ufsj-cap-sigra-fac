@@ -45,12 +45,15 @@ export function TabelaOfertas({
   professores,
   podeEditar,
   seletorCurso,
+  semestreId,
 }: {
   linhas: LinhaOferta[];
   professores: ProfessorOpcao[];
   podeEditar: boolean;
-  /** Seletor de curso, renderizado na mesma linha dos chips de PPC. */
+  /** Seletores de curso e semestre, renderizados na mesma linha dos chips de PPC. */
   seletorCurso?: ReactNode;
+  /** Semestre exibido: as atribuições feitas na tela valem para ele. */
+  semestreId: string;
 }) {
   // Ordenação guardada por página (ver estado-persistido).
   const [campo, setCampo] = useEstadoPersistido<Campo>(
@@ -261,6 +264,7 @@ export function TabelaOfertas({
                       {podeEditar && atribuindo && professores.length > 0 && (
                         <AtribuirProfessor
                           disciplinaId={l.disciplinaId}
+                          semestreId={semestreId}
                           professores={professores}
                           jaAtribuidos={l.docentes.map((d) => d.professorId)}
                         />

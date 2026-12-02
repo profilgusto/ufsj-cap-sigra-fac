@@ -2,7 +2,8 @@ import { NextResponse } from "next/server";
 import { GetObjectCommand } from "@aws-sdk/client-s3";
 import { eq } from "drizzle-orm";
 import { db, tables } from "@/db";
-import { getUsuarioSessao } from "@/lib/auth";
+import { getUsuarioSessao, podeLerFerramentaDoCurso } from "@/lib/auth";
+import { cursoDaOferta } from "@/lib/cursos";
 import { disposicaoPdf } from "@/lib/gerar-pdf";
 import { s3, S3_BUCKET } from "@/lib/s3";
 
@@ -16,11 +17,20 @@ export async function GET(
   req: Request,
   { params }: { params: Promise<{ id: string }> },
 ) {
-  if (!(await getUsuarioSessao())) {
+  const usuario = await getUsuarioSessao();
+  if (!usuario) {
     return NextResponse.json({ error: "não autenticado" }, { status: 401 });
   }
 
   const { id } = await params;
+  // `cursoDaOferta` lança quando a oferta não existe; aqui isso é só um 404.
+  const cursoId = await cursoDaOferta(id).catch(() => null);
+  if (!cursoId) {
+    return NextResponse.json({ error: "não encontrado" }, { status: 404 });
+  }
+  if (!podeLerFerramentaDoCurso(usuario, cursoId)) {
+    return NextResponse.json({ error: "acesso negado" }, { status: 403 });
+  }
   const [assinado] = await db
     .select()
     .from(tables.planoAssinado)

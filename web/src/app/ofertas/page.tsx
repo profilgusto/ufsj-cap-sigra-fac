@@ -4,9 +4,14 @@ import { SeletorCurso } from "@/components/seletor-curso";
 import { RodapeFacSessao } from "@/components/rodape-fac";
 import { Topbar } from "@/components/topbar";
 import { db, tables } from "@/db";
-import { getUsuarioSessao, podeEditarCurso } from "@/lib/auth";
+import {
+  getUsuarioSessao,
+  podeEditarCurso,
+  temAcessoTodosCursos,
+} from "@/lib/auth";
 import { listarCursos, resolverCursoAtivo } from "@/lib/cursos";
-import { semestreAtivo } from "@/lib/semestre";
+import { resolverSemestre, semestreParam } from "@/lib/semestre";
+import { SeletorSemestre } from "@/components/seletor-semestre";
 import {
   AcoesOfertas,
   BarraEdicaoOfertas,
@@ -19,40 +24,58 @@ export const dynamic = "force-dynamic";
 export default async function OfertasPage({
   searchParams,
 }: {
-  searchParams: Promise<{ curso?: string }>;
+  searchParams: Promise<{ curso?: string; semestre?: string }>;
 }) {
-  const { curso: cursoParam } = await searchParams;
+  const { curso: cursoParam, semestre: semestreParamUrl } = await searchParams;
   const usuario = await getUsuarioSessao();
   const cursos = await listarCursos();
   const cursoAtivo = await resolverCursoAtivo(cursoParam, usuario);
   const podeEditar =
     usuario !== null && podeEditarCurso(usuario, cursoAtivo.id);
-  const seletor = (
-    <SeletorCurso
-      cursos={cursos.map((c) => ({ sigla: c.sigla, nome: c.nome }))}
-      siglaAtiva={cursoAtivo.sigla}
-    />
+  const { semestres, selecionado: ativo } = await resolverSemestre(
+    cursoAtivo.id,
+    semestreParamUrl,
   );
-
-  const ativo = await semestreAtivo(cursoAtivo.id);
+  // Coordenação e colegiado são presos ao próprio curso: nem veem o seletor.
+  const seletorCurso =
+    usuario !== null && temAcessoTodosCursos(usuario) ? (
+      <SeletorCurso
+        cursos={cursos.map((c) => ({ sigla: c.sigla, nome: c.nome }))}
+        siglaAtiva={cursoAtivo.sigla}
+      />
+    ) : null;
 
   if (!ativo) {
     return (
       <main className="mx-auto max-w-3xl space-y-6 px-6 py-16 text-center">
-        <div className="flex justify-center">{seletor}</div>
+        <div className="flex justify-center">{seletorCurso}</div>
         <p className="text-ufsj-gray">
-          Nenhum semestre ativo para {cursoAtivo.nome}.{" "}
+          Nenhum semestre criado para {cursoAtivo.nome}.{" "}
           <Link
-            href={`/semestres?curso=${cursoAtivo.sigla}`}
+            href={`/graduacao?curso=${cursoAtivo.sigla}`}
             className="text-accent underline"
           >
-            Crie e ative um semestre
+            Crie um semestre
           </Link>{" "}
           para atribuir disciplinas.
         </p>
       </main>
     );
   }
+
+  const seletor = (
+    <>
+      {seletorCurso}
+      <SeletorSemestre
+        semestres={semestres.map((s) => ({
+          valor: semestreParam(s),
+          rotulo: `${s.ano}/${s.numero}`,
+          vigente: s.ativo,
+        }))}
+        valorAtivo={semestreParam(ativo)}
+      />
+    </>
+  );
 
   const disciplinas = await db
     .select({ disciplina: tables.disciplina })
@@ -120,6 +143,7 @@ export default async function OfertasPage({
           <TabelaOfertas
             podeEditar={podeEditar}
             seletorCurso={seletor}
+            semestreId={ativo.id}
             professores={professores.map((p) => ({ id: p.id, nome: p.nome }))}
             linhas={disciplinas.map((d) => {
               const oferta = ofertaPorDisciplina.get(d.id);

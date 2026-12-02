@@ -15,12 +15,15 @@ export type UsuarioSessao = {
   cursoId: string | null;
 };
 
-/** Hierarquia de VISUALIZAÇÃO: cada nível enxerga o que o anterior enxerga. */
+/**
+ * Hierarquia de papéis: cada nível pode fazer o que o anterior faz.
+ * (O escopo de CURSO é outra dimensão — ver `podeAcessarCurso`.)
+ */
 const NIVEL: Record<PapelUsuario, number> = {
-  visualizacao: 1,
   colegiado: 1,
   coordenacao: 2,
-  admin: 3,
+  sigra: 3,
+  admin: 4,
 };
 
 export function temPapel(papel: PapelUsuario, minimo: PapelUsuario): boolean {
@@ -28,9 +31,9 @@ export function temPapel(papel: PapelUsuario, minimo: PapelUsuario): boolean {
 }
 
 export const ROTULO_PAPEL: Record<PapelUsuario, string> = {
-  visualizacao: "visualização",
   colegiado: "colegiado",
   coordenacao: "coordenação",
+  sigra: "sigra",
   admin: "admin",
 };
 
@@ -67,24 +70,56 @@ export const getUsuarioSessao = cache(
   },
 );
 
-/** Coordenação SIGRA: vê e edita todos os cursos. */
+/** SIGRA: papel próprio, com acesso (leitura e escrita) a todos os cursos. */
 export function ehSigra(u: UsuarioSessao): boolean {
-  return u.papel === "coordenacao" && u.cursoId === null;
+  return u.papel === "sigra";
+}
+
+/**
+ * Enxerga todos os cursos (admin e SIGRA)? Coordenação e colegiado ficam
+ * presos ao próprio curso — e por isso nem veem o seletor de curso.
+ */
+export function temAcessoTodosCursos(u: UsuarioSessao): boolean {
+  return u.papel === "admin" || u.papel === "sigra";
+}
+
+/** O usuário pode LER dados do curso informado? */
+export function podeAcessarCurso(u: UsuarioSessao, cursoId: string): boolean {
+  if (temAcessoTodosCursos(u)) return true;
+  return u.cursoId !== null && u.cursoId === cursoId;
 }
 
 /** O usuário pode alterar dados do curso informado? */
 export function podeEditarCurso(u: UsuarioSessao, cursoId: string): boolean {
-  if (u.papel === "admin") return true;
-  if (u.papel !== "coordenacao") return false;
-  return u.cursoId === null || u.cursoId === cursoId;
+  if (u.papel === "colegiado") return false;
+  return podeAcessarCurso(u, cursoId);
 }
 
 /**
- * Dados sensíveis de discentes (páginas /alunos e /inscricoes-periodicas):
- * vedados aos papéis somente-leitura ("visualização" e "colegiado").
+ * Usa as ferramentas (Planos de Ensino, Inscrição Periódica)? Admin, SIGRA e
+ * coordenação; o colegiado só lê os cards de "Dados" do /inicio.
  */
-export function podeVerDadosSensiveis(u: UsuarioSessao): boolean {
+export function podeUsarFerramentas(u: UsuarioSessao): boolean {
   return temPapel(u.papel, "coordenacao");
+}
+
+/**
+ * Vê a página de Alunos (dados pessoais de discentes)? Coordenação, SIGRA e
+ * admin; o colegiado não.
+ */
+export function podeVerAlunos(u: UsuarioSessao): boolean {
+  return temPapel(u.papel, "coordenacao");
+}
+
+/**
+ * Pode ler o resultado de uma ferramenta (ex.: PDFs de planos de ensino) do
+ * curso informado? Usado pelas rotas de download.
+ */
+export function podeLerFerramentaDoCurso(
+  u: UsuarioSessao,
+  cursoId: string,
+): boolean {
+  return podeUsarFerramentas(u) && podeAcessarCurso(u, cursoId);
 }
 
 /**
@@ -114,7 +149,7 @@ export async function podeExcluirSolicitacoes(): Promise<boolean> {
  * aqui quem contorna a interface).
  */
 export async function exigirUsuario(
-  minimo: PapelUsuario = "visualizacao",
+  minimo: PapelUsuario = "colegiado",
 ): Promise<UsuarioSessao> {
   const usuario = await getUsuarioSessao();
   if (!usuario) redirect("/login");
@@ -127,8 +162,8 @@ export async function exigirUsuario(
 }
 
 /**
- * Exige sessão de quem pode ALTERAR o curso informado: admin, coordenação
- * SIGRA ou coordenação do próprio curso.
+ * Exige sessão de quem pode ALTERAR o curso informado: admin, SIGRA ou
+ * coordenação do próprio curso.
  */
 export async function exigirEdicaoCurso(
   cursoId: string,
@@ -138,9 +173,4 @@ export async function exigirEdicaoCurso(
     throw new Error("ação restrita à coordenação deste curso");
   }
   return usuario;
-}
-
-/** Exige acesso a dados sensíveis de discentes (coordenação ou superior). */
-export async function exigirDadosSensiveis(): Promise<UsuarioSessao> {
-  return exigirUsuario("coordenacao");
 }

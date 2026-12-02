@@ -15,15 +15,17 @@ import {
 } from "@/lib/solicitacoes";
 
 /** Monta a URL da tabela para a combinação de seleções dada, preservando o
- *  curso do seletor (`?curso=<sigla>`) — sem ele a página cairia no curso
- *  padrão a cada clique num chip de filtro. */
+ *  curso e o semestre dos seletores (`?curso=<sigla>&semestre=<ano>-<n>`) —
+ *  sem eles a página cairia no curso/semestre padrão a cada clique num chip. */
 function href(
   statusSel: Selecao<StatusSolicitacao>,
   tipoSel: Selecao<TipoSolicitacao>,
   curso: string | null,
+  semestre: string | null,
 ): string {
   const params = new URLSearchParams();
   if (curso) params.set("curso", curso);
+  if (semestre) params.set("semestre", semestre);
   const status = serializeSelecao(statusSel);
   const tipo = serializeSelecao(tipoSel);
   if (status !== undefined) params.set("status", status);
@@ -101,7 +103,7 @@ function alternar<T extends string>(
  * Painel de chips que filtra as solicitações por tipo e status. Os filtros são
  * aplicados na query do servidor (via URL), então valem para as duas abas —
  * por isso o componente é compartilhado entre a visão em lista e a por
- * disciplina. Preserva o `?curso=<sigla>` do seletor em cada link.
+ * disciplina. Preserva `?curso=` e `?semestre=` dos seletores em cada link.
  */
 export function FiltrosStatusTipo({
   statusSel,
@@ -110,11 +112,13 @@ export function FiltrosStatusTipo({
   statusSel: Selecao<StatusSolicitacao>;
   tipoSel: Selecao<TipoSolicitacao>;
 }) {
-  const cursoParam = useSearchParams().get("curso");
+  const searchParams = useSearchParams();
+  const cursoParam = searchParams.get("curso");
+  const semestreParam = searchParams.get("semestre");
   const link = (
     status: Selecao<StatusSolicitacao>,
     tipo: Selecao<TipoSolicitacao>,
-  ) => href(status, tipo, cursoParam);
+  ) => href(status, tipo, cursoParam, semestreParam);
 
   const statusMarcados = statusSel ?? TODOS_STATUS;
   const tipoMarcados = tipoSel ?? TODOS_TIPOS;

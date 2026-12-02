@@ -300,14 +300,16 @@ function BotaoEnvioEmMassa({
 /** Envia o link às ofertas que ainda aguardam o envio. */
 export function BotaoEnviarTodos({
   cursoId,
+  semestreId,
   quantidade,
 }: {
   cursoId: string;
+  semestreId: string;
   quantidade: number;
 }) {
   return (
     <BotaoEnvioEmMassa
-      acaoLigada={enviarLinkParaTodos.bind(null, cursoId)}
+      acaoLigada={enviarLinkParaTodos.bind(null, cursoId, semestreId)}
       rotulo={`Enviar link para os faltantes (${quantidade})`}
       titulo={`Enviar link para os faltantes (${quantidade})?`}
       aviso="Ao continuar, um email será disparado aos docentes cujos planos de ensino ainda não tiveram links gerados/enviados."
@@ -320,15 +322,17 @@ export function BotaoEnviarTodos({
 /** Envia o link às ofertas marcadas na coluna "Seleção". */
 export function BotaoEnviarSelecionados({
   cursoId,
+  semestreId,
   ofertaIds,
 }: {
   cursoId: string;
+  semestreId: string;
   ofertaIds: string[];
 }) {
   const quantidade = ofertaIds.length;
   return (
     <BotaoEnvioEmMassa
-      acaoLigada={enviarLinkParaSelecionados.bind(null, cursoId, ofertaIds)}
+      acaoLigada={enviarLinkParaSelecionados.bind(null, cursoId, semestreId, ofertaIds)}
       rotulo={`Enviar link para selecionados (${quantidade})`}
       titulo={`Enviar link para os ${quantidade} plano(s) selecionado(s)?`}
       aviso="Ao continuar, um email com o link de preenchimento será disparado aos docentes dos planos de ensino selecionados."

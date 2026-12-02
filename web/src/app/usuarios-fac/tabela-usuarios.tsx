@@ -1,18 +1,16 @@
 "use client";
 
-import { useMemo, useState } from "react";
-import type { PapelUsuario } from "@/db/schema";
+import { useMemo, useState, useTransition } from "react";
 import { BotaoOrdenacao, type Dir } from "@/components/ordenacao";
-import { type CursoOpcao, LinhaUsuario } from "./linha-usuario";
-
-type Usuario = {
-  id: string;
-  nome: string;
-  email: string;
-  papel: PapelUsuario;
-  cursoId: string | null;
-  ativo: boolean;
-};
+import { ModalConfirmacao } from "@/components/modal-confirmacao";
+import { useToast } from "@/components/toast";
+import { excluirUsuario, reenviarLinkSenha } from "./actions";
+import { type CursoOpcao, LinhaUsuario, type Usuario } from "./linha-usuario";
+import {
+  useApagarUsuarios,
+  useEdicaoUsuarios,
+  useEnviarLinkUsuarios,
+} from "./usuarios-cadastro";
 
 type Campo = "nome" | "email" | "papel" | "curso" | "situacao";
 
@@ -27,6 +25,22 @@ export function TabelaUsuarios({
   cursos: CursoOpcao[];
   meuId: string;
 }) {
+  const editando = useEdicaoUsuarios();
+  const apagando = useApagarUsuarios();
+  const [paraApagar, setParaApagar] = useState<Usuario | null>(null);
+  const [erroExclusao, setErroExclusao] = useState<string | null>(null);
+  const [apagandoAgora, iniciarExclusao] = useTransition();
+  // Sair do modo "Apagar" fecha o modal pendente.
+  const alvoModal = apagando ? paraApagar : null;
+
+  const enviando = useEnviarLinkUsuarios();
+  const [paraEnviar, setParaEnviar] = useState<Usuario | null>(null);
+  const [erroEnvio, setErroEnvio] = useState<string | null>(null);
+  const [enviandoAgora, iniciarEnvio] = useTransition();
+  // Sair do modo "Enviar link de senha" fecha o modal pendente.
+  const alvoEnvio = enviando ? paraEnviar : null;
+  const { notificar, toast } = useToast();
+
   const [campo, setCampo] = useState<Campo>("nome");
   const [dir, setDir] = useState<Dir>("asc");
 
@@ -70,7 +84,11 @@ export function TabelaUsuarios({
   }, [usuarios, campo, dir, nomeCurso]);
 
   return (
-    <div className="overflow-x-auto rounded-lg border border-ufsj-gray/30 bg-card shadow-sm">
+    // Na edição de campos, o overflow é liberado para os botões "Salvar" /
+    // "Descartar" não serem cortados.
+    <div
+      className={`${editando ? "" : "overflow-x-auto"} rounded-lg border border-ufsj-gray/30 bg-card shadow-sm`}
+    >
       <table className="w-full text-sm">
         <thead>
           <tr className="border-b border-ufsj-gray/20 text-left text-xs uppercase tracking-wide text-ufsj-gray">
@@ -119,7 +137,6 @@ export function TabelaUsuarios({
                 Situação
               </BotaoOrdenacao>
             </th>
-            <th className="px-4 py-3" />
           </tr>
         </thead>
         <tbody className="divide-y divide-ufsj-gray/15">
@@ -129,17 +146,72 @@ export function TabelaUsuarios({
               usuario={u}
               cursos={cursos}
               souEu={u.id === meuId}
+              nomeCurso={nomeCurso(u.cursoId)}
+              onApagar={(alvo) => {
+                setErroExclusao(null);
+                setParaApagar(alvo);
+              }}
+              onEnviarLink={(alvo) => {
+                setErroEnvio(null);
+                setParaEnviar(alvo);
+              }}
             />
           ))}
           {usuarios.length === 0 && (
             <tr>
-              <td colSpan={6} className="px-4 py-6 text-center text-ufsj-gray">
+              <td colSpan={5} className="px-4 py-6 text-center text-ufsj-gray">
                 Nenhum usuário cadastrado.
               </td>
             </tr>
           )}
         </tbody>
       </table>
+      {alvoModal && (
+        <ModalConfirmacao
+          titulo={`Deseja mesmo deletar o registro de ${alvoModal.nome}?`}
+          rotuloConfirmar={apagandoAgora ? "Deletando…" : "Deletar"}
+          onCancelar={() => setParaApagar(null)}
+          onConfirmar={() => {
+            if (apagandoAgora) return;
+            iniciarExclusao(async () => {
+              const r = await excluirUsuario(alvoModal.id);
+              if (r?.error) setErroExclusao(r.error);
+              else setParaApagar(null);
+            });
+          }}
+        >
+          Esta ação não pode ser desfeita: a conta ({alvoModal.email}) será
+          excluída definitivamente.
+          {erroExclusao && (
+            <span className="mt-2 block text-accent">{erroExclusao}</span>
+          )}
+        </ModalConfirmacao>
+      )}
+      {alvoEnvio && (
+        <ModalConfirmacao
+          titulo={`Deseja mesmo enviar um link de redefinição de senha para ${alvoEnvio.nome}?`}
+          rotuloConfirmar={enviandoAgora ? "Enviando…" : "Enviar"}
+          tomConfirmar="confirmar"
+          onCancelar={() => setParaEnviar(null)}
+          onConfirmar={() => {
+            if (enviandoAgora) return;
+            iniciarEnvio(async () => {
+              const r = await reenviarLinkSenha(alvoEnvio.id);
+              if (r?.error) setErroEnvio(r.error);
+              else {
+                setParaEnviar(null);
+                notificar(r?.ok ?? "Link enviado.", "sucesso");
+              }
+            });
+          }}
+        >
+          O link será enviado para {alvoEnvio.email} e é válido por 24 horas.
+          {erroEnvio && (
+            <span className="mt-2 block text-accent">{erroEnvio}</span>
+          )}
+        </ModalConfirmacao>
+      )}
+      {toast}
     </div>
   );
 }

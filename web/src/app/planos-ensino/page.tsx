@@ -4,10 +4,18 @@ import { SeletorCurso } from "@/components/seletor-curso";
 import { RodapeFacSessao } from "@/components/rodape-fac";
 import { Topbar } from "@/components/topbar";
 import { db, tables } from "@/db";
-import { getUsuarioSessao, podeEditarCurso, temPapel } from "@/lib/auth";
+import { redirect } from "next/navigation";
+import {
+  getUsuarioSessao,
+  podeEditarCurso,
+  podeUsarFerramentas,
+  temAcessoTodosCursos,
+  temPapel,
+} from "@/lib/auth";
 import { listarCursos, resolverCursoAtivo } from "@/lib/cursos";
 import { statusPlano } from "@/lib/plano-status";
-import { semestreAtivo } from "@/lib/semestre";
+import { resolverSemestre, semestreParam } from "@/lib/semestre";
+import { SeletorSemestre } from "@/components/seletor-semestre";
 import { urlEdicao } from "@/lib/token";
 import { BarraEdicaoPlanos, PlanosAcoes } from "./planos-acoes";
 import { type PlanoAssinadoInfo } from "./plano-assinado";
@@ -18,38 +26,45 @@ export const dynamic = "force-dynamic";
 export default async function PlanosPage({
   searchParams,
 }: {
-  searchParams: Promise<{ curso?: string }>;
+  searchParams: Promise<{ curso?: string; semestre?: string }>;
 }) {
-  const { curso: cursoParam } = await searchParams;
+  const { curso: cursoParam, semestre: semestreUrl } = await searchParams;
   const usuario = await getUsuarioSessao();
+  if (!usuario) redirect("/login");
+  // Ferramenta: o colegiado não a usa.
+  if (!podeUsarFerramentas(usuario)) redirect("/inicio");
+
   const cursos = await listarCursos();
   const cursoAtivo = await resolverCursoAtivo(cursoParam, usuario);
-  const podeEditar =
-    usuario !== null && podeEditarCurso(usuario, cursoAtivo.id);
+  const podeEditar = podeEditarCurso(usuario, cursoAtivo.id);
   // Substituir um plano assinado já arquivado apaga o documento anterior: além
   // da edição do curso, exige o papel de coordenação (mesma regra da action).
   const podeSubstituirAssinado =
-    podeEditar && usuario !== null && temPapel(usuario.papel, "coordenacao");
-  const seletor = (
+    podeEditar && temPapel(usuario.papel, "coordenacao");
+  // Coordenação é presa ao próprio curso: nem vê o seletor.
+  const seletor = temAcessoTodosCursos(usuario) ? (
     <SeletorCurso
       cursos={cursos.map((c) => ({ sigla: c.sigla, nome: c.nome }))}
       siglaAtiva={cursoAtivo.sigla}
     />
-  );
+  ) : null;
 
-  const ativo = await semestreAtivo(cursoAtivo.id);
+  const { semestres, selecionado: ativo } = await resolverSemestre(
+    cursoAtivo.id,
+    semestreUrl,
+  );
 
   if (!ativo) {
     return (
       <main className="mx-auto max-w-3xl space-y-6 px-6 py-16 text-center">
         <div className="flex justify-center">{seletor}</div>
         <p className="text-ufsj-gray">
-          Nenhum semestre ativo para {cursoAtivo.nome}.{" "}
+          Nenhum semestre criado para {cursoAtivo.nome}.{" "}
           <Link
-            href={`/semestres?curso=${cursoAtivo.sigla}`}
+            href={`/graduacao?curso=${cursoAtivo.sigla}`}
             className="text-accent underline"
           >
-            Crie e ative um semestre
+            Crie um semestre
           </Link>{" "}
           para começar os planos de ensino.
         </p>
@@ -57,7 +72,7 @@ export default async function PlanosPage({
     );
   }
 
-  // Ofertas do semestre ativo com os dados da disciplina.
+  // Ofertas do semestre selecionado com os dados da disciplina.
   const ofertas = await db
     .select({
       id: tables.oferta.id,
@@ -215,8 +230,16 @@ export default async function PlanosPage({
         <BarraEdicaoPlanos podeEditar={podeEditar} />
 
         <section className="mx-auto max-w-6xl space-y-4 px-6 py-8">
-          <div className="flex flex-wrap items-center justify-between gap-3">
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-3">
             {seletor}
+            <SeletorSemestre
+              semestres={semestres.map((s) => ({
+                valor: semestreParam(s),
+                rotulo: `${s.ano}/${s.numero}`,
+                vigente: s.ativo,
+              }))}
+              valorAtivo={semestreParam(ativo)}
+            />
           </div>
 
           {linhas.length === 0 ? (
@@ -237,6 +260,7 @@ export default async function PlanosPage({
               podeEditar={podeEditar}
               cursoId={cursoAtivo.id}
               cursoSigla={cursoAtivo.sigla}
+              semestreId={ativo.id}
               podeSubstituirAssinado={podeSubstituirAssinado}
             />
           )}

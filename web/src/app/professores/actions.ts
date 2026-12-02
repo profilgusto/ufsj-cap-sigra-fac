@@ -6,7 +6,11 @@ import { z } from "zod";
 import { db, tables } from "@/db";
 import { isUniqueViolation } from "@/lib/db-errors";
 import { registrarEvento } from "@/lib/log";
-import { ehSigra, exigirEdicaoCurso, exigirUsuario } from "@/lib/auth";
+import {
+  exigirEdicaoCurso,
+  exigirUsuario,
+  temAcessoTodosCursos,
+} from "@/lib/auth";
 import { cursoDaDisciplina } from "@/lib/cursos";
 import { formatarNomeProprio } from "@/lib/nome";
 
@@ -110,7 +114,7 @@ export async function atualizarProfessor(
 export async function removerProfessor(id: string) {
   // Remoção afeta as atribuições de TODOS os cursos — restrita a admin/SIGRA.
   const usuario = await exigirUsuario("coordenacao");
-  if (usuario.papel !== "admin" && !ehSigra(usuario)) {
+  if (!temAcessoTodosCursos(usuario)) {
     throw new Error("remoção de professor restrita a admin ou coordenação SIGRA");
   }
   const [prof] = await db

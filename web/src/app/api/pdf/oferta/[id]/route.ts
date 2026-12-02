@@ -1,6 +1,10 @@
 import { NextResponse } from "next/server";
 import { GetObjectCommand } from "@aws-sdk/client-s3";
-import { getUsuarioSessao, podeEditarCurso } from "@/lib/auth";
+import {
+  getUsuarioSessao,
+  podeEditarCurso,
+  podeLerFerramentaDoCurso,
+} from "@/lib/auth";
 import { cursoDaOferta } from "@/lib/cursos";
 import {
   disposicaoPdf,
@@ -17,11 +21,10 @@ import { s3, S3_BUCKET } from "@/lib/s3";
  * antes do download. O proxy já barra sem sessão; checamos de novo por defesa
  * em profundidade.
  *
- * O plano de ensino em si é visível a qualquer usuário logado, em qualquer
- * curso (a tela /planos-ensino é assim de propósito), então o download não é
- * restrito. GERAR, porém, é escrita — grava no Garage (S3), insere em `plano_pdf` e
- * registra na auditoria em nome de quem pediu — e por isso fica limitado a
- * quem pode editar o curso; aos demais entrega-se o PDF já arquivado.
+ * O download é restrito a quem usa a ferramenta (coordenação, SIGRA e admin)
+ * e, para a coordenação, ao próprio curso. GERAR, porém, é escrita — grava no
+ * Garage (S3), insere em `plano_pdf` e registra na auditoria em nome de quem
+ * pediu — e por isso fica limitado a quem pode editar o curso.
  *
  * Por padrão baixa como anexo; `?inline=1` serve inline, para a
  * pré-visualização em popup na revisão do plano.
@@ -40,6 +43,10 @@ export async function GET(
   const cursoId = await cursoDaOferta(id).catch(() => null);
   if (!cursoId) {
     return NextResponse.json({ error: "não encontrado" }, { status: 404 });
+  }
+
+  if (!podeLerFerramentaDoCurso(usuario, cursoId)) {
+    return NextResponse.json({ error: "acesso negado" }, { status: 403 });
   }
 
   const plano = await garantirPdfOferta(id, {

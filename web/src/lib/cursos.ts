@@ -1,6 +1,6 @@
 import { asc, eq } from "drizzle-orm";
 import { db, tables } from "@/db";
-import type { UsuarioSessao } from "@/lib/auth";
+import { temAcessoTodosCursos, type UsuarioSessao } from "@/lib/auth";
 
 export type Curso = typeof tables.curso.$inferSelect;
 
@@ -73,20 +73,32 @@ export async function cursoDaSolicitacao(
 }
 
 /**
- * Resolve o curso "ativo" de uma página com seletor `?curso=<sigla>`:
- * parâmetro válido > curso do usuário > primeiro por nome.
+ * Resolve o curso "ativo" de uma página com seletor `?curso=<sigla>`.
+ *
+ * - Coordenação e colegiado são presos ao próprio curso: `?curso=` é IGNORADO
+ *   (é aqui que se impede de ler outro curso por URL). Com `restringir: false`
+ *   (portal público, que é aberto a todos) essa trava não se aplica.
+ * - Admin e SIGRA: parâmetro válido > primeiro por nome.
  */
 export async function resolverCursoAtivo(
   cursoParam: string | undefined,
   usuario: UsuarioSessao | null,
+  { restringir = true }: { restringir?: boolean } = {},
 ): Promise<Curso> {
   const cursos = await listarCursos();
   if (cursos.length === 0) throw new Error("nenhum curso cadastrado");
+  if (restringir && usuario && !temAcessoTodosCursos(usuario)) {
+    const proprio = cursos.find((c) => c.id === usuario.cursoId);
+    // Sem curso válido (conta inconsistente ou curso inativo): não cai no
+    // primeiro da lista, senão vazaria dados de outro curso.
+    if (!proprio) throw new Error("usuário sem curso ativo vinculado");
+    return proprio;
+  }
   if (cursoParam) {
     const escolhido = cursos.find((c) => c.sigla === cursoParam);
     if (escolhido) return escolhido;
   }
-  if (usuario?.cursoId) {
+  if (!restringir && usuario?.cursoId) {
     const proprio = cursos.find((c) => c.id === usuario.cursoId);
     if (proprio) return proprio;
   }

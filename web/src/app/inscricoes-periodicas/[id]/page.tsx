@@ -40,7 +40,7 @@ export default async function SolicitacaoPage({
   if (!row) notFound();
 
   const { solicitacao: s, semestre: sem } = row;
-  // Visualização e coordenação de outro curso não enxergam a solicitação.
+  // Colegiado e coordenação de outro curso não enxergam a solicitação.
   if (!podeEditarCurso(usuario, sem.cursoId)) redirect("/inicio");
 
   const anexos = await db

@@ -31,10 +31,10 @@ function IconeCaneta() {
  * Baixa o ZIP com os PDFs das ofertas coletadas, sem sair da página — a rota
  * já responde como anexo e o nome do arquivo vem do Content-Disposition.
  */
-function baixarZip(cursoSigla: string, ofertaIds: string[]) {
+function baixarZip(cursoSigla: string, semestreId: string, ofertaIds: string[]) {
   const a = document.createElement("a");
   a.href = comBasePath(
-    `/api/pdf/lote?curso=${encodeURIComponent(cursoSigla)}&ofertas=${ofertaIds.join(",")}`,
+    `/api/pdf/lote?curso=${encodeURIComponent(cursoSigla)}&semestreId=${encodeURIComponent(semestreId)}&ofertas=${ofertaIds.join(",")}`,
   );
   document.body.appendChild(a);
   a.click();
@@ -52,6 +52,7 @@ function baixarZip(cursoSigla: string, ofertaIds: string[]) {
 function BotaoColetaEmMassa({
   cursoId,
   cursoSigla,
+  semestreId,
   ofertaIds,
   quantidade,
   rotulo,
@@ -60,8 +61,9 @@ function BotaoColetaEmMassa({
   motivoDesabilitado,
 }: {
   cursoId: string;
-  /** Sigla do curso — é por ela que a rota do ZIP encontra o semestre ativo. */
+  /** Sigla do curso — a rota do ZIP a usa, com o semestre, para achar as ofertas. */
   cursoSigla: string;
+  semestreId: string;
   /** `null` = todos os validados do semestre (resolvido no servidor). */
   ofertaIds: string[] | null;
   /** Quantos planos a ação deve coletar — zero desabilita o botão. */
@@ -72,7 +74,7 @@ function BotaoColetaEmMassa({
   motivoDesabilitado: string;
 }) {
   const [estado, acao, coletando] = useActionState<ColetaLoteEstado, FormData>(
-    coletarLoteParaAssinatura.bind(null, cursoId, ofertaIds),
+    coletarLoteParaAssinatura.bind(null, cursoId, semestreId, ofertaIds),
     null,
   );
   const [confirmando, setConfirmando] = useState(false);
@@ -93,12 +95,12 @@ function BotaoColetaEmMassa({
       notificar("Nenhum plano validado para coletar.", "erro");
       return;
     }
-    baixarZip(cursoSigla, estado.ofertaIds);
+    baixarZip(cursoSigla, semestreId, estado.ofertaIds);
     notificar(
       `${estado.ofertaIds.length} plano(s) coletado(s) para assinatura.`,
       "sucesso",
     );
-  }, [estado, cursoSigla, notificar]);
+  }, [estado, cursoSigla, semestreId, notificar]);
 
   const desabilitado = quantidade === 0;
   const botao = (
@@ -148,14 +150,16 @@ function BotaoColetaEmMassa({
   );
 }
 
-/** Coleta de uma vez todos os planos já validados do semestre ativo. */
+/** Coleta de uma vez todos os planos já validados do semestre exibido. */
 export function BotaoColetarTodos({
   cursoId,
   cursoSigla,
+  semestreId,
   quantidade,
 }: {
   cursoId: string;
   cursoSigla: string;
+  semestreId: string;
   /** Planos em "Plano validado" na tela — o mesmo conjunto que a action coleta. */
   quantidade: number;
 }) {
@@ -163,6 +167,7 @@ export function BotaoColetarTodos({
     <BotaoColetaEmMassa
       cursoId={cursoId}
       cursoSigla={cursoSigla}
+      semestreId={semestreId}
       ofertaIds={null}
       quantidade={quantidade}
       rotulo={`Coletar todos os planos validados (${quantidade})`}
@@ -177,10 +182,12 @@ export function BotaoColetarTodos({
 export function BotaoColetarSelecionados({
   cursoId,
   cursoSigla,
+  semestreId,
   ofertaIds,
 }: {
   cursoId: string;
   cursoSigla: string;
+  semestreId: string;
   ofertaIds: string[];
 }) {
   const quantidade = ofertaIds.length;
@@ -188,6 +195,7 @@ export function BotaoColetarSelecionados({
     <BotaoColetaEmMassa
       cursoId={cursoId}
       cursoSigla={cursoSigla}
+      semestreId={semestreId}
       ofertaIds={ofertaIds}
       quantidade={quantidade}
       rotulo={`Coletar para assinatura os planos selecionados (${quantidade})`}

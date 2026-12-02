@@ -19,10 +19,13 @@ function normalizar(s: string): string {
  */
 export function AtribuirProfessor({
   disciplinaId,
+  semestreId,
   professores,
   jaAtribuidos,
 }: {
   disciplinaId: string;
+  /** Semestre exibido na página (a oferta é disciplina × semestre). */
+  semestreId: string;
   professores: ProfessorOpcao[];
   /** Ids já atribuídos à disciplina (não aparecem nas opções). */
   jaAtribuidos: string[];
@@ -48,6 +51,7 @@ export function AtribuirProfessor({
   function atribuir(professorId: string) {
     const dados = new FormData();
     dados.set("disciplinaId", disciplinaId);
+    dados.set("semestreId", semestreId);
     dados.set("professorId", professorId);
     fechar();
     iniciar(async () => {

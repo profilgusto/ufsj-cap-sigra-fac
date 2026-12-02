@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState, useState } from "react";
+import { useActionState, useState, type RefObject } from "react";
 import type { PapelUsuario } from "@/db/schema";
 import type { CursoOpcao } from "./linha-usuario";
 import { criarUsuario, type UsuarioFormState } from "./actions";
@@ -13,21 +13,25 @@ const buttonClass =
 
 /**
  * Cadastro de usuário: sem campo de senha — o sistema envia por email um
- * link (24h) para a própria pessoa definir a senha. Papel "coordenação"
- * exige indicar o curso (ou SIGRA = todos os cursos).
+ * link (24h) para a própria pessoa definir a senha. Coordenação e colegiado
+ * exigem indicar o curso; SIGRA e admin enxergam todos os cursos.
  */
-export function UsuarioForm({ cursos }: { cursos: CursoOpcao[] }) {
+export function UsuarioForm({
+  cursos,
+  formRef,
+}: {
+  cursos: CursoOpcao[];
+  /** Permite à barra de edição saber se há campos preenchidos (descarte). */
+  formRef?: RefObject<HTMLFormElement | null>;
+}) {
   const [state, action, pending] = useActionState<UsuarioFormState, FormData>(
     criarUsuario,
     undefined,
   );
-  const [papel, setPapel] = useState<PapelUsuario>("visualizacao");
+  const [papel, setPapel] = useState<PapelUsuario>("coordenacao");
 
   return (
-    <form
-      action={action}
-      className="rounded-lg border border-ufsj-gray/30 bg-card p-5 shadow-sm"
-    >
+    <form ref={formRef} action={action}>
       <div className="grid gap-4 sm:grid-cols-[2fr_2fr_1fr_auto] sm:items-end">
         <div>
           <label htmlFor="nome" className="block text-sm font-medium">
@@ -59,9 +63,9 @@ export function UsuarioForm({ cursos }: { cursos: CursoOpcao[] }) {
             onChange={(e) => setPapel(e.target.value as PapelUsuario)}
             className={`${inputClass} mt-2`}
           >
-            <option value="visualizacao">visualização</option>
-            <option value="colegiado">colegiado</option>
             <option value="coordenacao">coordenação</option>
+            <option value="colegiado">colegiado</option>
+            <option value="sigra">sigra</option>
             <option value="admin">admin</option>
           </select>
         </div>
@@ -77,14 +81,10 @@ export function UsuarioForm({ cursos }: { cursos: CursoOpcao[] }) {
           <select
             id="cursoId"
             name="cursoId"
-            required={papel === "colegiado"}
+            required
             className={`${inputClass} mt-2`}
           >
-            {papel === "coordenacao" ? (
-              <option value="">SIGRA — todos os cursos</option>
-            ) : (
-              <option value="">Selecione o curso…</option>
-            )}
+            <option value="">Selecione o curso…</option>
             {cursos.map((c) => (
               <option key={c.id} value={c.id}>
                 {c.nome}

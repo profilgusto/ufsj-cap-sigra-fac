@@ -1,0 +1,1 @@
+ALTER TABLE "curso" ADD COLUMN "periodos" integer DEFAULT 10 NOT NULL;

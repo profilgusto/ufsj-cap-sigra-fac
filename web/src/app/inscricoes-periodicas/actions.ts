@@ -171,7 +171,7 @@ export async function buscarSolicitacaoDetalhe(
     )
     .where(eq(tables.solicitacao.id, id));
   if (!row) return null;
-  // Também bloqueia a LEITURA: visualização e coordenação de outro curso não
+  // Também bloqueia a LEITURA: colegiado e coordenação de outro curso não
   // enxergam solicitações fora do seu curso.
   await exigirEdicaoCurso(row.semestre.cursoId);
 

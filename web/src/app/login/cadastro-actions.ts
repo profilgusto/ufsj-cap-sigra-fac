@@ -185,7 +185,7 @@ export async function enviarSolicitacaoCadastro(entrada: {
       .values({
         nome: dados.data.nome,
         email,
-        papel: dados.data.tipo === "colegiado" ? "colegiado" : "coordenacao",
+        papel: dados.data.tipo,
         cursoId: dados.data.cursoId,
       })
       .returning();

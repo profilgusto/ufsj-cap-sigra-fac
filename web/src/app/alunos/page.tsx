@@ -8,7 +8,8 @@ import { db, tables } from "@/db";
 import {
   getUsuarioSessao,
   podeEditarCurso,
-  podeVerDadosSensiveis,
+  podeVerAlunos,
+  temAcessoTodosCursos,
 } from "@/lib/auth";
 import { listarCursos, resolverCursoAtivo } from "@/lib/cursos";
 import {
@@ -29,16 +30,14 @@ export default async function AlunosPage({
   const { curso: cursoParam } = await searchParams;
   const usuario = await getUsuarioSessao();
   if (!usuario) redirect("/login");
-  // Dados sensíveis de discentes: vedados ao papel "visualização".
-  if (!podeVerDadosSensiveis(usuario)) redirect("/inicio");
+  // Dados pessoais de discentes: o colegiado não os vê.
+  if (!podeVerAlunos(usuario)) redirect("/inicio");
 
   const cursos = await listarCursos();
-  // Coordenação de curso fica travada no próprio curso; admin/SIGRA escolhem.
-  const travadoNoProprio = usuario.papel === "coordenacao" && usuario.cursoId;
-  const cursoAtivo = travadoNoProprio
-    ? (cursos.find((c) => c.id === usuario.cursoId) ??
-      (await resolverCursoAtivo(undefined, usuario)))
-    : await resolverCursoAtivo(cursoParam, usuario);
+  // Coordenação e colegiado ficam presos ao próprio curso (o `?curso=` é
+  // ignorado em `resolverCursoAtivo`); admin e SIGRA escolhem.
+  const travadoNoProprio = !temAcessoTodosCursos(usuario);
+  const cursoAtivo = await resolverCursoAtivo(cursoParam, usuario);
 
   const podeEditar = podeEditarCurso(usuario, cursoAtivo.id);
   const alunos = await db
@@ -46,11 +45,6 @@ export default async function AlunosPage({
     .from(tables.aluno)
     .where(eq(tables.aluno.cursoId, cursoAtivo.id))
     .orderBy(asc(tables.aluno.nome));
-
-  const periodos = [...new Set(alunos.map((a) => a.periodoIngresso))]
-    .filter(Boolean)
-    .sort()
-    .reverse();
 
   return (
     <SyncAlunosProvider cursoId={cursoAtivo.id}>
@@ -70,7 +64,6 @@ export default async function AlunosPage({
         <section className="mx-auto max-w-6xl space-y-4 px-6 py-8">
           <TabelaAlunos
             alunos={alunos}
-            periodos={periodos}
             seletorCurso={
               !travadoNoProprio && (
                 <SeletorCurso

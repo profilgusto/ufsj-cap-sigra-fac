@@ -224,6 +224,7 @@ export function TabelaPlanos({
   podeEditar,
   cursoId,
   cursoSigla,
+  semestreId,
   podeSubstituirAssinado,
 }: {
   linhas: LinhaPlano[];
@@ -232,6 +233,8 @@ export function TabelaPlanos({
   cursoId: string;
   /** Sigla do curso ativo — é por ela que a rota do ZIP acha o semestre. */
   cursoSigla: string;
+  /** Semestre exibido — alvo das ações em massa e dos ZIPs. */
+  semestreId: string;
   /**
    * Se o usuário pode SUBSTITUIR um plano assinado já arquivado — restrito à
    * coordenação do curso, por apagar o documento anterior.
@@ -375,10 +378,12 @@ export function TabelaPlanos({
                 <div className="flex flex-wrap items-center gap-2">
                   <BotaoEnviarTodos
                     cursoId={cursoId}
+                    semestreId={semestreId}
                     quantidade={pendentesLink}
                   />
                   <BotaoEnviarSelecionados
                     cursoId={cursoId}
+                    semestreId={semestreId}
                     ofertaIds={idsSelecionadosLink}
                   />
                 </div>
@@ -394,11 +399,13 @@ export function TabelaPlanos({
                     <>
                       <BotaoColetarTodos
                         cursoId={cursoId}
+                        semestreId={semestreId}
                         cursoSigla={cursoSigla}
                         quantidade={validados}
                       />
                       <BotaoColetarSelecionados
                         cursoId={cursoId}
+                        semestreId={semestreId}
                         cursoSigla={cursoSigla}
                         ofertaIds={idsSelecionadosAssinatura}
                       />
@@ -408,12 +415,13 @@ export function TabelaPlanos({
                       acompanha o processo, não só para a coordenação. */}
                   <BotaoBaixarAssinados
                     cursoSigla={cursoSigla}
+                    semestreId={semestreId}
                     quantidade={assinados}
                   />
                 </div>
               ),
             }}
-            menu={mostrarOpcoes ? <AcoesTodosPlanos cursoId={cursoId} /> : undefined}
+            menu={mostrarOpcoes ? <AcoesTodosPlanos cursoId={cursoId} semestreId={semestreId} /> : undefined}
           >
             <div className="space-y-1.5">
               <span className="text-xs font-medium uppercase tracking-wide text-ufsj-gray">

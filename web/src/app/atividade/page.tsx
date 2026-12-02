@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import { and, count, desc, eq, isNull, or } from "drizzle-orm";
+import { count, desc, eq } from "drizzle-orm";
 import { RodapeFacSessao } from "@/components/rodape-fac";
 import { Topbar } from "@/components/topbar";
 import { db, tables } from "@/db";
@@ -56,6 +56,7 @@ const ROTULO_ACAO: Record<AcaoLog, string> = {
   "usuario.cadastro_rejeitado": "Cadastro rejeitado",
   "curso.criado": "Curso cadastrado",
   "curso.atualizado": "Curso atualizado",
+  "curso.ppc_por_periodo": "PPC por período atualizado",
 };
 
 /** Cor do selo por tipo de entidade afetada. */
@@ -116,23 +117,12 @@ export default async function AtividadePage({
 }) {
   const sessao = await getUsuarioSessao();
   if (!sessao) redirect("/login");
-  if (!temPapel(sessao.papel, "coordenacao")) redirect("/inicio");
+  if (!temPapel(sessao.papel, "admin")) redirect("/inicio");
 
   const sp = await searchParams;
   const entidade = ehEntidade(sp.entidade) ? sp.entidade : undefined;
-  // Coordenação de curso vê só as linhas do seu curso (mais as sem curso,
-  // ex.: eventos de usuário); admin/SIGRA veem tudo.
-  const filtroCurso =
-    sessao.papel === "coordenacao" && sessao.cursoId
-      ? or(
-          isNull(tables.logAtividade.cursoId),
-          eq(tables.logAtividade.cursoId, sessao.cursoId),
-        )
-      : undefined;
-  const filtro = and(
-    ...(entidade ? [eq(tables.logAtividade.entidade, entidade)] : []),
-    ...(filtroCurso ? [filtroCurso] : []),
-  );
+  // Só administradores chegam aqui: veem o log inteiro, de todos os cursos.
+  const filtro = entidade ? eq(tables.logAtividade.entidade, entidade) : undefined;
 
   const [{ total }] = await db
     .select({ total: count() })

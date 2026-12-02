@@ -3,7 +3,8 @@ import { asc, eq, inArray } from "drizzle-orm";
 import { RodapeFacSessao } from "@/components/rodape-fac";
 import { Topbar } from "@/components/topbar";
 import { db, tables } from "@/db";
-import { getUsuarioSessao } from "@/lib/auth";
+import { redirect } from "next/navigation";
+import { getUsuarioSessao, podeEditarCurso } from "@/lib/auth";
 import { resolverCursoAtivo } from "@/lib/cursos";
 import { DisciplinaForm } from "./disciplina-form";
 
@@ -16,7 +17,10 @@ export default async function NovaDisciplinaPage({
 }) {
   const { curso: cursoParam, ppc: ppcParam } = await searchParams;
   const usuario = await getUsuarioSessao();
+  if (!usuario) redirect("/login");
   const cursoAtivo = await resolverCursoAtivo(cursoParam, usuario);
+  // Colegiado é somente leitura.
+  if (!podeEditarCurso(usuario, cursoAtivo.id)) redirect("/disciplinas");
 
   // Só PPCs do curso selecionado: o cadastro é sempre intra-curso.
   const ppcs = await db

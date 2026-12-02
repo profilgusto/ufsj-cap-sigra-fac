@@ -13,7 +13,7 @@ import { s3, S3_BUCKET } from "@/lib/s3";
  * O anexo é documento pessoal do discente (histórico escolar), então a rota
  * repete a MESMA regra da leitura da solicitação em
  * `app/inscricoes-periodicas/actions.ts` (`exigirEdicaoCurso`): sessão só não
- * basta — o papel "visualização" e a coordenação de outro curso ficam de fora.
+ * basta — o colegiado e a coordenação de outro curso ficam de fora.
  * Sem isso, quem obtivesse o id do anexo baixaria o documento por fora da tela
  * que já o protege.
  */

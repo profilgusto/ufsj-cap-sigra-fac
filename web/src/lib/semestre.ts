@@ -1,4 +1,4 @@
-import { and, eq, isNotNull, lte } from "drizzle-orm";
+import { and, desc, eq, isNotNull, lte } from "drizzle-orm";
 import { db, tables } from "@/db";
 import { registrarEvento } from "@/lib/log";
 
@@ -56,6 +56,62 @@ export async function semestreAtivo(cursoId: string) {
     );
   if (!ativo) return null;
   return aplicarProgramacaoPendente(ativo);
+}
+
+/** Valor de `?semestre=` para um semestre (ex.: "2026-1"). */
+export function semestreParam(s: { ano: number; numero: number }): string {
+  return `${s.ano}-${s.numero}`;
+}
+
+/** Todos os semestres do curso, do mais recente ao mais antigo. */
+export async function semestresDoCurso(cursoId: string): Promise<Semestre[]> {
+  return db
+    .select()
+    .from(tables.semestre)
+    .where(eq(tables.semestre.cursoId, cursoId))
+    .orderBy(desc(tables.semestre.ano), desc(tables.semestre.numero));
+}
+
+/**
+ * Semestre a exibir nas páginas por semestre (Ofertas, Planos de Ensino,
+ * Inscrição Periódica): o de `?semestre=ANO-N` quando existir no curso; senão o
+ * vigente (ativo); senão o mais recente. Devolve também a lista para o seletor.
+ * `selecionado` é null apenas se o curso não tiver nenhum semestre.
+ */
+export async function resolverSemestre(
+  cursoId: string,
+  param: string | undefined,
+): Promise<{ semestres: Semestre[]; selecionado: Semestre | null }> {
+  const semestres = await semestresDoCurso(cursoId);
+  const escolhido =
+    (param ? semestres.find((s) => semestreParam(s) === param) : undefined) ??
+    semestres.find((s) => s.ativo) ??
+    semestres[0];
+  if (!escolhido) return { semestres, selecionado: null };
+  // Programação da janela só existe de fato no semestre vigente, mas aplicá-la
+  // em qualquer um é inofensivo (sem programação vencida, devolve o mesmo).
+  const selecionado = await aplicarProgramacaoPendente(escolhido);
+  return {
+    semestres: semestres.map((s) => (s.id === selecionado.id ? selecionado : s)),
+    selecionado,
+  };
+}
+
+/**
+ * Semestre `semestreId` SE pertencer ao curso (null caso contrário). Usado
+ * pelas server actions, cujo id vem do cliente.
+ */
+export async function semestreDoCurso(cursoId: string, semestreId: string) {
+  const [s] = await db
+    .select()
+    .from(tables.semestre)
+    .where(
+      and(
+        eq(tables.semestre.id, semestreId),
+        eq(tables.semestre.cursoId, cursoId),
+      ),
+    );
+  return s ?? null;
 }
 
 /**

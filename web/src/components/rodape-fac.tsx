@@ -2,7 +2,8 @@ import Link from "next/link";
 import { BotaoGithub } from "@/components/botao-github";
 import {
   getUsuarioSessao,
-  podeVerDadosSensiveis,
+  podeUsarFerramentas,
+  podeVerAlunos,
   temPapel,
   type UsuarioSessao,
 } from "@/lib/auth";
@@ -18,8 +19,7 @@ type Item = { href: string; rotulo: string };
  * papel do usuário (mesmas regras do cartão de funcionalidades e do menu).
  */
 export function RodapeFac({ usuario }: { usuario: UsuarioSessao }) {
-  const verSensiveis = podeVerDadosSensiveis(usuario);
-  const coordenacao = temPapel(usuario.papel, "coordenacao");
+  const ferramentas = podeUsarFerramentas(usuario);
   const admin = temPapel(usuario.papel, "admin");
 
   const curriculo: Item[] = [
@@ -33,23 +33,24 @@ export function RodapeFac({ usuario }: { usuario: UsuarioSessao }) {
   ];
   const semestre: Item[] = [
     { href: "/ofertas", rotulo: "Ofertas do Semestre" },
-    { href: "/planos-ensino", rotulo: "Planos de Ensino" },
-  ];
-  const discentes: Item[] = verSensiveis
-    ? [
-        { href: "/alunos", rotulo: "Alunos" },
-        { href: "/inscricoes-periodicas", rotulo: "Inscrição Periódica" },
-      ]
-    : [];
-  const administracao: Item[] = [
-    ...(coordenacao
-      ? [{ href: "/atividade", rotulo: "Log de Atividades" }]
+    ...(ferramentas
+      ? [{ href: "/planos-ensino", rotulo: "Planos de Ensino" }]
       : []),
+  ];
+  const discentes: Item[] = [
+    ...(podeVerAlunos(usuario)
+      ? [{ href: "/alunos", rotulo: "Alunos" }]
+      : []),
+    ...(ferramentas
+      ? [{ href: "/inscricoes-periodicas", rotulo: "Inscrição Periódica" }]
+      : []),
+  ];
+  const administracao: Item[] = [
     ...(admin
       ? [
+          { href: "/atividade", rotulo: "Log de Atividades" },
           { href: "/usuarios-fac", rotulo: "Usuários do FAC" },
-          { href: "/cursos-fac", rotulo: "Cursos do CAP" },
-          { href: "/semestres", rotulo: "Semestres letivos" },
+          { href: "/graduacao", rotulo: "Gerenciar graduação" },
         ]
       : []),
   ];
@@ -110,7 +111,10 @@ export function RodapeFac({ usuario }: { usuario: UsuarioSessao }) {
             © {new Date().getFullYear()} UFSJ — Universidade Federal de São João
             del-Rei · Campus Alto Paraopeba. Área de trabalho das coordenações.
           </p>
-          <BotaoGithub />
+          <div className="flex items-center gap-2 text-[11px] text-ink/60">
+            <span>Colabore com o FAC:</span>
+            <BotaoGithub />
+          </div>
         </div>
       </div>
     </footer>

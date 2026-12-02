@@ -2,6 +2,8 @@
 
 import { useEffect, useState, useTransition, type ReactNode } from "react";
 import { Botao } from "@/components/botao";
+import { BotoesEdicaoFlutuantes } from "@/components/botoes-edicao-flutuantes";
+import { useEdicaoUnica } from "@/components/edicao-unica";
 import { atualizarAluno } from "./actions";
 import { useMarcarSujo } from "./alunos-acoes";
 
@@ -51,7 +53,12 @@ export function CelulaEditavel({
   children: ReactNode;
 }) {
   const valor = aluno[campo] ?? "";
-  const [editando, setEditando] = useState(false);
+  // Um campo por vez: abrir outro campo fecha (e descarta) este.
+  const {
+    ativo: editando,
+    abrir: abrirUnico,
+    fechar,
+  } = useEdicaoUnica(`aluno:${aluno.id}:${campo}`);
   const [rascunho, setRascunho] = useState(valor);
   const [erro, setErro] = useState<string | null>(null);
   const [pendente, iniciar] = useTransition();
@@ -59,11 +66,11 @@ export function CelulaEditavel({
   function abrir() {
     setRascunho(valor);
     setErro(null);
-    setEditando(true);
+    abrirUnico();
   }
 
   function descartar() {
-    setEditando(false);
+    fechar();
     setErro(null);
   }
 
@@ -90,7 +97,7 @@ export function CelulaEditavel({
         [campo]: rascunho,
       });
       if (r.error) setErro(r.error);
-      else setEditando(false);
+      else fechar();
     });
   }
 
@@ -140,7 +147,8 @@ export function CelulaEditavel({
           {erro}
         </p>
       )}
-      <div className="absolute -bottom-1 right-0 z-20 flex translate-y-full gap-1 rounded-md border border-ufsj-gray/30 bg-card p-1 shadow-lg">
+      {/* Suspensos acima, à direita do campo (respeitam a viewport). */}
+      <BotoesEdicaoFlutuantes>
         <Botao
           tom="confirmar-hover"
           tamanho="xs"
@@ -157,7 +165,7 @@ export function CelulaEditavel({
         >
           Descartar
         </Botao>
-      </div>
+      </BotoesEdicaoFlutuantes>
     </div>
   );
 }

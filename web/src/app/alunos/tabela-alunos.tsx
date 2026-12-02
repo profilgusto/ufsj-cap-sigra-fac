@@ -23,12 +23,10 @@ function normalizar(s: string): string {
 
 export function TabelaAlunos({
   alunos,
-  periodos,
   seletorCurso,
 }: {
   alunos: Aluno[];
-  periodos: string[];
-  /** Seletor de curso, renderizado na mesma linha do filtro de ingresso. */
+  /** Seletor de curso, renderizado acima da tabela. */
   seletorCurso?: ReactNode;
 }) {
   const editando = useEdicaoRegistros();
@@ -38,7 +36,6 @@ export function TabelaAlunos({
   // Sair do modo "Apagar" fecha o modal pendente.
   const alvoModal = apagando ? paraApagar : null;
   const [busca, setBusca] = useState("");
-  const [periodo, setPeriodo] = useState("");
   const [campo, setCampo] = useState<Campo>("nome");
   const [dir, setDir] = useState<Dir>("asc");
 
@@ -56,7 +53,6 @@ export function TabelaAlunos({
   const filtrados = useMemo(() => {
     const q = normalizar(busca.trim());
     const lista = alunos.filter((a) => {
-      if (periodo && a.periodoIngresso !== periodo) return false;
       if (!q) return true;
       return [a.nome, a.matricula, a.email]
         .filter(Boolean)
@@ -78,27 +74,14 @@ export function TabelaAlunos({
       }
       return sinal * porNome(a, b);
     });
-  }, [alunos, busca, periodo, campo, dir]);
+  }, [alunos, busca, campo, dir]);
+
+  let faixa = 0;
 
   return (
     <>
       <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
         {seletorCurso}
-        <label className="flex items-center gap-2 text-sm text-ufsj-gray">
-          Ingresso
-          <select
-            value={periodo}
-            onChange={(e) => setPeriodo(e.target.value)}
-            className="rounded border border-ufsj-gray/40 bg-card px-2 py-2 text-sm outline-none focus:border-ufsj-red"
-          >
-            <option value="">Todos</option>
-            {periodos.map((p) => (
-              <option key={p} value={p}>
-                {p}
-              </option>
-            ))}
-          </select>
-        </label>
       </div>
 
       {/* Na edição, o overflow é liberado para "Salvar"/"Descartar" não serem cortados. */}
@@ -142,13 +125,20 @@ export function TabelaAlunos({
             </tr>
           </thead>
           <tbody className="divide-y divide-ufsj-gray/15">
-            {filtrados.map((a) => (
+            {filtrados.map((a, i) => {
+              // Ordenada por ingresso, os blocos de períodos consecutivos
+              // alternam entre dois tons de cinza próximos.
+              if (i > 0 && a.periodoIngresso !== filtrados[i - 1].periodoIngresso)
+                faixa += 1;
+              return (
               <tr
                 key={a.id}
                 onClick={apagando ? () => setParaApagar(a) : undefined}
                 className={`align-top ${
-                  apagando ? "cursor-pointer hover:bg-ufsj-red/15" : ""
-                }`}
+                  campo === "ingresso" && faixa % 2 === 1
+                    ? "bg-ufsj-gray/10"
+                    : ""
+                } ${apagando ? "cursor-pointer hover:bg-ufsj-red/15" : ""}`}
               >
                 <td className="px-4 py-3 font-medium">
                   {editando ? (
@@ -195,7 +185,8 @@ export function TabelaAlunos({
                 </td>
                 <td />
               </tr>
-            ))}
+              );
+            })}
             {filtrados.length === 0 && (
               <tr>
                 <td colSpan={5} className="px-4 py-6 text-center text-ufsj-gray">

@@ -2,7 +2,8 @@ import { NextResponse } from "next/server";
 import { GetObjectCommand } from "@aws-sdk/client-s3";
 import { eq } from "drizzle-orm";
 import { db, tables } from "@/db";
-import { getUsuarioSessao } from "@/lib/auth";
+import { getUsuarioSessao, podeLerFerramentaDoCurso } from "@/lib/auth";
+import { cursoDaOferta } from "@/lib/cursos";
 import { disposicaoPdf, nomeArquivoPlano } from "@/lib/gerar-pdf";
 import type { DadosPlano } from "@/lib/plano-html";
 import { s3, S3_BUCKET } from "@/lib/s3";
@@ -13,7 +14,8 @@ export async function GET(
   { params }: { params: Promise<{ id: string }> },
 ) {
   // O proxy já barra sem sessão; checagem repetida perto do dado (defesa em profundidade).
-  if (!(await getUsuarioSessao())) {
+  const usuario = await getUsuarioSessao();
+  if (!usuario) {
     return NextResponse.json({ error: "não autenticado" }, { status: 401 });
   }
 
@@ -25,6 +27,10 @@ export async function GET(
     .where(eq(tables.planoPdf.id, id));
   if (!plano) {
     return NextResponse.json({ error: "não encontrado" }, { status: 404 });
+  }
+  const cursoId = await cursoDaOferta(plano.ofertaId).catch(() => null);
+  if (!cursoId || !podeLerFerramentaDoCurso(usuario, cursoId)) {
+    return NextResponse.json({ error: "acesso negado" }, { status: 403 });
   }
 
   const obj = await s3.send(

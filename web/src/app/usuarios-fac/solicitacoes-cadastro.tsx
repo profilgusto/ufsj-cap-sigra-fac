@@ -10,7 +10,7 @@ export type SolicitacaoCadastroItem = {
   email: string;
   /** Nome do curso; null = SIGRA. */
   curso: string | null;
-  papel: "coordenacao" | "colegiado";
+  papel: "coordenacao" | "colegiado" | "sigra";
   criadoEm: string;
 };
 

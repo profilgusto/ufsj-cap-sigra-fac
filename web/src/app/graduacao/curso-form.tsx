@@ -1,7 +1,12 @@
 "use client";
 
-import { useActionState, useState } from "react";
-import { atualizarCurso, criarCurso, type CursoFormState } from "./actions";
+import {
+  startTransition,
+  useActionState,
+  useEffect,
+  type RefObject,
+} from "react";
+import { atualizarCurso, criarCurso, type CursoFormState } from "./cursos-actions";
 import { classesBotao } from "@/components/botao";
 
 const inputClass =
@@ -17,23 +22,64 @@ export type CursoDados = {
   emailCoordenacao: string | null;
   nomeCoordenador: string | null;
   ativo: boolean;
+  periodos: number;
 };
+
+/**
+ * Há campo preenchido (modificação não salva) no formulário de cadastro? O
+ * "ativo" nasce marcado, então não conta como preenchimento.
+ */
+export function cursoFormSujo(form: HTMLFormElement | null): boolean {
+  if (!form) return false;
+  for (const [nome, v] of new FormData(form).entries()) {
+    if (nome === "ativo") continue;
+    if (typeof v === "string" && v.trim() !== "") return true;
+  }
+  return false;
+}
 
 /**
  * Formulário de curso, usado tanto no cadastro (curso=undefined) quanto na
  * edição inline de um curso existente.
  */
-export function CursoForm({ curso }: { curso?: CursoDados }) {
+export function CursoForm({
+  curso,
+  embutido = false,
+  formRef,
+  onSalvo,
+}: {
+  curso?: CursoDados;
+  /** Dentro da barra do modo edição: sem o cartão em volta. */
+  embutido?: boolean;
+  formRef?: RefObject<HTMLFormElement | null>;
+  /** Salvo com sucesso: quem chama já pode fechar o formulário. */
+  onSalvo?: () => void;
+}) {
   const action = curso ? atualizarCurso.bind(null, curso.id) : criarCurso;
   const [state, formAction, pending] = useActionState<CursoFormState, FormData>(
     action,
     undefined,
   );
 
+  useEffect(() => {
+    if (state?.ok) onSalvo?.();
+  }, [state, onSalvo]);
+
   return (
     <form
-      action={formAction}
-      className="rounded-lg border border-ufsj-gray/30 bg-card p-5 shadow-sm"
+      ref={formRef}
+      // `onSubmit` em vez de `action`: o React 19 zera o formulário após uma
+      // action, o que apagaria os campos quando o cadastro falha.
+      onSubmit={(e) => {
+        e.preventDefault();
+        const dados = new FormData(e.currentTarget);
+        startTransition(() => formAction(dados));
+      }}
+      className={
+        embutido
+          ? ""
+          : "rounded-lg border border-ufsj-gray/30 bg-card p-5 shadow-sm"
+      }
     >
       <div className="grid gap-4 sm:grid-cols-2">
         <div>
@@ -59,6 +105,21 @@ export function CursoForm({ curso }: { curso?: CursoDados }) {
             required
             defaultValue={curso?.sigla}
             placeholder="civil"
+            className={`${inputClass} mt-2`}
+          />
+        </div>
+        <div>
+          <label className="block text-sm font-medium" htmlFor={`periodos-${curso?.id ?? "novo"}`}>
+            Períodos
+          </label>
+          <input
+            id={`periodos-${curso?.id ?? "novo"}`}
+            name="periodos"
+            type="number"
+            required
+            min={1}
+            max={20}
+            defaultValue={curso?.periodos ?? 10}
             className={`${inputClass} mt-2`}
           />
         </div>
@@ -94,20 +155,24 @@ export function CursoForm({ curso }: { curso?: CursoDados }) {
             className={`${inputClass} mt-2`}
           />
         </div>
-        <div>
-          <label
-            className="block text-sm font-medium"
-            htmlFor={`coordenador-${curso?.id ?? "novo"}`}
-          >
-            Nome do(a) coordenador(a) (assinatura do PDF, opcional)
-          </label>
-          <input
-            id={`coordenador-${curso?.id ?? "novo"}`}
-            name="nomeCoordenador"
-            defaultValue={curso?.nomeCoordenador ?? ""}
-            className={`${inputClass} mt-2`}
-          />
-        </div>
+        {/* No cadastro, o nome do(a) coordenador(a) fica de fora: ele virá de
+            um usuário de coordenação criado depois para o curso. */}
+        {curso && (
+          <div>
+            <label
+              className="block text-sm font-medium"
+              htmlFor={`coordenador-${curso?.id ?? "novo"}`}
+            >
+              Nome do(a) coordenador(a) (assinatura do PDF, opcional)
+            </label>
+            <input
+              id={`coordenador-${curso?.id ?? "novo"}`}
+              name="nomeCoordenador"
+              defaultValue={curso?.nomeCoordenador ?? ""}
+              className={`${inputClass} mt-2`}
+            />
+          </div>
+        )}
       </div>
       <div className="mt-4 flex items-center justify-between gap-4">
         <label className="flex items-center gap-2 text-sm">
@@ -126,36 +191,5 @@ export function CursoForm({ curso }: { curso?: CursoDados }) {
       {state?.error && <p className="mt-3 text-sm text-accent">{state.error}</p>}
       {state?.ok && <p className="mt-3 text-sm">{state.ok}</p>}
     </form>
-  );
-}
-
-/** Cartão expansível de um curso na lista (fechado mostra só o resumo). */
-export function CursoCard({ curso }: { curso: CursoDados }) {
-  const [aberto, setAberto] = useState(false);
-  return (
-    <div className={curso.ativo ? "" : "opacity-60"}>
-      <button
-        type="button"
-        onClick={() => setAberto((v) => !v)}
-        aria-expanded={aberto}
-        className="flex w-full items-center justify-between rounded-lg border border-ufsj-gray/30 bg-card px-5 py-4 text-left shadow-sm hover:border-ufsj-gray/50"
-      >
-        <span>
-          <span className="font-medium">{curso.nome}</span>
-          <span className="ml-2 text-sm text-ufsj-gray">
-            ?curso={curso.sigla}
-            {curso.ativo ? "" : " · inativo"}
-          </span>
-        </span>
-        <span className="text-sm text-ufsj-red underline">
-          {aberto ? "Fechar" : "Editar"}
-        </span>
-      </button>
-      {aberto && (
-        <div className="mt-2">
-          <CursoForm curso={curso} />
-        </div>
-      )}
-    </div>
   );
 }

@@ -9,12 +9,14 @@ import {
   getUsuarioSessao,
   podeEditarCurso,
   podeExcluirSolicitacoes,
-  podeVerDadosSensiveis,
+  podeUsarFerramentas,
+  temAcessoTodosCursos,
 } from "@/lib/auth";
 import { listarCursos, resolverCursoAtivo } from "@/lib/cursos";
 import { carregarInfoDisciplinas } from "@/lib/disciplinas-info";
 import { listarCatalogoDisciplinas } from "@/lib/disciplinas-opcoes";
-import { semestreAtivo } from "@/lib/semestre";
+import { resolverSemestre, semestreParam } from "@/lib/semestre";
+import { SeletorSemestre } from "@/components/seletor-semestre";
 import { parseSelecao, TODOS_STATUS, TODOS_TIPOS } from "@/lib/solicitacoes";
 import { EfetivacaoAutomatica } from "./efetivacao-automatica";
 import { BarraEdicaoInscricoes, InscricoesAcoes } from "./inscricoes-acoes";
@@ -28,7 +30,12 @@ export const dynamic = "force-dynamic";
 export default async function SolicitacoesPage({
   searchParams,
 }: {
-  searchParams: Promise<{ curso?: string; status?: string; tipo?: string }>;
+  searchParams: Promise<{
+    curso?: string;
+    semestre?: string;
+    status?: string;
+    tipo?: string;
+  }>;
 }) {
   const sp = await searchParams;
   const statusSel = parseSelecao(sp.status, TODOS_STATUS);
@@ -36,19 +43,23 @@ export default async function SolicitacoesPage({
 
   const usuario = await getUsuarioSessao();
   if (!usuario) redirect("/login");
-  // Dados sensíveis de discentes: vedados ao papel "visualização".
-  if (!podeVerDadosSensiveis(usuario)) redirect("/inicio");
+  // Ferramenta (com dados pessoais de discentes): o colegiado não a usa.
+  if (!podeUsarFerramentas(usuario)) redirect("/inicio");
 
   const cursos = await listarCursos();
-  // Coordenação de curso fica travada no próprio curso; admin/SIGRA escolhem.
-  const travadoNoProprio = usuario.papel === "coordenacao" && usuario.cursoId;
-  const cursoAtivo = travadoNoProprio
-    ? (cursos.find((c) => c.id === usuario.cursoId) ??
-      (await resolverCursoAtivo(undefined, usuario)))
-    : await resolverCursoAtivo(sp.curso, usuario);
+  // Coordenação fica presa ao próprio curso (`?curso=` é ignorado em
+  // `resolverCursoAtivo`); admin e SIGRA escolhem.
+  const travadoNoProprio = !temAcessoTodosCursos(usuario);
+  const cursoAtivo = await resolverCursoAtivo(sp.curso, usuario);
 
-  const ativo = await semestreAtivo(cursoAtivo.id);
-  const podeGerirJanela = podeEditarCurso(usuario, cursoAtivo.id);
+  const { semestres, selecionado: ativo } = await resolverSemestre(
+    cursoAtivo.id,
+    sp.semestre,
+  );
+  // O formulário público atende só o semestre vigente: a janela (abrir/fechar,
+  // programar) e o link só fazem sentido nele.
+  const ehVigente = ativo?.ativo === true;
+  const podeGerirJanela = podeEditarCurso(usuario, cursoAtivo.id) && ehVigente;
   const podeEditar = await podeExcluirSolicitacoes();
 
   // Seleção vazia explícita (o chip "Nenhum") não bate com nada — evita
@@ -111,76 +122,95 @@ export default async function SolicitacoesPage({
           }
           acoes={<InscricoesAcoes podeEditar={podeEditar} />}
         />
-        <BarraEdicaoInscricoes podeEditar={podeEditar} />
+        <BarraEdicaoInscricoes
+          podeEditar={podeEditar}
+          formulario={
+            ativo && ehVigente ? (
+              <div className="flex flex-wrap items-center justify-between gap-4 pb-4">
+                <div className="flex items-start gap-4">
+                  <div className="flex w-48 flex-none flex-col items-center gap-1.5">
+                    <span className="text-xs font-medium uppercase tracking-wide text-ufsj-gray">
+                      Situação do formulário
+                    </span>
+                    <span
+                      className={`rounded-full px-2.5 py-0.5 text-xs font-medium ${
+                        ativo.inscricoesAbertas
+                          ? "bg-emerald-100 text-emerald-800"
+                          : "bg-rose-100 text-rose-800"
+                      }`}
+                    >
+                      {ativo.inscricoesAbertas
+                        ? "aceitando solicitações"
+                        : "fechado"}
+                    </span>
+                    {podeGerirJanela && (
+                      <JanelaToggle
+                        aberta={ativo.inscricoesAbertas}
+                        semestreId={ativo.id}
+                      />
+                    )}
+                  </div>
+                  {podeGerirJanela && (
+                    <>
+                      <div className="h-14 w-px flex-none bg-ufsj-gray/25" />
+                      <ProgramacaoJanela
+                        aberta={ativo.inscricoesAbertas}
+                        semestreId={ativo.id}
+                        programadoEm={ativo.inscricoesProgramadoEm}
+                        programadoAbrir={ativo.inscricoesProgramadoAbrir}
+                      />
+                      <EfetivacaoAutomatica
+                        programadoEm={ativo.inscricoesProgramadoEm}
+                      />
+                    </>
+                  )}
+                </div>
+                <div className="flex items-center gap-4">
+                  <div className="h-14 w-px flex-none bg-ufsj-gray/25" />
+                  <LinkFormulario />
+                </div>
+              </div>
+            ) : null
+          }
+        />
 
         <section className="mx-auto max-w-6xl space-y-4 px-6 py-8">
-          {!travadoNoProprio && (
-            <SeletorCurso
-              cursos={cursos.map((c) => ({ sigla: c.sigla, nome: c.nome }))}
-              siglaAtiva={cursoAtivo.sigla}
-            />
-          )}
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-3">
+            {!travadoNoProprio && (
+              <SeletorCurso
+                cursos={cursos.map((c) => ({ sigla: c.sigla, nome: c.nome }))}
+                siglaAtiva={cursoAtivo.sigla}
+              />
+            )}
+            {ativo && (
+              <SeletorSemestre
+                semestres={semestres.map((s) => ({
+                  valor: semestreParam(s),
+                  rotulo: `${s.ano}/${s.numero}`,
+                  vigente: s.ativo,
+                }))}
+                valorAtivo={semestreParam(ativo)}
+              />
+            )}
+          </div>
           {!ativo ? (
             <p className="rounded border border-amber-300 bg-amber-50 px-4 py-3 text-sm text-amber-800">
-              Nenhum semestre ativo para {cursoAtivo.nome}. Ative um semestre em{" "}
+              Nenhum semestre criado para {cursoAtivo.nome}. Crie um semestre em{" "}
               <Link
-                href={`/semestres?curso=${cursoAtivo.sigla}`}
+                href={`/graduacao?curso=${cursoAtivo.sigla}`}
                 className="underline"
               >
-                /semestres
+                Gerenciar graduação
               </Link>{" "}
               para receber solicitações.
             </p>
-          ) : (
-            <div className="flex flex-wrap items-center justify-between gap-4 rounded-lg border border-ufsj-gray/30 bg-card px-4 py-4 shadow-sm">
-              <div className="flex items-start gap-4">
-                <p className="self-center text-base font-medium">
-                  Formulário de inscrição
-                </p>
-                <div className="h-14 w-px flex-none bg-ufsj-gray/25" />
-                <div className="flex w-48 flex-none flex-col items-center gap-1.5">
-                  <span className="text-xs font-medium uppercase tracking-wide text-ufsj-gray">
-                    Situação do formulário
-                  </span>
-                  <span
-                    className={`rounded-full px-2.5 py-0.5 text-xs font-medium ${
-                      ativo.inscricoesAbertas
-                        ? "bg-emerald-100 text-emerald-800"
-                        : "bg-rose-100 text-rose-800"
-                    }`}
-                  >
-                    {ativo.inscricoesAbertas
-                      ? "aceitando solicitações"
-                      : "fechado"}
-                  </span>
-                  {podeGerirJanela && (
-                    <JanelaToggle
-                      aberta={ativo.inscricoesAbertas}
-                      semestreId={ativo.id}
-                    />
-                  )}
-                </div>
-                {podeGerirJanela && (
-                  <>
-                    <div className="h-14 w-px flex-none bg-ufsj-gray/25" />
-                    <ProgramacaoJanela
-                      aberta={ativo.inscricoesAbertas}
-                      semestreId={ativo.id}
-                      programadoEm={ativo.inscricoesProgramadoEm}
-                      programadoAbrir={ativo.inscricoesProgramadoAbrir}
-                    />
-                    <EfetivacaoAutomatica
-                      programadoEm={ativo.inscricoesProgramadoEm}
-                    />
-                  </>
-                )}
-              </div>
-              <div className="flex items-center gap-4">
-                <div className="h-14 w-px flex-none bg-ufsj-gray/25" />
-                <LinkFormulario />
-              </div>
-            </div>
-          )}
+          ) : !ehVigente ? (
+            <p className="rounded border border-ufsj-gray/30 bg-card px-4 py-3 text-sm text-ufsj-gray">
+              Você está vendo as solicitações de um semestre que não é o vigente.
+              O formulário de inscrição só recebe solicitações do semestre
+              vigente — selecione-o acima para gerir a janela e o link.
+            </p>
+          ) : null}
 
           <SolicitacoesPainel
             solicitacoes={solicitacoes}

@@ -6,7 +6,11 @@ import { RodapeFac } from "@/components/rodape-fac";
 import { SeletorCurso } from "@/components/seletor-curso";
 import { Topbar } from "@/components/topbar";
 import { db, tables } from "@/db";
-import { getUsuarioSessao, podeEditarCurso } from "@/lib/auth";
+import {
+  getUsuarioSessao,
+  podeEditarCurso,
+  temAcessoTodosCursos,
+} from "@/lib/auth";
 import { listarCursos, resolverCursoAtivo } from "@/lib/cursos";
 import { DisciplinasLista } from "./disciplinas-lista";
 import {
@@ -45,7 +49,13 @@ export async function DisciplinasPagina({
   } = await searchParams;
   const usuario = await getUsuarioSessao();
   const cursos = await listarCursos();
-  const cursoAtivo = await resolverCursoAtivo(cursoParam, usuario);
+  // O portal público é aberto: qualquer curso, para qualquer visitante. Na área
+  // logada, coordenação/colegiado ficam presos ao próprio curso (sem seletor).
+  const cursoAtivo = await resolverCursoAtivo(cursoParam, usuario, {
+    restringir: !publico,
+  });
+  const verSeletor =
+    publico || (usuario !== null && temAcessoTodosCursos(usuario));
   const podeEditar =
     !publico && usuario !== null && podeEditarCurso(usuario, cursoAtivo.id);
   const visaoPadrao = publico ? "mapa" : "lista";
@@ -160,12 +170,12 @@ export async function DisciplinasPagina({
     else if (ano === 2023) disciplinasEquiv2023.push(paraInfo(d));
   }
 
-  const seletor = (
+  const seletor = verSeletor ? (
     <SeletorCurso
       cursos={cursos.map((c) => ({ sigla: c.sigla, nome: c.nome }))}
       siglaAtiva={cursoAtivo.sigla}
     />
-  );
+  ) : null;
   const conteudo = (
     <>
       <DisciplinasLista

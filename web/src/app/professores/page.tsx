@@ -3,7 +3,7 @@ import { asc } from "drizzle-orm";
 import { RodapeFacSessao } from "@/components/rodape-fac";
 import { Topbar } from "@/components/topbar";
 import { db, tables } from "@/db";
-import { ehSigra, getUsuarioSessao, temPapel } from "@/lib/auth";
+import { getUsuarioSessao, temAcessoTodosCursos, temPapel } from "@/lib/auth";
 import {
   AcoesProfessores,
   CadastroProfessorProvider,
@@ -16,12 +16,11 @@ export const dynamic = "force-dynamic";
 export default async function ProfessoresPage() {
   const usuario = await getUsuarioSessao();
 
-  // Professores não pertencem a um curso: cadastro (qualquer coordenação) e
-  // remoção (admin/SIGRA) são globais.
+  // Professores não pertencem a um curso: cadastro (coordenação, SIGRA e
+  // admin) e remoção (admin/SIGRA) são globais. O colegiado só lê.
   const podeGerirCadastro =
     usuario !== null && temPapel(usuario.papel, "coordenacao");
-  const podeRemover =
-    usuario !== null && (usuario.papel === "admin" || ehSigra(usuario));
+  const podeRemover = usuario !== null && temAcessoTodosCursos(usuario);
 
   const [professores, unidadesDisc, unidadesProf] = await Promise.all([
     db.select().from(tables.professor).orderBy(asc(tables.professor.nome)),

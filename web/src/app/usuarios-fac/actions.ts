@@ -13,7 +13,12 @@ import { enviarLinkSenha } from "@/lib/mailer";
 import { hashSenha } from "@/lib/senha";
 import { criarTokenRedefinicaoSenha, urlRedefinicaoSenha } from "@/lib/token";
 
-const papelSchema = z.enum(["visualizacao", "colegiado", "coordenacao", "admin"]);
+const papelSchema = z.enum(["colegiado", "coordenacao", "sigra", "admin"]);
+
+/** Coordenação e colegiado são presos a um curso; SIGRA e admin veem todos. */
+function exigeCurso(papel: PapelUsuario): boolean {
+  return papel === "coordenacao" || papel === "colegiado";
+}
 
 const usuarioSchema = z
   .object({
@@ -22,18 +27,17 @@ const usuarioSchema = z
     papel: papelSchema,
     cursoId: z.string().uuid().nullable(),
   })
-  .refine((d) => d.papel !== "colegiado" || d.cursoId, {
-    message: "informe o curso do colegiado",
+  .refine((d) => !exigeCurso(d.papel) || d.cursoId, {
+    message: "informe o curso da coordenação/colegiado",
     path: ["cursoId"],
   });
 
 /**
- * `cursoId` só faz sentido para coordenação (NULL = SIGRA) e colegiado
- * (obrigatório); nos demais papéis é sempre NULL. O form manda "" para
- * SIGRA/sem curso.
+ * `cursoId` só faz sentido para coordenação e colegiado (obrigatório);
+ * SIGRA e admin têm sempre NULL. O form manda "" quando não há curso.
  */
 function normalizarCurso(papel: PapelUsuario, cursoId: string | null) {
-  return papel === "coordenacao" || papel === "colegiado" ? cursoId : null;
+  return exigeCurso(papel) ? cursoId : null;
 }
 
 /** Rótulo do vínculo de curso para as descrições da auditoria. */
@@ -41,8 +45,8 @@ async function rotuloCurso(
   papel: PapelUsuario,
   cursoId: string | null,
 ): Promise<string> {
-  if (papel !== "coordenacao" && papel !== "colegiado") return "";
-  if (!cursoId) return " (SIGRA — todos os cursos)";
+  if (papel === "sigra") return " (todos os cursos)";
+  if (!exigeCurso(papel) || !cursoId) return "";
   const [c] = await db
     .select({ nome: tables.curso.nome })
     .from(tables.curso)
@@ -130,8 +134,8 @@ export async function atualizarUsuario(
       cursoId: z.string().uuid().nullable(),
       ativo: z.boolean(),
     })
-    .refine((d) => d.papel !== "colegiado" || d.cursoId, {
-      message: "informe o curso do colegiado",
+    .refine((d) => !exigeCurso(d.papel) || d.cursoId, {
+      message: "informe o curso da coordenação/colegiado",
       path: ["cursoId"],
     })
     .safeParse(dados);
@@ -215,8 +219,8 @@ export async function reenviarLinkSenha(id: string): Promise<UsuarioFormState> {
 }
 
 /**
- * Aceita um pedido de cadastro (admin): cria o usuário como coordenação (curso
- * NULL = SIGRA) e envia o convite para ele definir a senha.
+ * Aceita um pedido de cadastro (admin): cria o usuário com o papel pedido
+ * (coordenação/colegiado com curso, ou SIGRA) e envia o convite de senha.
  */
 export async function aceitarCadastro(id: string): Promise<UsuarioFormState> {
   const admin = await exigirUsuario("admin");

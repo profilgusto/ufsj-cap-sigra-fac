@@ -3,6 +3,8 @@
 import { useEffect, useState, useTransition } from "react";
 import { useMarcarSujo } from "./professores-acoes";
 import { Botao } from "@/components/botao";
+import { BotoesEdicaoFlutuantes } from "@/components/botoes-edicao-flutuantes";
+import { useEdicaoUnica } from "@/components/edicao-unica";
 import { ChipSelect } from "../disciplinas/nova/chip-select";
 import { atualizarProfessor } from "./actions";
 
@@ -43,7 +45,12 @@ export function CelulaEditavel({
   departamentos: string[];
 }) {
   const valor = professor[campo];
-  const [editando, setEditando] = useState(false);
+  // Um campo por vez: abrir outro campo fecha (e descarta) este.
+  const {
+    ativo: editando,
+    abrir: abrirUnico,
+    fechar,
+  } = useEdicaoUnica(`professor:${professor.id}:${campo}`);
   const [rascunho, setRascunho] = useState(valor);
   const [aviso, setAviso] = useState<string | null>(null);
   const [erro, setErro] = useState<string | null>(null);
@@ -53,11 +60,11 @@ export function CelulaEditavel({
     setRascunho(valor);
     setAviso(null);
     setErro(null);
-    setEditando(true);
+    abrirUnico();
   }
 
   function descartar() {
-    setEditando(false);
+    fechar();
     setAviso(null);
     setErro(null);
   }
@@ -81,7 +88,7 @@ export function CelulaEditavel({
       const { id, ...atuais } = professor;
       const r = await atualizarProfessor(id, { ...atuais, [campo]: rascunho });
       if (r.error) setErro(r.error);
-      else setEditando(false);
+      else fechar();
     });
   }
 
@@ -145,8 +152,8 @@ export function CelulaEditavel({
           {aviso ?? erro}
         </p>
       )}
-      {/* Suspensos na diagonal do campo (abaixo, deslocados para a direita). */}
-      <div className="absolute -bottom-1 right-0 z-20 flex translate-y-full gap-1 rounded-md border border-ufsj-gray/30 bg-card p-1 shadow-lg">
+      {/* Suspensos acima, à direita do campo (respeitam a viewport). */}
+      <BotoesEdicaoFlutuantes>
         <Botao
           tom="confirmar-hover"
           tamanho="xs"
@@ -163,7 +170,7 @@ export function CelulaEditavel({
         >
           Descartar
         </Botao>
-      </div>
+      </BotoesEdicaoFlutuantes>
     </div>
   );
 }

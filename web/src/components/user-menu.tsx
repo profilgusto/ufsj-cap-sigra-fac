@@ -13,13 +13,11 @@ export function UserMenu({
   nome,
   papel,
   admin = false,
-  coordenador = false,
   solicitacoesCadastro = 0,
 }: {
   nome: string;
   papel: string;
   admin?: boolean;
-  coordenador?: boolean;
   /** Pedidos de cadastro pendentes (só admin): vira um chip no item de usuários. */
   solicitacoesCadastro?: number;
 }) {
@@ -81,7 +79,7 @@ export function UserMenu({
                 onClick={fechar}
                 className="flex w-full items-center gap-2 px-4 py-2.5 text-left text-ink hover:bg-ufsj-gray/10"
               >
-                Gerenciar usuários do FAC
+                Gerenciar usuários
                 {solicitacoesCadastro > 0 && (
                   <span
                     className="rounded-full bg-ufsj-red px-2 py-0.5 text-xs font-semibold leading-none text-white"
@@ -92,29 +90,13 @@ export function UserMenu({
                 )}
               </Link>
               <Link
-                href="/cursos-fac"
+                href="/graduacao"
                 role="menuitem"
                 onClick={fechar}
                 className="block w-full px-4 py-2.5 text-left text-ink hover:bg-ufsj-gray/10"
               >
-                Gerenciar cursos do CAP
+                Gerenciar graduação
               </Link>
-              <Link
-                href="/semestres"
-                role="menuitem"
-                onClick={fechar}
-                className="block w-full px-4 py-2.5 text-left text-ink hover:bg-ufsj-gray/10"
-              >
-                Gerenciar semestres letivos
-              </Link>
-            </div>
-          )}
-
-          {coordenador && (
-            <div className="border-t border-ufsj-gray/20 py-1.5">
-              <p className="px-4 pb-1 text-xs font-semibold uppercase tracking-wide text-ufsj-gray">
-                Opções Coordenação
-              </p>
               <Link
                 href="/atividade"
                 role="menuitem"

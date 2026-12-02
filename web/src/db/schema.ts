@@ -54,23 +54,22 @@ export const curso = pgTable("curso", {
   nomeCoordenador: text("nome_coordenador"),
   /** Inativo some dos seletores, mas os dados permanecem. */
   ativo: boolean("ativo").notNull().default(true),
+  /** Quantidade de períodos do curso (ex.: 10; Ent. Comp e IA, 8). */
+  periodos: integer("periodos").notNull().default(10),
 });
 
 /**
  * Papel do usuário interno:
- * - visualização — vê tudo, exceto dados sensíveis (alunos e inscrições
- *   periódicas); não altera nada.
- * - colegiado — mesmo acesso da visualização (somente leitura, sem dados
- *   sensíveis), porém vinculado a um curso (`cursoId` obrigatório).
- * - coordenação — edita o próprio curso (`cursoId`); `cursoId` NULL = SIGRA,
- *   coordenação que vê e edita todos os cursos.
- * - admin — tudo, mais as funções exclusivas (usuários, cursos, exclusões).
+ * - colegiado — vinculado a um curso (`cursoId` obrigatório); só lê, em modo
+ *   somente leitura, os cards da seção "Dados" do /inicio (não usa as
+ *   ferramentas). Futuramente terá função própria na revisão dos planos.
+ * - coordenação — vinculada a um curso (`cursoId` obrigatório); lê e edita
+ *   Dados e Ferramentas, restrita a esse curso (nem vê o seletor de curso).
+ * - sigra — como a coordenação, porém de todos os cursos (`cursoId` NULL).
+ * - admin — tudo, em todos os cursos, mais as funções exclusivas (usuários,
+ *   cursos/semestres, log de atividades, exclusões).
  */
-export type PapelUsuario =
-  | "visualizacao"
-  | "colegiado"
-  | "coordenacao"
-  | "admin";
+export type PapelUsuario = "colegiado" | "coordenacao" | "sigra" | "admin";
 
 /** Usuário interno da aplicação (login por email + senha). */
 export const usuario = pgTable("usuario", {
@@ -79,8 +78,8 @@ export const usuario = pgTable("usuario", {
   email: text("email").notNull().unique(),
   /** Hash scrypt no formato "scrypt:N:r:p:salt:hash" (ver `lib/senha.ts`). */
   senhaHash: text("senha_hash").notNull(),
-  papel: text("papel").$type<PapelUsuario>().notNull().default("visualizacao"),
-  /** Curso da coordenação (NULL = SIGRA) ou do colegiado. Ignorado nos demais papéis. */
+  papel: text("papel").$type<PapelUsuario>().notNull().default("colegiado"),
+  /** Curso da coordenação ou do colegiado (obrigatório). NULL em admin e SIGRA. */
   cursoId: uuid("curso_id").references(() => curso.id),
   /** Desativado não consegue entrar nem manter sessão. */
   ativo: boolean("ativo").notNull().default(true),
@@ -93,8 +92,8 @@ export type StatusSolicitacaoCadastro = "pendente" | "aceita" | "rejeitada";
 
 /**
  * Pedido de conta feito pela própria pessoa no portal público, com o email
- * verificado por código. Um admin aceita (cria o `usuario`, papel coordenação,
- * e envia o convite de senha) ou rejeita. `cursoId` NULL = SIGRA.
+ * verificado por código. Um admin aceita (cria o `usuario` com o papel pedido
+ * e envia o convite de senha) ou rejeita. `cursoId` NULL só no papel SIGRA.
  */
 export const solicitacaoCadastro = pgTable(
   "solicitacao_cadastro",
@@ -102,9 +101,9 @@ export const solicitacaoCadastro = pgTable(
     id: uuid("id").primaryKey().defaultRandom(),
     nome: text("nome").notNull(),
     email: text("email").notNull(),
-    /** Papel pedido: "coordenacao" (cursoId NULL = SIGRA) ou "colegiado". */
+    /** Papel pedido: coordenação e colegiado (com curso) ou SIGRA (sem curso). */
     papel: text("papel")
-      .$type<Extract<PapelUsuario, "coordenacao" | "colegiado">>()
+      .$type<Exclude<PapelUsuario, "admin">>()
       .notNull()
       .default("coordenacao"),
     cursoId: uuid("curso_id").references(() => curso.id),
@@ -651,7 +650,8 @@ export type AcaoLog =
   | "usuario.cadastro_aceito"
   | "usuario.cadastro_rejeitado"
   | "curso.criado"
-  | "curso.atualizado";
+  | "curso.atualizado"
+  | "curso.ppc_por_periodo";
 
 export type EntidadeLog =
   | "usuario"

@@ -16,9 +16,11 @@ export default async function RedefinirSenhaPage({
   return (
     <main className="flex-1">
       <Topbar
-        titulo="Definir senha"
-        subtitulo={null}
-        sobretitulo="UFSJ — Campus Alto Paraopeba"
+        titulo="FAC · Definir senha"
+        subtitulo={
+          <h2 className="font-normal">Ferramentas de Apoio à Coordenação</h2>
+        }
+        semMenuUsuario
       />
 
       <div className="mx-auto max-w-md px-6 py-8">

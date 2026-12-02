@@ -7,17 +7,18 @@ import { registrarEvento } from "@/lib/log";
 import { exigirEdicaoCurso } from "@/lib/auth";
 import { cursoDaDisciplina, cursoDaOferta } from "@/lib/cursos";
 import { rotuloOferta } from "@/lib/oferta";
-import { semestreAtivo } from "@/lib/semestre";
+import { semestreDoCurso } from "@/lib/semestre";
 
 /**
- * Garante a oferta (disciplina × semestre ativo do curso DA DISCIPLINA) e
- * retorna seu id. O curso do semestre é o mesmo da disciplina por construção.
+ * Garante a oferta (disciplina × semestre escolhido) e retorna seu id. O
+ * semestre precisa ser do curso DA DISCIPLINA (o id vem do cliente).
  */
 async function garantirOferta(
   disciplinaId: string,
   cursoId: string,
+  semestreId: string,
 ): Promise<string | null> {
-  const ativo = await semestreAtivo(cursoId);
+  const ativo = await semestreDoCurso(cursoId, semestreId);
   if (!ativo) return null;
 
   const [existente] = await db
@@ -49,11 +50,12 @@ async function garantirOferta(
 export async function atribuirProfessor(formData: FormData) {
   const disciplinaId = String(formData.get("disciplinaId") ?? "");
   const professorId = String(formData.get("professorId") ?? "");
-  if (!disciplinaId || !professorId) return;
+  const semestreId = String(formData.get("semestreId") ?? "");
+  if (!disciplinaId || !professorId || !semestreId) return;
 
   const cursoId = await cursoDaDisciplina(disciplinaId);
   const usuario = await exigirEdicaoCurso(cursoId);
-  const ofertaId = await garantirOferta(disciplinaId, cursoId);
+  const ofertaId = await garantirOferta(disciplinaId, cursoId, semestreId);
   if (!ofertaId) return;
 
   const [inserida] = await db

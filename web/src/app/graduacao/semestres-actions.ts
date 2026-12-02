@@ -37,7 +37,7 @@ export async function criarSemestre(formData: FormData) {
       dados: { ano: parsed.data.ano, numero: parsed.data.numero },
     });
   }
-  revalidatePath("/semestres");
+  revalidatePath("/graduacao");
 }
 
 /** Ativa um semestre e desativa os demais DO MESMO CURSO (um corrente por curso). */
@@ -79,6 +79,6 @@ export async function ativarSemestre(id: string) {
     return true;
   });
   if (!registrou) return;
-  revalidatePath("/semestres");
+  revalidatePath("/graduacao");
   revalidatePath("/ofertas");
 }

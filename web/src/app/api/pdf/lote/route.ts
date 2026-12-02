@@ -3,20 +3,21 @@ import { GetObjectCommand } from "@aws-sdk/client-s3";
 import { desc, eq } from "drizzle-orm";
 import JSZip from "jszip";
 import { db, tables } from "@/db";
-import { getUsuarioSessao } from "@/lib/auth";
+import { getUsuarioSessao, podeLerFerramentaDoCurso } from "@/lib/auth";
 import { cursoPorSigla } from "@/lib/cursos";
 import { nomeArquivoPlano } from "@/lib/gerar-pdf";
 import type { DadosPlano } from "@/lib/plano-html";
 import { s3, S3_BUCKET } from "@/lib/s3";
-import { semestreAtivo } from "@/lib/semestre";
+import { semestreDoCurso } from "@/lib/semestre";
 
 /**
- * ZIP com o PDF mais recente de cada oferta do semestre ativo do curso
- * (`?curso=<sigla>`). Com `?ofertas=<id>,<id>,…` restringe às ofertas dadas.
+ * ZIP com o PDF mais recente de cada oferta do semestre do curso
+ * (`?curso=<sigla>&semestreId=<id>`). Com `?ofertas=<id>,<id>,…` restringe às ofertas dadas.
  */
 export async function GET(request: NextRequest) {
   // O proxy já barra sem sessão; checagem repetida perto do dado (defesa em profundidade).
-  if (!(await getUsuarioSessao())) {
+  const usuario = await getUsuarioSessao();
+  if (!usuario) {
     return NextResponse.json({ error: "não autenticado" }, { status: 401 });
   }
 
@@ -28,11 +29,15 @@ export async function GET(request: NextRequest) {
       { status: 400 },
     );
   }
+  if (!podeLerFerramentaDoCurso(usuario, curso.id)) {
+    return NextResponse.json({ error: "acesso negado" }, { status: 403 });
+  }
 
-  const ativo = await semestreAtivo(curso.id);
+  const semestreId = request.nextUrl.searchParams.get("semestreId");
+  const ativo = semestreId ? await semestreDoCurso(curso.id, semestreId) : null;
   if (!ativo) {
     return NextResponse.json(
-      { error: "nenhum semestre ativo para este curso" },
+      { error: "informe um semestre do curso (?semestreId=<id>)" },
       { status: 400 },
     );
   }

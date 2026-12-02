@@ -83,7 +83,6 @@ export async function Topbar({
                 nome={usuario.nome}
                 papel={ROTULO_PAPEL[usuario.papel]}
                 admin={temPapel(usuario.papel, "admin")}
-                coordenador={temPapel(usuario.papel, "coordenacao")}
                 solicitacoesCadastro={solicitacoesCadastro}
               />
             )}

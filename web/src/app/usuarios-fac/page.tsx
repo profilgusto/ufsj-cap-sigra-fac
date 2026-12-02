@@ -7,9 +7,9 @@ import { db, tables } from "@/db";
 import { getUsuarioSessao, temPapel } from "@/lib/auth";
 import { listarCursos } from "@/lib/cursos";
 import {
-  BotaoCadastrarUsuario,
+  AcoesUsuarios,
+  BarraEdicaoUsuarios,
   CadastroUsuarioProvider,
-  FormularioCadastroUsuario,
 } from "./usuarios-cadastro";
 import { SolicitacoesCadastro } from "./solicitacoes-cadastro";
 import { TabelaUsuarios } from "./tabela-usuarios";
@@ -36,15 +36,15 @@ export default async function UsuariosPage() {
     <CadastroUsuarioProvider>
       <main className="flex-1">
         <Topbar
-          titulo="FAC · Usuários FAC"
+          titulo="FAC · Usuários"
           subtitulo={
             <Link href="/inicio" className="hover:underline">
               ← Início
             </Link>
           }
-          acoes={<BotaoCadastrarUsuario />}
+          acoes={<AcoesUsuarios />}
         />
-        <FormularioCadastroUsuario cursos={cursosOpcoes} />
+        <BarraEdicaoUsuarios cursos={cursosOpcoes} />
 
         <section className="mx-auto max-w-6xl space-y-4 px-6 py-8">
           <TabelaUsuarios

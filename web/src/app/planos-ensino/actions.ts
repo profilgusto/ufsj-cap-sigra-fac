@@ -28,7 +28,7 @@ import {
   validarPdfAssinado,
 } from "@/lib/plano-assinado";
 import { s3, S3_BUCKET } from "@/lib/s3";
-import { semestreAtivo } from "@/lib/semestre";
+import { semestreDoCurso } from "@/lib/semestre";
 
 /**
  * Estado do menu kebab: erro quando a reinicialização falha, `ok` quando
@@ -66,16 +66,17 @@ export async function reinicializarPreenchimento(
 }
 
 /**
- * Reinicializa o preenchimento de todas as ofertas do semestre ativo do curso.
+ * Reinicializa o preenchimento de todas as ofertas do semestre do curso.
  * Sem confirmação aqui — a tela pede a confirmação antes de chamar.
  */
 export async function reinicializarTodosPreenchimentos(
   cursoId: string,
+  semestreId: string,
   _prev: ReinicioEstado,
   _formData: FormData,
 ): Promise<ReinicioEstado> {
   const usuario = await exigirEdicaoCurso(cursoId);
-  const ativo = await semestreAtivo(cursoId);
+  const ativo = await semestreDoCurso(cursoId, semestreId);
   if (!ativo) return { ok: true };
 
   const ofertas = await db
@@ -313,17 +314,18 @@ export async function gerarEnviarLink(
 }
 
 /**
- * Envia o link para todas as ofertas do semestre ativo do curso que ainda
+ * Envia o link para todas as ofertas do semestre do curso que ainda
  * aguardam o envio (status "aguardando_link", com ≥1 docente e sem token ativo)
  * — o mesmo conjunto exibido como "Aguardando envio do link" na tabela.
  */
 export async function enviarLinkParaTodos(
   cursoId: string,
+  semestreId: string,
   _prev: EnvioEstado,
   _formData: FormData,
 ): Promise<EnvioEstado> {
   const usuario = await exigirEdicaoCurso(cursoId);
-  const ativo = await semestreAtivo(cursoId);
+  const ativo = await semestreDoCurso(cursoId, semestreId);
   if (!ativo) return { ok: true, docentes: 0 };
 
   const candidatas = await db
@@ -375,17 +377,18 @@ export async function enviarLinkParaTodos(
  * Envia o link às ofertas escolhidas na coluna "Seleção" da tela. Diferente do
  * envio aos faltantes, aqui a escolha é explícita: reenvia mesmo a quem já
  * recebeu (é o mesmo efeito do "reenviar link" de cada linha, em lote). Só
- * aceita ofertas do semestre ativo do curso — o id vem do cliente.
+ * aceita ofertas do semestre do curso — o id vem do cliente.
  */
 export async function enviarLinkParaSelecionados(
   cursoId: string,
+  semestreId: string,
   ofertaIds: string[],
   _prev: EnvioEstado,
   _formData: FormData,
 ): Promise<EnvioEstado> {
   const usuario = await exigirEdicaoCurso(cursoId);
   if (ofertaIds.length === 0) return { ok: true, docentes: 0 };
-  const ativo = await semestreAtivo(cursoId);
+  const ativo = await semestreDoCurso(cursoId, semestreId);
   if (!ativo) return { ok: true, docentes: 0 };
 
   const doSemestre = await db
@@ -687,7 +690,7 @@ export type ColetaLoteEstado =
   | null;
 
 /**
- * Coleta para assinatura, de uma vez, os planos JÁ VALIDADOS do semestre ativo
+ * Coleta para assinatura, de uma vez, os planos JÁ VALIDADOS do semestre
  * — todos eles (`ofertaIds` nulo) ou apenas os escolhidos na coluna "Seleção".
  * Vale a mesma regra da coleta individual: só entra quem está em "finalizado",
  * então planos já coletados ou ainda em trâmite são simplesmente ignorados (o
@@ -698,7 +701,8 @@ export type ColetaLoteEstado =
  */
 export async function coletarLoteParaAssinatura(
   cursoId: string,
-  /** `null` = todos os validados do semestre ativo. */
+  semestreId: string,
+  /** `null` = todos os validados do semestre. */
   ofertaIds: string[] | null,
   _prev: ColetaLoteEstado,
   _formData: FormData,
@@ -706,7 +710,7 @@ export async function coletarLoteParaAssinatura(
   const usuario = await exigirEdicaoCurso(cursoId);
   if (ofertaIds !== null && ofertaIds.length === 0)
     return { ok: true, ofertaIds: [] };
-  const ativo = await semestreAtivo(cursoId);
+  const ativo = await semestreDoCurso(cursoId, semestreId);
   if (!ativo) return { ok: true, ofertaIds: [] };
 
   const validadas = await db

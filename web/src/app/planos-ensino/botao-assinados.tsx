@@ -29,10 +29,10 @@ function IconeDownload() {
  * ativo do curso. Sem `download`: a rota responde como anexo e o nome do
  * arquivo vem do Content-Disposition.
  */
-function baixarZipAssinados(cursoSigla: string) {
+function baixarZipAssinados(cursoSigla: string, semestreId: string) {
   const a = document.createElement("a");
   a.href = comBasePath(
-    `/api/pdf/assinados?curso=${encodeURIComponent(cursoSigla)}`,
+    `/api/pdf/assinados?curso=${encodeURIComponent(cursoSigla)}&semestreId=${encodeURIComponent(semestreId)}`,
   );
   document.body.appendChild(a);
   a.click();
@@ -46,9 +46,11 @@ function baixarZipAssinados(cursoSigla: string) {
  */
 export function BotaoBaixarAssinados({
   cursoSigla,
+  semestreId,
   quantidade,
 }: {
   cursoSigla: string;
+  semestreId: string;
   /** Planos com arquivo assinado arquivado — zero desabilita o botão. */
   quantidade: number;
 }) {
@@ -56,7 +58,7 @@ export function BotaoBaixarAssinados({
   const botao = (
     <Botao
       type="button"
-      onClick={() => baixarZipAssinados(cursoSigla)}
+      onClick={() => baixarZipAssinados(cursoSigla, semestreId)}
       disabled={desabilitado}
       // Botão desabilitado não dispara eventos de mouse: quem escuta o hover é
       // o <span> da DicaHover em volta.
