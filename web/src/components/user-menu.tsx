@@ -1,0 +1,142 @@
+"use client";
+
+import { useCallback, useEffect, useRef, useState } from "react";
+import Link from "next/link";
+import { sair } from "@/app/login/actions";
+
+/**
+ * Botão do usuário logado na topbar (mesmo estilo do ThemeToggle): mostra só a
+ * inicial do primeiro nome e abre um menu suspenso com nome completo, papel,
+ * opções de admin (se aplicável) e "Sair".
+ */
+export function UserMenu({
+  nome,
+  papel,
+  admin = false,
+  coordenador = false,
+  solicitacoesCadastro = 0,
+}: {
+  nome: string;
+  papel: string;
+  admin?: boolean;
+  coordenador?: boolean;
+  /** Pedidos de cadastro pendentes (só admin): vira um chip no item de usuários. */
+  solicitacoesCadastro?: number;
+}) {
+  const [aberto, setAberto] = useState(false);
+  const raizRef = useRef<HTMLDivElement>(null);
+
+  const fechar = useCallback(() => setAberto(false), []);
+
+  useEffect(() => {
+    if (!aberto) return;
+    function aoClicarFora(e: MouseEvent) {
+      if (!raizRef.current?.contains(e.target as Node)) fechar();
+    }
+    function aoTeclar(e: KeyboardEvent) {
+      if (e.key === "Escape") fechar();
+    }
+    document.addEventListener("mousedown", aoClicarFora);
+    document.addEventListener("keydown", aoTeclar);
+    return () => {
+      document.removeEventListener("mousedown", aoClicarFora);
+      document.removeEventListener("keydown", aoTeclar);
+    };
+  }, [aberto, fechar]);
+
+  const inicial = nome.trim().charAt(0).toUpperCase();
+
+  return (
+    <div ref={raizRef} className="relative">
+      <button
+        type="button"
+        onClick={() => setAberto((v) => !v)}
+        aria-haspopup="menu"
+        aria-expanded={aberto}
+        aria-label={`Menu de ${nome}`}
+        title={nome}
+        className="grid h-9 w-9 place-items-center rounded-md text-sm font-semibold text-ufsj-white/90 transition hover:bg-ufsj-white/15"
+      >
+        {inicial}
+      </button>
+
+      {aberto && (
+        <div
+          role="menu"
+          className="absolute right-0 z-50 mt-2 w-56 overflow-hidden rounded-lg border border-ufsj-gray/30 bg-card text-left text-sm text-ink shadow-lg"
+        >
+          <div className="px-4 py-3 leading-tight">
+            <p className="font-medium">{nome}</p>
+            <p className="text-xs text-ufsj-gray">{papel}</p>
+          </div>
+
+          {admin && (
+            <div className="border-t border-ufsj-gray/20 py-1.5">
+              <p className="px-4 pb-1 text-xs font-semibold uppercase tracking-wide text-ufsj-gray">
+                Opções admin
+              </p>
+              <Link
+                href="/usuarios-fac"
+                role="menuitem"
+                onClick={fechar}
+                className="flex w-full items-center gap-2 px-4 py-2.5 text-left text-ink hover:bg-ufsj-gray/10"
+              >
+                Gerenciar usuários do FAC
+                {solicitacoesCadastro > 0 && (
+                  <span
+                    className="rounded-full bg-ufsj-red px-2 py-0.5 text-xs font-semibold leading-none text-white"
+                    title={`${solicitacoesCadastro} solicitação(ões) de cadastro pendente(s)`}
+                  >
+                    {solicitacoesCadastro}
+                  </span>
+                )}
+              </Link>
+              <Link
+                href="/cursos-fac"
+                role="menuitem"
+                onClick={fechar}
+                className="block w-full px-4 py-2.5 text-left text-ink hover:bg-ufsj-gray/10"
+              >
+                Gerenciar cursos do CAP
+              </Link>
+              <Link
+                href="/semestres"
+                role="menuitem"
+                onClick={fechar}
+                className="block w-full px-4 py-2.5 text-left text-ink hover:bg-ufsj-gray/10"
+              >
+                Gerenciar semestres letivos
+              </Link>
+            </div>
+          )}
+
+          {coordenador && (
+            <div className="border-t border-ufsj-gray/20 py-1.5">
+              <p className="px-4 pb-1 text-xs font-semibold uppercase tracking-wide text-ufsj-gray">
+                Opções Coordenação
+              </p>
+              <Link
+                href="/atividade"
+                role="menuitem"
+                onClick={fechar}
+                className="block w-full px-4 py-2.5 text-left text-ink hover:bg-ufsj-gray/10"
+              >
+                Log de Atividades
+              </Link>
+            </div>
+          )}
+
+          <form action={sair} className="border-t border-ufsj-gray/20">
+            <button
+              type="submit"
+              role="menuitem"
+              className="block w-full px-4 py-2.5 text-left text-accent hover:bg-ufsj-red/10"
+            >
+              Sair
+            </button>
+          </form>
+        </div>
+      )}
+    </div>
+  );
+}

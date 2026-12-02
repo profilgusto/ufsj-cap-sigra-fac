@@ -1,0 +1,43 @@
+import { NextResponse } from "next/server";
+import { GetObjectCommand } from "@aws-sdk/client-s3";
+import { eq } from "drizzle-orm";
+import { db, tables } from "@/db";
+import { getUsuarioSessao } from "@/lib/auth";
+import { disposicaoPdf, nomeArquivoPlano } from "@/lib/gerar-pdf";
+import type { DadosPlano } from "@/lib/plano-html";
+import { s3, S3_BUCKET } from "@/lib/s3";
+
+/** Baixa o PDF gerado (arquivo no Garage (S3) referenciado por plano_pdf). */
+export async function GET(
+  _req: Request,
+  { params }: { params: Promise<{ id: string }> },
+) {
+  // O proxy já barra sem sessão; checagem repetida perto do dado (defesa em profundidade).
+  if (!(await getUsuarioSessao())) {
+    return NextResponse.json({ error: "não autenticado" }, { status: 401 });
+  }
+
+  const { id } = await params;
+
+  const [plano] = await db
+    .select()
+    .from(tables.planoPdf)
+    .where(eq(tables.planoPdf.id, id));
+  if (!plano) {
+    return NextResponse.json({ error: "não encontrado" }, { status: 404 });
+  }
+
+  const obj = await s3.send(
+    new GetObjectCommand({ Bucket: S3_BUCKET, Key: plano.minioKey }),
+  );
+  const bytes = await obj.Body!.transformToByteArray();
+  // O nome vem do snapshot congelado no PDF, não da chave do Garage (S3).
+  const nome = nomeArquivoPlano(plano.snapshot as DadosPlano);
+
+  return new NextResponse(Buffer.from(bytes), {
+    headers: {
+      "content-type": "application/pdf",
+      "content-disposition": disposicaoPdf(nome),
+    },
+  });
+}

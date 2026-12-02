@@ -1,0 +1,1 @@
+CREATE INDEX "log_atividade_criado_em_idx" ON "log_atividade" USING btree ("criado_em" DESC NULLS LAST);

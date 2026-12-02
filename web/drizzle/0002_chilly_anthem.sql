@@ -1,0 +1,1 @@
+ALTER TABLE "disciplina" ADD COLUMN "pagina_ppc" integer;

@@ -1,0 +1,195 @@
+"use server";
+
+import { eq } from "drizzle-orm";
+import { revalidatePath } from "next/cache";
+import { db, tables } from "@/db";
+import type { StatusOferta } from "@/db/schema";
+import { planoFinalizado } from "@/lib/plano-status";
+import { sanitizarHtmlEditor } from "@/lib/sanitize";
+import { verificarTokenEdicao } from "@/lib/token";
+import { registrarEvento } from "@/lib/log";
+import { formatarCarimbo } from "@/lib/carimbo";
+
+/**
+ * Rótulo da oferta e ator para a auditoria do fluxo de edição via link mágico.
+ * Como o token é por docente, o ator é o professor específico que abriu o link.
+ */
+async function contextoAuditoria(ofertaId: string, professorId: string) {
+  const [info] = await db
+    .select({
+      disciplina: tables.disciplina.componenteCurricular,
+      ano: tables.semestre.ano,
+      numero: tables.semestre.numero,
+    })
+    .from(tables.oferta)
+    .innerJoin(tables.disciplina, eq(tables.oferta.disciplinaId, tables.disciplina.id))
+    .innerJoin(tables.semestre, eq(tables.oferta.semestreId, tables.semestre.id))
+    .where(eq(tables.oferta.id, ofertaId));
+  const [docente] = await db
+    .select({ nome: tables.professor.nome })
+    .from(tables.professor)
+    .where(eq(tables.professor.id, professorId));
+  const rotulo = info
+    ? `"${info.disciplina}" em ${info.ano}/${info.numero}`
+    : "oferta desconhecida";
+  const ator = docente ? `${docente.nome} (via link)` : "docente (via link)";
+  return { rotulo, ator };
+}
+
+/**
+ * Marca o tour de onboarding como visto para o docente que abriu o link (o
+ * token identifica o professor). Best-effort: falha silenciosa apenas faz o
+ * tour reaparecer no próximo acesso.
+ */
+export async function marcarTutorialVisto(token: string): Promise<void> {
+  const auth = await verificarTokenEdicao(token);
+  if (!auth) return;
+
+  await db
+    .update(tables.professor)
+    .set({ tutorialEditorVistoEm: new Date() })
+    .where(eq(tables.professor.id, auth.professorId));
+}
+
+export type EditarFormState =
+  | { ok: true; mensagem: string; salvoEm?: string; enviadoEm?: string }
+  | { ok: false; erro: string }
+  | undefined;
+
+function extrairCampos(formData: FormData) {
+  return {
+    conteudoProgramatico: sanitizarHtmlEditor(
+      String(formData.get("conteudoProgramatico") ?? ""),
+    ),
+    metodologiaEnsino: sanitizarHtmlEditor(
+      String(formData.get("metodologiaEnsino") ?? ""),
+    ),
+    controleFreqAvaliacao: sanitizarHtmlEditor(
+      String(formData.get("controleFreqAvaliacao") ?? ""),
+    ),
+  };
+}
+
+/** HTML "vazio" do editor (ex.: "<p></p>") não conta como preenchido. */
+function temConteudo(html: string): boolean {
+  return html.replace(/<[^>]+>/g, "").trim().length > 0;
+}
+
+/**
+ * Enquanto o plano aguarda revisão (ou já foi finalizado) ele fica bloqueado
+ * para o docente. Se a coordenação devolver para ajustes (`em_revisao`), o
+ * plano reabre e volta a aceitar gravação. A checagem é feita aqui, e não só na
+ * UI, porque o link mágico continua válido e não há sessão para confiar só no
+ * cliente. Retorna o status atual para as guardas de transição de quem chama.
+ */
+async function statusOferta(ofertaId: string): Promise<StatusOferta | null> {
+  const [o] = await db
+    .select({ status: tables.oferta.status })
+    .from(tables.oferta)
+    .where(eq(tables.oferta.id, ofertaId));
+  return o?.status ?? null;
+}
+
+function planoBloqueado(status: StatusOferta | null): boolean {
+  return status === "aguardando_revisao" || (status !== null && planoFinalizado(status));
+}
+
+const ERRO_BLOQUEADO =
+  "Este plano já foi enviado à coordenação e não pode mais ser editado.";
+
+export async function salvarRascunho(
+  token: string,
+  _prev: EditarFormState,
+  formData: FormData,
+): Promise<EditarFormState> {
+  const auth = await verificarTokenEdicao(token);
+  if (!auth) return { ok: false, erro: "Link inválido ou expirado." };
+  const { ofertaId, professorId } = auth;
+  const status = await statusOferta(ofertaId);
+  if (planoBloqueado(status)) return { ok: false, erro: ERRO_BLOQUEADO };
+
+  // Salvar rascunho avança para "em_preenchimento", exceto durante uma revisão
+  // devolvida (`em_revisao`): aí o plano segue no ciclo de correção até o
+  // docente reenviar, então mantemos o status e só atualizamos o carimbo.
+  const agora = new Date();
+  await db
+    .update(tables.oferta)
+    .set({
+      ...extrairCampos(formData),
+      ...(status === "em_revisao" ? {} : { status: "em_preenchimento" }),
+      rascunhoSalvoEm: agora,
+      atualizadoEm: agora,
+    })
+    .where(eq(tables.oferta.id, ofertaId));
+
+  const { rotulo, ator } = await contextoAuditoria(ofertaId, professorId);
+  await registrarEvento({
+    acao: "plano.rascunho_salvo",
+    entidade: "oferta",
+    entidadeId: ofertaId,
+    descricao: `Rascunho do plano salvo — ${rotulo}`,
+    ator,
+  });
+
+  revalidatePath(`/editar-plano-ensino/${token}`);
+  return {
+    ok: true,
+    mensagem: "Rascunho salvo.",
+    salvoEm: formatarCarimbo(agora),
+  };
+}
+
+export async function enviarPlano(
+  token: string,
+  _prev: EditarFormState,
+  formData: FormData,
+): Promise<EditarFormState> {
+  const auth = await verificarTokenEdicao(token);
+  if (!auth) return { ok: false, erro: "Link inválido ou expirado." };
+  const { ofertaId, professorId } = auth;
+  if (planoBloqueado(await statusOferta(ofertaId)))
+    return { ok: false, erro: ERRO_BLOQUEADO };
+
+  const campos = extrairCampos(formData);
+
+  if (!temConteudo(campos.conteudoProgramatico))
+    return { ok: false, erro: "Preencha o Conteúdo Programático." };
+  if (!temConteudo(campos.metodologiaEnsino))
+    return { ok: false, erro: "Preencha a Metodologia de Ensino." };
+  if (!temConteudo(campos.controleFreqAvaliacao))
+    return {
+      ok: false,
+      erro: "Preencha o Controle de Frequência e Critérios de Avaliação.",
+    };
+
+  const agora = new Date();
+  await db
+    .update(tables.oferta)
+    .set({
+      ...campos,
+      status: "aguardando_revisao",
+      submetidoEm: agora,
+      atualizadoEm: agora,
+    })
+    .where(eq(tables.oferta.id, ofertaId));
+
+  const { rotulo, ator } = await contextoAuditoria(ofertaId, professorId);
+  await registrarEvento({
+    acao: "plano.enviado",
+    entidade: "oferta",
+    entidadeId: ofertaId,
+    descricao: `Plano enviado à coordenação — ${rotulo}`,
+    ator,
+    // Cópia congelada do que foi submetido: a oferta guarda só a versão
+    // corrente, então é daqui que sai o conteúdo de cada submissão anterior no
+    // histórico do plano (tela de revisão).
+    dados: campos,
+  });
+
+  revalidatePath(`/editar-plano-ensino/${token}`);
+  return {
+    ok: true,
+    mensagem: "Plano enviado à coordenação. Obrigado!",
+    enviadoEm: formatarCarimbo(agora),
+  };
+}

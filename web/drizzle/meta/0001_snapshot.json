@@ -1,0 +1,608 @@
+{
+  "id": "ac7aa457-2b14-43e4-80c8-97238c0f4eb0",
+  "prevId": "81d47ced-8eb5-4a8f-b105-825e720f8de3",
+  "version": "7",
+  "dialect": "postgresql",
+  "tables": {
+    "public.disciplina": {
+      "name": "disciplina",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "ppc_id": {
+          "name": "ppc_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "componente_curricular": {
+          "name": "componente_curricular",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "periodo": {
+          "name": "periodo",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "curriculo": {
+          "name": "curriculo",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "unidade_academica": {
+          "name": "unidade_academica",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "grau": {
+          "name": "grau",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "natureza": {
+          "name": "natureza",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "turno": {
+          "name": "turno",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "codigo_sigaa": {
+          "name": "codigo_sigaa",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "ch_total": {
+          "name": "ch_total",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "ch_teorica": {
+          "name": "ch_teorica",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "ch_pratica": {
+          "name": "ch_pratica",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "pre_requisito": {
+          "name": "pre_requisito",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "correquisito": {
+          "name": "correquisito",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "ementa": {
+          "name": "ementa",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "objetivos": {
+          "name": "objetivos",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "bibliografia_basica": {
+          "name": "bibliografia_basica",
+          "type": "jsonb",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "bibliografia_complementar": {
+          "name": "bibliografia_complementar",
+          "type": "jsonb",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "revisado": {
+          "name": "revisado",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "default": false
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "disciplina_ppc_id_ppc_id_fk": {
+          "name": "disciplina_ppc_id_ppc_id_fk",
+          "tableFrom": "disciplina",
+          "tableTo": "ppc",
+          "columnsFrom": [
+            "ppc_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "disciplina_ppc_id_componente_curricular_unique": {
+          "name": "disciplina_ppc_id_componente_curricular_unique",
+          "nullsNotDistinct": false,
+          "columns": [
+            "ppc_id",
+            "componente_curricular"
+          ]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.oferta": {
+      "name": "oferta",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "disciplina_id": {
+          "name": "disciplina_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "semestre_id": {
+          "name": "semestre_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "conteudo_programatico": {
+          "name": "conteudo_programatico",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "metodologia_ensino": {
+          "name": "metodologia_ensino",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "controle_freq_avaliacao": {
+          "name": "controle_freq_avaliacao",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "status": {
+          "name": "status",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'nao_iniciado'"
+        },
+        "atualizado_em": {
+          "name": "atualizado_em",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "oferta_disciplina_id_disciplina_id_fk": {
+          "name": "oferta_disciplina_id_disciplina_id_fk",
+          "tableFrom": "oferta",
+          "tableTo": "disciplina",
+          "columnsFrom": [
+            "disciplina_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "oferta_semestre_id_semestre_id_fk": {
+          "name": "oferta_semestre_id_semestre_id_fk",
+          "tableFrom": "oferta",
+          "tableTo": "semestre",
+          "columnsFrom": [
+            "semestre_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "oferta_disciplina_id_semestre_id_unique": {
+          "name": "oferta_disciplina_id_semestre_id_unique",
+          "nullsNotDistinct": false,
+          "columns": [
+            "disciplina_id",
+            "semestre_id"
+          ]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.oferta_professor": {
+      "name": "oferta_professor",
+      "schema": "",
+      "columns": {
+        "oferta_id": {
+          "name": "oferta_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "professor_id": {
+          "name": "professor_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "oferta_professor_oferta_id_oferta_id_fk": {
+          "name": "oferta_professor_oferta_id_oferta_id_fk",
+          "tableFrom": "oferta_professor",
+          "tableTo": "oferta",
+          "columnsFrom": [
+            "oferta_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        },
+        "oferta_professor_professor_id_professor_id_fk": {
+          "name": "oferta_professor_professor_id_professor_id_fk",
+          "tableFrom": "oferta_professor",
+          "tableTo": "professor",
+          "columnsFrom": [
+            "professor_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {
+        "oferta_professor_oferta_id_professor_id_pk": {
+          "name": "oferta_professor_oferta_id_professor_id_pk",
+          "columns": [
+            "oferta_id",
+            "professor_id"
+          ]
+        }
+      },
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.plano_pdf": {
+      "name": "plano_pdf",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "oferta_id": {
+          "name": "oferta_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "snapshot": {
+          "name": "snapshot",
+          "type": "jsonb",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "minio_key": {
+          "name": "minio_key",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "gerado_em": {
+          "name": "gerado_em",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "plano_pdf_oferta_id_oferta_id_fk": {
+          "name": "plano_pdf_oferta_id_oferta_id_fk",
+          "tableFrom": "plano_pdf",
+          "tableTo": "oferta",
+          "columnsFrom": [
+            "oferta_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.ppc": {
+      "name": "ppc",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "ano": {
+          "name": "ano",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "rotulo": {
+          "name": "rotulo",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "ppc_ano_unique": {
+          "name": "ppc_ano_unique",
+          "nullsNotDistinct": false,
+          "columns": [
+            "ano"
+          ]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.professor": {
+      "name": "professor",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "nome": {
+          "name": "nome",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "departamento": {
+          "name": "departamento",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "email": {
+          "name": "email",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "professor_email_unique": {
+          "name": "professor_email_unique",
+          "nullsNotDistinct": false,
+          "columns": [
+            "email"
+          ]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.semestre": {
+      "name": "semestre",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "ano": {
+          "name": "ano",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "numero": {
+          "name": "numero",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "ativo": {
+          "name": "ativo",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "default": false
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "semestre_ano_numero_unique": {
+          "name": "semestre_ano_numero_unique",
+          "nullsNotDistinct": false,
+          "columns": [
+            "ano",
+            "numero"
+          ]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.token_edicao": {
+      "name": "token_edicao",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "oferta_id": {
+          "name": "oferta_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "jwt_jti": {
+          "name": "jwt_jti",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "token": {
+          "name": "token",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "expira_em": {
+          "name": "expira_em",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "usado_em": {
+          "name": "usado_em",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "revogado_em": {
+          "name": "revogado_em",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": false
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "token_edicao_oferta_id_oferta_id_fk": {
+          "name": "token_edicao_oferta_id_oferta_id_fk",
+          "tableFrom": "token_edicao",
+          "tableTo": "oferta",
+          "columnsFrom": [
+            "oferta_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "token_edicao_jwt_jti_unique": {
+          "name": "token_edicao_jwt_jti_unique",
+          "nullsNotDistinct": false,
+          "columns": [
+            "jwt_jti"
+          ]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    }
+  },
+  "enums": {},
+  "schemas": {},
+  "sequences": {},
+  "roles": {},
+  "policies": {},
+  "views": {},
+  "_meta": {
+    "columns": {},
+    "schemas": {},
+    "tables": {}
+  }
+}

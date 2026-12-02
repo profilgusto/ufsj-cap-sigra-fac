@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Created with Inkscape (http://www.inkscape.org/) -->
+
+<svg
+   width="780"
+   height="312"
+   viewBox="0 0 206.375 82.549998"
+   version="1.1"
+   id="svg1"
+   inkscape:version="1.4 (e7c3feb1, 2024-10-09)"
+   sodipodi:docname="logo-cemec.svg"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <sodipodi:namedview
+     id="namedview1"
+     pagecolor="#b34443"
+     bordercolor="#eeeeee"
+     borderopacity="1"
+     inkscape:showpageshadow="0"
+     inkscape:pageopacity="0"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#505050"
+     inkscape:document-units="mm"
+     inkscape:zoom="0.79841523"
+     inkscape:cx="326.89757"
+     inkscape:cy="215.42675"
+     inkscape:window-width="1800"
+     inkscape:window-height="1019"
+     inkscape:window-x="0"
+     inkscape:window-y="39"
+     inkscape:window-maximized="0"
+     inkscape:current-layer="layer1" />
+  <defs
+     id="defs1" />
+  <g
+     inkscape:label="Layer 1"
+     inkscape:groupmode="layer"
+     id="layer1">
+    <rect
+       style="fill:#f9f9f9;fill-opacity:1;stroke:none;stroke-width:1.8748;stroke-dasharray:none;stroke-opacity:1"
+       id="rect3"
+       width="77.076935"
+       height="77.095825"
+       x="4.9317136"
+       y="2.5978696" />
+    <text
+       xml:space="preserve"
+       style="font-size:9.39665px;line-height:0.95;text-align:start;writing-mode:lr-tb;direction:ltr;text-anchor:start;white-space:pre;inline-size:73.1336;fill:#f9f9f9;fill-opacity:1;stroke:#c2f356;stroke-width:1.99771"
+       x="142.90868"
+       y="404.36407"
+       id="text4"
+       transform="matrix(1.5342593,0,0,1.5342593,-124.29792,-595.66244)"
+       inkscape:export-filename="./cemec1.png"
+       inkscape:export-xdpi="300"
+       inkscape:export-ydpi="300"><tspan
+         x="142.90868"
+         y="404.36407"
+         id="tspan12"><tspan
+           style="font-weight:500;font-family:'Humanist 522';-inkscape-font-specification:'Humanist 522 Medium';stroke:none"
+           id="tspan4">Coordenadoria do </tspan></tspan><tspan
+         x="142.90868"
+         y="413.6365"
+         id="tspan14"><tspan
+           style="font-weight:500;font-family:'Humanist 522';-inkscape-font-specification:'Humanist 522 Medium';stroke:none"
+           id="tspan13">Curso de </tspan></tspan><tspan
+         x="142.90868"
+         y="422.90893"
+         id="tspan16"><tspan
+           style="font-weight:500;font-family:'Humanist 522';-inkscape-font-specification:'Humanist 522 Medium';stroke:none"
+           id="tspan15">Engenharia </tspan></tspan><tspan
+         x="142.90868"
+         y="432.18136"
+         id="tspan18"><tspan
+           style="font-weight:500;font-family:'Humanist 522';-inkscape-font-specification:'Humanist 522 Medium';stroke:none"
+           id="tspan17">Mecatrônica</tspan></tspan></text>
+    <text
+       xml:space="preserve"
+       style="font-size:9.39665px;line-height:0.95;text-align:start;writing-mode:lr-tb;direction:ltr;text-anchor:start;white-space:pre;inline-size:73.1336;fill:#b34443;fill-opacity:1;stroke:none;stroke-width:1.99771;stroke-opacity:1"
+       x="142.90868"
+       y="404.36407"
+       id="text4-5"
+       transform="matrix(1.8494138,0,0,1.8494138,-239.32219,-674.73055)"><tspan
+         x="142.90868"
+         y="404.36407"
+         id="tspan20"><tspan
+           style="font-weight:500;font-family:'Humanist 522';-inkscape-font-specification:'Humanist 522 Medium'"
+           id="tspan19">Cemec</tspan></tspan></text>
+    <path
+       style="fill:#363435;fill-opacity:1;stroke:#f9f9f9;stroke-width:0.755515;stroke-opacity:1"
+       d="M 89.528273,2.0779138 V 80.88953"
+       id="path3" />
+  </g>
+</svg>

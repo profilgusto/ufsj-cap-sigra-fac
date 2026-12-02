@@ -1,0 +1,38 @@
+# DEV — aplicado automaticamente por `docker compose up`.
+services:
+  web:
+    build:
+      context: ./web
+      target: dev
+    command: npm run dev
+    volumes:
+      - ./web:/app
+      - /app/node_modules
+      - /app/.next
+    ports:
+      - "3000:3000"
+    environment:
+      SMTP_HOST: mailpit
+      SMTP_PORT: "1025"
+      # O watcher do next não recebe eventos de inotify por causa do bind mount
+      # ./web:/app; polling garante que edições do host disparem o hot-reload.
+      WATCHPACK_POLLING: "true"
+
+  db:
+    ports:
+      - "5432:5432"
+
+  garage:
+    ports:
+      - "3900:3900" # API S3
+
+  pdf-worker:
+    ports:
+      - "4000:4000"
+
+  mailpit:
+    image: axllent/mailpit:latest
+    ports:
+      - "8025:8025" # UI web
+      - "1025:1025" # SMTP
+    networks: [planos-net]

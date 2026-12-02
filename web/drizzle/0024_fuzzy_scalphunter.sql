@@ -1,0 +1,2 @@
+ALTER TABLE "token_edicao" ADD COLUMN "professor_id" uuid NOT NULL;--> statement-breakpoint
+ALTER TABLE "token_edicao" ADD CONSTRAINT "token_edicao_professor_id_professor_id_fk" FOREIGN KEY ("professor_id") REFERENCES "public"."professor"("id") ON DELETE cascade ON UPDATE no action;

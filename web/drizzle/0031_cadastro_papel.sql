@@ -1,0 +1,1 @@
+ALTER TABLE "solicitacao_cadastro" ADD COLUMN "papel" text DEFAULT 'coordenacao' NOT NULL;

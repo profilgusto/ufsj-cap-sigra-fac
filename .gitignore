@@ -1,0 +1,14 @@
+node_modules/
+.next/
+.env*
+!.env.example
+*.log
+.DS_Store
+pdf-worker/node_modules/
+ops/backups/
+_references/
+
+# Config local do Claude Code (caminhos absolutos e permissões específicas da
+# máquina de cada dev — não deve ser compartilhado nem versionado).
+.claude/settings.local.json
+.claude/*.tmp.*

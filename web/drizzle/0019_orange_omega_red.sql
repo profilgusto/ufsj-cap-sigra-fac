@@ -1,0 +1,1 @@
+ALTER TABLE "solicitacao" ADD COLUMN "necessidades_especiais" boolean DEFAULT false NOT NULL;

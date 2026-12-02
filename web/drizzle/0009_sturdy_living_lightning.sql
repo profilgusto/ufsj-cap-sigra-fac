@@ -1,0 +1,1 @@
+ALTER TABLE "aluno" ADD COLUMN "periodo_ingresso" text DEFAULT '' NOT NULL;

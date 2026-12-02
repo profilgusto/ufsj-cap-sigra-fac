@@ -1,0 +1,1 @@
+ALTER TABLE "professor" ADD COLUMN "tutorial_editor_visto_em" timestamp with time zone;

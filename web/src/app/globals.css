@@ -1,0 +1,133 @@
+@import "tailwindcss";
+
+/* Modo escuro acionado pelo atributo data-theme="dark" no <html>. */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+/* Paleta oficial UFSJ — Manual de Normas Gráficas, pág. 34.
+   As cores de marca (vermelho, preto, cinza, branco) são fixas; os tokens
+   semânticos de superfície e texto abaixo é que respondem ao tema. */
+@theme {
+  --color-ufsj-red: #c2393e;
+  --color-ufsj-black: #373435;
+  --color-ufsj-gray: #727376;
+  --color-ufsj-white: #fefefe;
+
+  /* Tokens semânticos — valores do tema claro (padrão). */
+  --color-surface: #fefefe; /* fundo da página */
+  --color-card: #ffffff; /* superfícies elevadas (cartões, painéis) */
+  --color-ink: #373435; /* texto principal */
+  --color-accent: #c2393e; /* vermelho UFSJ como texto/link */
+}
+
+/* Sem isto, controles nativos (o popup de opções do <select>, scrollbars)
+   sempre desenham no esquema claro do navegador — no tema escuro isso dá
+   texto claro (herdado de --color-ink) sobre fundo branco da lista aberta.
+   Diz ao navegador para usar sua própria paleta escura nesses controles. */
+:root {
+  color-scheme: light;
+}
+
+/* Tema escuro — neutros derivados do preto UFSJ (#373435), levemente quentes.
+   O acento clareia para dar contraste dos links/textos vermelhos no escuro. */
+[data-theme="dark"] {
+  color-scheme: dark;
+  --color-surface: #1c1b1c;
+  --color-card: #262425;
+  --color-ink: #ecebeb;
+  --color-accent: #ef7176;
+}
+
+body {
+  background: var(--color-surface);
+  color: var(--color-ink);
+}
+
+/* Barra regressiva do Toast: largura total → zero, linear, ao longo da
+   duração do aviso (definida via animation-duration inline no elemento). */
+@keyframes barra-toque {
+  from {
+    width: 100%;
+  }
+  to {
+    width: 0;
+  }
+}
+.animate-barra-toque {
+  animation-name: barra-toque;
+  animation-timing-function: linear;
+  animation-fill-mode: forwards;
+}
+
+/* `color-scheme` sozinho não é suficiente em todo navegador/SO para o popup
+   de opções do <select> — força explicitamente as cores do tema também no
+   elemento e em cada <option>, que é o que a maioria dos motores respeita
+   para pintar a lista aberta. */
+select,
+select option {
+  background-color: var(--color-card);
+  color: var(--color-ink);
+}
+
+/* Conteúdo do editor de texto rico do plano (TipTap). O reset do Tailwind zera
+   marcador e recuo de ul/ol, o que fazia os botões de lista parecerem não ter
+   efeito nenhum — aqui a formatação volta, espelhando o que o PDF renderiza. */
+.editor-rico p {
+  margin: 0 0 0.5rem;
+}
+.editor-rico p:last-child {
+  margin-bottom: 0;
+}
+.editor-rico ul,
+.editor-rico ol {
+  margin: 0 0 0.5rem;
+  padding-left: 1.5rem;
+}
+.editor-rico ul {
+  list-style: disc;
+}
+.editor-rico ol {
+  list-style: decimal;
+}
+.editor-rico ul ul {
+  list-style: circle;
+}
+.editor-rico ul ul ul {
+  list-style: square;
+}
+.editor-rico ol ol {
+  list-style: lower-alpha;
+}
+.editor-rico ol ol ol {
+  list-style: lower-roman;
+}
+.editor-rico :is(ul, ol) :is(ul, ol) {
+  margin-bottom: 0;
+}
+.editor-rico li p {
+  margin: 0;
+}
+.editor-rico :is(h3, h4) {
+  font-weight: bold;
+  margin: 0 0 0.5rem;
+}
+.editor-rico blockquote {
+  border-left: 3px solid color-mix(in srgb, var(--color-ink) 25%, transparent);
+  padding-left: 0.75rem;
+  margin: 0 0 0.5rem;
+}
+/* Realce das células selecionadas ao arrastar o mouse na tabela. O
+   prosemirror-tables só marca as células com a classe `.selectedCell`; sem
+   estilo próprio (não importamos o CSS do pacote), a seleção ficava invisível.
+   O overlay via `::after` precisa de `position: relative` na célula. */
+.editor-rico td,
+.editor-rico th {
+  position: relative;
+}
+.editor-rico .selectedCell::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background: color-mix(in srgb, var(--color-ufsj-red) 22%, transparent);
+}

@@ -1,0 +1,5182 @@
+{
+  "ppc": {
+    "ano": 2010,
+    "rotulo": "Estrutura Curricular 2010"
+  },
+  "disciplinas": [
+    {
+      "componente_curricular": "Cálculo diferencial e integral I",
+      "periodo": "1º",
+      "curriculo": "2010",
+      "unidade_academica": "–",
+      "grau": "Bacharelado",
+      "natureza": "Obrigatória",
+      "turno": "Noturno/Integral",
+      "codigo_sigaa": "BCT101",
+      "ch_total": 72,
+      "ch_teorica": 72,
+      "ch_pratica": 0,
+      "pre_requisito": "Não há",
+      "correquisito": "Não há",
+      "ementa": "Números reais e Funções reais de uma variável real. Limites. Continuidade. Derivadas e aplicações. Antiderivadas. Integral Definida. Teorema Fundamental do Cálculo.",
+      "objetivos": "Propiciar o aprendizado dos conceitos de limite, derivada e integral de funções de uma variável real. Propiciar a compreensão e o domínio dos conceitos e das técnicas de Cálculo Diferencial e Integral. Desenvolver a habilidade de implementação desses conceitos e técnicas em problemas nos quais eles se constituem os modelos mais adequados. Desenvolver a linguagem matemática como forma universal de expressão da Ciência.",
+      "bibliografia_basica": [
+        {
+          "ordem": 1,
+          "segmentos": [
+            {
+              "texto": "STEWART, James. Cálculo. Volume 1. 6a ed. Editora Thomson."
+            }
+          ]
+        },
+        {
+          "ordem": 2,
+          "segmentos": [
+            {
+              "texto": "ANTON, Howard; BIVENS, Irl; DAVIS, Stephen. Cálculo. Volume 1. 8a ed. Editora Bookman."
+            }
+          ]
+        },
+        {
+          "ordem": 3,
+          "segmentos": [
+            {
+              "texto": "THOMAS, George B.; FINNEY, R.; WEIR, Maurice D.; GIORDANO, Frank R. Cálculo de George B. Thomas. Volume 1. 10a ed. Editora Prentice-Hall."
+            }
+          ]
+        }
+      ],
+      "bibliografia_complementar": [
+        {
+          "ordem": 1,
+          "segmentos": [
+            {
+              "texto": "SIMMONS, George F. Cálculo com Geometria Analítica. Volume 1. Editora Pearson. ISBN 9780074504116."
+            }
+          ]
+        },
+        {
+          "ordem": 2,
+          "segmentos": [
+            {
+              "texto": "ANTON, Howard. Cálculo: um novo horizonte. Volume 1. 6.a ed. Editora Bookman."
+            }
+          ]
+        },
+        {
+          "ordem": 3,
+          "segmentos": [
+            {
+              "texto": "LEITHOLD, Louis. Cálculo com Geometria Analítica. Volume 1. 3a ed. Editora Harbra."
+            }
+          ]
+        },
+        {
+          "ordem": 4,
+          "segmentos": [
+            {
+              "texto": "FLEMMING, Diva M; GONÇALVES, Miriam B. Cálculo A (Funções, Limites, Derivação e Integração). 6a ed. Editora Pearson. ISBN 9788576051152."
+            }
+          ]
+        },
+        {
+          "ordem": 5,
+          "segmentos": [
+            {
+              "texto": "SWOKOWSKI, Earl W. Cálculo com Geometria Analítica. Volume 1. 2a ed. Editora Makron Books."
+            }
+          ]
+        }
+      ],
+      "pagina_ppc": 47
+    },
+    {
+      "componente_curricular": "Química Geral",
+      "periodo": "1º",
+      "curriculo": "2010",
+      "unidade_academica": "–",
+      "grau": "Bacharelado",
+      "natureza": "Obrigatória",
+      "turno": "Noturno/Integral",
+      "codigo_sigaa": "BCT401",
+      "ch_total": 54,
+      "ch_teorica": 54,
+      "ch_pratica": 0,
+      "pre_requisito": "Não há",
+      "correquisito": "Não há",
+      "ementa": "Matéria, estrutura eletrônica dos átomos, propriedades periódicas dos elementos, teoria das ligações químicas, forças intermoleculares, reações em fase aquosa e estequiometria, cinética, equilíbrio químico, eletroquímica.",
+      "objetivos": "Permitir que os alunos compreendam como os átomos se arranjam, por meio das ligações químicas, para formar diferentes materiais. Permitir que os alunos entendam os princípios envolvidos nas transformações químicas, as relações estequiométricas envolvidas e os aspectos relacionados com o conceito de equilíbrio químico das reações reversíveis e o conceito de reações eletroquímicas.",
+      "bibliografia_basica": [
+        {
+          "ordem": 1,
+          "segmentos": [
+            {
+              "texto": "KOTZ, J. C.; TREICHEL Jr., P. Química e reações Químicas. Rio de Janeiro: LTC, 2005. Vol. 1 e 2."
+            }
+          ]
+        },
+        {
+          "ordem": 2,
+          "segmentos": [
+            {
+              "texto": "BROWN, L. S.; HOLME, T. A. Química geral aplicada à engenharia. São Paulo: Cengage Learning, 2010."
+            }
+          ]
+        },
+        {
+          "ordem": 3,
+          "segmentos": [
+            {
+              "texto": "BROWN, T. L.; LEMAY Jr., H. E.; BURSTEN, B. E. Química: a ciência central. São Paulo: Pearson, 2005."
+            }
+          ]
+        }
+      ],
+      "bibliografia_complementar": [
+        {
+          "ordem": 1,
+          "segmentos": [
+            {
+              "texto": "ATKINS, P.; JONES, L. Princípios de química: questionando a vida moderna e o meio ambiente. Porto Alegre: Bookman, 2006."
+            }
+          ]
+        },
+        {
+          "ordem": 2,
+          "segmentos": [
+            {
+              "texto": "SPENCER, J. N.; BODNER, G.M.; RICKARD, L. H. Química Estrutura e dinâmica, 3ª ed., Rio de Janeiro: Editora LTC, 2006. Vol. 1 e 2."
+            }
+          ]
+        },
+        {
+          "ordem": 3,
+          "segmentos": [
+            {
+              "texto": "BRADY, J. E.; HUMISTON, G. E. Química geral. Rio de Janeiro: LTC, 1986."
+            }
+          ]
+        },
+        {
+          "ordem": 4,
+          "segmentos": [
+            {
+              "texto": "RUSSEL, J. B. Química geral. São Paulo: Makron Books, 2004. Vol. 1 e 2."
+            }
+          ]
+        },
+        {
+          "ordem": 5,
+          "segmentos": [
+            {
+              "texto": "MAHAN, B. M.; MYERS, R. J. Química: um curso universitário. 4a ed. São Paulo: Edgard Blucher, 1995."
+            }
+          ]
+        }
+      ],
+      "pagina_ppc": 48
+    },
+    {
+      "componente_curricular": "Química Geral Experimental",
+      "periodo": "1º",
+      "curriculo": "2010",
+      "unidade_academica": "–",
+      "grau": "Bacharelado",
+      "natureza": "Obrigatória",
+      "turno": "Noturno/Integral",
+      "codigo_sigaa": "BCT402",
+      "ch_total": 18,
+      "ch_teorica": 0,
+      "ch_pratica": 18,
+      "pre_requisito": "Não há",
+      "correquisito": "Química Geral",
+      "ementa": "Normas de laboratório e elaboração de relatórios, medidas experimentais, introdução às técnicas de laboratório, determinação das propriedades das substâncias, reações químicas, soluções, equilíbrio químico e cinética eletroquímica.",
+      "objetivos": "Desenvolver no aluno as habilidades básicas de manuseio de produtos químicos. Realização de experimentos, conduta profissional e comunicação dos resultados na forma de relatórios científicos dentro de um laboratório de Química. Permitir que o aluno visualize conceitos desenvolvidos nas aulas teóricas.",
+      "bibliografia_basica": [
+        {
+          "ordem": 1,
+          "segmentos": [
+            {
+              "texto": "CONSTANTINO, M. G.; DA SILVA, G. V. J.; DONATE, P. M. Fundamentos de Química Experimental, São Paulo: Edusp. 2004."
+            }
+          ]
+        },
+        {
+          "ordem": 2,
+          "segmentos": [
+            {
+              "texto": "DA SILVA, R. R.; BOCCHI, N.; ROCHA FILHO, R. C. Introdução a Química Instrumental, São Paulo: Mcgraw-Hill. 1990."
+            }
+          ]
+        },
+        {
+          "ordem": 3,
+          "segmentos": [
+            {
+              "texto": "POSTMA, J. M.; ROBERTS Jr., J. L.; HOLLENBERG, J. L. Química no laboratório, 5ª ed., Barueri: Manoli. 2009."
+            }
+          ]
+        }
+      ],
+      "bibliografia_complementar": [
+        {
+          "ordem": 1,
+          "segmentos": [
+            {
+              "texto": "ATKINS, P.; JONES, L. Princípios de química: questionando a vida moderna e o meio ambiente. Porto Alegre: Bookman. 2006."
+            }
+          ]
+        },
+        {
+          "ordem": 2,
+          "segmentos": [
+            {
+              "texto": "BACCAN, N.; ANDRADE, J. C.; GODINHO, O. E. S.; BARONE, J. S. Química Analítica Quantitativa Elementar. 3ª ed., São Paulo: Edgard Blücher. 2003."
+            }
+          ]
+        },
+        {
+          "ordem": 3,
+          "segmentos": [
+            {
+              "texto": "De ALMEIDA, P. G. V. Química Geral: práticas fundamentais. Viçosa: Editora UFV. 2009."
+            }
+          ]
+        },
+        {
+          "ordem": 4,
+          "segmentos": [
+            {
+              "texto": "ROCHA FILHO, R. C.; DA SILVA, R. R. Cálculos básicos da Química. São Carlos: Editora Edufscar. 2006."
+            }
+          ]
+        },
+        {
+          "ordem": 5,
+          "segmentos": [
+            {
+              "texto": "RUBINGER, M. M. M.; BRAATHEN, P. C. Experimentos de Química com materiais alternativos de baixo custo e fácil aquisição. Viçosa: Editora UFV. 2009."
+            }
+          ]
+        },
+        {
+          "ordem": 6,
+          "segmentos": [
+            {
+              "texto": "VOGEL, A. I. Química Analítica Qualitativa. São Paulo: Mestre Jou. 1981."
+            }
+          ]
+        }
+      ],
+      "pagina_ppc": 49
+    },
+    {
+      "componente_curricular": "Geometria Analítica e Álgebra Linear",
+      "periodo": "1º",
+      "curriculo": "2010",
+      "unidade_academica": "–",
+      "grau": "Bacharelado",
+      "natureza": "Obrigatória",
+      "turno": "Noturno/Integral",
+      "codigo_sigaa": "BCT106",
+      "ch_total": 72,
+      "ch_teorica": 72,
+      "ch_pratica": 0,
+      "pre_requisito": "Não há",
+      "correquisito": "Não há",
+      "ementa": "Álgebra Vetorial. Retas e Planos. Matrizes. Cálculo de determinantes. Espaço vetorial R n. Autovalores e Autovetores de Matrizes.",
+      "objetivos": "Propiciar aos alunos a capacidade de interpretar geometricamente e espacialmente conceitos matemáticos e interpretar problemas e fenômenos abstraindo-os em estruturas algébricas multidimensionais.",
+      "bibliografia_basica": [
+        {
+          "ordem": 1,
+          "segmentos": [
+            {
+              "texto": "SANTOS, R. J. Álgebra Linear e Aplicações. Belo Horizonte: Imprensa Universitária da UFMG, 2006."
+            }
+          ]
+        },
+        {
+          "ordem": 2,
+          "segmentos": [
+            {
+              "texto": "RORRES, C.; HOWARD, A. Álgebra Linear com Aplicações. 8ª ed. Porto Alegre: Bookman. 2001."
+            }
+          ]
+        },
+        {
+          "ordem": 3,
+          "segmentos": [
+            {
+              "texto": "SANTOS, N. M. Vetores e Matrizes: uma introdução à álgebra linear. 4ª ed. São Paulo: Thomson Learning. 2007."
+            }
+          ]
+        }
+      ],
+      "bibliografia_complementar": [
+        {
+          "ordem": 1,
+          "segmentos": [
+            {
+              "texto": "SANTOS, F. J.; FERREIRA, S. Geometria Analítica. Porto Alegre: Bookman, 2009."
+            }
+          ]
+        },
+        {
+          "ordem": 2,
+          "segmentos": [
+            {
+              "texto": "BOULOS, P.; CAMARGO, I. Geometria Analítica: um tratamento vetorial. 2ª ed. São Paulo: McGraw-Hill, 1987."
+            }
+          ]
+        },
+        {
+          "ordem": 3,
+          "segmentos": [
+            {
+              "texto": "STEINBRUCH, A.; WINTERLE, P. Álgebra Linear. 2ª ed. São Paulo: McGraw-Hill, 1987."
+            }
+          ]
+        },
+        {
+          "ordem": 4,
+          "segmentos": [
+            {
+              "texto": "POOLE, D. Álgebra Linear com Aplicações. São Paulo: Thomson Pioneira. 2004."
+            }
+          ]
+        },
+        {
+          "ordem": 5,
+          "segmentos": [
+            {
+              "texto": "LIPSCHUTZ, S. Álgebra Linear: teoria e problemas. 3ª ed. São Paulo: Makron Books, 1994."
+            }
+          ]
+        }
+      ],
+      "pagina_ppc": 50
+    },
+    {
+      "componente_curricular": "Introdução a Engenharia de Telecomunicações",
+      "periodo": "1º",
+      "curriculo": "2010",
+      "unidade_academica": "–",
+      "grau": "Bacharelado",
+      "natureza": "Obrigatória",
+      "turno": "Noturno/Integral",
+      "codigo_sigaa": "ENT100",
+      "ch_total": 36,
+      "ch_teorica": 36,
+      "ch_pratica": 0,
+      "pre_requisito": "Não há",
+      "correquisito": "Não há",
+      "ementa": "História da engenharia: conceitos fundamentais. O engenheiro e a engenharia. Campos de atuação profissional. O engenheiro e o mercado de trabalho. A formação do profissional de engenharia de telecomunicações. Seminários proferidos pelos alunos de temas específicos da área. Apresentação do projeto pedagógico do Curso.",
+      "objetivos": "Apresentação dos objetivos do curso e da escola. Panorama das disciplinas específicas do curso. O perfil do profissional em Engenharia de Telecomunicações.",
+      "bibliografia_basica": [
+        {
+          "ordem": 1,
+          "segmentos": [
+            {
+              "texto": "REIS, Raquel Cardoso; MORENO, Hilton (Coord.) Manual Pirelli de instalações elétricas. 2. ed. São Paulo: PINI, 1999. 76 p., ISBN 8572661042."
+            }
+          ]
+        },
+        {
+          "ordem": 2,
+          "segmentos": [
+            {
+              "texto": "BARRADAS, Ovídio Cesar Machado. "
+            },
+            {
+              "texto": "Você e as Telecomunicações",
+              "bold": true
+            },
+            {
+              "texto": ". Rio de Janeiro: Interciência,1995. 277p."
+            }
+          ]
+        },
+        {
+          "ordem": 3,
+          "segmentos": [
+            {
+              "texto": "DODD, A. Z. "
+            },
+            {
+              "texto": "O guia essencial para telecomunicações",
+              "bold": true
+            },
+            {
+              "texto": ". 2.ed. Rio de Janeiro: Campus, 2000. 399 p."
+            }
+          ]
+        }
+      ],
+      "bibliografia_complementar": [
+        {
+          "ordem": 1,
+          "segmentos": [
+            {
+              "texto": "SOARES NETO, Vicente ; CARVALHO, Francisco Teodoro Assis. "
+            },
+            {
+              "texto": "Tecnologia de centrais telefônicas.",
+              "bold": true
+            },
+            {
+              "texto": " 2. ed. rev. São Paulo: Érica, 2001. 276 p."
+            }
+          ]
+        },
+        {
+          "ordem": 2,
+          "segmentos": [
+            {
+              "texto": "DIAS, Renato Felíciano (Coord.) A Eletrobrás e a história do setor de energia elétrica no Brasil: ciclo de palestras. Rio de Janeiro:Centro da Memória da Eletricidade no Brasil, 1995. 297 p."
+            }
+          ]
+        }
+      ],
+      "pagina_ppc": 51
+    },
+    {
+      "componente_curricular": "Algoritmos e Estruturas de Dados I",
+      "periodo": "1º",
+      "curriculo": "2010",
+      "unidade_academica": "–",
+      "grau": "Bacharelado",
+      "natureza": "Obrigatória",
+      "turno": "Noturno/Integral",
+      "codigo_sigaa": "BCT301",
+      "ch_total": 72,
+      "ch_teorica": 36,
+      "ch_pratica": 36,
+      "pre_requisito": "Não há",
+      "correquisito": "Não há",
+      "ementa": "Posição e contribuições da Computação no desenvolvimento científico e tecnológico, com ênfase nas Engenharias. Breve histórico do desenvolvimento de computadores e linguagens de computação. Sistema de numeração, algoritmo, conceitos básicos de linguagens de programação, comandos de seleção, repetição, desvio. Estruturas homogêneas, funções e estruturas heterogêneas.",
+      "objetivos": "Introduzir o aluno na área da computação, tornando-o capaz de desenvolver algoritmos e codificá-los em uma linguagem de alto nível a fim de resolver problemas de pequeno e médio porte com ênfase em problemas nas áreas das Engenharias.",
+      "bibliografia_basica": [
+        {
+          "ordem": 1,
+          "segmentos": [
+            {
+              "texto": "MIZRAHI, V. V. Treinamento em Linguagem C++ - Módulo 1. 2ª Ed. São Paulo: Makron Books:, 2006"
+            }
+          ]
+        },
+        {
+          "ordem": 2,
+          "segmentos": [
+            {
+              "texto": "SCHILDT, H. C Completo e Total. 3ª Ed. São Paulo: Makron Books, 1997."
+            }
+          ]
+        },
+        {
+          "ordem": 3,
+          "segmentos": [
+            {
+              "texto": "GUIMARÃES, A. M.; LAGES, N. A. C. L. Algoritmos e Estrutura de Dados. Rio de Janeiro: Editora LTC, 1994."
+            }
+          ]
+        }
+      ],
+      "bibliografia_complementar": [
+        {
+          "ordem": 1,
+          "segmentos": [
+            {
+              "texto": "SOUZA, M. Algoritmos e Lógica de Programação. Rio de Janeiro: Thomson, 2005."
+            }
+          ]
+        },
+        {
+          "ordem": 2,
+          "segmentos": [
+            {
+              "texto": "FORBELLONE, A. L. V.; EBERSPACHER, H. F. Lógica de Programação. São Paulo: Makron Books, 2000."
+            }
+          ]
+        },
+        {
+          "ordem": 3,
+          "segmentos": [
+            {
+              "texto": "EVARISTO, J. Aprendendo a programar: Programando em Linguagem C. Rio de Janeiro: BookExpress, 2001."
+            }
+          ]
+        },
+        {
+          "ordem": 4,
+          "segmentos": [
+            {
+              "texto": "KERNIGHAN, B.W.; RITCHE, D. M. C a linguagem de programação padrão ANSI. 16ª Ed. Rio de Janeiro: Editora Campus, 2003."
+            }
+          ]
+        },
+        {
+          "ordem": 5,
+          "segmentos": [
+            {
+              "texto": "LOPES, A.; GARCIA, G. Introdução à programação: 500 algoritmos resolvidos. Rio de Janeiro: Elsevier, 2002."
+            }
+          ]
+        }
+      ],
+      "pagina_ppc": 52
+    },
+    {
+      "componente_curricular": "Metodologia Científica",
+      "periodo": "1º",
+      "curriculo": "2010",
+      "unidade_academica": "–",
+      "grau": "Bacharelado",
+      "natureza": "Obrigatória",
+      "turno": "Noturno/Integral",
+      "codigo_sigaa": "BCT501",
+      "ch_total": 36,
+      "ch_teorica": 36,
+      "ch_pratica": 0,
+      "pre_requisito": "Não há",
+      "correquisito": "Não há",
+      "ementa": "O fazer científico e a reflexão filosófica. Diretrizes para leitura, compreensão e formatação de textos científicos. Tipos de textos e normatização ABNT. Noções fundamentais do fazer científico: método, justificação, objetividade, intersubjetividade. O problema da indução e o método hipotético-dedutivo. Realismo e antirealismo. Progresso, incomensurabilidade e historicidade. Ciência: objetivos, alcance, limitações. Demarcação: ciência versus pseudociência.",
+      "objetivos": "Conhecer e compreender os tipos de trabalhos científicos e os aspectos fundamentais que orientam a sua produção. Compreender e problematizar perspectivas e princípios implicados no processo de investigação científica. Problematizar a noção de progresso da ciência sob a ótica da epistemologia e da história da ciência. Refletir sobre os objetivos, alcance e limitações da produção científica.",
+      "bibliografia_basica": [
+        {
+          "ordem": 1,
+          "segmentos": [
+            {
+              "texto": "ALVES-MAZZOTTI, A.J & GEWANDSZNAJDER, F. O Método nas Ciências Naturais e Sociais. São Paulo: Pioneira Thomson, 2002"
+            }
+          ]
+        },
+        {
+          "ordem": 2,
+          "segmentos": [
+            {
+              "texto": "GLEISER, M. A Dança do Universo. São Paulo: Companhia das Letras, 1997"
+            }
+          ]
+        },
+        {
+          "ordem": 3,
+          "segmentos": [
+            {
+              "texto": "---------------. Retalhos Cósmicos. São Paulo: Companhia das Letras, 1999"
+            }
+          ]
+        },
+        {
+          "ordem": 4,
+          "segmentos": [
+            {
+              "texto": "KUNH, T. A Estrutura das Revoluções Científicas. São Paulo: Ed. Perspectiva, 2001"
+            }
+          ]
+        }
+      ],
+      "bibliografia_complementar": [
+        {
+          "ordem": 1,
+          "segmentos": [
+            {
+              "texto": "ALFONSO-GOLDFARB, Ana Maria. O que é História da Ciência. São Paulo: Editora Brasiliense, 1994."
+            }
+          ]
+        },
+        {
+          "ordem": 2,
+          "segmentos": [
+            {
+              "texto": "ANDERY, M. A. et al. Para compreender a ciência: uma perspectiva histórica. 12ª ed. São Paulo: EDUC, 2003."
+            }
+          ]
+        },
+        {
+          "ordem": 3,
+          "segmentos": [
+            {
+              "texto": "CHALMERS, A. O que é ciência afinal? São Paulo: Ed. Brasiliense, 1993."
+            }
+          ]
+        },
+        {
+          "ordem": 4,
+          "segmentos": [
+            {
+              "texto": "CREASE, R. P. Os Dez Mais Belos Experimentos Científicos. Rio de Janeiro: Jorge Zahar, 2006."
+            }
+          ]
+        },
+        {
+          "ordem": 5,
+          "segmentos": [
+            {
+              "texto": "DAWKINS, R. Desvendando o Arco-Íris: ciência, ilusão e encantamento. São Paulo: Ed. Companhia das letras, 2000."
+            }
+          ]
+        }
+      ],
+      "pagina_ppc": 53
+    },
+    {
+      "componente_curricular": "Cálculo diferencial e integral II",
+      "periodo": "2º",
+      "curriculo": "2010",
+      "unidade_academica": "–",
+      "grau": "Bacharelado",
+      "natureza": "Obrigatória",
+      "turno": "Noturno/Integral",
+      "codigo_sigaa": "BCT102",
+      "ch_total": 72,
+      "ch_teorica": 72,
+      "ch_pratica": 0,
+      "pre_requisito": "Cálculo diferencial e integral I",
+      "correquisito": "Não há",
+      "ementa": "Técnicas de Integração. Aplicações de Integral. Funções Reais de Várias Variáveis Reais: derivada parcial, regra da cadeia, planos tangentes, derivadas direcionais e gradiente, extremos relativos e absolutos, multiplicadores de Lagrange, aplicações. Teoria de Séries: definição, exemplos, testes de convergência, séries de potência, séries de Taylor.",
+      "objetivos": "Propiciar o aprendizado das técnicas do Cálculo Diferencial e Integral Integral de funções de uma variável real. Propiciar a compreensão e o domínio dos conceitos e das técnicas de Cálculo Diferencial em várias variáveis reais. Propiciar o aprendizado da Teria de Séries. Desenvolver a habilidade de implementação desses conceitos e técnicas em problemas nos quais eles se constituem os modelos mais adequados. Desenvolver a linguagem matemática como forma universal de expressão da Ciência.",
+      "bibliografia_basica": [
+        {
+          "ordem": 1,
+          "segmentos": [
+            {
+              "texto": "STEWART, James. Cálculo. Volumes 1 e 2. 6a ed. Editora Thomson."
+            }
+          ]
+        },
+        {
+          "ordem": 2,
+          "segmentos": [
+            {
+              "texto": "ANTON, Howard; BIVENS, Irl; DAVIS, Stephen. Cálculo. Volumes 1 e 2. 8a ed. Editora Bookman."
+            }
+          ]
+        },
+        {
+          "ordem": 3,
+          "segmentos": [
+            {
+              "texto": "THOMAS, George B.; FINNEY, R.; WEIR, Maurice D.; GIORDANO, Frank R. Cálculo de George B. Thomas. Volumes 1 e 2. 10a ed. Editora Prentice-Ha"
+            }
+          ]
+        }
+      ],
+      "bibliografia_complementar": [
+        {
+          "ordem": 1,
+          "segmentos": [
+            {
+              "texto": "SIMMONS, George F. Cálculo com Geometria Analítica. Volumes 1 e"
+            }
+          ]
+        },
+        {
+          "ordem": 2,
+          "segmentos": [
+            {
+              "texto": "Editora Pearson. ISBN 9780074504116."
+            }
+          ]
+        },
+        {
+          "ordem": 3,
+          "segmentos": [
+            {
+              "texto": "ANTON, Howard. Cálculo: um novo horizonte. Volumes 1 e 2. 6.a ed. Editora Bookman."
+            }
+          ]
+        },
+        {
+          "ordem": 4,
+          "segmentos": [
+            {
+              "texto": "LEITHOLD, Louis. Cálculo com Geometria Analítica. Volumes 1 e 2. 3a ed. Editora Harbra."
+            }
+          ]
+        },
+        {
+          "ordem": 5,
+          "segmentos": [
+            {
+              "texto": "FLEMMING, Diva M; GONÇALVES, Miriam B. Cálculo B. 6a ed. Editora Pearson. ISBN 9788576051152."
+            }
+          ]
+        },
+        {
+          "ordem": 6,
+          "segmentos": [
+            {
+              "texto": "SWOKOWSKI, Earl W. Cálculo com Geometria Analítica. Volumes 1 e 2. 2a ed. Editora Makron Books."
+            }
+          ]
+        }
+      ],
+      "pagina_ppc": 54
+    },
+    {
+      "componente_curricular": "Fenômenos Mecânicos",
+      "periodo": "2º",
+      "curriculo": "2010",
+      "unidade_academica": "–",
+      "grau": "Bacharelado",
+      "natureza": "Obrigatória",
+      "turno": "Noturno/Integral",
+      "codigo_sigaa": "BCT201",
+      "ch_total": 72,
+      "ch_teorica": 54,
+      "ch_pratica": 18,
+      "pre_requisito": "Cálculo diferencial e integral I",
+      "correquisito": "Não há",
+      "ementa": "Vetores. Cinemática em uma e duas dimensões. Leis de Newton e suas aplicações. Trabalho, energia e princípios de conservação. Impulso, momento linear e seu princípio de conservação. Cinemática e dinâmica da rotação.",
+      "objetivos": "Propiciar ao aluno conhecimento científico para a modelagem de sistemas físicos. Em especial, espera-se que o aluno adquira no curso capacidade para a descrição de fenômenos físicos com base nos princípios da Mecânica. Preparar o aluno com embasamento para as Unidades Curriculares dos próximos semestres, em especial aquelas ligadas à Mecânica. Apresentar os fenômenos mecânicos e a utilização de aparelhos de medida. Desenvolver nos alunos a capacidade para obter, tratar e analisar os dados dos experimentos, além de apresentar e analisar de maneira crítica os resultados através da teoria de erros.",
+      "bibliografia_basica": [
+        {
+          "ordem": 1,
+          "segmentos": [
+            {
+              "texto": "HALLIDAY, D. , Resnick, R. , Walker, Fundamentos de Física"
+            },
+            {
+              "texto": ".",
+              "italic": true
+            },
+            {
+              "texto": " LTC Vol.1 e 2;"
+            }
+          ]
+        },
+        {
+          "ordem": 2,
+          "segmentos": [
+            {
+              "texto": "YOUNG, H., Freedman, R. Sears&Zemansky - Física I (Mecânica). 10ª ed Pearson Education do Brasil, vol. 1;"
+            }
+          ]
+        },
+        {
+          "ordem": 3,
+          "segmentos": [
+            {
+              "texto": "NUSSENSVEIG, M. Curso de Física Básica"
+            },
+            {
+              "texto": ".",
+              "italic": true
+            },
+            {
+              "texto": " 4ª ed. Ed. Edgard Bluchërd, Vol.1;"
+            }
+          ]
+        },
+        {
+          "ordem": 4,
+          "segmentos": [
+            {
+              "texto": "TIPLER, P., MOSCA, G., Física. 6ª ed., Rio de Janeiro: Gen&LTC. 2009. Vol. 1."
+            }
+          ]
+        }
+      ],
+      "bibliografia_complementar": [
+        {
+          "ordem": 1,
+          "segmentos": [
+            {
+              "texto": "CHAVES, Alaor, Sampaio, F. Física: Mecânica"
+            },
+            {
+              "texto": ".",
+              "italic": true
+            },
+            {
+              "texto": " Vol. 1; Ed. LAB&LTC"
+            }
+          ]
+        },
+        {
+          "ordem": 2,
+          "segmentos": [
+            {
+              "texto": "SERWAY, R., Jr., J. Jewett, Princípios de Física. Ed. Cengage Learning, Vol. 1;"
+            }
+          ]
+        },
+        {
+          "ordem": 3,
+          "segmentos": [
+            {
+              "texto": "RESNICK, R., Halliday, D., Krane, K., Física, 5ª ed. Vol.1, Ed. LTC;"
+            }
+          ]
+        },
+        {
+          "ordem": 4,
+          "segmentos": [
+            {
+              "texto": "LOPES, A., Introdução à Mecânica Clássica; Ed. EDUSP;"
+            }
+          ]
+        },
+        {
+          "ordem": 5,
+          "segmentos": [
+            {
+              "texto": "FEYNMAN, R., The Feynman Lectures on Physics, vol. 1 e vol. 2,"
+            }
+          ]
+        }
+      ],
+      "pagina_ppc": 55
+    },
+    {
+      "componente_curricular": "Materiais Elétricos e Magnéticos",
+      "periodo": "2º",
+      "curriculo": "2010",
+      "unidade_academica": "–",
+      "grau": "Bacharelado",
+      "natureza": "Obrigatória",
+      "turno": "Noturno/Integral",
+      "codigo_sigaa": "ENT200",
+      "ch_total": 36,
+      "ch_teorica": 36,
+      "ch_pratica": 0,
+      "pre_requisito": "Não há",
+      "correquisito": "Não há",
+      "ementa": "Modelo atômico e bandas de energia nos sólidos. Cristalografia e estrutura dos materiais. Propriedades e comportamento elétrico e magnético dos materiais: condutores, semicondutores, dielétricos e magnéticos. Tecnologia dos materiais e dispositivos eletro-eletrônicos. Propriedades e aplicações dos materiais na engenharia. Novos materiais.",
+      "objetivos": "Compreender de maneira geral o conjunto dos materiais utilizados na engenharia. Entender o comportamento dos materiais elétricos e magnéticos com suas aplicações na engenharia. Conhecer critérios de seleção de materiais de construção de equipamentos e dispositivos eletrônicos. Aplicações destes materiais na eletrônica como na fabricação de dispositivos semicondutores e resistores.",
+      "bibliografia_basica": [
+        {
+          "ordem": 1,
+          "segmentos": [
+            {
+              "texto": "KITTEL, C., Introduction to Solid State Physics, Seventh Edition, John WIley & Sons, New York, EUA, 1996."
+            }
+          ]
+        },
+        {
+          "ordem": 2,
+          "segmentos": [
+            {
+              "texto": "STREETMAN, B.G., Solid State Electronic Devices, Fourth Edition, Prentice Hall, Englewood Cliffs, EUA, 1995."
+            }
+          ]
+        },
+        {
+          "ordem": 3,
+          "segmentos": [
+            {
+              "texto": "SCHMIDT, W., Materiais elétricos. 2. ed. rev. São Paulo: Edgard Blücher, 1979. nv. ISBN 8521200889 (v.1)"
+            }
+          ]
+        }
+      ],
+      "bibliografia_complementar": [
+        {
+          "ordem": 1,
+          "segmentos": [
+            {
+              "texto": "REZENDE, S. M., A Física de Materiais e Dispositivos Eletrônicos, Editora da UFPE, Recife, Brasil, 1996."
+            }
+          ]
+        },
+        {
+          "ordem": 2,
+          "segmentos": [
+            {
+              "texto": "SZE, S.M., Semiconductor Devices: Physics and Technology, John Wiley & Sons, New York, EUA, 1985."
+            }
+          ]
+        },
+        {
+          "ordem": 3,
+          "segmentos": [
+            {
+              "texto": "SHACKELFORD, J.F., Ciências dos materiais Ed. Pearson Education Ed 6ª"
+            }
+          ]
+        },
+        {
+          "ordem": 4,
+          "segmentos": [
+            {
+              "texto": "CALLISTER, W. D. Ciência e Engenahria dos materiais.Ed .LTC, 2008."
+            }
+          ]
+        }
+      ],
+      "pagina_ppc": 56
+    },
+    {
+      "componente_curricular": "Estatística e probabilidade",
+      "periodo": "2º",
+      "curriculo": "2010",
+      "unidade_academica": "–",
+      "grau": "Bacharelado",
+      "natureza": "Obrigatória",
+      "turno": "Noturno/Integral",
+      "codigo_sigaa": "BCT107",
+      "ch_total": 72,
+      "ch_teorica": 72,
+      "ch_pratica": 0,
+      "pre_requisito": "Cálculo diferencial e integral I",
+      "correquisito": "Não há",
+      "ementa": "Definições gerais. Coleta, organização e apresentação de dados. Medidas de posição. Medidas de dispersão. Probabilidades. Distribuições de probabilidades. Amostragem. Distribuição de amostragem. Teoria da estimação. Teoria da decisão. Correlação e regressão linear simples.",
+      "objetivos": "Introduzir conceitos fundamentais ao tratamento de dados. Capacitar o aluno a aplicar técnicas estatísticas para a análise de dados na área de engenharia, e a apresentar e realizar uma análise crítica dos resultados.",
+      "bibliografia_basica": [
+        {
+          "ordem": 1,
+          "segmentos": [
+            {
+              "texto": "BUSSAB, W.O.; MORETTIN, P.A. Estatística Básica. 5.ed. São Paulo: Saraiva, 2003. 526p."
+            }
+          ]
+        },
+        {
+          "ordem": 2,
+          "segmentos": [
+            {
+              "texto": "COSTA NETO, P.L.O. Estatística. 3 ed. São Paulo: Edgard Blucher, 2007. 266 p."
+            }
+          ]
+        },
+        {
+          "ordem": 3,
+          "segmentos": [
+            {
+              "texto": "TRIOLA, MARIO F. Introdução à Estatística. LTC, 2008."
+            }
+          ]
+        }
+      ],
+      "bibliografia_complementar": [
+        {
+          "ordem": 1,
+          "segmentos": [
+            {
+              "texto": "DANTAS, C.A.B. Probabilidade: Um Curso Introdutório. 2.ed. São Paulo: EDUSP, 2000. 253p."
+            }
+          ]
+        },
+        {
+          "ordem": 2,
+          "segmentos": [
+            {
+              "texto": "DEVORE, J.L. Probabilidade e Estatística: para engenharia e ciências. São Paulo: Pioneira Thomson, 2006. 692 p."
+            }
+          ]
+        },
+        {
+          "ordem": 3,
+          "segmentos": [
+            {
+              "texto": "HINES, W.W.; et al. Probabilidade e Estatística na Engenharia. 4.ed. Rio de Janeiro: LTC, 2006. 588 p."
+            }
+          ]
+        },
+        {
+          "ordem": 4,
+          "segmentos": [
+            {
+              "texto": "MAGALHÃES, M.N.; LIMA, A.C.P. Noções de Probabilidade e Estatística. São Paulo: EDUSP, 2004. 392p."
+            }
+          ]
+        },
+        {
+          "ordem": 5,
+          "segmentos": [
+            {
+              "texto": "MONTGOMERY, D.C.; RUNGER, G.C. Estatística Aplicada e Probabilidade para Engenheiros. 2.ed. Rio de Janeiro: LTC, 2003. 463p."
+            }
+          ]
+        }
+      ],
+      "pagina_ppc": 57
+    },
+    {
+      "componente_curricular": "Algoritmos e Estruturas de Dados II",
+      "periodo": "2º",
+      "curriculo": "2010",
+      "unidade_academica": "–",
+      "grau": "Bacharelado",
+      "natureza": "Obrigatória",
+      "turno": "Noturno/Integral",
+      "codigo_sigaa": "ENT105",
+      "ch_total": 72,
+      "ch_teorica": 54,
+      "ch_pratica": 18,
+      "pre_requisito": "Algoritmos e Estruturas de Dados I",
+      "correquisito": "Não há",
+      "ementa": "A posição e as contribuições da Computação no desenvolvimento científico e tecnológico, com ênfase nas Engenharias. Estruturas Básicas de Dados (lista, pilha, fila e árvores binárias). Introdução às técnicas de análise de complexidade de algoritmos. Métodos de ordenação interna. Métodos de pesquisa em memória primária. Aulas práticas em laboratório.",
+      "objetivos": "Ao final do curso, os alunos deverão ter desenvolvido senso crítico com relação às soluções algorítmicas apresentadas e dominarão os principais algoritmos de pesquisa e de ordenação em memória principal e secundária.",
+      "bibliografia_basica": [
+        {
+          "ordem": 1,
+          "segmentos": [
+            {
+              "texto": "FEOFILOFF, P., Algoritmos em Linguagem C, Campus, 2009"
+            }
+          ]
+        },
+        {
+          "ordem": 2,
+          "segmentos": [
+            {
+              "texto": "ZIVIANI, N., Projeto de Algoritmos com Implementações em Java e C++, Thomson Pioneira, 2006."
+            }
+          ]
+        },
+        {
+          "ordem": 3,
+          "segmentos": [
+            {
+              "texto": "CORMEN, Thomas. H., LEISERSON, C. E., RIVEST, R. L., STEIN, C., Introduction to Algorithms, McGraw-Hill e The MIT Press, 2001"
+            }
+          ]
+        }
+      ],
+      "bibliografia_complementar": [
+        {
+          "ordem": 1,
+          "segmentos": [
+            {
+              "texto": "TOSCANI, L. V.; Veloso, P. A. S. Complexidade de algoritmos: análise, projeto e métodos. Porto Alegre : Sagra Luzzatto, 2001."
+            }
+          ]
+        },
+        {
+          "ordem": 2,
+          "segmentos": [
+            {
+              "texto": "FORBELLONE, A. L. V.; EBERSPACHER, H. F. Lógica de Programação. São Paulo, Makron Books, 2000."
+            }
+          ]
+        },
+        {
+          "ordem": 3,
+          "segmentos": [
+            {
+              "texto": "ORTH, A. I. Algoritmos e Programação. Porto Alegre: AIO, 2001. 175 p."
+            }
+          ]
+        },
+        {
+          "ordem": 4,
+          "segmentos": [
+            {
+              "texto": "DEITEL, P. J. C++ Como Programar. Deitel. Bookman, 2001."
+            }
+          ]
+        },
+        {
+          "ordem": 5,
+          "segmentos": [
+            {
+              "texto": "DROZDEK, A. Estrutura de dados e Algoritmos em C++. 2005."
+            }
+          ]
+        }
+      ],
+      "pagina_ppc": 58
+    },
+    {
+      "componente_curricular": "Indivíduos, grupos e sociedade global",
+      "periodo": "2º",
+      "curriculo": "2010",
+      "unidade_academica": "–",
+      "grau": "Bacharelado",
+      "natureza": "Obrigatória",
+      "turno": "Noturno/Integral",
+      "codigo_sigaa": "BCT502",
+      "ch_total": 36,
+      "ch_teorica": 36,
+      "ch_pratica": 0,
+      "pre_requisito": "Não há",
+      "correquisito": "Não há",
+      "ementa": "A dimensão social da engenharia. Concepção de homem: trabalho, valor, universo simbólico e cultura. Sociedade e dinâmicas sociais nas perspectivas naturalista, culturalista e historicista. Indivíduos e grupos nas instituições e organizações produtivas: sentidos, valores, satisfação e produtividade. Brasil: indivíduos, sociedade e o desafio do desenvolvimento. O Brasil frente à globalização.",
+      "objetivos": "Compreender o homem e suas práticas sociais e simbólicas como resultantes de um processo de construção histórica. Entender aspectos da relação indivíduo-sociedade considerando o ethos e a visão de mundo que norteiam as práticas de um e de outro. Definir indivíduos e grupos nas perspectivas da psicologia social e da sociologia. Compreender as tensões e mútuas determinações entre indivíduos, grupos e sociedade. Compreender potenciais e problemas da sociedade brasileira em termos estruturais na conjuntura da globalização.",
+      "bibliografia_basica": [
+        {
+          "ordem": 1,
+          "segmentos": [
+            {
+              "texto": "BAUDRILLAR, Jean. A sociedade de consumo. Lisboa/Portugal: Edições 70, s/d."
+            }
+          ]
+        },
+        {
+          "ordem": 2,
+          "segmentos": [
+            {
+              "texto": "BOCK, A. M.; GONÇALVES, M. G.; FURTADO, O. Psicologia Sócio-histórica: uma perspectiva crítica em psicologia. São Paulo:Cortez Editora, 2001."
+            }
+          ]
+        },
+        {
+          "ordem": 3,
+          "segmentos": [
+            {
+              "texto": "BOTOTMORE, T. B. Introdução à sociologia. Rio de Janeiro: Zahar, 1987."
+            }
+          ]
+        }
+      ],
+      "bibliografia_complementar": [
+        {
+          "ordem": 1,
+          "segmentos": [
+            {
+              "texto": "CATANI, Afrânio Mendes, O que é capitalismo, Brasiliense. 2003 São Paulo."
+            }
+          ]
+        },
+        {
+          "ordem": 2,
+          "segmentos": [
+            {
+              "texto": "COSTA, C. Sociologia. Introdução à ciência da sociedade. 2ª ed. São Paulo: Moderna, 2000."
+            }
+          ]
+        },
+        {
+          "ordem": 3,
+          "segmentos": [
+            {
+              "texto": "FLORESTAN, Fernandes. Capitalismo Dependente e classes sociais na América Latina. Zahar editores. RJ."
+            }
+          ]
+        },
+        {
+          "ordem": 4,
+          "segmentos": [
+            {
+              "texto": "GALLIANO, A. Guilherme. Introdução à Sociologia. São Paulo. Harper e Row do Brasil, 1981."
+            }
+          ]
+        },
+        {
+          "ordem": 5,
+          "segmentos": [
+            {
+              "texto": "GENTILLE, P.; FRIGETTO, G. (Org.). A cidadania negada. São Paulo: Cortez, 2002."
+            }
+          ]
+        }
+      ],
+      "pagina_ppc": 59
+    },
+    {
+      "componente_curricular": "Equações diferenciais A",
+      "periodo": "3º",
+      "curriculo": "2010",
+      "unidade_academica": "–",
+      "grau": "Bacharelado",
+      "natureza": "Obrigatória",
+      "turno": "Noturno/Integral",
+      "codigo_sigaa": "BCT104",
+      "ch_total": 72,
+      "ch_teorica": 72,
+      "ch_pratica": 0,
+      "pre_requisito": "Cálculo diferencial e integral II",
+      "correquisito": "Não há",
+      "ementa": "A posição e as contribuições do estudo de equações diferenciais no desenvolvimento científico e tecnológico, com ênfase nas Engenharias. Equações diferenciais de primeira e segunda ordem. Equações lineares de ordem superior. Sistemas de equações diferenciais lineares. Transformada de Laplace. Aplicações.",
+      "objetivos": "Desenvolver a habilidade de solução e interpretação de equações diferenciais em diversos domínios de aplicação, implementando conceitos e técnicas em problemas nos quais elas se constituem os modelos mais adequados.",
+      "bibliografia_basica": [
+        {
+          "ordem": 1,
+          "segmentos": [
+            {
+              "texto": "WILLIAN E, BOYCE, RICHARD C. di PRIMA. Equações Diferenciais Elementares e Problemasde Valores de Contorno. 7a ed. LTC."
+            }
+          ]
+        },
+        {
+          "ordem": 2,
+          "segmentos": [
+            {
+              "texto": "ZILL, Dennis G. Equações Diferenciais com aplicações em Modelagem. Editora Thomson,2003."
+            }
+          ]
+        },
+        {
+          "ordem": 3,
+          "segmentos": [
+            {
+              "texto": "ZILL, Dennis G. & CULLEN, Michael R. Equações Diferenciais - Volume 1. Makron Books, 2001."
+            }
+          ]
+        }
+      ],
+      "bibliografia_complementar": [
+        {
+          "ordem": 1,
+          "segmentos": [
+            {
+              "texto": "PENNEY, David E. EDWARDS, C.H. Equações Diferenciais Elementares com Problemas de Valores de Contorno. 3.a ed. Editora Prentice Hall do Brasil Ltda."
+            }
+          ]
+        },
+        {
+          "ordem": 2,
+          "segmentos": [
+            {
+              "texto": "ZILL, Dennis G. CULLEN, Michael R. Matemática Avançada para a Engenharia: Equações diferenciais elementares e transformada de Laplace. 3.a ed. Editora Bokman, 2009."
+            }
+          ]
+        },
+        {
+          "ordem": 3,
+          "segmentos": [
+            {
+              "texto": "KREYSZIG, Erwin. Matemática Superior para Engenharia. Volume 1. 9.a ed. Editora LTC, 2009."
+            }
+          ]
+        },
+        {
+          "ordem": 4,
+          "segmentos": [
+            {
+              "texto": "STEWART, James. Cálculo. Volumes 1 e 2. 6a ed. Editora Thomson."
+            }
+          ]
+        },
+        {
+          "ordem": 5,
+          "segmentos": [
+            {
+              "texto": "ANTON, Howard; BIVENS, Irl; DAVIS, Stephen. Cálculo. Volumes 1 e 2. 8a ed. Editora Bookman."
+            }
+          ]
+        }
+      ],
+      "pagina_ppc": 60
+    },
+    {
+      "componente_curricular": "Cálculo diferencial e integral III",
+      "periodo": "3º",
+      "curriculo": "2010",
+      "unidade_academica": "–",
+      "grau": "Bacharelado",
+      "natureza": "Obrigatória",
+      "turno": "Noturno/Integral",
+      "codigo_sigaa": "BCT103",
+      "ch_total": 72,
+      "ch_teorica": 72,
+      "ch_pratica": 0,
+      "pre_requisito": "Cálculo diferencial e integral II",
+      "correquisito": "Não há",
+      "ementa": "Campos Vetoriais. Parametrização de Curvas. Integrais Múltiplas. Mudança de Variáveis em Integrais Múltiplas. Integrais de Linha. Teorema de Green. Integrais de Superfície. Teorema de Stokes. Teorema de Gauss (teorema da divergência). Aplicações.",
+      "objetivos": "Propiciar o aprendizado dos conceitos de campos vetoriais, integrais duplas e triplas, integrais de linha e integrais de superfície. Desenvolver a habilidade de implementação desses conceitos em problemas nos quais eles se constituem os modelos mais adequados. Desenvolver a linguagem matemática como forma universal de expressão da Ciência.",
+      "bibliografia_basica": [
+        {
+          "ordem": 1,
+          "segmentos": [
+            {
+              "texto": "STEWART, James. Cálculo. Volume 2. 6a ed. Editora Thomson."
+            }
+          ]
+        },
+        {
+          "ordem": 2,
+          "segmentos": [
+            {
+              "texto": "ANTON, Howard; BIVENS, Irl; DAVIS, Stephen. Cálculo. Volume 2. 8a ed. Editora Bookman."
+            }
+          ]
+        },
+        {
+          "ordem": 3,
+          "segmentos": [
+            {
+              "texto": "THOMAS, George B.; FINNEY, R.; WEIR, Maurice D.; GIORDANO, Frank R. Cálculo de George B. Thomas. Volume 2. 10a ed. Editora Prentice-Hall."
+            }
+          ]
+        }
+      ],
+      "bibliografia_complementar": [
+        {
+          "ordem": 1,
+          "segmentos": [
+            {
+              "texto": "PINTO, Diomara. MORGADO, M. Cândida Ferreira. Cálculo Diferencial e Integral de Funções de Várias Variáveis. 3.a ed. Editora UFRJ."
+            }
+          ]
+        },
+        {
+          "ordem": 2,
+          "segmentos": [
+            {
+              "texto": "ANTON, Howard. Cálculo: um novo horizonte. Volume 2. 6.a ed. Editora Bookman."
+            }
+          ]
+        },
+        {
+          "ordem": 3,
+          "segmentos": [
+            {
+              "texto": "LEITHOLD, Louis. Cálculo com Geometria Analítica. Volume 1. 3a ed. Editora Harbra."
+            }
+          ]
+        },
+        {
+          "ordem": 4,
+          "segmentos": [
+            {
+              "texto": "FLEMMING, Diva M; GONÇALVES, Miriam B. Cálculo B. 6a ed. Editora Pearson. ISBN 9788576051152."
+            }
+          ]
+        },
+        {
+          "ordem": 5,
+          "segmentos": [
+            {
+              "texto": "SWOKOWSKI, Earl W. Cálculo com Geometria Analítica. Volume 2. 2a ed. Editora Makron Books."
+            }
+          ]
+        }
+      ],
+      "pagina_ppc": 61
+    },
+    {
+      "componente_curricular": "Fenômenos Eletromagnéticos",
+      "periodo": "3º",
+      "curriculo": "2010",
+      "unidade_academica": "–",
+      "grau": "Bacharelado",
+      "natureza": "Obrigatória",
+      "turno": "Noturno/Integral",
+      "codigo_sigaa": "BCT203",
+      "ch_total": 72,
+      "ch_teorica": 54,
+      "ch_pratica": 18,
+      "pre_requisito": "Fenômenos Mecânicos",
+      "correquisito": "Não há",
+      "ementa": "Carga elétrica, Força Elétrica e Lei de Coulomb; Campo Elétrico de Cargas puntuais e campo elétrico de distribuições de carga contínuas; Lei de Gauss; Potencial Elétrico; Capacitores e Dielétricos; Corrente Elétrica, Resistores e introdução aos circuitos elétricos (associação de resistores, circuitos RL, RC e RLC, Lei das Malhas); Campo Magnético e Força Magnética, Leis de Ampère e Biot-Savart, Indução Eletromagnética: Lei de Faraday e Lei de Lenz, Indutância e Corrente Alternada, Propriedades Magnéticas da Matéria.",
+      "objetivos": "Propiciar ao aluno conhecimento científico para a modelagem de sistemas físicos, com ênfase especial àqueles que envolvam fenômenos de natureza elétrica e magnética. Fornecer ao aluno embasamento para as Unidades Curriculares dos próximos semestres, em especial aquelas ligadas à eletricidade e ao magnetismo. Proporcionar ao aluno um contato com experimentos envolvendo eletricidade e campos magnéticos, circuitos e afins.",
+      "bibliografia_basica": [
+        {
+          "ordem": 1,
+          "segmentos": [
+            {
+              "texto": "HALLIDAY, D.; RESNICK, R.; WALKER, J. Fundamentos de Física. 7ª ed., Rio de Janeiro: LTC, 1996. v.3."
+            }
+          ]
+        },
+        {
+          "ordem": 2,
+          "segmentos": [
+            {
+              "texto": "YOUNG, H.; FREEDMAN, R. Sears & Zemansky - Física III (Mecânica). 10ª ed., São Paulo: Pearson Education do Brasil, 2003. v. 3."
+            }
+          ]
+        },
+        {
+          "ordem": 3,
+          "segmentos": [
+            {
+              "texto": "NUSSENSVEIG, M. Curso de Física Básica. 4ª ed. São Paulo: Edgard Blucher, 1997. V.3."
+            }
+          ]
+        },
+        {
+          "ordem": 4,
+          "segmentos": [
+            {
+              "texto": "TIPLER, P.; MOSCA, G. Física 5ª ed. Rio de Janeiro: LTC, 2006. v.3."
+            }
+          ]
+        }
+      ],
+      "bibliografia_complementar": [
+        {
+          "ordem": 1,
+          "segmentos": [
+            {
+              "texto": "CHAVES, A.; SAMPAIO, F. Física: Mecânica. Rio de Janeiro: LTC; 2007. v. 3."
+            }
+          ]
+        },
+        {
+          "ordem": 2,
+          "segmentos": [
+            {
+              "texto": "SERWAY, Jr. R.; JEWETT, J. Princípios de Física. São Paulo: Cengage Learning, 2004. v. 3."
+            }
+          ]
+        },
+        {
+          "ordem": 3,
+          "segmentos": [
+            {
+              "texto": "KELLER, F. J.; GETTES, E.; SKOVE, M. J. Física, São Paulo: Makron Books, 1997."
+            }
+          ]
+        },
+        {
+          "ordem": 4,
+          "segmentos": [
+            {
+              "texto": "RESNICK, R.; HALLIDAY, D.; KRANE, K. Física, 5ª ed. Rio de Janeiro: LTC, 2002. v.2."
+            }
+          ]
+        },
+        {
+          "ordem": 5,
+          "segmentos": [
+            {
+              "texto": "FEYNMAN, R. The Feynman Lectures on Physics, San Francisco: Pearson, 2006. v. 1 e 2."
+            }
+          ]
+        },
+        {
+          "ordem": 6,
+          "segmentos": [
+            {
+              "texto": "GRIFFITHS, D. Introduction to Electrodynamics. Upper Saddle River: Prentice-Hall, 1999."
+            }
+          ]
+        }
+      ],
+      "pagina_ppc": 62
+    },
+    {
+      "componente_curricular": "Sistemas digitais",
+      "periodo": "3º",
+      "curriculo": "2010",
+      "unidade_academica": "–",
+      "grau": "Bacharelado",
+      "natureza": "Obrigatória",
+      "turno": "Noturno/Integral",
+      "codigo_sigaa": "ENT201",
+      "ch_total": 72,
+      "ch_teorica": 36,
+      "ch_pratica": 36,
+      "pre_requisito": "Não há",
+      "correquisito": "Não há",
+      "ementa": "Sistemas de numeração: conversão de base, aritmética binária, representação de números sinalizados. Portas lógicas. Álgebra booleana e simplificação de expressões lógicas. Circuitos lógicos combinacionais: circuitos aritméticos, codificadores, decodificadores, multiplexadores e demultiplexadores. Flip-flops: latches, flip-flops gatilháveis, JK, mestreescravo. Circuitos lógicos seqüenciais: registradores de deslocamento, contadores síncronos e assíncronos. Projeto de contadores síncronos e máquinas de estados finitos.",
+      "objetivos": "Fornecer ao aluno as bases teóricas para o entendimento dos sistemas eletrônicos digitais. Capacitá-lo a analisar, projetar e implementar circuitos lógicos combinacionais e seqüenciais.",
+      "bibliografia_basica": [
+        {
+          "ordem": 1,
+          "segmentos": [
+            {
+              "texto": "PADILLA, A. J. G. Sistemas digitais. 1a. Edição, Editora McGraw-Hill, 1993."
+            }
+          ]
+        },
+        {
+          "ordem": 2,
+          "segmentos": [
+            {
+              "texto": "FLOYD, T. L. Sistemas digitais: fundamentos e aplicações. 9a. Edição, Editora Bookman, 2007."
+            }
+          ]
+        },
+        {
+          "ordem": 3,
+          "segmentos": [
+            {
+              "texto": "UYEMURA, J. P. Sistemas digitais: uma abordagem integrada. Editora Pioneira, 2002."
+            }
+          ]
+        }
+      ],
+      "bibliografia_complementar": [
+        {
+          "ordem": 1,
+          "segmentos": [
+            {
+              "texto": "TOCCI, R. J., WIDMER, N. S e MOSS, G.. Sistemas digitais: princípios e aplicações. 10a. Edição, Editora Pearson, 2007."
+            }
+          ]
+        },
+        {
+          "ordem": 2,
+          "segmentos": [
+            {
+              "texto": "MANO, M.M. Digital Design, Editora Prentice Hall International, 1999."
+            }
+          ]
+        },
+        {
+          "ordem": 3,
+          "segmentos": [
+            {
+              "texto": "ZUFFO, J.A. Subsistemas digitais e circuitos de pulsos."
+            }
+          ]
+        },
+        {
+          "ordem": 4,
+          "segmentos": [
+            {
+              "texto": "HEILWEIL, Y.M., HOERNES, G. Introduccion al algebra de Boole y a los dispositivos lógicos."
+            }
+          ]
+        },
+        {
+          "ordem": 5,
+          "segmentos": [
+            {
+              "texto": "SCHIED, F. Introdução à ciência dos computadores."
+            }
+          ]
+        }
+      ],
+      "pagina_ppc": 63
+    },
+    {
+      "componente_curricular": "Projeto e Computação gráfica I",
+      "periodo": "3º",
+      "curriculo": "2010",
+      "unidade_academica": "–",
+      "grau": "Bacharelado",
+      "natureza": "Obrigatória",
+      "turno": "Noturno/Integral",
+      "codigo_sigaa": "ENT301",
+      "ch_total": 36,
+      "ch_teorica": 0,
+      "ch_pratica": 36,
+      "pre_requisito": "Não há",
+      "correquisito": "Não há",
+      "ementa": "Metodologia de desenvolvimento de projeto. Processos de representação de projeto; Sistemas de coordenadas e projeções: vistas principais, vistas especiais, vistas auxiliares; Projeções a partir de perspectiva, projeções a partir de modelos; Projeções cilíndricas e ortogonais; Fundamentos de geometria descritiva; Utilização de escalas. Normas e convenções de expressão e representação de projeto; normas da ABNT. Desenvolvimento de projetos; Elaboração de vistas, cortes; definições de parâmetros e nomenclaturas de projetos, detalhes, relação com outras disciplinas da engenharia. Fundamentos de computação gráfica; primitivas, planos e superfícies, transformações geométricas 2D, sistemas de visualização 2D, métodos e técnicas de sintetização (“renderização”).",
+      "objetivos": "Capacitar o aluno para interpretar e desenvolver projetos de engenharia; desenvolver a visão espacial; utilizar instrumentos de elaboração de projetos de engenharia assistido por computador com a utilização de computação gráfica; representar projetos de engenharia de acordo com as normas e convenções da expressão gráfica como meio de comunicação dos engenheiros.",
+      "bibliografia_basica": [
+        {
+          "ordem": 1,
+          "segmentos": [
+            {
+              "texto": "SIMMONS C. H., MAGUIRE D. E. Desenho Técnico. Hemus, 2006."
+            }
+          ]
+        },
+        {
+          "ordem": 2,
+          "segmentos": [
+            {
+              "texto": "SPECK, H. J.; PEIXOTO, V. Manual Básico de Desenho Técnico. 5a ed. Florianópolis: UFSC, 2009."
+            }
+          ]
+        },
+        {
+          "ordem": 3,
+          "segmentos": [
+            {
+              "texto": "Ribeiro, A. S. et al. Desenho técnico Moderno: LTC, 4ª ed. 2006."
+            }
+          ]
+        }
+      ],
+      "bibliografia_complementar": [
+        {
+          "ordem": 1,
+          "segmentos": [
+            {
+              "texto": "ABNT - Normas para o Desenho Técnico. Rio de Janeiro, 2000."
+            }
+          ]
+        },
+        {
+          "ordem": 2,
+          "segmentos": [
+            {
+              "texto": "SPECK, H. J.; Manual de desenho técnico. Florianópolis: UFSC, 1997."
+            }
+          ]
+        },
+        {
+          "ordem": 3,
+          "segmentos": [
+            {
+              "texto": "LEAKE J. M. Manual de Desenho Técnico para Engenharia - Desenho, Modelagem e Visualização. 1 ed. Rio de Janeiro: LTC, 2010."
+            }
+          ]
+        },
+        {
+          "ordem": 4,
+          "segmentos": [
+            {
+              "texto": "MANFE, G. et al, Desenho Técnico Mecânico: Curso Completo - vol. 1 e 2. Hemus, 2004."
+            }
+          ]
+        },
+        {
+          "ordem": 5,
+          "segmentos": [
+            {
+              "texto": "MANFE, G. et al, Desenho Técnico Mecânico: Curso Completo - vol. 3. Hemus, 2004."
+            }
+          ]
+        }
+      ],
+      "pagina_ppc": 64
+    },
+    {
+      "componente_curricular": "Meio ambiente e gestão para sustentabilidade",
+      "periodo": "3º",
+      "curriculo": "2010",
+      "unidade_academica": "–",
+      "grau": "Bacharelado",
+      "natureza": "Obrigatória",
+      "turno": "Noturno/Integral",
+      "codigo_sigaa": "BCT504",
+      "ch_total": 36,
+      "ch_teorica": 36,
+      "ch_pratica": 0,
+      "pre_requisito": "Não há",
+      "correquisito": "Não há",
+      "ementa": "Meio ambiente e desenvolvimento sustentável: princípios e conceitos fundamentais. Problemas ambientais em escala global. Impacto ambiental e avaliação: implicações para a sociedade e organizações. Ética ambiental e gestão para a sustentabilidade. Conflitos e bases institucionais: negociação, legislação e direito ambiental. Tecnologias para o desenvolvimento sustentável: ciclo de vida dos produtos, produção limpa e eficiência energética. Geração, destino e tratamento de resíduos.",
+      "objetivos": "Compreender os conceitos de meio ambiente, problemas ambientais e desenvolvimento sustentável. Desenvolver postura ética e atitude crítica frente aos processos produtivos, em busca da sustentabilidade. Compreender princípios de negociação, legislação e direito ambiental. Fomentar o desenvolvimento e a aplicação de tecnologias para o desenvolvimento sustentável, com ênfase em ciclo de vida de produtos, produção limpa e eficiência energética.",
+      "bibliografia_basica": [
+        {
+          "ordem": 1,
+          "segmentos": [
+            {
+              "texto": "ANDRADE, R.O.B.; TACHIZAWA, T.; CARVALHO, A. B. Gestão Ambiental: Enfoque estratégico aplicado ao desenvolvimento sustentável. São Paulo: Makron, 2000."
+            }
+          ]
+        },
+        {
+          "ordem": 2,
+          "segmentos": [
+            {
+              "texto": "BRAGA, B. HESPANHOL, I.; CONEJO, J. G. L. Introdução à Engenharia Ambiental. São Paulo: Pearson Education, 2008."
+            }
+          ]
+        },
+        {
+          "ordem": 3,
+          "segmentos": [
+            {
+              "texto": "FALADORI, G. Limites do desenvolvimento sustentável. Campinas: Unicamp. 2001."
+            }
+          ]
+        }
+      ],
+      "bibliografia_complementar": [
+        {
+          "ordem": 1,
+          "segmentos": [
+            {
+              "texto": "HINRICHS, R. A.; KLEINBACH, M.; REIS, L. B. Energia e Meio Ambiente. São Paulo, Cengage Learning, 2010."
+            }
+          ]
+        },
+        {
+          "ordem": 2,
+          "segmentos": [
+            {
+              "texto": "SINGER, P. Ética Prática. São Paulo: Editora Martins Fontes, 2002."
+            }
+          ]
+        },
+        {
+          "ordem": 3,
+          "segmentos": [
+            {
+              "texto": "CAVALCANTI, C. (org.). Desenvolvimento e natureza: estudos para uma sociedade sustentável. Cortez Editora, 1995."
+            }
+          ]
+        },
+        {
+          "ordem": 4,
+          "segmentos": [
+            {
+              "texto": "REIGOTA, M. O que é educação ambiental. São Paulo: Brasiliense, 1994."
+            }
+          ]
+        },
+        {
+          "ordem": 5,
+          "segmentos": [
+            {
+              "texto": "KLOETZEL, K. O que é meio ambiente. São Paulo: Brasiliense, 1994."
+            }
+          ]
+        }
+      ],
+      "pagina_ppc": 65
+    },
+    {
+      "componente_curricular": "Circuitos Elétricos I",
+      "periodo": "4º",
+      "curriculo": "2010",
+      "unidade_academica": "–",
+      "grau": "Bacharelado",
+      "natureza": "Obrigatória",
+      "turno": "Noturno/Integral",
+      "codigo_sigaa": "ENT202",
+      "ch_total": 108,
+      "ch_teorica": 72,
+      "ch_pratica": 36,
+      "pre_requisito": "Cálculo diferencial e integral I",
+      "correquisito": "Não há",
+      "ementa": "Circuitos de corrente contínua – CC. Potência em CC. Transitórios de circuitos de corrente contínua. Circuitos de corrente alternada senoidal. Métodos de análise de circuitos em CA – Teoremas: malha, nó, superposição, Norton e Thévenin. Potência em regime estacionário senoidal, triângulo de potências. Teorema da máxima transferência de potência. Fator de Potência.",
+      "objetivos": "Ao final desta unidade curricular o aluno estará capacitado a: Definir o melhor método para resolução de um problema de circuito elétrico, Interpretar o funcionamento de circuitos RLC mistos e calcular os seus parâmetros; Analisar e corrigir o fator de potência de um determinado sistema elétrico.",
+      "bibliografia_basica": [
+        {
+          "ordem": 1,
+          "segmentos": [
+            {
+              "texto": "DORF, Richard C. - Introdução aos circuitos elétricos – 7a ed.; New York: John Wiley & Sons, 2008."
+            }
+          ]
+        },
+        {
+          "ordem": 2,
+          "segmentos": [
+            {
+              "texto": "NILSSON W. James ; RIEDEL A Suzan. Circuitos elétricos. 8.ed. Rio de Janeiro: LTC, 2008. 539 p."
+            }
+          ]
+        },
+        {
+          "ordem": 3,
+          "segmentos": [
+            {
+              "texto": "JOHNSON, D. E., Hilburn, J. L., e Johnson, J. R. Fundamentos de Análise de Circuitos Elétricos, 4ª Edição, Editora LTC, 1994."
+            }
+          ]
+        }
+      ],
+      "bibliografia_complementar": [
+        {
+          "ordem": 1,
+          "segmentos": [
+            {
+              "texto": "IRWIN, J. D. Análise de Circuitos em Engenharia. 4ª Edição, Editora Makron Books, 2000."
+            }
+          ]
+        },
+        {
+          "ordem": 2,
+          "segmentos": [
+            {
+              "texto": "VAN VALKENBURG, M.E. – Network Analysis. 3ª Edição, Editora Prentice Hall, 1974."
+            }
+          ]
+        },
+        {
+          "ordem": 3,
+          "segmentos": [
+            {
+              "texto": "CHUA, L., DESOER, C. e KUH, E. Linear and Nonlinear Circuits. Editora McGraw-Hill, 1987"
+            }
+          ]
+        },
+        {
+          "ordem": 4,
+          "segmentos": [
+            {
+              "texto": "BURIAN, J. Y. e LYRA, A. C. C. Circuitos Elétricos. Editora Prentice Hall, 2006."
+            }
+          ]
+        },
+        {
+          "ordem": 5,
+          "segmentos": [
+            {
+              "texto": "BIRD, J. Circuitos Elétricos Teoria e Tecnologia, 3ª Edição. Editora Campus, 2009."
+            }
+          ]
+        }
+      ],
+      "pagina_ppc": 66
+    },
+    {
+      "componente_curricular": "Cálculo Numérico",
+      "periodo": "4º",
+      "curriculo": "2010",
+      "unidade_academica": "–",
+      "grau": "Bacharelado",
+      "natureza": "Obrigatória",
+      "turno": "Noturno/Integral",
+      "codigo_sigaa": "BCT303",
+      "ch_total": 72,
+      "ch_teorica": 54,
+      "ch_pratica": 18,
+      "pre_requisito": "Cálculo diferencial e integral I, Algoritmos e Estruturas de Dados I",
+      "correquisito": "Não há",
+      "ementa": "Zeros de funções e zeros reais de polinômios. Solução de sistemas lineares: métodos diretos e iterativos. Ajuste de curvas. Interpolação. Integração numérica. Resolução numérica de equações diferenciais ordinárias. Exemplos de aplicações do Cálculo Numérico na Engenharia. Aulas práticas em laboratório.",
+      "objetivos": "Apresentar conceitos de Análise Numérica e do Cálculo Numérico, capacitando-o a analisar e aplicar algoritmos numéricos em problemas reais, codificando-os em uma linguagem de alto nível a fim de resolver problemas de pequeno e médio porte em Ciência e Tecnologia.",
+      "bibliografia_basica": [
+        {
+          "ordem": 1,
+          "segmentos": [
+            {
+              "texto": "CHAPRA, S. C.; CANALE, R. P. Métodos Numéricos para a Engenharia. 5ª ed., São Paulo: McGraw-Hill. 2008."
+            }
+          ]
+        },
+        {
+          "ordem": 2,
+          "segmentos": [
+            {
+              "texto": "CAMPOS FILHO, F. F. Algoritmos Numéricos. 2.ed., Rio de Janeiro: LTC, 2007."
+            }
+          ]
+        },
+        {
+          "ordem": 3,
+          "segmentos": [
+            {
+              "texto": "FRANCO, N. B. Cálculo Numérico. 1a ed., New Jersey: Prentice Hall. 2006."
+            }
+          ]
+        }
+      ],
+      "bibliografia_complementar": [
+        {
+          "ordem": 1,
+          "segmentos": [
+            {
+              "texto": "BARROSO, L.; BARROSO, M. M. A.; CAMPOS FILHO, F. F. Cálculo Numérico com Aplicações. 2a ed., São Paulo: Harbra, 1987."
+            }
+          ]
+        },
+        {
+          "ordem": 2,
+          "segmentos": [
+            {
+              "texto": "RUGGIERO, M. A. G.; LOPES, V. L. R. Cálculo Numérico – Aspectos teóricos e computacionais. 2a ed., São Paulo: Pearson. 1996."
+            }
+          ]
+        },
+        {
+          "ordem": 3,
+          "segmentos": [
+            {
+              "texto": "SPERANDIO, D.; MENDES, J. T.; SILVA, L. H. M. Cálculo numérico - características matemáticas e computacionais dos métodos numéricos. 1a ed., New Jersey: Prentice Hall. 2003."
+            }
+          ]
+        },
+        {
+          "ordem": 4,
+          "segmentos": [
+            {
+              "texto": "PUGA, L.; PUGA PAZ, A.; TÁRCIA, J. H. M. Cálculo Numérico. 1a ed., Rio de Janeiro: LTC. 2008."
+            }
+          ]
+        }
+      ],
+      "pagina_ppc": 67
+    },
+    {
+      "componente_curricular": "Equações diferenciais B",
+      "periodo": "4º",
+      "curriculo": "2010",
+      "unidade_academica": "–",
+      "grau": "Bacharelado",
+      "natureza": "Obrigatória",
+      "turno": "Noturno/Integral",
+      "codigo_sigaa": "BCT105",
+      "ch_total": 36,
+      "ch_teorica": 36,
+      "ch_pratica": 0,
+      "pre_requisito": "Equações diferenciais A",
+      "correquisito": "Não há",
+      "ementa": "S ries de Fourier. Integrais de Fourier. éEquações diferenciais parciais. Aplicações.",
+      "objetivos": "Oferecer aos alunos ferramental matemático avançado, mais apropriado para a resolução de problemas tecnológicos complexos.",
+      "bibliografia_basica": [
+        {
+          "ordem": 1,
+          "segmentos": [
+            {
+              "texto": "KREYSZIG, Erwin. Matemática Superior para Engenharia. Volume 2. 9a ed. Editora LTC. ISBN 9788521616443."
+            }
+          ]
+        },
+        {
+          "ordem": 2,
+          "segmentos": [
+            {
+              "texto": "ZILL, Dennis G; CULLEN, Michael R. Matemática Avançada para Engenharia. (3.a ed.) Volume 3: Equações Diferenciais Parciais, Métodos de Fourier e Variáveis Complexas. Editora Bookman. 2009. ISBN 9788577805624."
+            }
+          ]
+        },
+        {
+          "ordem": 3,
+          "segmentos": [
+            {
+              "texto": "BOYCE, William E; DiPRIMA, Richard C. Equações Diferenciais Elementares e Problemas de Valores de Contorno. (8.a ed.) Editora LTC. ISBN 9788521614999."
+            }
+          ]
+        }
+      ],
+      "bibliografia_complementar": [
+        {
+          "ordem": 1,
+          "segmentos": [
+            {
+              "texto": "ZILL, Dennis G; CULLEN, Michael R. Equações Diferenciais. Volume 2. (3.a Ed) Editora Makron Books."
+            }
+          ]
+        },
+        {
+          "ordem": 2,
+          "segmentos": [
+            {
+              "texto": "EDWARDS, C.H; PENNEY, David E. Equações Diferenciais Elementares com Problemas de Contorno. (3.a ed). Editora Prentice Hall do Brasil."
+            }
+          ]
+        },
+        {
+          "ordem": 3,
+          "segmentos": [
+            {
+              "texto": "CAVALCANTE, Marcos P.A; FERNANDEZ, Adan J.C. Introdução à Análise Harmônica e Aplicações. 27o Colóquio Brasileiro de Matemática (2009). Rio de Janeiro, IMPA."
+            }
+          ]
+        },
+        {
+          "ordem": 4,
+          "segmentos": [
+            {
+              "texto": "FIGUEIREDO, Djairo G. Análise de Fourier e Equações Diferenciais Parciais. Projeto Euclides. IMPA (2003). ISBN 9788524401206."
+            }
+          ]
+        },
+        {
+          "ordem": 5,
+          "segmentos": [
+            {
+              "texto": "BIEZUNER, R. J. Introdução às Equações Diferenciais Parciais. Disponível em:"
+            }
+          ]
+        }
+      ],
+      "pagina_ppc": 68
+    },
+    {
+      "componente_curricular": "Fenômenos térmicos ondulatórios e fluídos",
+      "periodo": "4º",
+      "curriculo": "2010",
+      "unidade_academica": "–",
+      "grau": "Bacharelado",
+      "natureza": "Obrigatória",
+      "turno": "Noturno/Integral",
+      "codigo_sigaa": "BCT202",
+      "ch_total": 72,
+      "ch_teorica": 54,
+      "ch_pratica": 18,
+      "pre_requisito": "Fenômenos Mecânicos",
+      "correquisito": "Não há",
+      "ementa": "Movimento harmônico simples, Ondas Mecânicas, Ondas Sonoras, Introdução à Mecânica dos Fluídos, Temperatura e Calor, Propriedades Térmicas da Matéria, Primeira Lei da Termodinâmica, Segunda Lei da Termodinâmica, Entropia e Máquinas térmicas.",
+      "objetivos": "Propiciar ao aluno conhecimento científico para a modelagem de sistemas físicos, com ênfase especial àqueles que envolvam fenômenos de natureza termodinâmica, ondulatória ou sistemas fluidos. Em especial, espera-se que o aluno adquira no curso capacidade para a descrição e compreensão de tais fenômenos físicos. Oferecer embasamento para as Unidades Curriculares dos próximos semestres, em especial aquelas ligadas à propagação de ondas, Mecânica dos Fluidos, Transferência de Calor e Massa. O curso também pretende dar ao aluno uma base para a realização de experimentos relacionados com sistemas periódicos, sistemas termodinâmicos e fluidos.",
+      "bibliografia_basica": [
+        {
+          "ordem": 1,
+          "segmentos": [
+            {
+              "texto": "HALLIDAY, D.; RESNICK,R.; WALKER, J. Fundamentos de Física. 7ª Ed. Rio de Janeiro: LTC, 2006. Vol. 2."
+            }
+          ]
+        },
+        {
+          "ordem": 2,
+          "segmentos": [
+            {
+              "texto": "YOUNG, H., FREEDMAN, R. Sears & Zemansky - Física I (Mecânica). 10ª Ed. São Paulo: Pearson Education do Brasil,2002. vol. 2;"
+            }
+          ]
+        },
+        {
+          "ordem": 3,
+          "segmentos": [
+            {
+              "texto": "NUSSENSVEIG, M. Curso de Física Básica. 4ª Ed. São Paulo Ed. Edgard Blucher, 2004. Vol.2."
+            }
+          ]
+        },
+        {
+          "ordem": 4,
+          "segmentos": [
+            {
+              "texto": "TIPLER, P., MOSCA, G., Física. 5ª ed. São Paulo: Gen&LTC; 2009. Vol.2."
+            }
+          ]
+        }
+      ],
+      "bibliografia_complementar": [
+        {
+          "ordem": 1,
+          "segmentos": [
+            {
+              "texto": "CHAVES, A.; SAMPAIO, F. Física: Mecânica. Vol. 2; Rio de Janeiro: LTC, 2007."
+            }
+          ]
+        },
+        {
+          "ordem": 2,
+          "segmentos": [
+            {
+              "texto": "SERWAY, R. A.; JEWETT Jr, J. W. Princípios de Física. São Paulo: Cengage Learning, 2004. Vol.2;"
+            }
+          ]
+        },
+        {
+          "ordem": 3,
+          "segmentos": [
+            {
+              "texto": "KELLER, F. J.; GETTYS, W. E.; SKOVE, M. J. Física. São Paulo: Makron Books, 2004. Vols. 1 e 2."
+            }
+          ]
+        },
+        {
+          "ordem": 4,
+          "segmentos": [
+            {
+              "texto": "RESNICK, R.; HALLIDAY, D.; KRANE, K. Física. 5ª ed. Rio de Janeiro: LTC, 2004. Vol.2."
+            }
+          ]
+        },
+        {
+          "ordem": 5,
+          "segmentos": [
+            {
+              "texto": "FEYNMAN, R., The Feynman Lectures on Physics. San Diego: Pearson, 2006. Vol. 1 e vol. 2."
+            }
+          ]
+        },
+        {
+          "ordem": 6,
+          "segmentos": [
+            {
+              "texto": "IENO, G.; NEGRO, L. Termodinâmica. São Paulo: Pearson Education do Brasil; 2004."
+            }
+          ]
+        }
+      ],
+      "pagina_ppc": 69
+    },
+    {
+      "componente_curricular": "Ciência, tecnologia e sociedade",
+      "periodo": "4º",
+      "curriculo": "2010",
+      "unidade_academica": "–",
+      "grau": "Bacharelado",
+      "natureza": "Obrigatória",
+      "turno": "Noturno/Integral",
+      "codigo_sigaa": "BCT503",
+      "ch_total": 36,
+      "ch_teorica": 36,
+      "ch_pratica": 0,
+      "pre_requisito": "Não há",
+      "correquisito": "Não há",
+      "ementa": "Natureza e implicações políticas e sociais do desenvolvimento científico-tecnológico. Contexto de justificação e contexto de descoberta: a construção social do conhecimento. Objetividade do conhecimento científico e neutralidade da investigação científica: limitações e críticas. Problemas éticos da relação entre ciência, tecnologia, sociedade e ambiente. Instituições e práticas científicas: ideologias, valores, interesses, conflitos e negociações. O pensamento sistêmico e o pensamento complexo na ciência.",
+      "objetivos": "Refletir sobre as correlações entre Ciência, Tecnologia, Sociedade e Ambiente. Compreender diferentes concepções de ciência. Problematizar as noções de objetividade e neutralidade e método científico. Despertar uma atitude crítica e uma postura ética em relação ao papel social dos profissionais das áreas tecnológicas.",
+      "bibliografia_basica": [
+        {
+          "ordem": 1,
+          "segmentos": [
+            {
+              "texto": "FEYERABEND, P. Contra o Método. São Paulo: Ed. UNESP, 2007."
+            }
+          ]
+        },
+        {
+          "ordem": 2,
+          "segmentos": [
+            {
+              "texto": "LENOIR, T. Instituindo a Ciência: a produção cultural das disciplinas científicas. São Leopoldo: UNISSINOS, 2004."
+            }
+          ]
+        },
+        {
+          "ordem": 3,
+          "segmentos": [
+            {
+              "texto": "LATOUR, B. Ciência em Ação: como seguir cientistas e engenheiros sociedade afora. São Paulo: UNESP, 1999"
+            }
+          ]
+        }
+      ],
+      "bibliografia_complementar": [
+        {
+          "ordem": 1,
+          "segmentos": [
+            {
+              "texto": "CHALMERS, A. O que é ciência afinal? São Paulo: Ed. Brasiliense, 1993."
+            }
+          ]
+        },
+        {
+          "ordem": 2,
+          "segmentos": [
+            {
+              "texto": "LATOUR, B. et al. Vida de Laboratório. Rio de Janeiro: Relume Dumara, 1997."
+            }
+          ]
+        },
+        {
+          "ordem": 3,
+          "segmentos": [
+            {
+              "texto": "PORTOCARREIRO, V. (ed.). Filosofia, História e Sociologia das Ciências. Rio de Janeiro: Fiocruz, 1994."
+            }
+          ]
+        },
+        {
+          "ordem": 4,
+          "segmentos": [
+            {
+              "texto": "BAZZO, W.A. et al. Introdução aos Estudos CTS. Madri: OEI, 2003"
+            }
+          ]
+        },
+        {
+          "ordem": 5,
+          "segmentos": [
+            {
+              "texto": "ESTEVES, M.J. Pensamento Sistêmico: o novo paradigma da ciência. 2ª ed. Campinas: Papirus, 2003."
+            }
+          ]
+        }
+      ],
+      "pagina_ppc": 70
+    },
+    {
+      "componente_curricular": "Métodos matemáticos",
+      "periodo": "4º",
+      "curriculo": "2010",
+      "unidade_academica": "–",
+      "grau": "Bacharelado",
+      "natureza": "Obrigatória",
+      "turno": "Noturno/Integral",
+      "codigo_sigaa": "ENT106",
+      "ch_total": 36,
+      "ch_teorica": 36,
+      "ch_pratica": 0,
+      "pre_requisito": "Cálculo diferencial e integral I",
+      "correquisito": "Não há",
+      "ementa": "Números Complexos. Funções complexas, funções Analíticas, condições de Cauchy- Riemann. Transformações. Aplicações.",
+      "objetivos": "Ao final do curso, o aluno deverá estar familiarizado com a álgebra e o cálculo elementar de uma variável complexa, ampliando assim o ferramental básico para a solução de problemas práticos em sua área de atuação.",
+      "bibliografia_basica": [
+        {
+          "ordem": 1,
+          "segmentos": [
+            {
+              "texto": "KREYSZIG, Erwin. Matemática Superior para Engenharia, vol.2. 9 ed. LTC: Grupo gen, 2009. 270 p."
+            }
+          ]
+        },
+        {
+          "ordem": 2,
+          "segmentos": [
+            {
+              "texto": "AVILA, Geraldo. Variáveis Complexas e suas aplicações. 3 ed. Rio de Janeiro:LTC, 2000. 271 p."
+            }
+          ]
+        },
+        {
+          "ordem": 3,
+          "segmentos": [
+            {
+              "texto": "CHURCHILL, Ruel V. Variáveis Complexas e suas aplicações. São Paulo: McGraw-Hill, 1975. 276 p."
+            }
+          ]
+        },
+        {
+          "ordem": 4,
+          "segmentos": [
+            {
+              "texto": "OLIVEIRA, Edmundo Capelas; RODRIGUES Jr., Waldyr Alves. Funções Analíticas com aplicações. 1 ed. São Paulo: Editora Livraria da Física, 2006. 222 p."
+            }
+          ]
+        }
+      ],
+      "bibliografia_complementar": [
+        {
+          "ordem": 1,
+          "segmentos": [
+            {
+              "texto": "SPIEGEL, Murray. Variáveis Complexas. Coleção Schaum. Ed McGraw-Hill."
+            }
+          ]
+        },
+        {
+          "ordem": 2,
+          "segmentos": [
+            {
+              "texto": "SOARES, Márcio Gomes. Cálculo em uma variável complexa. 4 ed. IMPA, 2001."
+            }
+          ]
+        },
+        {
+          "ordem": 3,
+          "segmentos": [
+            {
+              "texto": "NETO, Alcides Lins. Funções de uma variável complexa. 2 ed. IMPA, 2008."
+            }
+          ]
+        },
+        {
+          "ordem": 4,
+          "segmentos": [
+            {
+              "texto": "AHLFORS, Lears V. Complex Analysis: an introduction to the theory of analytic functions of one complex variable. New York: McGraw-Hill, 1953.247 p."
+            }
+          ]
+        },
+        {
+          "ordem": 5,
+          "segmentos": [
+            {
+              "texto": "KREYSZIG, Erwin. Matemática Superior para Engenharia. Volume 2. 9 ed.Rio de Janeiro: LTC, 2009."
+            }
+          ]
+        }
+      ],
+      "pagina_ppc": 71
+    },
+    {
+      "componente_curricular": "Programação orientada a objeto",
+      "periodo": "5º",
+      "curriculo": "2010",
+      "unidade_academica": "–",
+      "grau": "Bacharelado",
+      "natureza": "Obrigatória",
+      "turno": "Noturno/Integral",
+      "codigo_sigaa": "ENT302",
+      "ch_total": 72,
+      "ch_teorica": 54,
+      "ch_pratica": 18,
+      "pre_requisito": "Algoritmos e Estruturas de Dados I",
+      "correquisito": "Não há",
+      "ementa": "Filosofia e Princípios. Qualidade de Software. Modularidade. Reutilização de Software. Abstração. Tipos Abstratos de Dados. Objetos. Classes. Atributos. Métodos. Encapsulamento. Interface. Hierarquia de Classes. Herança. Polimorfismo. Análise e Projeto Orientados por Objetos. Tratamento de Exceção. Genericidade. Parametrização de Classes. Linguagens Orientadas por Objetos: Java, C++, entre outras. Aulas práticas em laboratório.",
+      "objetivos": "Introduzir os conceitos fundamentais do paradigma de orientação a objetos e a sua aplicação à programação orientada a objetos. Apresentação de conceitos de linguagens de programação orientadas a objetos.",
+      "bibliografia_basica": [
+        {
+          "ordem": 1,
+          "segmentos": [
+            {
+              "texto": "MIZRAHI, Victorine Viviane. Treinamento em Linguagem C++ - Módulo 2. 2a Ed. Makron Books: São Paulo, 2006."
+            }
+          ]
+        },
+        {
+          "ordem": 2,
+          "segmentos": [
+            {
+              "texto": "DEITEL, H. M.; DEITEL, P.J.: C++ - Como Programar, Bookman, 3ª Edição, 2001."
+            }
+          ]
+        },
+        {
+          "ordem": 3,
+          "segmentos": [
+            {
+              "texto": "DEITEL, H. M.; DEITEL, P.J.: Java - Como Programar, Bookman, Sexta Edição, 2005."
+            }
+          ]
+        }
+      ],
+      "bibliografia_complementar": [
+        {
+          "ordem": 1,
+          "segmentos": [
+            {
+              "texto": "STROUSTRUP B.: A Linguagem de Programação C++, Bookman, Porto Alegre, Terceira Edição, 1999."
+            }
+          ]
+        },
+        {
+          "ordem": 2,
+          "segmentos": [
+            {
+              "texto": "BOOCH,G. Object-oriented analysis and design with Applications, Addison-Wesley, Segunda Edição, 1994."
+            }
+          ]
+        },
+        {
+          "ordem": 3,
+          "segmentos": [
+            {
+              "texto": "COX,B.J. Object-Oriented Programming, Addison Wesley, 1986. (Nacional: Makron 1991)."
+            }
+          ]
+        },
+        {
+          "ordem": 4,
+          "segmentos": [
+            {
+              "texto": "SATIR G.; BROWN D.: C++: The Core Language, O'Reilly, 1995."
+            }
+          ]
+        },
+        {
+          "ordem": 5,
+          "segmentos": [
+            {
+              "texto": "STROUSTRUP B.: An Overview of the C++ Programming language. Handbook of Object Technology. CRC Press, 1998."
+            }
+          ]
+        }
+      ],
+      "pagina_ppc": 72
+    },
+    {
+      "componente_curricular": "Análise de sinais e sistemas",
+      "periodo": "5º",
+      "curriculo": "2010",
+      "unidade_academica": "–",
+      "grau": "Bacharelado",
+      "natureza": "Obrigatória",
+      "turno": "Noturno/Integral",
+      "codigo_sigaa": "ENT205",
+      "ch_total": 72,
+      "ch_teorica": 54,
+      "ch_pratica": 18,
+      "pre_requisito": "BTC 103",
+      "correquisito": "Não há",
+      "ementa": "Fundamentos de sinais e sistemas. Sistemas lineares e invariantes no tempo. A série de Fourier de tempo contínuo e discreto. Transformada de Fourier de sinais de tempo contínuo e discreto. Caracterização de sinais e sistemas nos domínios do tempo e da freqüência. Amostragem e reconstrução de sinais. Transformada de Laplace. Aplicações. Simulações computacionais.",
+      "objetivos": "Esta disciplina tem como objetivo ensinar os conceitos de sinais e sistemas lineares que podem ser empregados em um grande número de disciplinas e aplicações. O conhecimento de sinais e sistemas no domínio do tempo e das transformadas é complementar, fornecendo diferentes ferramentas e perspectivas de análise. Os conteúdos serão expostos considerando sinais contínuos e discretos no tempo e, em cada tópico, serão abordados exemplos e aplicações.",
+      "bibliografia_basica": [
+        {
+          "ordem": 1,
+          "segmentos": [
+            {
+              "texto": "OPPENHEIM, A. V., WILLSKY, A. S., Signals and Systems, Prentice-Hall, 2a edição, 1997"
+            }
+          ]
+        },
+        {
+          "ordem": 2,
+          "segmentos": [
+            {
+              "texto": "LATHI, B.P. Sinais e Sistemas Lineares, Artmed-Bookman, , 2010."
+            }
+          ]
+        },
+        {
+          "ordem": 3,
+          "segmentos": [
+            {
+              "texto": "HAYKIN, S., VAN VEEN, B., Signals and Systems, John Wiley & Sons, 2a edição, 2002."
+            }
+          ]
+        }
+      ],
+      "bibliografia_complementar": [
+        {
+          "ordem": 1,
+          "segmentos": [
+            {
+              "texto": "GABEL, R. A., ROBERTS, R. A., Signals and Linear Systems, John Wiley & Sons, 1987."
+            }
+          ]
+        },
+        {
+          "ordem": 2,
+          "segmentos": [
+            {
+              "texto": "SUNDARARAJAN. A Practical Approach To Signals And Systems. John Wiley & Sons. 1a edição. 2009"
+            }
+          ]
+        },
+        {
+          "ordem": 3,
+          "segmentos": [
+            {
+              "texto": "PARR, J. M.; RISKIN, E. A.; PHILLIPS, C. L., Signals, Systems, and Transforms. Prentice Hall. 3a edição. 2002."
+            }
+          ]
+        },
+        {
+          "ordem": 4,
+          "segmentos": [
+            {
+              "texto": "ROBERTS, J.M. . Fundamentos em Sinais e Sistemas, McGraw Hill-Artmed. 1 edição. 2009"
+            }
+          ]
+        },
+        {
+          "ordem": 5,
+          "segmentos": [
+            {
+              "texto": "GIROD , Bernd. Sinais e Sistemas. LTC. 1a edição. 2003."
+            }
+          ]
+        }
+      ],
+      "pagina_ppc": 73
+    },
+    {
+      "componente_curricular": "Circuitos Elétricos II",
+      "periodo": "5º",
+      "curriculo": "2010",
+      "unidade_academica": "–",
+      "grau": "Bacharelado",
+      "natureza": "Obrigatória",
+      "turno": "Noturno/Integral",
+      "codigo_sigaa": "ENT203",
+      "ch_total": 72,
+      "ch_teorica": 36,
+      "ch_pratica": 36,
+      "pre_requisito": "Circuitos Elétricos I",
+      "correquisito": "Não há",
+      "ementa": "Ressonância em série e em paralelo. Fator de qualidade Q. Indutância mútua e circuitos Acoplados. Transformadores lineares e ideais. Resposta em freqüência. Estudo de Filtros Passivos. Diagramas de Bode. Circuitos Equivalentes T e π. Aplicações do método de Fourier para análise de Formas de Onda.",
+      "objetivos": "Esta unidade curricular é de fundamental importância para as disciplinas específicas de um curso de engenharia de telecomunicações, pois introduz o conceito de resposta em freqüência de um circuito RLC. Este tópico é fundamental importância em projetos de circuitos eletrônicos Ao final desta unidade curricular o aluno estará capacitado a: Conhecer o princípio de ressonância em série e em paralelo e de filtros passivos; Analisar e interpretar resultados de circuitos acoplados condutiva e magneticamente.",
+      "bibliografia_basica": [
+        {
+          "ordem": 1,
+          "segmentos": [
+            {
+              "texto": "DORF, Richard C. - Introdução aos circuitos elétricos – 7a ed.; New York: John Wiley & Sons, 2008."
+            }
+          ]
+        },
+        {
+          "ordem": 2,
+          "segmentos": [
+            {
+              "texto": "NILSSON W. James ; RIEDEL A Suzan. "
+            },
+            {
+              "texto": "Circuitos elétricos",
+              "bold": true
+            },
+            {
+              "texto": ". 5.ed. Rio de Janeiro: LTC, 1999. 539 p."
+            }
+          ]
+        },
+        {
+          "ordem": 3,
+          "segmentos": [
+            {
+              "texto": "GUSSOW, Milton. "
+            },
+            {
+              "texto": "Eletricidade básica",
+              "bold": true
+            },
+            {
+              "texto": ". 2. ed., rev. e amp. São Paulo: Makron Books, 1996. 639 p."
+            }
+          ]
+        }
+      ],
+      "bibliografia_complementar": [
+        {
+          "ordem": 1,
+          "segmentos": [
+            {
+              "texto": "IRWIN, J. D. Análise de Circuitos em Engenharia. 4ª Edição, Editora Makron Books, 2000."
+            }
+          ]
+        },
+        {
+          "ordem": 2,
+          "segmentos": [
+            {
+              "texto": "VAN VALKENBURG, M.E. – Network Analysis. 3ª Edição, Editora Prentice Hall, 1974."
+            }
+          ]
+        },
+        {
+          "ordem": 3,
+          "segmentos": [
+            {
+              "texto": "CHUA, L., DESOER, C. e KUH, E. Linear and Nonlinear Circuits. Editora McGraw-Hill, 1987"
+            }
+          ]
+        },
+        {
+          "ordem": 4,
+          "segmentos": [
+            {
+              "texto": "BURIAN, J. Y. e LYRA, A. C. C. Circuitos Elétricos. Editora Prentice Hall, 2006."
+            }
+          ]
+        },
+        {
+          "ordem": 5,
+          "segmentos": [
+            {
+              "texto": "BIRD, J. Circuitos Elétricos Teoria e Tecnologia, 3ª Edição. Editora Campus, 2009."
+            }
+          ]
+        }
+      ],
+      "pagina_ppc": 74
+    },
+    {
+      "componente_curricular": "Eletromagnetismo",
+      "periodo": "5º",
+      "curriculo": "2010",
+      "unidade_academica": "–",
+      "grau": "Bacharelado",
+      "natureza": "Obrigatória",
+      "turno": "Noturno/Integral",
+      "codigo_sigaa": "ENT204",
+      "ch_total": 72,
+      "ch_teorica": 72,
+      "ch_pratica": 0,
+      "pre_requisito": "Cálculo diferencial e integral III",
+      "correquisito": "Não há",
+      "ementa": "Eletrostática e magnetostática. Campos eletromagnéticos variáveis no tempo – equações de Maxwell no domínio do tempo. Formas Integral e Diferencial das Equações de Maxwell. Relação entre campos elétrico e magnético. Equação vetorial da onda eletromagnética. Potência e energia, Solução da equação da onda em Coordenadas retangulares e Coordenadas cilíndricas. Propagação da Onda e Polarização Linear, Circular, Elíptica. Reflexão e Transmissão: Incidência Normal e Oblíqua em meios sem e com perdas, Reflexão e Transmissão em múltiplas Interfaces.",
+      "objetivos": "Ao final o aluno será capaz de reunir os estudos de diversas unidades curriculares do ciclo básico aplicando as equações de Maxwell aos casos estáticos e dinâmicos. Tendo adquirido elementos básicos teóricos fundamentais para compreender os assuntos das próximas unidades curriculares através do estudo e aplicação das equações de Maxwell.",
+      "bibliografia_basica": [
+        {
+          "ordem": 1,
+          "segmentos": [
+            {
+              "texto": "HAYT, William Hart. "
+            },
+            {
+              "texto": "Eletromagnetismo",
+              "bold": true
+            },
+            {
+              "texto": ". 6. ed. Rio de Janeiro: LTC, 2003. 339 p."
+            }
+          ]
+        },
+        {
+          "ordem": 2,
+          "segmentos": [
+            {
+              "texto": "KRAUS, John Daniel; CARVER, Keith R. Eletromagnetics"
+            },
+            {
+              "texto": ".",
+              "bold": true
+            },
+            {
+              "texto": " 2. ed. New York: McGraw-Hill, 1973.828 p."
+            }
+          ]
+        },
+        {
+          "ordem": 3,
+          "segmentos": [
+            {
+              "texto": "PAUL; R. Clayton- "
+            },
+            {
+              "texto": "Eletromagnetismo para Engenheiros",
+              "bold": true
+            },
+            {
+              "texto": "- Com aplicações LTC;"
+            }
+          ]
+        }
+      ],
+      "bibliografia_complementar": [
+        {
+          "ordem": 1,
+          "segmentos": [
+            {
+              "texto": "MACEDO, Annita. "
+            },
+            {
+              "texto": "Eletromagnetismo",
+              "bold": true
+            },
+            {
+              "texto": ". Rio de Janeiro: Guanabara, 1988."
+            }
+          ]
+        },
+        {
+          "ordem": 2,
+          "segmentos": [
+            {
+              "texto": "BALANIS, C. - "
+            },
+            {
+              "texto": "Advanced Engineering Electromagnetics",
+              "bold": true
+            },
+            {
+              "texto": ". - ED. WILEY,1990"
+            }
+          ]
+        },
+        {
+          "ordem": 3,
+          "segmentos": [
+            {
+              "texto": "REITZ, J. R.; MILFORD, F. J.; CHRISTY, R. W. "
+            },
+            {
+              "texto": "Fundamentos da Teoria Eletromagnética.",
+              "bold": true
+            },
+            {
+              "texto": " Ed. Campus, 1982."
+            }
+          ]
+        },
+        {
+          "ordem": 4,
+          "segmentos": [
+            {
+              "texto": "SADIKU; MATTHEW N.O- "
+            },
+            {
+              "texto": "Elementos de Eletromagnetismo",
+              "bold": true
+            },
+            {
+              "texto": "- "
+            },
+            {
+              "texto": "Editora Bookman",
+              "italic": true
+            }
+          ]
+        },
+        {
+          "ordem": 5,
+          "segmentos": [
+            {
+              "texto": "WENTWORTH, M. Stuart – "
+            },
+            {
+              "texto": "Fundamentos de Eletromagnetismo",
+              "bold": true
+            },
+            {
+              "texto": " – Ed. Bookman"
+            }
+          ]
+        }
+      ],
+      "pagina_ppc": 75
+    },
+    {
+      "componente_curricular": "Fundamentos de física moderna",
+      "periodo": "5º",
+      "curriculo": "2010",
+      "unidade_academica": "–",
+      "grau": "Bacharelado",
+      "natureza": "Obrigatória",
+      "turno": "Noturno/Integral",
+      "codigo_sigaa": "ENT107",
+      "ch_total": 72,
+      "ch_teorica": 54,
+      "ch_pratica": 18,
+      "pre_requisito": "Fenômenos Mecânicos",
+      "correquisito": "Não há",
+      "ementa": "Introdução à Relatividade Especial, Natureza corpuscular da luz e Natureza ondulatória das partículas (dualidade onda-partícula), Mecânica Quântica, Estrutura atômica, Moléculas e Matéria Condensada;",
+      "objetivos": "O curso tem como intenção primordial propiciar ao aluno conhecimento científico para a modelagem de sistemas físicos, com ênfase especial àqueles que envolvam fenômenos em altas velocidades ou microscópicos, em que são necessários conceitos sobre a Teoria da Relatividade Especial e da Física Quântica, respectivamente. Como característica principal, o curso tem a principal finalidade de romper com os paradigmas da Física Clássica, mostrando ao estudante o poder de alcance das diversas teorias físicas. O curso deverá fornecer ao aluno embasamento para as unidades curriculares dos próximos semestres, em especial àquelas em que são necessários conhecimentos sobre a estrutura da matéria. Em termos tecnológicos, é a disciplina que fornece ao estudante muitos dos principais conceitos que permitiram todo o avanço obtido no século XX, sendo considerada a base para a próxima geração de avanços no século XXI. O curso pretende também mostrar aos alunos os principais experimentos que levaram à revolução da ciência no início do século XX, tais como a determinação da velocidade da luz, espectro de linhas de emissão dos átomos, interferência e difração, estrutura atômica e molecular.",
+      "bibliografia_basica": [
+        {
+          "ordem": 1,
+          "segmentos": [
+            {
+              "texto": "HALLIDAY, D.; RESNICK, R.; WALKER, J. Fundamentos de Física. 7ª ed., Rio de Janeiro: LTC, 1996. v.4."
+            }
+          ]
+        },
+        {
+          "ordem": 2,
+          "segmentos": [
+            {
+              "texto": "YOUNG, H.; FREEDMAN, R. Sears & Zemansky - Física III (Mecânica). 10ª ed., São Paulo: Pearson Education do Brasil, 2003. v. 4."
+            }
+          ]
+        },
+        {
+          "ordem": 3,
+          "segmentos": [
+            {
+              "texto": "NUSSENSVEIG, M. Curso de Física Básica. 4ª ed. São Paulo: Edgard Blucher, 1997. V.4."
+            }
+          ]
+        },
+        {
+          "ordem": 4,
+          "segmentos": [
+            {
+              "texto": "TIPLER, P.; MOSCA, G. Física 5ª ed. Rio de Janeiro: LTC, 2006. v.4."
+            }
+          ]
+        }
+      ],
+      "bibliografia_complementar": [
+        {
+          "ordem": 1,
+          "segmentos": [
+            {
+              "texto": "CHAVES, A.; SAMPAIO, F. Física: Mecânica. Vol. 4; Rio de Janeiro: LTC, 2007."
+            }
+          ]
+        },
+        {
+          "ordem": 2,
+          "segmentos": [
+            {
+              "texto": "SERWAY, R. A.; JEWETT Jr, J. W. Princípios de Física. São Paulo: Cengage Learning, 2004. Vol.4;"
+            }
+          ]
+        },
+        {
+          "ordem": 3,
+          "segmentos": [
+            {
+              "texto": "KELLER, F. J.; GETTYS, W. E.; SKOVE, M. J. Física. São Paulo: Makron Books, 2004. Vol 2."
+            }
+          ]
+        },
+        {
+          "ordem": 4,
+          "segmentos": [
+            {
+              "texto": "RESNICK, R.; HALLIDAY, D.; KRANE, K. Física. 5ª ed. Rio de Janeiro: LTC, 2004. Vol.4."
+            }
+          ]
+        },
+        {
+          "ordem": 5,
+          "segmentos": [
+            {
+              "texto": "FEYNMAN, R., The Feynman Lectures on Physics. San Diego: Pearson, 2006. Vol. 2 e vol. 3"
+            }
+          ]
+        }
+      ],
+      "pagina_ppc": 76
+    },
+    {
+      "componente_curricular": "Medidas elétricas para telecomunicações",
+      "periodo": "6º",
+      "curriculo": "2010",
+      "unidade_academica": "–",
+      "grau": "Bacharelado",
+      "natureza": "Obrigatória",
+      "turno": "Noturno/Integral",
+      "codigo_sigaa": "ENT206",
+      "ch_total": 36,
+      "ch_teorica": 18,
+      "ch_pratica": 18,
+      "pre_requisito": "Circuitos Elétricos I",
+      "correquisito": "Não há",
+      "ementa": "Metrologia básica. Componentes elétricos e eletrônicos na instrumentação. Instrumentos eletromecânicos e eletrônicos. Métodos de medição analógica e digital em circuitos elétricos. Medidas no domínio do tempo e da freqüência.",
+      "objetivos": "Conceituar medidas elétricas. Enfatizar as principais técnicas de realizações de medições das grandezas elétricas. Preparar o aluno para a utilização dos equipamentos nas aulas práticas das disciplinas do curso.",
+      "bibliografia_basica": [
+        {
+          "ordem": 1,
+          "segmentos": [
+            {
+              "texto": "TORREIRA, Raul Peragallo. Instrumentos de Medição Elétrica. "
+            },
+            {
+              "texto": "Editora Hemus.",
+              "bold": true
+            }
+          ]
+        },
+        {
+          "ordem": 2,
+          "segmentos": [
+            {
+              "texto": "DYER, Stephen A. Wiley Survey of Instrumentation and Measurement. Wiley-IEEE Press, 2001."
+            }
+          ]
+        },
+        {
+          "ordem": 3,
+          "segmentos": [
+            {
+              "texto": "VASSALLO, Francisco R.. Manual de instrumentos de medidas eletrônicas. São Paulo: Hemus, 2004. 223 p."
+            }
+          ]
+        }
+      ],
+      "bibliografia_complementar": [
+        {
+          "ordem": 1,
+          "segmentos": [
+            {
+              "texto": "MEDEIROS,Solon de. Fundamentos de Medidas Elétricas. Editora Guanabara"
+            }
+          ]
+        },
+        {
+          "ordem": 2,
+          "segmentos": [
+            {
+              "texto": "MIODUSKI , Alfons Leopold. Elementos e Técnicas Modernas de Medição Analógia e Digital. Editora GUANABARA DOIS."
+            }
+          ]
+        }
+      ],
+      "pagina_ppc": 77
+    },
+    {
+      "componente_curricular": "Eletrônica I",
+      "periodo": "6º",
+      "curriculo": "2010",
+      "unidade_academica": "–",
+      "grau": "Bacharelado",
+      "natureza": "Obrigatória",
+      "turno": "Noturno/Integral",
+      "codigo_sigaa": "ENT207",
+      "ch_total": 108,
+      "ch_teorica": 72,
+      "ch_pratica": 36,
+      "pre_requisito": "Circuitos Elétricos I",
+      "correquisito": "Não há",
+      "ementa": "Introdução à eletrônica. Diodos: circuitos e aplicações. Transistores Bipolares de Junção: modelos, circuitos e aplicações. Transistores de Efeito de Campo: modelos, circuitos e aplicações. Circuitos Digitais MOS. Circuitos Digitais Bipolares e Tecnologias Avançadas. Aulas práticas em laboratório.",
+      "objetivos": "Esta unidade curricular fornece os conceitos básicos de Eletrônica para o futuro Engenheiro. Ao final da disciplina o aluno será capaz de compreender e projetar circuitos eletrônicos básicos analógicos e digitais.",
+      "bibliografia_basica": [
+        {
+          "ordem": 1,
+          "segmentos": [
+            {
+              "texto": "SEDRA, Adel S. Smith, Kennet C.. Microeletrônica.Pearson Prentice Hall, 4a edição, 2005."
+            }
+          ]
+        },
+        {
+          "ordem": 2,
+          "segmentos": [
+            {
+              "texto": "BOYLESTAD, Robert ; NASHELSKY, Louis. Dispositivos eletrônicos e teoria de circuitos. Prentice Hall. 8a edição. , 2007."
+            }
+          ]
+        },
+        {
+          "ordem": 3,
+          "segmentos": [
+            {
+              "texto": "MALVINO, Albert Paul. Electronic Principles with Simulation CD. McGraw-Hill Professional. 7a edição. 2006."
+            }
+          ]
+        }
+      ],
+      "bibliografia_complementar": [
+        {
+          "ordem": 1,
+          "segmentos": [
+            {
+              "texto": "SLONE, G. Randy. High-Power Audio Amplifier Construction Manual. McGraw-Hill. 1a edição. 1999. ."
+            }
+          ]
+        },
+        {
+          "ordem": 2,
+          "segmentos": [
+            {
+              "texto": "MILLMAN, Jacob e GRABEL, Arvin. Microelectronics: Digital and Analog Circuits and Systems. McGraw-Hill. 1a edição. 1988."
+            }
+          ]
+        },
+        {
+          "ordem": 3,
+          "segmentos": [
+            {
+              "texto": "TOCCI, Ronald J, WIDMER, Neal S. e MOSS, Gregory. Sistemas digitais: princípios e aplicações. Pearson, 10a edição. 2007."
+            }
+          ]
+        },
+        {
+          "ordem": 4,
+          "segmentos": [
+            {
+              "texto": "TURNER, L.W. Eletrônica aplicada: microondas, rádio e TV, eletroacústica, vídeo tapes, sintetizadores de som, aplicações militares, astronáutica, automação, laser, engenharia de tráfego, biônica. Hemus, 2004."
+            }
+          ]
+        },
+        {
+          "ordem": 5,
+          "segmentos": [
+            {
+              "texto": "CIPELLI, Antônio Marco V. ; MARKUS, Otávio ; SANDRINI, Waldir João. Teoria e desenvolvimento de projetos de circuitos eletrônicos. 18. ed. rev. atual e ampl. São Paulo: Érica, 2001. 445 p."
+            }
+          ]
+        }
+      ],
+      "pagina_ppc": 78
+    },
+    {
+      "componente_curricular": "Economia e Administração para Engenheiros",
+      "periodo": "6º",
+      "curriculo": "2010",
+      "unidade_academica": "–",
+      "grau": "Bacharelado",
+      "natureza": "Obrigatória",
+      "turno": "Noturno/Integral",
+      "codigo_sigaa": "BCT505",
+      "ch_total": 72,
+      "ch_teorica": 72,
+      "ch_pratica": 0,
+      "pre_requisito": "Não há",
+      "correquisito": "Não há",
+      "ementa": "A organização industrial, divisão do trabalho e o conceito de produtividade. Funções empresariais clássicas: marketing, produção, finanças e recursos humanos. Poder e conhecimento técnico nas organizações. Planejamento e controle da produção e estoque. Empreendedorismo. Indicadores econômicos, juros, taxas, anuidades e amortização de empréstimos. Produção, preço e lucro. Fluxo de caixa. Mark-up e determinação de preço de um produto. Análise de econômicas de investimentos. Conceitos gerais de macro e microeconomia. Relação entre oferta e demanda e elasticidade. Políticas Públicas em C&T, Inovação e Desenvolvimento.",
+      "objetivos": "Fornecer conceitos essenciais de economia e administração para serem aplicados na formulação e avaliação de projetos de engenharia. Estimular a visão crítica sobre os processos de produção e comercialização de produtos industriais.",
+      "bibliografia_basica": [
+        {
+          "ordem": 1,
+          "segmentos": [
+            {
+              "texto": "BLANK, L.; TARQUIN, A. Engenharia Econômica. 6ª. Ed. Porto Alegre: McGraw-Hill, 2008."
+            }
+          ]
+        },
+        {
+          "ordem": 2,
+          "segmentos": [
+            {
+              "texto": "KRUGMAN, P.; WELLS, R.; OLNEY, M. L. Princípios de economia. Rio de Janeiro: Elsevier, 2010."
+            }
+          ]
+        },
+        {
+          "ordem": 3,
+          "segmentos": [
+            {
+              "texto": "LACOMBE, F. J. M.; HEILBORN, G. Administração princípios e tendências. 2ª Ed. São Paulo: Editora Saraiva, 2009."
+            }
+          ]
+        }
+      ],
+      "bibliografia_complementar": [
+        {
+          "ordem": 1,
+          "segmentos": [
+            {
+              "texto": "OSWALDO FADIGAS FONTES TORRES Fundamentos da engenharia econômica e da análise econômica de projetos. Pioneira Thomson, 2006."
+            }
+          ]
+        },
+        {
+          "ordem": 2,
+          "segmentos": [
+            {
+              "texto": "ALÉM, A. C. Macroeconomia: teoria e prática no Brasil. São Paulo: Elsevier, 2010."
+            }
+          ]
+        },
+        {
+          "ordem": 3,
+          "segmentos": [
+            {
+              "texto": "LEMES JÚNIOR, A. B.; PISA, B. J. Administrando micro e pequenas empresas. Rio de Janeiro: Elsevier, 2010."
+            }
+          ]
+        },
+        {
+          "ordem": 4,
+          "segmentos": [
+            {
+              "texto": "DAVIS, M. M.; AQUILANO, N. J.; CHASE, R. B. Fundamentos da Administração da Produção. 3ª Ed. São Paulo: Bookman, 2001."
+            }
+          ]
+        },
+        {
+          "ordem": 5,
+          "segmentos": [
+            {
+              "texto": "MAXIMIANO, A. C. A. Fundamentos de administração: manual compacto para as Disciplinas TGA e Introdução à Administração. 2ª Ed. São Paulo: Editora Atlas, 2008."
+            }
+          ]
+        }
+      ],
+      "pagina_ppc": 79
+    },
+    {
+      "componente_curricular": "Processos estocásticos para engenheiro",
+      "periodo": "6º",
+      "curriculo": "2010",
+      "unidade_academica": "–",
+      "grau": "Bacharelado",
+      "natureza": "Obrigatória",
+      "turno": "Noturno/Integral",
+      "codigo_sigaa": "ENT209",
+      "ch_total": 72,
+      "ch_teorica": 72,
+      "ch_pratica": 0,
+      "pre_requisito": "Estatística e probabilidade",
+      "correquisito": "Não há",
+      "ementa": "Revisão da teoria de probabilidades: operações com conjuntos, eventos independentes e experimento de Bernoulli. A variável aleatória: funções de distribuição e densidade de probabilidade, distribuições e densidades condicionais, esperança, momentos e transformações de uma variável aleatória. Variáveis aleatórias múltiplas: vetores aleatórios, distribuição e densidade conjunta, independência estatística, Teorema do Limite Central, valor esperado de uma função de variáveis aleatórias, distribuição conjunta e variáveis aleatórias conjuntamente gaussianas. Processos aleatórios: estacionariedade, independência, funções de correlação, ergodicidade, processos aleatórios gaussianos. Características espectrais de processos aleatórios: densidade espectral de potência, relação entre densidade espectral de potência e função de autocorrelação, densidade espectral de potência cruzada, ruído branco e ruído colorido. Cadeias de Markov. Processos de Markov e teoria das filas.",
+      "objetivos": "Fornecer aos alunos conceitos básicos relacionados a processos estocásticos Ao final os alunos deverão utilizar ferramentas básicas para modelar sinais aleatórios na área de telecomunicações.",
+      "bibliografia_basica": [
+        {
+          "ordem": 1,
+          "segmentos": [
+            {
+              "texto": "PAPOULIS, A., Probability, Random Variables and Stochastic Processes, Ed. McGraw Hill, 4a Ed., 2001."
+            }
+          ]
+        },
+        {
+          "ordem": 2,
+          "segmentos": [
+            {
+              "texto": "GUBNER, J.A. Probability and Random Processes for Electrical and Computer Engineers, Cambridge University, 2006."
+            }
+          ]
+        },
+        {
+          "ordem": 3,
+          "segmentos": [
+            {
+              "texto": "KOVÁCS, Z. L., Teoria das Probabilidades e Processos Estocásticos – Edição Acadêmica, USP, 1996."
+            }
+          ]
+        }
+      ],
+      "bibliografia_complementar": [
+        {
+          "ordem": 1,
+          "segmentos": [
+            {
+              "texto": "SOARES, Jose Francisco ; FARIAS, Alfredo Alves de ; CESAR, Cibele Comini. Introdução à estatística. 2. ed. Rio de Janeiro: LTC, 2003. 340 p."
+            }
+          ]
+        },
+        {
+          "ordem": 2,
+          "segmentos": [
+            {
+              "texto": "PEEBLES JR., P. Z. \"Probability, random variables and random signal principles\", 4rd ed, McGraw- Hill, Inc., 2001."
+            }
+          ]
+        },
+        {
+          "ordem": 3,
+          "segmentos": [
+            {
+              "texto": "KAY, S. Intuitive Probability and Random Processes Using Matlab®, Springer, 2006."
+            }
+          ]
+        },
+        {
+          "ordem": 4,
+          "segmentos": [
+            {
+              "texto": "LATHI, B. P. \"Modern Digital and Analog Communication System\", 3rd ed, Oxford University Press, 1998."
+            }
+          ]
+        },
+        {
+          "ordem": 5,
+          "segmentos": [
+            {
+              "texto": "MAGALHÃES, M. N.; Lima, A. C. \"Noções de probabilidade e estatística\", 5a edição, Editora da Universidade de São Paulo, 2002."
+            }
+          ]
+        },
+        {
+          "ordem": 6,
+          "segmentos": [
+            {
+              "texto": "PICINBONO, B. \"Random Signals and Systems\", Prentice Hall, Inc., 1993."
+            }
+          ]
+        },
+        {
+          "ordem": 7,
+          "segmentos": [
+            {
+              "texto": "FONSECA, J. Simon da ; MARTINS, G. Andrade ; TOLEDO, G. Luciano. Estatística aplicada. 2. ed. São Paulo: Atlas, 1985. 267 p."
+            }
+          ]
+        }
+      ],
+      "pagina_ppc": 80
+    },
+    {
+      "componente_curricular": "Princípios de comunicações",
+      "periodo": "6º",
+      "curriculo": "2010",
+      "unidade_academica": "–",
+      "grau": "Bacharelado",
+      "natureza": "Obrigatória",
+      "turno": "Noturno/Integral",
+      "codigo_sigaa": "ENT208",
+      "ch_total": 72,
+      "ch_teorica": 54,
+      "ch_pratica": 18,
+      "pre_requisito": "Análise de sinais e sistemas",
+      "correquisito": "Não há",
+      "ementa": "Introdução às modulações. Representação de Fourier de Sinais e Sistemas. Modulação e demodulação em amplitude. Modulação e demodulação em ângulo. Sinais aleatórios e ruído. Desempenho das modulações analógicas frente ao ruído. Amostragem e conversão analógica para digital. Princípios de teoria da informação.",
+      "objetivos": "Ao final da unidade curricular o aluno será capaz de compreender as principais técnicas de modulação analógicas, demodulação e detecção; modelar o efeito do ruído e calcular o desempenho das modulações analógicas e a conversão analógica digital.",
+      "bibliografia_basica": [
+        {
+          "ordem": 1,
+          "segmentos": [
+            {
+              "texto": "HAYKIN, Simon; MOHER, Michael. Introduction to analog and digital communications. John Wiley & Sons, 2007."
+            }
+          ]
+        },
+        {
+          "ordem": 2,
+          "segmentos": [
+            {
+              "texto": "LATHI, B. P. Modern digital and analog communications systems. 3a edição. Oxford University Press."
+            }
+          ]
+        },
+        {
+          "ordem": 3,
+          "segmentos": [
+            {
+              "texto": "COUCH, L. E. Digital And Analog Communication Systems. Prentice Hall. 7a edição. 2006"
+            }
+          ]
+        }
+      ],
+      "bibliografia_complementar": [
+        {
+          "ordem": 1,
+          "segmentos": [
+            {
+              "texto": "COUCH, L. E. "
+            },
+            {
+              "texto": "Modern communications systems: principles and applications.",
+              "italic": true
+            },
+            {
+              "texto": "Prentice-Hall , 1995."
+            }
+          ]
+        },
+        {
+          "ordem": 2,
+          "segmentos": [
+            {
+              "texto": "MEDEIROS, Júlio Cesar de Oliveira. Princípios de telecomunicações: teoria e prática. Érica, 2a edição. 2007."
+            }
+          ]
+        },
+        {
+          "ordem": 3,
+          "segmentos": [
+            {
+              "texto": "GOMES, Alcides Tadeu, Telecomunicações transmissão e recepção AM FM e sistemas pulsados. Érica. 20a edição. 2004."
+            }
+          ]
+        },
+        {
+          "ordem": 4,
+          "segmentos": [
+            {
+              "texto": "SOARES NETO, Vicente. Telecomunicações: sistemas de modulação. Érica, 2005."
+            }
+          ]
+        },
+        {
+          "ordem": 5,
+          "segmentos": [
+            {
+              "texto": "WOZENCRAFT, J. M., JACOBS I. M.. Principles of communication engineering. Waveland Press, 1990."
+            }
+          ]
+        }
+      ],
+      "pagina_ppc": 81
+    },
+    {
+      "componente_curricular": "Redes de computadores",
+      "periodo": "7º",
+      "curriculo": "2010",
+      "unidade_academica": "–",
+      "grau": "Bacharelado",
+      "natureza": "Obrigatória",
+      "turno": "Noturno/Integral",
+      "codigo_sigaa": "ENT213",
+      "ch_total": 72,
+      "ch_teorica": 54,
+      "ch_pratica": 18,
+      "pre_requisito": "Não há",
+      "correquisito": "Não há",
+      "ementa": "Conceitos básicos de redes de computadores. Modelos de Referência OSI e TCP/IP – estrutura das pilhas de protocolos. Camada Física e seus diferentes meios de transmissão de dados. Camada de Enlace com os principais protocolos de acesso ao meio. Camada de Rede e Roteamento. Camada de Transporte – TCP e UDP. Programação em soquetes.",
+      "objetivos": "Ao final o aluno será capaz de compreender o conceito de arquitetura de rede em camadas e analisar o modelo de referência OSI e a arquitetura TCP/IP. Também será capaz de desenvolver aplicativos que utilizam soquetes.",
+      "bibliografia_basica": [
+        {
+          "ordem": 1,
+          "segmentos": [
+            {
+              "texto": "TANENBAUM - Redes de Computadores - Editora Campus, Tradução da 4a. Edição, 2003."
+            }
+          ]
+        },
+        {
+          "ordem": 2,
+          "segmentos": [
+            {
+              "texto": "KUROSE & ROSS - Redes de Computadores e a Internet, Uma nova Abordagem. - Pearson Education/Addison-Wesley, 3a. edição. 2006."
+            }
+          ]
+        },
+        {
+          "ordem": 3,
+          "segmentos": [
+            {
+              "texto": "PETERSON & DAVIE - Computer Networks, A systems Approach - 3a. edição, Morgan Kaufmann, 2003."
+            }
+          ]
+        }
+      ],
+      "bibliografia_complementar": [
+        {
+          "ordem": 1,
+          "segmentos": [
+            {
+              "texto": "SOARES, Luiz Fernando Gomes; LEMOS, Guido; COLCHER, Sergio. Redes de computadores: das LANs, MANs e WANs às redes ATM. 2 ed. Rio de Janeiro: Campus, 1995. 705 p"
+            }
+          ]
+        },
+        {
+          "ordem": 2,
+          "segmentos": [
+            {
+              "texto": "COMER, Douglas E. Redes de computadores e internet. 4.ed. Porto Alegre: Bookman, 2007. 632 p."
+            }
+          ]
+        },
+        {
+          "ordem": 3,
+          "segmentos": [
+            {
+              "texto": "BERNAL, Paulo Sérgio Milano; FALBRIARD, Claude. Redes banda larga. 7.ed. São Paulo: Érica, 2004. 291 p."
+            }
+          ]
+        },
+        {
+          "ordem": 4,
+          "segmentos": [
+            {
+              "texto": "BRAGA, Antônio de Pádua; CARVALHO, André Ponce de Leon F. de; LUDERMIR, Teresa Bernarda. Redes neurais artificiais: teoria e aplicações. 2.ed. Rio de Janeiro: LTC, 2007. 226p"
+            }
+          ]
+        }
+      ],
+      "pagina_ppc": 82
+    },
+    {
+      "componente_curricular": "Eletrônica II",
+      "periodo": "7º",
+      "curriculo": "2010",
+      "unidade_academica": "–",
+      "grau": "Bacharelado",
+      "natureza": "Obrigatória",
+      "turno": "Noturno/Integral",
+      "codigo_sigaa": "ENT211",
+      "ch_total": 72,
+      "ch_teorica": 36,
+      "ch_pratica": 36,
+      "pre_requisito": "Eletrônica I",
+      "correquisito": "Não há",
+      "ementa": "Amplificadores diferenciais e de múltiplos estágios. Resposta em freqüência. Realimentação. Estágios de saída e amplificadores de potência. Circuitos Integrados analógicos. Filtros e amplificadores sintonizados. Aulas Práticas em laboratório.",
+      "objetivos": "Esta unidade curricular complementa a ementa da disciplina Eletrônica I e ao final o aluno será capaz de conhecer os princípios de funcionamento e aspectos relevantes ao projeto dos amplificadores de sinais.",
+      "bibliografia_basica": [
+        {
+          "ordem": 1,
+          "segmentos": [
+            {
+              "texto": "SEDRA, Adel S. Smith, Kennet C.. Microeletrônica.Pearson Prentice Hall, 4a edição, 2005."
+            }
+          ]
+        },
+        {
+          "ordem": 2,
+          "segmentos": [
+            {
+              "texto": "BOYLESTAD, Robert ; NASHELSKY, Louis. Dispositivos eletrônicos e teoria de circuitos. Prentice Hall. 8a edição. , 2007."
+            }
+          ]
+        },
+        {
+          "ordem": 3,
+          "segmentos": [
+            {
+              "texto": "MALVINO, Albert Paul. Electronic Principles with Simulation CD. McGraw-Hill Professional. 7a edição. 2006."
+            }
+          ]
+        }
+      ],
+      "bibliografia_complementar": [
+        {
+          "ordem": 1,
+          "segmentos": [
+            {
+              "texto": "SLONE, G. Randy. High-Power Audio Amplifier Construction Manual. McGraw-Hill. 1a edição. 1999. ."
+            }
+          ]
+        },
+        {
+          "ordem": 2,
+          "segmentos": [
+            {
+              "texto": "MILLMAN, Jacob e GRABEL, Arvin. Microelectronics: Digital and Analog Circuits and Systems. McGraw-Hill. 1a edição. 1988."
+            }
+          ]
+        },
+        {
+          "ordem": 3,
+          "segmentos": [
+            {
+              "texto": "TOCCI, Ronald J, WIDMER, Neal S. e MOSS, Gregory. Sistemas digitais: princípios e aplicações. Pearson, 10a edição. 2007."
+            }
+          ]
+        },
+        {
+          "ordem": 4,
+          "segmentos": [
+            {
+              "texto": "TURNER, L.W. Eletrônica aplicada: microondas, rádio e TV, eletroacústica, vídeo tapes, sintetizadores de som, aplicações militares, astronáutica, automação, laser, engenharia de tráfego, biônica. Curitiba: Hemus, 2004. [s.p.]. (Biblioteca Profissionalizante de Eletrônica; 3). Campus Alto Paraopeba."
+            }
+          ]
+        },
+        {
+          "ordem": 5,
+          "segmentos": [
+            {
+              "texto": "CIPELLI, Antônio Marco V. ; MARKUS, Otávio ; SANDRINI, Waldir João. Teoria e desenvolvimento de projetos de circuitos eletrônicos. 18. ed. rev. atual e ampl. São Paulo: Érica, 2001. 445 p."
+            }
+          ]
+        }
+      ],
+      "pagina_ppc": 83
+    },
+    {
+      "componente_curricular": "Propagação",
+      "periodo": "7º",
+      "curriculo": "2010",
+      "unidade_academica": "–",
+      "grau": "Bacharelado",
+      "natureza": "Obrigatória",
+      "turno": "Noturno/Integral",
+      "codigo_sigaa": "ENT210",
+      "ch_total": 72,
+      "ch_teorica": 36,
+      "ch_pratica": 36,
+      "pre_requisito": "Eletromagnetismo",
+      "correquisito": "Não há",
+      "ementa": "Constituição e estrutura da atmosfera terrestre, índice de refração da troposfera e refração das ondas na troposfera, determinação do raio equivalente da terra, a propagação nos dutos troposféricos, efeitos dos gases atmosféricos, efeitos dos hidrometeoros (chuva, neblina, nuvens, neve e granizo)como absorção, espalhamento e despolarização, modelos de previsão para determinação da atenuação de propagação nos radioenlaces espaciais e terrestres (influência da troposfera). Sistemas em radiovisibilidade, sistemas difratados, sistemas celulares, sistemas espaciais e sistemas ionosféricos. Aulas práticas em laboratório.",
+      "objetivos": "Ao final o aluno será capaz de compreender comportamento dos campos elétrico e magnético nos radioenlaces troposféricos e ionosféricos; compreender comportamento dos campos elétrico e magnético em propagação próximo à superfície da Terra, com ênfase na reflexão, difração, refração (transmissão) e despolarização dos mesmos; dimensionar de radioenlaces terrestres fixos e móveis (celulares) e dimensionar de radioenlaces espaciais (via satélite).",
+      "bibliografia_basica": [
+        {
+          "ordem": 1,
+          "segmentos": [
+            {
+              "texto": "BOITHIAS, Lucien. Radiowave Propagation. McGraw-Hill Book Company,1988. ISBN 0070064334."
+            }
+          ]
+        },
+        {
+          "ordem": 2,
+          "segmentos": [
+            {
+              "texto": "RAPPAPORT, Theodore S.. Wireless Communications: Principles and Practice. Prentice Hall, Inc, 1996. ISBN 0133755363."
+            }
+          ]
+        },
+        {
+          "ordem": 3,
+          "segmentos": [
+            {
+              "texto": "MORGAN, Walter L.; GORDON, Gary D.. Communications Satellite Handbook. John Wiley & Sons, 1989. ISBN 0471316032"
+            }
+          ]
+        }
+      ],
+      "bibliografia_complementar": [
+        {
+          "ordem": 1,
+          "segmentos": [
+            {
+              "texto": "R. E. Collin, “Antennas and Radiowave Propagation, McGraw-Hill."
+            }
+          ]
+        },
+        {
+          "ordem": 2,
+          "segmentos": [
+            {
+              "texto": "STUTZMAN, W.L.; THIELE,Gary A .Antenna Theory and Design. 2 ed. John Wiley & Sons, 1997. ISBN 0471025909."
+            }
+          ]
+        },
+        {
+          "ordem": 3,
+          "segmentos": [
+            {
+              "texto": "KENNETH. D.; Ionospheric Radio. Ed. IEE PRESS"
+            }
+          ]
+        },
+        {
+          "ordem": 4,
+          "segmentos": [
+            {
+              "texto": "MIYOSHI, Edson Mitsugo ; SANCHES, Carlos Alberto. "
+            },
+            {
+              "texto": "Projetos",
+              "bold": true
+            },
+            {
+              "texto": " "
+            },
+            {
+              "texto": "de",
+              "bold": true
+            },
+            {
+              "texto": " "
+            },
+            {
+              "texto": "sistemas",
+              "bold": true
+            },
+            {
+              "texto": " "
+            },
+            {
+              "texto": "rádio",
+              "bold": true
+            },
+            {
+              "texto": ". rev. São Paulo: Érica."
+            }
+          ]
+        },
+        {
+          "ordem": 5,
+          "segmentos": [
+            {
+              "texto": "Recomendações da International Telecomunication Union - UIT-R (http://www.itu.int/publications/default.aspx): Serie P.341-5/ 372-8 / 453-9 / 525-2 / 526-8 / 530-10 / 533-7 / 581-2 / 618-8 / 676-5 / 833-4 / 834-4 / 835-3 / 836- 3 / 837-4 / 838-2 / 839-3 / 840-3 / 841-3 / 1057-1 / 1145 / 1238-3 / 1239 / 1240 / 1406 / 1411-2 / 1511 /1546-1"
+            }
+          ]
+        }
+      ],
+      "pagina_ppc": 84
+    },
+    {
+      "componente_curricular": "Processamento digital de sinais",
+      "periodo": "7º",
+      "curriculo": "2010",
+      "unidade_academica": "–",
+      "grau": "Bacharelado",
+      "natureza": "Obrigatória",
+      "turno": "Noturno/Integral",
+      "codigo_sigaa": "ENT214",
+      "ch_total": 72,
+      "ch_teorica": 36,
+      "ch_pratica": 36,
+      "pre_requisito": "Análise de sinais e sistemas",
+      "correquisito": "Não há",
+      "ementa": "Processamento de sinais e sistemas. Sinais e sistemas de tempo discreto. Transformada discreta de Fourier (DFT).Processamento digital de sinais de tempo contínuo. Transformadas discretas de comprimento finito. Transformada z. Sistemas LTI de tempo discreto no domínio da transformada. Estruturas para filtros digitais. Projetos de filtros IIR Projetos de filtros FIR. Algoritmos para DSP. Aplicações de DSP. Aplicações. Simulações computacionais.",
+      "objetivos": "Esta disciplina tem como objetivo ensinar os conceitos de processamewnto digital de sinais que podem ser empregados em um grande número de disciplinas e aplicações. A disciplina oferece diferentes ferramentas para o processamento e análise digital de sinais, com ênfase na operação e projeto de filtros digitais.",
+      "bibliografia_basica": [
+        {
+          "ordem": 1,
+          "segmentos": [
+            {
+              "texto": "MITRA, SANJIT K., Digital Signal Processing. Mc Graw Hill, 3a edição, 2006."
+            }
+          ]
+        },
+        {
+          "ordem": 2,
+          "segmentos": [
+            {
+              "texto": "DINIZ, Paulo S. R.,Silva, EDUARDO A. B. da Silva e Netto, SERGIO L. Netto. Digital Signal Processing: System Analysis and Design, Cambridge University Press; 2010."
+            }
+          ]
+        },
+        {
+          "ordem": 3,
+          "segmentos": [
+            {
+              "texto": "PROAKIS, John G.; MANOLAKIS, Dimitris G. Digital signal processing: principles, algorithms and applications. Prentice Hall, 3a edição, 1995."
+            }
+          ]
+        }
+      ],
+      "bibliografia_complementar": [
+        {
+          "ordem": 1,
+          "segmentos": [
+            {
+              "texto": "PROAKIS, John G., Digital Signal Processing. Prentice Hall. 4a edição. 2006."
+            }
+          ]
+        },
+        {
+          "ordem": 2,
+          "segmentos": [
+            {
+              "texto": "OPPENHEIN, Alan V. e SCHAFER, Ronald W.. Discrete-Time Signal Processing. Prentice Hall International, 3a edição. 2009."
+            }
+          ]
+        },
+        {
+          "ordem": 3,
+          "segmentos": [
+            {
+              "texto": "PROAKIS, John G. e INGLE, Vinay K. Digital Signal Processing Using Matlab. Cengage Learning Int. 2a edição. 2006."
+            }
+          ]
+        },
+        {
+          "ordem": 4,
+          "segmentos": [
+            {
+              "texto": "BELLANGER, Maurice G. Adaptive Digital Filters. Marcel Dekker. 2a edição. 2001"
+            }
+          ]
+        },
+        {
+          "ordem": 5,
+          "segmentos": [
+            {
+              "texto": "SMITH, Steven W. The scientist and engineer's guide to digital signal processing. California. Disponível na Internet: www.dspguide.com/index.htm>"
+            }
+          ]
+        }
+      ],
+      "pagina_ppc": 85
+    },
+    {
+      "componente_curricular": "Processamento e transmissão digital de informação",
+      "periodo": "7º",
+      "curriculo": "2010",
+      "unidade_academica": "–",
+      "grau": "Bacharelado",
+      "natureza": "Obrigatória",
+      "turno": "Noturno/Integral",
+      "codigo_sigaa": "ENT212",
+      "ch_total": 72,
+      "ch_teorica": 54,
+      "ch_pratica": 18,
+      "pre_requisito": "Análise de sinais e sistemas",
+      "correquisito": "Não há",
+      "ementa": "Modelo de um sistema de comunicações digitais. Sinais e espectro. Formatação e modulação em banda básica. Demodulação/detecção em banda básica. Modulação e demodulação/detecção em banda passante. Sincronização. Comunicação por espelhamento espectral. Comunicação digital através de canais lineares com distorção. Modulação codificada.",
+      "objetivos": "Ao final da unidade curricular o aluno será capaz de compreender os principais tipos de modulações digitais em banda básica e passante, modelar o desempenho das modulações digitais e transmissão em canais com distorção linear.",
+      "bibliografia_basica": [
+        {
+          "ordem": 1,
+          "segmentos": [
+            {
+              "texto": "LATHI, B. P. Modern digital and analog communications systems. 3a edição. Oxford University Press."
+            }
+          ]
+        },
+        {
+          "ordem": 2,
+          "segmentos": [
+            {
+              "texto": "SKLAR, Bernard. Digital Communications: fundamentals and applications. Upper Saddle River: Prentice Hall, 2a edição. 2001."
+            }
+          ]
+        },
+        {
+          "ordem": 3,
+          "segmentos": [
+            {
+              "texto": "HAYKIN, Simon; MOHER, Michael. Introduction to analog and digital communications. John Wiley & Sons, 2007."
+            }
+          ]
+        }
+      ],
+      "bibliografia_complementar": [
+        {
+          "ordem": 1,
+          "segmentos": [
+            {
+              "texto": "GALLAGER, Robert. Principles Of Digital Communication. Cambridge-USA. 1a edição. 2008."
+            }
+          ]
+        },
+        {
+          "ordem": 2,
+          "segmentos": [
+            {
+              "texto": "COUCH, L. E. Digital And Analog Communication Systems. Prentice Hall. 7a edição. 2006"
+            }
+          ]
+        },
+        {
+          "ordem": 3,
+          "segmentos": [
+            {
+              "texto": "COUCH, L. E. Modern communications systems: principles and applications. Prentice Hall , 1995."
+            }
+          ]
+        },
+        {
+          "ordem": 4,
+          "segmentos": [
+            {
+              "texto": "BARRY, John R; LEE, Edward A; MESSERSCHMITT, David G. Digital communication. Kluwer Academic, 3a edição. 2004."
+            }
+          ]
+        },
+        {
+          "ordem": 5,
+          "segmentos": [
+            {
+              "texto": "HAYKIN, Simon S. Digital communications.John Wiley & Sons, 1988."
+            }
+          ]
+        }
+      ],
+      "pagina_ppc": 86
+    },
+    {
+      "componente_curricular": "Redes de comunicações de dados",
+      "periodo": "8º",
+      "curriculo": "2010",
+      "unidade_academica": "–",
+      "grau": "Bacharelado",
+      "natureza": "Obrigatória",
+      "turno": "Noturno/Integral",
+      "codigo_sigaa": "ENT218",
+      "ch_total": 72,
+      "ch_teorica": 54,
+      "ch_pratica": 18,
+      "pre_requisito": "Redes de computadores",
+      "correquisito": "Não há",
+      "ementa": "Conceitos básicos do paradigma cliente/servidor e peer-to-peer. Definição, instalação e configuração de serviços da camada de aplicação. Conceitos de redes multimídia. Conceitos de redes de alta velocidade (Fast Ethernet, Gigabit Ethernet, 100 VG-Any LAN, Redes WAN, Frame Relay, ATM). Comunicações em ambientes industriais.",
+      "objetivos": "Familiarizar o aluno com os conceitos básicos das Redes de Comunicação e os principais protocolos utilizados para estes sistemas de comunicação; trabalhar com redes de alta velocidade. Ao final o aluno será capaz de compreender aplicações baseadas em Redes de Computadores tais como DNS, SMTP, HTTP, VoIP, Video Conferencia . Além disso, terá a capacidade de configurar os serviços suportados por essas aplicações e medir o desempenho da rede.",
+      "bibliografia_basica": [
+        {
+          "ordem": 1,
+          "segmentos": [
+            {
+              "texto": "KUROSE & ROSS - Redes de Computadores e a Internet, Uma nova Abordagem. - Pearson Education/Addison-Wesley, 3a. edição. 2006."
+            }
+          ]
+        },
+        {
+          "ordem": 2,
+          "segmentos": [
+            {
+              "texto": "CHANG, T. C., WYSK, R. A. & WANG, H. P. Computer-Aided Manufacturing. 3th Edition, Prentice Hall."
+            }
+          ]
+        },
+        {
+          "ordem": 3,
+          "segmentos": [
+            {
+              "texto": "TANENBAUM - Redes de Computadores - Editora Campus, Tradução da 4a. Edição, 2003."
+            }
+          ]
+        }
+      ],
+      "bibliografia_complementar": [
+        {
+          "ordem": 1,
+          "segmentos": [
+            {
+              "texto": "SOARES, Luiz Fernando Gomes; LEMOS, Guido; COLCHER, Sergio. Redes de computadores: das LANs, MANs e WANs às redes ATM. 2 ed. Rio de Janeiro: Campus, 1995. 705 p"
+            }
+          ]
+        },
+        {
+          "ordem": 2,
+          "segmentos": [
+            {
+              "texto": "COMER, Douglas E. Redes de computadores e internet. 4.ed. Porto Alegre: Bookman, 2007. 632 p. 3) PETERSON & DAVIE - Computer Networks, A systems Approach - 3a. edição, Morgan Kaufmann, 2003."
+            }
+          ]
+        },
+        {
+          "ordem": 3,
+          "segmentos": [
+            {
+              "texto": "BERNAL, Paulo Sérgio Milano; FALBRIARD, Claude. Redes banda larga. 7.ed. São Paulo: Érica, 2004. 291 p."
+            }
+          ]
+        },
+        {
+          "ordem": 4,
+          "segmentos": [
+            {
+              "texto": "ALMEIDA, M. G. Internet, Intranet e Redes Corporativas. São Paulo: Brasport, 2000."
+            }
+          ]
+        }
+      ],
+      "pagina_ppc": 87
+    },
+    {
+      "componente_curricular": "Telefonia",
+      "periodo": "8º",
+      "curriculo": "2010",
+      "unidade_academica": "–",
+      "grau": "Bacharelado",
+      "natureza": "Obrigatória",
+      "turno": "Noturno/Integral",
+      "codigo_sigaa": "ENT219",
+      "ch_total": 72,
+      "ch_teorica": 54,
+      "ch_pratica": 18,
+      "pre_requisito": "Não há",
+      "correquisito": "Não há",
+      "ementa": "Compressão da Voz. Transmissão e Multiplexação Digital. Comutação digital. Estrutura interna da central telefônica. Sinalização telefônica. Estrutura das redes de telecomunicações. Hierarquia da rede telefônica. Sistemas de multiplexação. Hierarquias PDH e SDH: Características, Estrutura de Frame, Blocos Funcionais e Equipamentos. Sistemas de comutação. Sinalização telefônica. Análise de tráfego.",
+      "objetivos": "Ao final o aluno será capaz de projetar e Desenvolver Redes de Transporte de voz utilizada no Serviço de Telefonia.",
+      "bibliografia_basica": [
+        {
+          "ordem": 1,
+          "segmentos": [
+            {
+              "texto": "FERRARI, A.M - Telefonia Básica - Véritas Multiplicadora"
+            }
+          ]
+        },
+        {
+          "ordem": 2,
+          "segmentos": [
+            {
+              "texto": "BELLAMY, J. C. - Digital Telephony - Wiley series in Telecommunications"
+            }
+          ]
+        },
+        {
+          "ordem": 3,
+          "segmentos": [
+            {
+              "texto": "GOMES, Sebastião M. C. - Tráfego- Teoria e Aplicações - McGraw-Hill"
+            }
+          ]
+        }
+      ],
+      "bibliografia_complementar": [
+        {
+          "ordem": 1,
+          "segmentos": [
+            {
+              "texto": "COLCHER, S., SOARES, L. F. G., SOUZA G. L. de, GOMES, A. T., SILVA, A. O. da - VoIP- Voz Sobre IP - Editora Campus"
+            }
+          ]
+        },
+        {
+          "ordem": 2,
+          "segmentos": [
+            {
+              "texto": "HARSENT, O., GUIDE D., PETIT, J-P. - Telefonia IP - Addison Wesley"
+            }
+          ]
+        },
+        {
+          "ordem": 3,
+          "segmentos": [
+            {
+              "texto": "FERRARI, A.M - Telecomunicações – Evolução e Revolução - Érica Editora"
+            }
+          ]
+        },
+        {
+          "ordem": 4,
+          "segmentos": [
+            {
+              "texto": "Recomendações Técnicas Internacionais: da International Telecommunication Union - ITU-T (http://www.itu.int/publications/default.aspx ): Serie G.732/742/ 754/ 707/ 851, Serie I. 100/ 200/ 300/ 400/ 500 e 600, Serie M.3010/.3013 "
+            },
+            {
+              "texto": ",",
+              "bold": true
+            },
+            {
+              "texto": " Serie Q.7/ 9/ 12/ 29/ 27, Serie H.248/ 323 da European Telecommunications Standards Institute - ETSI ("
+            },
+            {
+              "texto": "http://portal.etsi.org/Portal_Common/home.asp",
+              "italic": true
+            },
+            {
+              "texto": ") TR 101327/ TR 121978 da Internet Engineering Task Force - IETF (http://www.ietf.org/rfc.html): RFC 2705/ 2543/ 2327/ 1889/ 1890/ 2205/ 2210 a 2216/ 2474/ 2475/ 2597/ 2598/ 3031 E 3032. Disponível gratuitamente."
+            }
+          ]
+        }
+      ],
+      "pagina_ppc": 88
+    },
+    {
+      "componente_curricular": "Antenas",
+      "periodo": "8º",
+      "curriculo": "2010",
+      "unidade_academica": "–",
+      "grau": "Bacharelado",
+      "natureza": "Obrigatória",
+      "turno": "Noturno/Integral",
+      "codigo_sigaa": "ENT216",
+      "ch_total": 72,
+      "ch_teorica": 36,
+      "ch_pratica": 36,
+      "pre_requisito": "Eletromagnetismo",
+      "correquisito": "Não há",
+      "ementa": "Tópicos de eletromagnetismo aplicados ao irradiador básico; características básicas e propriedades das antenas; antenas lineares e suas aplicações; técnicas de casamento e balanceamento; conjuntos de antenas lineares e suas aplicações, antenas de abertura e suas aplicações, laboratório.",
+      "objetivos": "Ao final o aluno será capaz de analisar e desenvolver as estruturas apropriadas para a irradiação de ondas em meios ilimitados; compreender comportamento dos campos elétrico e magnético nos radioenlaces troposféricos e ionosféricos; compreender comportamento dos campos elétrico e magnético em propagação próximo à superfície da Terra, com ênfase na reflexão, difração, efração(transmissão) e despolarização dos mesmos; dimensionar de radioenlaces terrestres fixos e móveis (celulares) e dimensionar de radioenlaces espaciais (via satélite).",
+      "bibliografia_basica": [
+        {
+          "ordem": 1,
+          "segmentos": [
+            {
+              "texto": "BALANIS, Constantine A. Antenna theory: analysis and design, 2nd ed., John Willey & Sons, Inc., New York, 1997."
+            }
+          ]
+        },
+        {
+          "ordem": 2,
+          "segmentos": [
+            {
+              "texto": "LYTEL, Allan. ABC das antenas. 3. ed. Rio de Janeiro: Antena edições técnicas, 1981. 115 p."
+            }
+          ]
+        },
+        {
+          "ordem": 3,
+          "segmentos": [
+            {
+              "texto": "KRAUS, John Daniel. Antenas. Rio de Janeiro: Guanabara Koogan, 1983. 516 p."
+            }
+          ]
+        }
+      ],
+      "bibliografia_complementar": [
+        {
+          "ordem": 1,
+          "segmentos": [
+            {
+              "texto": "ESTEVES, Luiz C. Antenas: teoria básica e aplicações. São Paulo: McGraw-Hill do Brasil, 1980."
+            }
+          ]
+        },
+        {
+          "ordem": 2,
+          "segmentos": [
+            {
+              "texto": "RIOS, Luiz Gonzaga; PERRI, Eduardo Barbosa. Engenharia de Antenas, 2a. ed., Editora Edgard Blücher Ltda., São Paulo, 2002."
+            }
+          ]
+        },
+        {
+          "ordem": 3,
+          "segmentos": [
+            {
+              "texto": "THIELE, Gary A.; STUTZMAN, Warren L. Antenna theory: analysis and design. John Willey &Sons"
+            }
+          ]
+        }
+      ],
+      "pagina_ppc": 89
+    },
+    {
+      "componente_curricular": "Eletrônica aplicada",
+      "periodo": "8º",
+      "curriculo": "2010",
+      "unidade_academica": "–",
+      "grau": "Bacharelado",
+      "natureza": "Obrigatória",
+      "turno": "Noturno/Integral",
+      "codigo_sigaa": "ENT215",
+      "ch_total": 72,
+      "ch_teorica": 36,
+      "ch_pratica": 36,
+      "pre_requisito": "Eletrônica I",
+      "correquisito": "Não há",
+      "ementa": "Amplificadores operacionais: características, modelos e aplicações. Amplificadores realimentados: ganho de malha aberta e fechada, sensibilidade e configurações. Aplicações lineares e não lineares. Comportamento de componentes de circuitos em RF. Amplificadores de RF para pequenos sinais. Amplificadores de RF de potência. Multiplicadores de freqüência. Osciladores de RF com LC, cristal e VCO. Moduladores e demoduladores. Misturadores de freqüência. Sintetizadores de freqüência.",
+      "objetivos": "Nesta unidade curricular o aluno será capaz de conhecer os princípios de funcionamento dos amplificadores operacionais e circuitos básicos empregados em sistemas de comunicação sem fio.",
+      "bibliografia_basica": [
+        {
+          "ordem": 1,
+          "segmentos": [
+            {
+              "texto": "CLAYTON, G. B. e WINDER, Steve. Operational Amplifiers, Fifth Edition (EDN Series for Design Engineers). Newnes, 5a edição. 2003."
+            }
+          ]
+        },
+        {
+          "ordem": 2,
+          "segmentos": [
+            {
+              "texto": "BEASLEY, Jeff e MILLER, Gary M. Modern Electronic Communication. Prentice Hall 9a edição. 2007."
+            }
+          ]
+        },
+        {
+          "ordem": 3,
+          "segmentos": [
+            {
+              "texto": "STANLEY, William D. Operational Amplifiers with Linear Integrated Circuits. Prentice Hall. 4a edição. 2001."
+            }
+          ]
+        }
+      ],
+      "bibliografia_complementar": [
+        {
+          "ordem": 1,
+          "segmentos": [
+            {
+              "texto": "HUIJSING, J. H. Operational Amplifiers. Editora: Kluwer Academic Pub. 1a edição. 2000."
+            }
+          ]
+        },
+        {
+          "ordem": 2,
+          "segmentos": [
+            {
+              "texto": "DAVIS, W. Alan e AGARWAL, Krishna. The Radio Frequency Circuit Design. – Wiley – 2001"
+            }
+          ]
+        },
+        {
+          "ordem": 3,
+          "segmentos": [
+            {
+              "texto": "SEDRA, Adel S. Smith, KENNET, C.. Microeletrônica.Pearson Prentice Hall, 4a edição, 2005."
+            }
+          ]
+        },
+        {
+          "ordem": 4,
+          "segmentos": [
+            {
+              "texto": "BOWICK, Christopher; AJLUNI, Cheryl e BLYLER, John, RF Circuit Design, 2 Edição. Editora Newnes. ISBN-10: 0750685182"
+            }
+          ]
+        },
+        {
+          "ordem": 5,
+          "segmentos": [
+            {
+              "texto": "American Radio Relay League , The ARRL Handbook for Radio Communications 2010, Editora American Radio Relay League. 87a edição. 2009."
+            }
+          ]
+        }
+      ],
+      "pagina_ppc": 90
+    },
+    {
+      "componente_curricular": "Teoria da informação e da codificação",
+      "periodo": "8º",
+      "curriculo": "2010",
+      "unidade_academica": "–",
+      "grau": "Bacharelado",
+      "natureza": "Obrigatória",
+      "turno": "Noturno/Integral",
+      "codigo_sigaa": "ENT217",
+      "ch_total": 72,
+      "ch_teorica": 54,
+      "ch_pratica": 18,
+      "pre_requisito": "Análise de sinais e sistemas",
+      "correquisito": "Não há",
+      "ementa": "Funções da teoria da informação: Entropia, discriminação, informação mútua. Propriedade da eqüipartição assintótica. Teorema de Shannon-McMillan. Compactação de fontes discretas sem memória. Primeiro teorema de Shannon. Limitantes do comprimento médio de um código para fonte. Algoritmos de codificação. Codificação universal de fontes discretas. Capacidade de canais discretos. Segundo teorema de Shannon. Capacidade de canais contínuos. Entropia diferencial e informação mútua. Canal Gaussiano. Canais com banda limitada. Teoria da distorção. Compressão da informação. Terceiro teorema de Shannon. Cálculo da função da taxa de distorção de uma fonte. Códigos de bloco lineares. Códigos cíclicos. Códigos convolucionais. Códigos Reed-Solomon. Códigos concatenados e entrelaçados. Codificação turbo. Códigos TCM.",
+      "objetivos": "Ao final da unidade curricular o aluno será capaz de compreender os principais tipos de técnicas para a detecção e correção de erros.",
+      "bibliografia_basica": [
+        {
+          "ordem": 1,
+          "segmentos": [
+            {
+              "texto": "SKLAR, Bernard. "
+            },
+            {
+              "texto": "Digital Communications: fundamentals and applications",
+              "bold": true
+            },
+            {
+              "texto": ". Upper Saddle River: Prentice Hall, 2a edição. 2001."
+            }
+          ]
+        },
+        {
+          "ordem": 2,
+          "segmentos": [
+            {
+              "texto": "LATHI, B. P. "
+            },
+            {
+              "texto": "Modern digital and analog communications systems",
+              "bold": true
+            },
+            {
+              "texto": " . 3a edição. Oxford University Press."
+            }
+          ]
+        },
+        {
+          "ordem": 3,
+          "segmentos": [
+            {
+              "texto": "LIN, Shu e COSTELLO, Daniel J. "
+            },
+            {
+              "texto": "Error Control Coding",
+              "bold": true
+            },
+            {
+              "texto": ". Prentice Hall. 2a edição. 2004."
+            }
+          ]
+        }
+      ],
+      "bibliografia_complementar": [
+        {
+          "ordem": 1,
+          "segmentos": [
+            {
+              "texto": "GALLAGER, Robert. "
+            },
+            {
+              "texto": "Principles Of Digital Communication. Cambridge-USA",
+              "bold": true
+            },
+            {
+              "texto": ". 1a edição. 2008."
+            }
+          ]
+        },
+        {
+          "ordem": 2,
+          "segmentos": [
+            {
+              "texto": "COUCH, L. E. "
+            },
+            {
+              "texto": "Digital And Analog Communication Systems",
+              "bold": true
+            },
+            {
+              "texto": ". Prentice Hall. 7a edição. 2006"
+            }
+          ]
+        },
+        {
+          "ordem": 3,
+          "segmentos": [
+            {
+              "texto": "HAYKIN, Simon S. "
+            },
+            {
+              "texto": "Digital communications",
+              "bold": true
+            },
+            {
+              "texto": ".John Wiley & Sons, 1988."
+            }
+          ]
+        },
+        {
+          "ordem": 4,
+          "segmentos": [
+            {
+              "texto": "Barry, John R; LEE, 4) Edward A; Messerschmitt, David G. "
+            },
+            {
+              "texto": "Digital communication",
+              "bold": true
+            },
+            {
+              "texto": ". Kluwer Academic, 3a edição. 2004."
+            }
+          ]
+        },
+        {
+          "ordem": 5,
+          "segmentos": [
+            {
+              "texto": "HAYKIN, Simon; MOHER, Michael. "
+            },
+            {
+              "texto": "Introduction to analog and digital communications",
+              "bold": true
+            },
+            {
+              "texto": ". John Wiley & Sons, 2007."
+            }
+          ]
+        }
+      ],
+      "pagina_ppc": 91
+    },
+    {
+      "componente_curricular": "Microprocessadores",
+      "periodo": "9º",
+      "curriculo": "2010",
+      "unidade_academica": "–",
+      "grau": "Bacharelado",
+      "natureza": "Obrigatória",
+      "turno": "Noturno/Integral",
+      "codigo_sigaa": "ENT220",
+      "ch_total": 72,
+      "ch_teorica": 36,
+      "ch_pratica": 36,
+      "pre_requisito": "Sistemas digitais",
+      "correquisito": "Não há",
+      "ementa": "Arquitetura e funcionamento de microprocessadores e microcontroladores. Instruções de máquina: operações, registradores, modos de endereçamento, pilhas, sub-rotinas, polling, interrupções, DMA, IMA. Interfaces de entrada e saída Programação de microcontroladores: linguagem de montagem (assembly). Aulas práticas em laboratório.",
+      "objetivos": "Fornecer ao aluno a capacidade de compreender conceitos de arquitetura e funcionamento de microprocessadores e microcontroladores. Desenvolver no aluno a capacidade de elaborar soluções baseadas em microcontroladores e programá-los.",
+      "bibliografia_basica": [
+        {
+          "ordem": 1,
+          "segmentos": [
+            {
+              "texto": "PEREIRA, F. Microcontroladores PIC – Programação em C. 7a Edição. Editora Érica."
+            }
+          ]
+        },
+        {
+          "ordem": 2,
+          "segmentos": [
+            {
+              "texto": "PEREIRA, F. Microcontroladores PIC, Técnicas Avançadas. 2a Edição. Editora Érica, 2002."
+            }
+          ]
+        },
+        {
+          "ordem": 3,
+          "segmentos": [
+            {
+              "texto": "FLOYD, T. L. Sistemas Digitais. Fundamentos e aplicações. 9a Edição. Editora Bookman, 2007."
+            }
+          ]
+        }
+      ],
+      "bibliografia_complementar": [
+        {
+          "ordem": 1,
+          "segmentos": [
+            {
+              "texto": "SOUZA, D. J. Desbravando o PIC. 5a Edição. Editora Érica, 2000."
+            }
+          ]
+        },
+        {
+          "ordem": 2,
+          "segmentos": [
+            {
+              "texto": "TOCCI, R. J. Sistemas Digitais: Princípios e Aplicações. 8a Edição. Editora Prentice-Hall, 2003."
+            }
+          ]
+        },
+        {
+          "ordem": 3,
+          "segmentos": [
+            {
+              "texto": "PATTERSON, D. A.; HENNESSY, J. L. Organização e projeto de computadores: a interface hardware/software. 3a Edição. Editora LTC, 2000."
+            }
+          ]
+        },
+        {
+          "ordem": 4,
+          "segmentos": [
+            {
+              "texto": "TANENBAUM, A. S. Organização Estruturada de Computadores. 5a Edição. Editora Pearson, 2006."
+            }
+          ]
+        },
+        {
+          "ordem": 5,
+          "segmentos": [
+            {
+              "texto": "MIYADAIRA, A. N. Microcontroladores PIC18 – Aprenda e programe em Linguagem C. 3a Edição. Editora Érica, 2000."
+            }
+          ]
+        }
+      ],
+      "pagina_ppc": 92
+    },
+    {
+      "componente_curricular": "Microondas",
+      "periodo": "9º",
+      "curriculo": "2010",
+      "unidade_academica": "–",
+      "grau": "Bacharelado",
+      "natureza": "Obrigatória",
+      "turno": "Noturno/Integral",
+      "codigo_sigaa": "ENT221",
+      "ch_total": 72,
+      "ch_teorica": 36,
+      "ch_pratica": 36,
+      "pre_requisito": "Eletromagnetismo",
+      "correquisito": "Não há",
+      "ementa": "Casamento de impedâncias. Componentes passivos. Acopladores e cavidades ressonantes. Componentes ativos. Misturadores e detectores. Amplificadores e osciladores. Medidas em microondas. Radioenlaces em HF e VHF. Radioenlaces em microondas. Configurações de sistemas. Dimensionamento. Aula prática em laboratório.",
+      "objetivos": "Ao final o aluno será capaz de conhecer o funcionamento dos principais componentes passivos em guia de onda para aplicações em sistemas de Radio Freqüência (RF). Assim como a teoria que envolve as linhas de transmissões e o emprego da carta de Smith.",
+      "bibliografia_basica": [
+        {
+          "ordem": 1,
+          "segmentos": [
+            {
+              "texto": "POZAR, David M.,Microwave Engineering, Ed Wiley , 1997, 2a Edição"
+            }
+          ]
+        },
+        {
+          "ordem": 2,
+          "segmentos": [
+            {
+              "texto": "SIZUN, H. Radio Wave Propagation for Telecommunication Applications. Editora: Springer Verlag , 2004 I.S.B.N.: 35404075883)"
+            }
+          ]
+        },
+        {
+          "ordem": 3,
+          "segmentos": [
+            {
+              "texto": "COLLIN, Robert E., Foundations for Microwave Engineering, 2a edição, McGraw-Hill."
+            }
+          ]
+        }
+      ],
+      "bibliografia_complementar": [
+        {
+          "ordem": 1,
+          "segmentos": [
+            {
+              "texto": "ADAM, SF, “Microwave Theory and Applications” Prentioce Hall, 1969"
+            }
+          ]
+        },
+        {
+          "ordem": 2,
+          "segmentos": [
+            {
+              "texto": "BALANIS, C., “Advanced Engineering Electromagnetics”, Ed. WILEY,1990"
+            }
+          ]
+        },
+        {
+          "ordem": 3,
+          "segmentos": [
+            {
+              "texto": "BALANIS, Constantine A. Antenna Theory: analysis and design.. New York: John Wiley & Sons, 1997."
+            }
+          ]
+        },
+        {
+          "ordem": 4,
+          "segmentos": [
+            {
+              "texto": "RIBEIRO, José Antônio Justino ,Engenharia de Microondas - Fundamentos e Aplicações, 1ª Edição 2008. Editora: Érica I.S.B.N.: 9788536502090"
+            }
+          ]
+        },
+        {
+          "ordem": 5,
+          "segmentos": [
+            {
+              "texto": "RUSSER, Peter Electromagnetics, Microwave Circuit, and Antenna Design for Communications Engineering. Editora: Artech House, 2003."
+            }
+          ]
+        }
+      ],
+      "pagina_ppc": 93
+    },
+    {
+      "componente_curricular": "Comunicações ópticas",
+      "periodo": "9º",
+      "curriculo": "2010",
+      "unidade_academica": "–",
+      "grau": "Bacharelado",
+      "natureza": "Obrigatória",
+      "turno": "Noturno/Integral",
+      "codigo_sigaa": "ENT224",
+      "ch_total": 72,
+      "ch_teorica": 54,
+      "ch_pratica": 18,
+      "pre_requisito": "Propagação",
+      "correquisito": "Não há",
+      "ementa": "Histórico de transmissão da luz através de fibras ópticas. Características físicas das fibras ópticas. Degradação do sinal óptico guiado. Fabricação de fibras e cabos ópticos. Fontes e detectores ópticos. Medidas em fibras ópticas. Dimensionamento de sistemas locais e de longa distância. Dispositivos, ferramental e equipamentos ópticos. Medidas e caracterização de enlaces ópticos.",
+      "objetivos": "Estudar o princípio de transmissão através de sinais luminosos dando ênfase aos sistemas de transmissão dessa natureza.",
+      "bibliografia_basica": [
+        {
+          "ordem": 1,
+          "segmentos": [
+            {
+              "texto": "JESZENSKY, Paul Jean Etienne. Sistemas telefônicos. Barueri: Manole, 2004."
+            }
+          ]
+        },
+        {
+          "ordem": 2,
+          "segmentos": [
+            {
+              "texto": "KEISER, G . Optical fiber communications. 3. ed. [S. l.]: Mc Graw Hill,1999."
+            }
+          ]
+        },
+        {
+          "ordem": 3,
+          "segmentos": [
+            {
+              "texto": "TOLEDO, Adalton Pereira de. Redes de acesso em telecomunicações: metálicas, ópticas, HFC, estruturadas, wireless, XDSL, WAP, IP, satélites. São Paulo: Makron Books, 2001. 167 p"
+            }
+          ]
+        }
+      ],
+      "bibliografia_complementar": [
+        {
+          "ordem": 1,
+          "segmentos": [
+            {
+              "texto": "AMAZONAS, José Roberto de Almeida - Projeto de Sistemas de Comunicações Ópticas - Manole YOUNG, Matt - Optica e Lasers - Edusp"
+            }
+          ]
+        },
+        {
+          "ordem": 2,
+          "segmentos": [
+            {
+              "texto": "WIRTH, Almir - Formação e Aperfeiçoamento Profissional em Fibras Óticas - Axcel Books"
+            }
+          ]
+        },
+        {
+          "ordem": 3,
+          "segmentos": [
+            {
+              "texto": "AGRAWAL, G.P. Fiber Optic Communication Systems. 3 ed. Ed John Wiley, 2001"
+            }
+          ]
+        },
+        {
+          "ordem": 4,
+          "segmentos": [
+            {
+              "texto": "NORMAS ITU-T"
+            }
+          ]
+        },
+        {
+          "ordem": 5,
+          "segmentos": [
+            {
+              "texto": "LIMA JUNIOR, Almir Wirth. Telecomunicações, Comunicações via fibras óticas. Rio de Janeiro: Books Express, 1998."
+            }
+          ]
+        }
+      ],
+      "pagina_ppc": 94
+    },
+    {
+      "componente_curricular": "Redes de comunicações sem fio",
+      "periodo": "9º",
+      "curriculo": "2010",
+      "unidade_academica": "–",
+      "grau": "Bacharelado",
+      "natureza": "Obrigatória",
+      "turno": "Noturno/Integral",
+      "codigo_sigaa": "ENT223",
+      "ch_total": 72,
+      "ch_teorica": 54,
+      "ch_pratica": 18,
+      "pre_requisito": "Redes de computadores",
+      "correquisito": "Não há",
+      "ementa": "O que significa comunicação sem fio? Utilização de comunicação sem fio com ênfase na Engenharia. Redes infra-estruturadas e não-estruturadas. Principais tecnologias da família 802.X. Tecnologias de redes locais e de longa distância móveis: Bluetooth, Zigbee; WiFi, WiMax; Roteamento em redes ad hoc: problemática, protocolos, QoS, segurança; Configuração e instalação de uma rede WiFi (visão prática); Introdução a redes de celulares. Redes Mesh. Redes Ad Hoc e Redes de Sensores Sem Fio. Redes de satélites.",
+      "objetivos": "Ao final o aluno será capaz de compreender as tecnologias de rede sem fio, bem suas limitações e possibilidades.",
+      "bibliografia_basica": [
+        {
+          "ordem": 1,
+          "segmentos": [
+            {
+              "texto": "TANENBAUM - Redes de Computadores - Editora Campus, Tradução da 4a. Edição, 2003."
+            }
+          ]
+        },
+        {
+          "ordem": 2,
+          "segmentos": [
+            {
+              "texto": "GAST, Matthew. 802.11 Wireless Networks: The Definitive Guide, 2nd Edition, O'Reilly, 2005."
+            }
+          ]
+        },
+        {
+          "ordem": 3,
+          "segmentos": [
+            {
+              "texto": "KUROSE & ROSS - Redes de Computadores e a Internet, Uma nova Abordagem. - Pearson Education/Addison-Wesley, 3a. edição. 2006."
+            }
+          ]
+        }
+      ],
+      "bibliografia_complementar": [
+        {
+          "ordem": 1,
+          "segmentos": [
+            {
+              "texto": "COMER, Douglas E. Redes de computadores e internet. 4.ed. Porto Alegre: Bookman, 2007. 632 p."
+            }
+          ]
+        },
+        {
+          "ordem": 2,
+          "segmentos": [
+            {
+              "texto": "PETERSON, L. L., DAVIE, B. S., Redes de computadores: Uma Abordagem de Sistemas, 3ª Ed, Rio de Janeiro: Campus / Elsevier, 2004."
+            }
+          ]
+        },
+        {
+          "ordem": 3,
+          "segmentos": [
+            {
+              "texto": "BENNETT, G., Internetworking com TCP/IP: Protocolos, Serviços, Segurança e Perfomance, vol 1, Rio de Janeiro: Infobook, 1998."
+            }
+          ]
+        },
+        {
+          "ordem": 4,
+          "segmentos": [
+            {
+              "texto": "BENNETT, G., Internetworking com TCP/IP: Protocolos, Serviços, Segurança e Perfomance, vol 2, Rio de Janeiro: Infobook, 1998."
+            }
+          ]
+        },
+        {
+          "ordem": 5,
+          "segmentos": [
+            {
+              "texto": "COLLINS,D.; Smith, C. 3G Wireless Networks,McGraw-Hill Professional,2001."
+            }
+          ]
+        }
+      ],
+      "pagina_ppc": 95
+    },
+    {
+      "componente_curricular": "Processamento de áudio e vídeo",
+      "periodo": "9º",
+      "curriculo": "2010",
+      "unidade_academica": "–",
+      "grau": "Bacharelado",
+      "natureza": "Obrigatória",
+      "turno": "Noturno/Integral",
+      "codigo_sigaa": "ENT222",
+      "ch_total": 72,
+      "ch_teorica": 54,
+      "ch_pratica": 18,
+      "pre_requisito": "Análise de sinais e sistemas",
+      "correquisito": "Não há",
+      "ementa": "O que é “Multimídia?” Acústica. Conversão de áudio analógica-digital-analógica. Áudio digital: filtros, compressão, transmissão. Áudio 3D. Síntese de sinais de áudio. Voz: processamento, compressão, supressão de eco e jitter. O sistema visual humano e sistemas artificiais de imageamento: Anatomia do olho, Fenômenos perceptuais, Colorimetria, Sistemas de reprodução de cores; Padrões de compressão. Amostragem e quantização de sinais de vídeo e imagens: teorema da amostragem multidimensional, Quantização. Imagem: sistemas de cores, compactação. Representação matemática de sinais de vídeo e imagens: no domínio espaço-temporal, no domínio da freqüência; Compressão de imagens e vídeo: fundamentos de teoria da informação, transformadas, algoritmos de compressão de imagens (JPEG, JPEG2000), algoritmos de compressão de vídeo (MPEG 1, 2 e 4); Realce de imagens: operações pontuais, operações com histograma, filtragem. Restauração de imagens e vídeo: filtragem de Wiener, filtragem FIR ótima.",
+      "objetivos": "Ao final o aluno será capaz de conhecer técnicas de processamento digital aplicadas aos sinais de imagens e vídeo.",
+      "bibliografia_basica": [
+        {
+          "ordem": 1,
+          "segmentos": [
+            {
+              "texto": "JAIN, Anil K. Fundamentals of Digital Image Processing. Prentice Hall, 1989. ISBN 8120309294."
+            }
+          ]
+        },
+        {
+          "ordem": 2,
+          "segmentos": [
+            {
+              "texto": "TEKALP, A. Murat. Digital Video processing. Prentice Hall, 1995. ISBN 0131900757."
+            }
+          ]
+        },
+        {
+          "ordem": 3,
+          "segmentos": [
+            {
+              "texto": "GONZALEZ, Rafael C. - Processamento de Imagens Digitais – Editora Edgard Blucher , 2000"
+            }
+          ]
+        }
+      ],
+      "bibliografia_complementar": [
+        {
+          "ordem": 1,
+          "segmentos": [
+            {
+              "texto": "POHLMANN, Ken G. - Principles of Digital Audio. - 4 ed. Mc Graw-Hill, 2000"
+            }
+          ]
+        },
+        {
+          "ordem": 2,
+          "segmentos": [
+            {
+              "texto": "FILHO, Wilson De Pádua Paula - Multimídia Conceitos e Aplicações, LTC, 2000"
+            }
+          ]
+        },
+        {
+          "ordem": 3,
+          "segmentos": [
+            {
+              "texto": "MEGRICH , Arnaldo - Televisão Digital: Princípios e Técnicas, Editora Érica, 2009"
+            }
+          ]
+        },
+        {
+          "ordem": 4,
+          "segmentos": [
+            {
+              "texto": "ZOLZER, Udo. - Digital Audio Signal Processing. - John Wiley & Sons, 1998. ISBN 0471972266."
+            }
+          ]
+        }
+      ],
+      "pagina_ppc": 96
+    },
+    {
+      "componente_curricular": "Telefonia celular",
+      "periodo": "10º",
+      "curriculo": "2010",
+      "unidade_academica": "–",
+      "grau": "Bacharelado",
+      "natureza": "Obrigatória",
+      "turno": "Noturno/Integral",
+      "codigo_sigaa": "ENT225",
+      "ch_total": 72,
+      "ch_teorica": 54,
+      "ch_pratica": 18,
+      "pre_requisito": "Processamento e transmissão digital de informação",
+      "correquisito": "Não há",
+      "ementa": "Introdução aos sistemas de telefonia móvel e de comunicação sem-fio, antenas, mecanismos de propagação por ondas de rádio, métodos de cálculo de perda de percurso, distribuição estatística do sinal em comunicações móveis, análise de enlace, ruído e interferência em comunicações móveis, técnicas de múltiplo acesso, análise de capacidade em telefonia móvel, metodologia de planejamento de redes de telefonia móvel, sinais de controle e gerência de rede em telefonia móvel",
+      "objetivos": "Ao final o aluno será capaz de entender os diversos tipos de sistemas móveis tendo noção da evolução dos mesmos",
+      "bibliografia_basica": [
+        {
+          "ordem": 1,
+          "segmentos": [
+            {
+              "texto": "SZERVUT, José Umberto. Redes GSM, GPRS, EDGE e UMTS: evolução a caminho da terceira geração,. São Paulo:Érica. 2005."
+            }
+          ]
+        },
+        {
+          "ordem": 2,
+          "segmentos": [
+            {
+              "texto": "BERNAL, Paulo Sérgio Milano. Comunicações Móveis: tecnologia e aplicações,. São Paulo: Érica. 2002."
+            }
+          ]
+        },
+        {
+          "ordem": 3,
+          "segmentos": [
+            {
+              "texto": "WILLIAM, C. Y. Lee, Mobile Cellular Telecomunications Systems, McGraw-Hill Book Company,1990."
+            }
+          ]
+        }
+      ],
+      "bibliografia_complementar": [
+        {
+          "ordem": 1,
+          "segmentos": [
+            {
+              "texto": "RAPPAPORT , Theodore S., “Wireless Communications, Principles & Practice”, Prentice Hall CommunicationsEngineeringandemergingTechnologiesSeries,1999."
+            }
+          ]
+        },
+        {
+          "ordem": 2,
+          "segmentos": [
+            {
+              "texto": "KAARANEN, Heikki; AHTIAINEN, Ari and LAITINEN, Laurie, “UMTS Networks Architecture, Mobilityandservices”,JohnwileyandSons."
+            }
+          ]
+        },
+        {
+          "ordem": 3,
+          "segmentos": [
+            {
+              "texto": "EBERSPÄCHER Jörg; VÖGEL , Hans- Jörg e BETTSTETTER , Christian, “GSM Switching, ServicesandProtocols”,JohnWiley&Sons,2001."
+            }
+          ]
+        },
+        {
+          "ordem": 4,
+          "segmentos": [
+            {
+              "texto": "GAST , Matthew s. “802.11 Wirelless networks the definitive Guide”, O’Reilly, 2002"
+            }
+          ]
+        },
+        {
+          "ordem": 5,
+          "segmentos": [
+            {
+              "texto": "STEELE , Raymond, Mobile Radio Communications, , Pentech Press Publishers-Londres,1992."
+            }
+          ]
+        },
+        {
+          "ordem": 6,
+          "segmentos": [
+            {
+              "texto": "CARLSON , A. Bruce, Communications systems, McGraw-Hill, 2001."
+            }
+          ]
+        }
+      ],
+      "pagina_ppc": 97
+    },
+    {
+      "componente_curricular": "Sistemas de rádiodifuão e radioenlace",
+      "periodo": "10º",
+      "curriculo": "2010",
+      "unidade_academica": "–",
+      "grau": "Bacharelado",
+      "natureza": "Obrigatória",
+      "turno": "Noturno/Integral",
+      "codigo_sigaa": "ENT226",
+      "ch_total": 72,
+      "ch_teorica": 54,
+      "ch_pratica": 18,
+      "pre_requisito": "Propagação",
+      "correquisito": "Não há",
+      "ementa": "Sistemas comerciais de rádio AM e FM, analógicos de TV P&B, TV a cores, TV por cabo e via satélite. Sistemas com múltiplas portadoras. Fundamentos de TV de alta definição HDTV: Principais sistemas, modulações, sinais de áudio e vídeo, compressão, correção de erro e multiplexação. Sistemas terrestres de rádio enlace: componentes, planejamento, análise de desempenho e dimensionamento de enlaces. Sistemas de comunicação por satélites: órbitas, tipos de satélites, análise de desempenho e dimensionamento de enlaces.",
+      "objetivos": "Ao final da disciplina o aluno terá condições de entender o funcionamento dos principais sistemas de radiodifusão terrestre e por de satélite.",
+      "bibliografia_basica": [
+        {
+          "ordem": 1,
+          "segmentos": [
+            {
+              "texto": "RODDY, Dennis. Satellite Communications. McGraw-Hill. 4a edição. 2006."
+            }
+          ]
+        },
+        {
+          "ordem": 2,
+          "segmentos": [
+            {
+              "texto": "SALEMA, Carlos, Microwave Radio Links: From Theory to Design. Wiley-Interscience. 2002."
+            }
+          ]
+        },
+        {
+          "ordem": 3,
+          "segmentos": [
+            {
+              "texto": "ARNOLD, John F.; FRATER, Michael R. e MARK, R. Pickering. Digital Television: Technology and Standards. Wiley-Interscience. 2007."
+            }
+          ]
+        }
+      ],
+      "bibliografia_complementar": [
+        {
+          "ordem": 1,
+          "segmentos": [
+            {
+              "texto": "MORGAN, Walter L; GORDON, Gary D. Communications satellite handbook. John Wiley & Sons, 1989."
+            }
+          ]
+        },
+        {
+          "ordem": 2,
+          "segmentos": [
+            {
+              "texto": "PRATT, Timothy; BOSTIAN, Charles W. e ALLNUT, Jeremy E. Satellite Communications. Wiley. 2a edição. 2002"
+            }
+          ]
+        },
+        {
+          "ordem": 3,
+          "segmentos": [
+            {
+              "texto": "BASTOS, Arilson; FERNANDES, Sérgio L. Televisão digital. Neros, 2005."
+            }
+          ]
+        },
+        {
+          "ordem": 4,
+          "segmentos": [
+            {
+              "texto": "ALENCAR, Marcelo Sampaio de. Televisão digital. Érica, 2007."
+            }
+          ]
+        }
+      ],
+      "pagina_ppc": 98
+    },
+    {
+      "componente_curricular": "Tópicos especiais em telecomunicações",
+      "periodo": "10º",
+      "curriculo": "2010",
+      "unidade_academica": "–",
+      "grau": "Bacharelado",
+      "natureza": "Obrigatória",
+      "turno": "Noturno/Integral",
+      "codigo_sigaa": "ENT103",
+      "ch_total": 72,
+      "ch_teorica": 54,
+      "ch_pratica": 18,
+      "pre_requisito": "A definir",
+      "correquisito": "Não há",
+      "ementa": "Esta Unidade Curricular não possui uma ementa permanente, constituindo-se num espaço para estudo dos temas específicos e as atualidades na área de Engenharia de Telecomunicações.",
+      "objetivos": "Propiciar aos estudantes um ambiente de discussão de inovações tecnológicas, abordando aspectos conceituais e práticos. Disciplina que contemplará uma área em destaque no momento de sua implantação.",
+      "bibliografia_basica": [
+        {
+          "ordem": 1,
+          "segmentos": [
+            {
+              "texto": "A ser definido pelo docente"
+            }
+          ]
+        }
+      ],
+      "bibliografia_complementar": [
+        {
+          "ordem": 1,
+          "segmentos": [
+            {
+              "texto": "A ser definido pelo docente"
+            }
+          ]
+        }
+      ],
+      "pagina_ppc": 99
+    },
+    {
+      "componente_curricular": "Supervisão de Estágio",
+      "periodo": "10º",
+      "curriculo": "2010",
+      "unidade_academica": "–",
+      "grau": "Bacharelado",
+      "natureza": "Obrigatória",
+      "turno": "Noturno/Integral",
+      "codigo_sigaa": "ENT102",
+      "ch_total": 36,
+      "ch_teorica": 0,
+      "ch_pratica": 36,
+      "pre_requisito": "2400 horas",
+      "correquisito": "Não há",
+      "ementa": "1. Apresentação dos objetivos e procedimentos adotados na disciplina. 2. Metodologia para redação de relatório de engenharia. 3. Acompanhamento acadêmico pelo supervisor do estágio. 4. Apresentação dos resultados alcançados em forma de painel. 5.Relatório final do estágio.",
+      "objetivos": "Supervisionar o estágio desenvolvido pelo aluno preferencialmente em uma empresa da área de telecomunicações ou em empresas de engenharia. Complementar a formação acadêmica do estudante, permitindo aplicar conhecimentos teóricos adquiridos durante o curso, através da vivência em situações reais, que serão de fundamental importância para o exercício da profissão no futuro.",
+      "bibliografia_basica": [
+        {
+          "ordem": 1,
+          "segmentos": [
+            {
+              "texto": "Não se aplica"
+            }
+          ]
+        }
+      ],
+      "bibliografia_complementar": [
+        {
+          "ordem": 1,
+          "segmentos": [
+            {
+              "texto": "Não se aplica"
+            }
+          ]
+        }
+      ],
+      "pagina_ppc": 100
+    },
+    {
+      "componente_curricular": "Supervisão de trabalho de conclusão de curso",
+      "periodo": "10º",
+      "curriculo": "2010",
+      "unidade_academica": "–",
+      "grau": "Bacharelado",
+      "natureza": "Obrigatória",
+      "turno": "Noturno/Integral",
+      "codigo_sigaa": "ENT101",
+      "ch_total": 72,
+      "ch_teorica": 72,
+      "ch_pratica": 0,
+      "pre_requisito": "2400 horas",
+      "correquisito": "Não há",
+      "ementa": "1. Apresentação dos objetivos e procedimentos adotados na disciplina. 2. Metodologia para redação do trabalho de graduação. 3. Acompanhamento pelo orientador. 4. Defesa perante banca examinadora.",
+      "objetivos": "Desenvolvimento de uma monografia de final de curso a respeito de um tema de interesse do aluno com a orientação de professor do Curso de Engenharia de Telecomunicações, como contribuição para a sistematização do conhecimento adquirido no curso.",
+      "bibliografia_basica": [
+        {
+          "ordem": 1,
+          "segmentos": [
+            {
+              "texto": "Não se aplica"
+            }
+          ]
+        }
+      ],
+      "bibliografia_complementar": [
+        {
+          "ordem": 1,
+          "segmentos": [
+            {
+              "texto": "Não se aplica"
+            }
+          ]
+        }
+      ],
+      "pagina_ppc": 101
+    },
+    {
+      "componente_curricular": "Trabalho de contextualização e integração curricular I",
+      "periodo": "–",
+      "curriculo": "2010",
+      "unidade_academica": "–",
+      "grau": "Bacharelado",
+      "natureza": "Optativa",
+      "turno": "Noturno/Integral",
+      "codigo_sigaa": "BCT601",
+      "ch_total": 72,
+      "ch_teorica": null,
+      "ch_pratica": null,
+      "pre_requisito": "600 horas",
+      "correquisito": "Não há",
+      "ementa": "Tópicos relacionados ao desenvolvimento de um projeto na área de Ciência e Tecnologia e que deverá integrar conceitos de pelo menos duas Unidades Curriculares e pelo menos um aspecto das realidades socioculturais e/ou sistemas produtivos. A questão da sustentabilidade deve o quanto possível, ser envolvida nesse projeto.",
+      "objetivos": "Propiciar a interação e a integração entre os diferentes campos de conhecimentos adquiridos e em estudo, ao longo dos três primeiros anos da formação acadêmica regular; Propiciar uma visão aplicada de conceitos e teorias aprendidos em sala de aula; Contextualizar os conhecimentos adquiridos em relação às demandas sociais; Favorecer a articulação entre os conhecimentos teóricos e práticos; Estimular o desenvolvimento da autonomia do aluno; Estimular o trabalho em equipe.",
+      "bibliografia_basica": [
+        {
+          "ordem": 1,
+          "segmentos": [
+            {
+              "texto": "Não se aplica. A bibliografia depende de cada projeto e deverá ser fornecida pelo orientador do grupo."
+            }
+          ]
+        }
+      ],
+      "bibliografia_complementar": [
+        {
+          "ordem": 1,
+          "segmentos": [
+            {
+              "texto": "Não se aplica. A bibliografia depende de cada projeto e deverá ser fornecida pelo orientador do grupo."
+            }
+          ]
+        }
+      ],
+      "pagina_ppc": 102
+    },
+    {
+      "componente_curricular": "Trabalho de contextualização e integração curricular II",
+      "periodo": "–",
+      "curriculo": "2010",
+      "unidade_academica": "–",
+      "grau": "Bacharelado",
+      "natureza": "Optativa",
+      "turno": "Noturno/Integral",
+      "codigo_sigaa": "BCT602",
+      "ch_total": 72,
+      "ch_teorica": null,
+      "ch_pratica": null,
+      "pre_requisito": "Trabalho de contextualização e integração curricular I",
+      "correquisito": "Não há",
+      "ementa": "Conclusão e apresentação do projeto na área de Ciência e Tecnologia iniciado na Unidade Curricular Trabalho de Contextualização e Integração Curricular I.",
+      "objetivos": "Propiciar a interação e a integração entre os diferentes campos de conhecimentos adquiridos e em estudo, ao longo dos três primeiros anos da formação acadêmica regular. Propiciar uma visão aplicada de conceitos e teorias aprendidos em sala de aula. Contextualizar os conhecimentos adquiridos em relação às demandas sociais. Favorecer a articulação entre os conhecimentos teóricos e práticos. Estimular o desenvolvimento da autonomia do aluno. Estimular o trabalho em equipe.",
+      "bibliografia_basica": [
+        {
+          "ordem": 1,
+          "segmentos": [
+            {
+              "texto": "Não se aplica. A bibliografia depende de cada projeto e deverá ser fornecida pelo orientador do grupo."
+            }
+          ]
+        }
+      ],
+      "bibliografia_complementar": [
+        {
+          "ordem": 1,
+          "segmentos": [
+            {
+              "texto": "Não se aplica. A bibliografia depende de cada projeto e deverá ser fornecida pelo orientador do grupo."
+            }
+          ]
+        }
+      ],
+      "pagina_ppc": 103
+    },
+    {
+      "componente_curricular": "Língua Brasileira de Sinais – LIBRAS",
+      "periodo": "–",
+      "curriculo": "2010",
+      "unidade_academica": "–",
+      "grau": "Bacharelado",
+      "natureza": "Optativa",
+      "turno": "Noturno/Integral",
+      "codigo_sigaa": "ENT108",
+      "ch_total": 72,
+      "ch_teorica": null,
+      "ch_pratica": null,
+      "pre_requisito": "Não há",
+      "correquisito": "Não há",
+      "ementa": "Surdez e deficiência auditiva (DA) nas perspectivas clínica e historicocultural. Cultura surda. Aspectos linguísticos e teóricos da LIBRAS. Educação de surdos na formação de professores, realidade escolar e alteridade. Papel dos tradutores-intérpretes educacionais de Libras–Português. Legislação específica sobre LIBRAS e educação de surdos. Prática em LIBRAS: vocabulário geral e específico da área de atuação docente.",
+      "objetivos": "Criar condições iniciais para atuação na educação de surdos, por meio da Língua Brasileira de Sinais - LIBRAS, na respectiva área de conhecimento.",
+      "bibliografia_basica": [
+        {
+          "ordem": 1,
+          "segmentos": [
+            {
+              "texto": "BRASIL. "
+            },
+            {
+              "texto": "Lei nº 10.436",
+              "bold": true
+            },
+            {
+              "texto": ", de 24/04/2002."
+            }
+          ]
+        },
+        {
+          "ordem": 2,
+          "segmentos": [
+            {
+              "texto": "BRASIL. "
+            },
+            {
+              "texto": "Decreto nº 5.626",
+              "bold": true
+            },
+            {
+              "texto": ", de 22/12/2005."
+            }
+          ]
+        },
+        {
+          "ordem": 3,
+          "segmentos": [
+            {
+              "texto": "CAPOVILLA, Fernando César; RAPHAEL, Walkíria Duarte. "
+            },
+            {
+              "texto": "Dicionário Enciclopédico Ilustrado",
+              "bold": true
+            },
+            {
+              "texto": " "
+            },
+            {
+              "texto": "Trilíngüe da Língua de Sinais Brasileira, Volumes I e II",
+              "bold": true
+            },
+            {
+              "texto": ". 3 ed. São Paulo: Editora da Universidade de São Paulo, 2001."
+            }
+          ]
+        },
+        {
+          "ordem": 4,
+          "segmentos": [
+            {
+              "texto": "FELIPE, Tanya A. & MONTEIRO, Myrna S. "
+            },
+            {
+              "texto": "LIBRAS em Contexto: Curso Básico",
+              "bold": true
+            },
+            {
+              "texto": ". 5. Ed. ver. Ministério da Educação, Secretaria de Educação Especial. Brasília, 2004."
+            }
+          ]
+        },
+        {
+          "ordem": 5,
+          "segmentos": [
+            {
+              "texto": "LACERDA, Cristina Broglia Feitosa de. O Intérprete Educacional de língua de sinais no Ensino Fundamental: refletindo sobre limites e possibilidades. In LODI, Ana Claúdia B. HARRISON, Kathryn M. P. CAMPOS, Sandra R. L. de. TESKE, Ottmar. (organizadores) "
+            },
+            {
+              "texto": "Letramento e Minorias.",
+              "bold": true
+            },
+            {
+              "texto": " Porto Alegre: Editora Mediação, 2002."
+            }
+          ]
+        },
+        {
+          "ordem": 6,
+          "segmentos": [
+            {
+              "texto": "LODI, Ana Claudia B. "
+            },
+            {
+              "texto": "et al.",
+              "italic": true
+            },
+            {
+              "texto": " (Orgs.) "
+            },
+            {
+              "texto": "Letramento e minorias.",
+              "bold": true
+            },
+            {
+              "texto": " Porto Alegre: Editora Mediação, 2002."
+            }
+          ]
+        }
+      ],
+      "bibliografia_complementar": [
+        {
+          "ordem": 1,
+          "segmentos": [
+            {
+              "texto": "LODI, Ana C. B.; HARRISON, Kathrin M. P.; CAMPOS, Sandra, R. L. "
+            },
+            {
+              "texto": "Leitura e escrita no",
+              "bold": true
+            },
+            {
+              "texto": " "
+            },
+            {
+              "texto": "contexto da diversidade.",
+              "bold": true
+            },
+            {
+              "texto": " Porto Alegre: Mediação, 2004."
+            }
+          ]
+        },
+        {
+          "ordem": 2,
+          "segmentos": [
+            {
+              "texto": "QUADROS, Ronice. M. "
+            },
+            {
+              "texto": "et al.",
+              "italic": true
+            },
+            {
+              "texto": " "
+            },
+            {
+              "texto": "Estudos Surdos I, II, III e IV – Série de Pesquisas",
+              "bold": true
+            },
+            {
+              "texto": ". Editora Arara Azul. Rio de Janeiro."
+            }
+          ]
+        },
+        {
+          "ordem": 3,
+          "segmentos": [
+            {
+              "texto": "QUADROS, Ronice. M. de & KARNOPP, L. B. "
+            },
+            {
+              "texto": "Língua de Sinais Brasileira: Estudos",
+              "bold": true
+            },
+            {
+              "texto": " "
+            },
+            {
+              "texto": "lingüísticos.",
+              "bold": true
+            },
+            {
+              "texto": " Porto Alegre. Artes Médicas. 2004."
+            }
+          ]
+        },
+        {
+          "ordem": 4,
+          "segmentos": [
+            {
+              "texto": "SKLIAR, Carlos B. "
+            },
+            {
+              "texto": "A Surdez: um olhar sobre as diferenças",
+              "bold": true
+            },
+            {
+              "texto": ". Editora Mediação. Porto Alegre. 1998"
+            }
+          ]
+        },
+        {
+          "ordem": 5,
+          "segmentos": [
+            {
+              "texto": "SACKS, Oliver. "
+            },
+            {
+              "texto": "Vendo vozes",
+              "bold": true
+            },
+            {
+              "texto": ". "
+            },
+            {
+              "texto": "Uma jornada pelo mundo dos surdos.",
+              "bold": true
+            },
+            {
+              "texto": " Rio de Janeiro: Imago, 1990"
+            }
+          ]
+        },
+        {
+          "ordem": 6,
+          "segmentos": [
+            {
+              "texto": "SEE-MG. Coleção Lições de Minas. "
+            },
+            {
+              "texto": "Vocabulário Básico de LIBRAS – Língua Brasileira de",
+              "bold": true
+            },
+            {
+              "texto": " "
+            },
+            {
+              "texto": "Sinais",
+              "bold": true
+            },
+            {
+              "texto": ". Secretaria do Estado da Educação de Minas Gerais, 2002."
+            }
+          ]
+        },
+        {
+          "ordem": 7,
+          "segmentos": [
+            {
+              "texto": "SEE-MG. "
+            },
+            {
+              "texto": "A inclusão de alunos com surdez, cegueira e baixa visão na Rede Estadual de",
+              "bold": true
+            },
+            {
+              "texto": " "
+            },
+            {
+              "texto": "Minas Gerais: orientações para pais, alunos e profissionais da educação",
+              "bold": true
+            },
+            {
+              "texto": ". Secretaria do Estado da Educação de Minas Gerais, 2008."
+            }
+          ]
+        },
+        {
+          "ordem": 8,
+          "segmentos": [
+            {
+              "texto": "STROBEL, Karin. "
+            },
+            {
+              "texto": "As imagens do outro sobre a cultura surda",
+              "bold": true
+            },
+            {
+              "texto": ". Florianópolis"
+            }
+          ]
+        },
+        {
+          "ordem": 9,
+          "segmentos": [
+            {
+              "texto": "STROBEL, K. L. & FERNANDES, S. "
+            },
+            {
+              "texto": "Aspectos Lingüísticos da Libras",
+              "bold": true
+            },
+            {
+              "texto": ". Curitiba: SEED/SUED/DEE, 1998. (Disponível em: <http://www8.pr.gov.br/portals/portal/institucional/dee/aspectos_ ling.pdf>. Acesso em: 01 março. 10)"
+            }
+          ]
+        }
+      ],
+      "pagina_ppc": 104
+    }
+  ]
+}

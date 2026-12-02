@@ -1,0 +1,7 @@
+# A imagem oficial do Garage é "scratch" (sem shell). Para o bootstrap
+# (layout, bucket, chave) precisamos de um shell + o binário do CLI.
+FROM dxflrs/garage:v2.1.0 AS garage
+FROM alpine:3.21
+COPY --from=garage /garage /garage
+COPY init.sh /init.sh
+ENTRYPOINT ["/bin/sh", "/init.sh"]

@@ -1,0 +1,1 @@
+ALTER TABLE "token_edicao" ADD COLUMN "token" text NOT NULL;

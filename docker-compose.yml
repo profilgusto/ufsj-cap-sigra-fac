@@ -1,0 +1,135 @@
+# Base — serviços comuns a dev e prod.
+# dev:  docker compose up            (aplica docker-compose.override.yml)
+# prod: docker compose -f docker-compose.yml -f docker-compose.prod.yml up -d
+name: planos-de-ensino
+
+services:
+  web:
+    build:
+      context: ./web
+    environment:
+      DATABASE_URL: postgres://planos:${POSTGRES_PASSWORD:-planos}@db:5432/planos
+      S3_ENDPOINT: http://garage:3900
+      S3_REGION: garage
+      S3_ACCESS_KEY: ${S3_ACCESS_KEY:-GK000000000000000000000001}
+      S3_SECRET_KEY: ${S3_SECRET_KEY:-0000000000000000000000000000000000000000000000000000000000000002}
+      S3_BUCKET: planos
+      PDF_WORKER_URL: http://pdf-worker:4000
+      # Antivírus dos anexos (opcional). Para ligar, suba com o profile
+      # "antivirus" e defina ANTIVIRUS_ENABLED=true no .env:
+      #   docker compose --profile antivirus up -d
+      ANTIVIRUS_ENABLED: ${ANTIVIRUS_ENABLED:-false}
+      ANTIVIRUS_REQUIRED: ${ANTIVIRUS_REQUIRED:-false}
+      CLAMAV_HOST: clamav
+      CLAMAV_PORT: "3310"
+    depends_on:
+      db:
+        condition: service_healthy
+      garage-init:
+        condition: service_completed_successfully
+      pdf-worker:
+        condition: service_started
+    networks: [planos-net]
+
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: planos
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-planos}
+      POSTGRES_DB: planos
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U planos -d planos"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    networks: [planos-net]
+
+  # Armazenamento de objetos S3-compatível (Garage). API S3 em :3900.
+  # Os defaults abaixo valem SÓ para dev; em produção defina tudo no .env.
+  garage:
+    image: dxflrs/garage:v2.1.0
+    environment:
+      GARAGE_RPC_SECRET: ${GARAGE_RPC_SECRET:-0000000000000000000000000000000000000000000000000000000000000001}
+      GARAGE_ADMIN_TOKEN: ${GARAGE_ADMIN_TOKEN:-planos-admin-dev}
+    volumes:
+      - ./garage/garage.toml:/etc/garage.toml:ro
+      - garagemeta:/var/lib/garage/meta
+      - garagedata:/var/lib/garage/data
+    healthcheck:
+      test: ["CMD", "/garage", "status"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    networks: [planos-net]
+
+  # Bootstrap idempotente (layout, bucket "planos", chave da app) e encerra.
+  garage-init:
+    build:
+      context: ./garage
+      dockerfile: Dockerfile.init
+    depends_on:
+      garage:
+        condition: service_healthy
+    network_mode: "service:garage"
+    volumes:
+      - ./garage/garage.toml:/etc/garage.toml:ro
+      # O CLI lê a node_key do metadata_dir para falar com o nó via RPC.
+      - garagemeta:/var/lib/garage/meta:ro
+    environment:
+      GARAGE_RPC_SECRET: ${GARAGE_RPC_SECRET:-0000000000000000000000000000000000000000000000000000000000000001}
+      GARAGE_ADMIN_TOKEN: ${GARAGE_ADMIN_TOKEN:-planos-admin-dev}
+      S3_BUCKET: planos
+      S3_ACCESS_KEY: ${S3_ACCESS_KEY:-GK000000000000000000000001}
+      S3_SECRET_KEY: ${S3_SECRET_KEY:-0000000000000000000000000000000000000000000000000000000000000002}
+
+  # rclone para backup/restore do bucket (profile "ops": só roda sob demanda,
+  # via `docker compose run --rm rclone ...`; usado por ops/backup.sh e restore.sh).
+  rclone:
+    image: rclone/rclone:1.68
+    profiles: ["ops"]
+    entrypoint: ["rclone"]
+    environment:
+      RCLONE_CONFIG_GARAGE_TYPE: s3
+      RCLONE_CONFIG_GARAGE_PROVIDER: Other
+      RCLONE_CONFIG_GARAGE_ENDPOINT: http://garage:3900
+      RCLONE_CONFIG_GARAGE_REGION: garage
+      RCLONE_CONFIG_GARAGE_ACCESS_KEY_ID: ${S3_ACCESS_KEY:-GK000000000000000000000001}
+      RCLONE_CONFIG_GARAGE_SECRET_ACCESS_KEY: ${S3_SECRET_KEY:-0000000000000000000000000000000000000000000000000000000000000002}
+      RCLONE_CONFIG_GARAGE_NO_CHECK_BUCKET: "true"
+    networks: [planos-net]
+
+  pdf-worker:
+    build:
+      context: ./pdf-worker
+    networks: [planos-net]
+
+  # Antivírus (clamd) — OPCIONAL, sob o profile "antivirus" para não onerar o
+  # dev. O daemon escuta INSTREAM em TCP 3310; a app conecta por CLAMAV_HOST/PORT.
+  # A primeira subida baixa as assinaturas (~1–2 min / ~1 GB de RAM).
+  clamav:
+    image: clamav/clamav:latest
+    profiles: ["antivirus"]
+    volumes:
+      - clamavdb:/var/lib/clamav
+    healthcheck:
+      test: ["CMD", "clamdcheck.sh"]
+      interval: 30s
+      timeout: 10s
+      retries: 8
+      start_period: 120s
+    networks: [planos-net]
+
+volumes:
+  pgdata:
+  garagemeta:
+  garagedata:
+  clamavdb:
+
+networks:
+  planos-net:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 198.18.3.0/24

@@ -1,0 +1,94 @@
+import { asc, eq } from "drizzle-orm";
+import { db, tables } from "@/db";
+import type { UsuarioSessao } from "@/lib/auth";
+
+export type Curso = typeof tables.curso.$inferSelect;
+
+/** Cursos ativos, ordenados por nome (ordem dos seletores da UI). */
+export async function listarCursos(): Promise<Curso[]> {
+  return db
+    .select()
+    .from(tables.curso)
+    .where(eq(tables.curso.ativo, true))
+    .orderBy(asc(tables.curso.nome));
+}
+
+/** Todos os cursos, inclusive inativos (tela de administração). */
+export async function listarTodosCursos(): Promise<Curso[]> {
+  return db.select().from(tables.curso).orderBy(asc(tables.curso.nome));
+}
+
+export async function cursoPorSigla(sigla: string): Promise<Curso | null> {
+  const [c] = await db
+    .select()
+    .from(tables.curso)
+    .where(eq(tables.curso.sigla, sigla));
+  return c ?? null;
+}
+
+export async function cursoPorId(id: string): Promise<Curso | null> {
+  const [c] = await db
+    .select()
+    .from(tables.curso)
+    .where(eq(tables.curso.id, id));
+  return c ?? null;
+}
+
+/** Curso de uma disciplina (via ppc). Lança se a disciplina não existir. */
+export async function cursoDaDisciplina(disciplinaId: string): Promise<string> {
+  const [linha] = await db
+    .select({ cursoId: tables.ppc.cursoId })
+    .from(tables.disciplina)
+    .innerJoin(tables.ppc, eq(tables.disciplina.ppcId, tables.ppc.id))
+    .where(eq(tables.disciplina.id, disciplinaId));
+  if (!linha) throw new Error("disciplina não encontrada");
+  return linha.cursoId;
+}
+
+/** Curso de uma oferta (via semestre). Lança se a oferta não existir. */
+export async function cursoDaOferta(ofertaId: string): Promise<string> {
+  const [linha] = await db
+    .select({ cursoId: tables.semestre.cursoId })
+    .from(tables.oferta)
+    .innerJoin(tables.semestre, eq(tables.oferta.semestreId, tables.semestre.id))
+    .where(eq(tables.oferta.id, ofertaId));
+  if (!linha) throw new Error("oferta não encontrada");
+  return linha.cursoId;
+}
+
+/** Curso de uma solicitação (via semestre). Lança se não existir. */
+export async function cursoDaSolicitacao(
+  solicitacaoId: string,
+): Promise<string> {
+  const [linha] = await db
+    .select({ cursoId: tables.semestre.cursoId })
+    .from(tables.solicitacao)
+    .innerJoin(
+      tables.semestre,
+      eq(tables.solicitacao.semestreId, tables.semestre.id),
+    )
+    .where(eq(tables.solicitacao.id, solicitacaoId));
+  if (!linha) throw new Error("solicitação não encontrada");
+  return linha.cursoId;
+}
+
+/**
+ * Resolve o curso "ativo" de uma página com seletor `?curso=<sigla>`:
+ * parâmetro válido > curso do usuário > primeiro por nome.
+ */
+export async function resolverCursoAtivo(
+  cursoParam: string | undefined,
+  usuario: UsuarioSessao | null,
+): Promise<Curso> {
+  const cursos = await listarCursos();
+  if (cursos.length === 0) throw new Error("nenhum curso cadastrado");
+  if (cursoParam) {
+    const escolhido = cursos.find((c) => c.sigla === cursoParam);
+    if (escolhido) return escolhido;
+  }
+  if (usuario?.cursoId) {
+    const proprio = cursos.find((c) => c.id === usuario.cursoId);
+    if (proprio) return proprio;
+  }
+  return cursos[0];
+}

@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Created with Inkscape (http://www.inkscape.org/) -->
+
+<svg
+   width="80mm"
+   height="80mm"
+   viewBox="0 0 80 79.999998"
+   version="1.1"
+   id="svg1"
+   inkscape:version="1.4 (e7c3feb1, 2024-10-09)"
+   sodipodi:docname="logo-cemec-simple.svg"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <sodipodi:namedview
+     id="namedview1"
+     pagecolor="#b34443"
+     bordercolor="#eeeeee"
+     borderopacity="1"
+     inkscape:showpageshadow="0"
+     inkscape:pageopacity="0"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#505050"
+     inkscape:document-units="mm"
+     inkscape:zoom="0.79841523"
+     inkscape:cx="326.89757"
+     inkscape:cy="215.42675"
+     inkscape:window-width="1800"
+     inkscape:window-height="1019"
+     inkscape:window-x="0"
+     inkscape:window-y="39"
+     inkscape:window-maximized="0"
+     inkscape:current-layer="layer1" />
+  <defs
+     id="defs1" />
+  <g
+     inkscape:label="Layer 1"
+     inkscape:groupmode="layer"
+     id="layer1">
+    <g
+       id="g1"
+       transform="translate(-1.4814599,-1.1457831)">
+      <rect
+         style="fill:#f9f9f9;fill-opacity:1;stroke:none;stroke-width:1.95539;stroke-dasharray:none;stroke-opacity:1"
+         id="rect3"
+         width="80.389977"
+         height="80.409683"
+         x="1.2864716"
+         y="0.94094151" />
+      <text
+         xml:space="preserve"
+         style="font-size:9.39665px;line-height:0.95;text-align:start;writing-mode:lr-tb;direction:ltr;text-anchor:start;white-space:pre;inline-size:73.1336;fill:#b34443;fill-opacity:1;stroke:none;stroke-width:1.99771;stroke-opacity:1"
+         x="142.90868"
+         y="404.36407"
+         id="text4-5"
+         transform="matrix(1.9289083,0,0,1.9289083,-253.46634,-705.5015)"><tspan
+           x="142.90868"
+           y="404.36407"
+           id="tspan2"><tspan
+             style="font-weight:500;font-family:'Humanist 522';-inkscape-font-specification:'Humanist 522 Medium'"
+             id="tspan1">Cemec</tspan></tspan></text>
+    </g>
+  </g>
+</svg>

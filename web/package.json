@@ -1,0 +1,48 @@
+{
+  "name": "web",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint",
+    "import:ppc": "node scripts/import-ppc.ts",
+    "import:alunos": "node scripts/import-alunos.ts",
+    "normalizar:alunos": "node scripts/normalizar-nomes-alunos.ts",
+    "seed:equivalencias": "node scripts/seed-equivalencias.ts",
+    "criar:admin": "node scripts/criar-admin.ts",
+    "db:migrate": "drizzle-kit migrate",
+    "db:generate": "drizzle-kit generate"
+  },
+  "dependencies": {
+    "@aws-sdk/client-s3": "^3.1080.0",
+    "@tiptap/extension-table": "^3.27.2",
+    "@tiptap/react": "^3.27.2",
+    "@tiptap/starter-kit": "^3.27.2",
+    "drizzle-orm": "^0.45.2",
+    "jose": "^6.2.3",
+    "jszip": "^3.10.1",
+    "next": "16.2.10",
+    "nodemailer": "^9.0.3",
+    "pdfjs-dist": "^6.2.108",
+    "postgres": "^3.4.9",
+    "react": "19.2.4",
+    "react-dom": "19.2.4",
+    "sanitize-html": "^2.17.5",
+    "zod": "^4.4.3"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4",
+    "@types/node": "^20",
+    "@types/nodemailer": "^8.0.1",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "@types/sanitize-html": "^2.16.1",
+    "drizzle-kit": "^0.31.10",
+    "eslint": "^9",
+    "eslint-config-next": "16.2.10",
+    "tailwindcss": "^4",
+    "typescript": "^5"
+  }
+}
