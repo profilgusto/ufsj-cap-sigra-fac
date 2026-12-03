@@ -5,7 +5,12 @@ import { and, asc, desc, eq, gt, inArray, isNull, or } from "drizzle-orm";
 import { revalidatePath } from "next/cache";
 import { db, tables } from "@/db";
 import type { AcaoLog, ReferenciaBibliografica } from "@/db/schema";
-import { criarTokenEdicao, urlEdicao, urlRevisaoPlanos } from "@/lib/token";
+import {
+  assinarTokenEdicao,
+  criarTokenEdicao,
+  urlEdicao,
+  urlRevisaoPlanos,
+} from "@/lib/token";
 import {
   enviarLinkEdicao,
   enviarPlanoDevolvido,
@@ -537,7 +542,7 @@ async function tokenAtivoOuNovo(
   professorId: string,
 ): Promise<string> {
   const [ativo] = await db
-    .select({ token: tables.tokenEdicao.token })
+    .select({ jwtJti: tables.tokenEdicao.jwtJti, expiraEm: tables.tokenEdicao.expiraEm })
     .from(tables.tokenEdicao)
     .where(
       and(
@@ -549,7 +554,9 @@ async function tokenAtivoOuNovo(
     )
     .orderBy(desc(tables.tokenEdicao.criadoEm))
     .limit(1);
-  return ativo?.token ?? (await criarTokenEdicao(ofertaId, professorId));
+  return ativo
+    ? assinarTokenEdicao({ ofertaId, professorId, ...ativo })
+    : criarTokenEdicao(ofertaId, professorId);
 }
 
 /** Docentes de uma oferta, para os emails do trâmite do plano. */

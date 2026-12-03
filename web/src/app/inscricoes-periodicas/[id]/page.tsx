@@ -1,3 +1,4 @@
+import { ehUuid } from "@/lib/uuid";
 import Link from "next/link";
 import { asc, eq } from "drizzle-orm";
 import { notFound, redirect } from "next/navigation";
@@ -11,6 +12,9 @@ import { QuickInfoProvider } from "@/app/disciplinas/disciplinas-quick-info";
 import { COR_STATUS, ROTULO_STATUS } from "@/lib/solicitacoes";
 import { BotaoCopiar } from "../botao-copiar";
 import { DetalheConteudo } from "../detalhe-conteudo";
+
+
+export const metadata = { title: "Solicitação de inscrição" };
 
 export const dynamic = "force-dynamic";
 
@@ -26,6 +30,7 @@ export default async function SolicitacaoPage({
   params: Promise<{ id: string }>;
 }) {
   const { id } = await params;
+  if (!ehUuid(id)) notFound();
   const usuario = await getUsuarioSessao();
   if (!usuario) redirect("/login");
 

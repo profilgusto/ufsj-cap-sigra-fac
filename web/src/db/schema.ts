@@ -431,8 +431,8 @@ export const tokenEdicao = pgTable("token_edicao", {
     .notNull()
     .references(() => professor.id, { onDelete: "cascade" }),
   jwtJti: text("jwt_jti").notNull().unique(),
-  /** JWT completo, para reexibir o link no painel da coordenação. */
-  token: text("token").notNull(),
+  // O JWT em si NÃO é guardado: é reassinado sob demanda a partir de `jwtJti`
+  // e `expiraEm` (ver `assinarTokenEdicao` em lib/token.ts).
   /** Emissão do token == momento em que o link foi enviado ao docente. */
   criadoEm: timestamp("criado_em", { withTimezone: true })
     .notNull()
@@ -546,7 +546,12 @@ export const codigoVerificacao = pgTable(
 );
 
 /** Fluxos protegidos por limite de tentativas (ver `lib/limite-acesso.ts`). */
-export type AcaoTentativa = "login" | "reset_senha" | "codigo_cadastro";
+export type AcaoTentativa =
+  | "login"
+  | "reset_senha"
+  | "codigo_cadastro"
+  | "codigo_inscricao"
+  | "palpite_codigo";
 
 /**
  * Registro de tentativas para conter força bruta no login e disparo em massa

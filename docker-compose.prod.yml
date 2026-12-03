@@ -6,12 +6,18 @@ services:
       target: prod
     restart: unless-stopped
     ports:
-      - "3000:3000" # colocar atrás de um reverse proxy (nginx/caddy) com TLS
+      # Só loopback: o acesso externo passa pelo reverse proxy com TLS, que deve
+      # SOBRESCREVER o X-Forwarded-For (o limite por IP confia nele).
+      - "127.0.0.1:3000:3000"
     environment:
       NODE_ENV: production
       # Base dos links de edição enviados por e-mail e segredo de assinatura (JWT).
       APP_URL: ${APP_URL}
       JWT_SECRET: ${JWT_SECRET:?defina JWT_SECRET no .env (openssl rand -hex 32)}
+      # Sem defaults em produção: os do compose base valem só para dev.
+      DATABASE_URL: postgres://planos:${POSTGRES_PASSWORD:?defina POSTGRES_PASSWORD no .env}@db:5432/planos
+      S3_ACCESS_KEY: ${S3_ACCESS_KEY:?defina S3_ACCESS_KEY no .env (GK + 24 hex)}
+      S3_SECRET_KEY: ${S3_SECRET_KEY:?defina S3_SECRET_KEY no .env (openssl rand -hex 32)}
       SMTP_HOST: ${SMTP_HOST}
       SMTP_PORT: ${SMTP_PORT:-587}
       SMTP_USER: ${SMTP_USER}
@@ -21,9 +27,27 @@ services:
 
   db:
     restart: unless-stopped
+    environment:
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?defina POSTGRES_PASSWORD no .env}
 
   garage:
     restart: unless-stopped
+    environment:
+      GARAGE_RPC_SECRET: ${GARAGE_RPC_SECRET:?defina GARAGE_RPC_SECRET no .env (openssl rand -hex 32)}
+      GARAGE_ADMIN_TOKEN: ${GARAGE_ADMIN_TOKEN:?defina GARAGE_ADMIN_TOKEN no .env (openssl rand -base64 32)}
+
+  garage-init:
+    environment:
+      FAC_PRODUCAO: "true"
+      GARAGE_RPC_SECRET: ${GARAGE_RPC_SECRET:?defina GARAGE_RPC_SECRET no .env}
+      GARAGE_ADMIN_TOKEN: ${GARAGE_ADMIN_TOKEN:?defina GARAGE_ADMIN_TOKEN no .env}
+      S3_ACCESS_KEY: ${S3_ACCESS_KEY:?defina S3_ACCESS_KEY no .env}
+      S3_SECRET_KEY: ${S3_SECRET_KEY:?defina S3_SECRET_KEY no .env}
+
+  rclone:
+    environment:
+      RCLONE_CONFIG_GARAGE_ACCESS_KEY_ID: ${S3_ACCESS_KEY:?defina S3_ACCESS_KEY no .env}
+      RCLONE_CONFIG_GARAGE_SECRET_ACCESS_KEY: ${S3_SECRET_KEY:?defina S3_SECRET_KEY no .env}
 
   pdf-worker:
     restart: unless-stopped

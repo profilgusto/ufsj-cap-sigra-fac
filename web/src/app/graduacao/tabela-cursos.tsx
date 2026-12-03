@@ -79,7 +79,7 @@ export function TabelaCursos({
             </th>
             <th className="px-4 py-3 font-semibold">PPC</th>
             <th className="px-4 py-3 font-semibold">Coordenadoria</th>
-            <th className="px-4 py-3 font-semibold">Email da coordenação</th>
+            <th className="px-4 py-3 font-semibold">E-mail da coordenação</th>
             <th className="px-4 py-3 font-semibold">Coordenador(a)</th>
           </tr>
         </thead>

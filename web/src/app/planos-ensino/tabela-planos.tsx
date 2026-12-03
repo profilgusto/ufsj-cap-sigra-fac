@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState, useTransition } from "react";
+import { useBuscaUrl } from "@/components/use-busca-url";
 import { createPortal } from "react-dom";
 import { FiltrosToggle } from "@/components/filtros-toggle";
 import { BotaoOrdenacao, type Dir } from "@/components/ordenacao";
@@ -276,7 +277,7 @@ export function TabelaPlanos({
   const [etapas, setEtapas] = useState<number[] | null>(null);
   const filtroAtivo = etapas !== null;
   // Busca por nome de disciplina ou docente (não persistida).
-  const [busca, setBusca] = useState("");
+  const [busca, setBusca] = useBuscaUrl();
   // Modos Link Preenchimento, Assinatura e Reinicializar: ligados pelos botões
   // da barra do modo edição (mutuamente exclusivos; a vista padrão da página é
   // só disciplina/docente/status). Só valem para quem pode editar.

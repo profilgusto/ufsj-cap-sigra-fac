@@ -3,7 +3,7 @@ import type { ReferenciaBibliografica } from "@/db/schema";
 /** Renderiza referências preservando a marcação do PPC (negrito/itálico). */
 export function Bibliografia({ refs }: { refs: ReferenciaBibliografica[] }) {
   return (
-    <ol className="list-decimal space-y-1 pl-6">
+    <ol className="list-decimal space-y-1 pl-8">
       {[...refs]
         .sort((a, b) => a.ordem - b.ordem)
         .map((ref) => (

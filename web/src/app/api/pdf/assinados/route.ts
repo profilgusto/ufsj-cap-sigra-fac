@@ -1,4 +1,5 @@
 import { NextResponse, type NextRequest } from "next/server";
+import { ehUuid } from "@/lib/uuid";
 import { GetObjectCommand } from "@aws-sdk/client-s3";
 import { and, desc, eq, inArray } from "drizzle-orm";
 import JSZip from "jszip";
@@ -46,7 +47,7 @@ export async function GET(request: NextRequest) {
 
   const idsParam = request.nextUrl.searchParams.get("ofertas");
   const filtro = idsParam
-    ? new Set(idsParam.split(",").map((s) => s.trim()).filter(Boolean))
+    ? new Set(idsParam.split(",").map((s) => s.trim()).filter(ehUuid))
     : null;
 
   const assinados = await db

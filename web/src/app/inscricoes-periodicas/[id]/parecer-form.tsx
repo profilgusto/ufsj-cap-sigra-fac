@@ -155,7 +155,7 @@ export function ParecerForm({
         <div className="px-3 pb-3">
           <p className="text-xs text-ufsj-gray">
             Anotações do avaliador sobre a análise. Servem apenas de referência
-            interna e não aparecem no email de parecer.
+            interna e não aparecem no e-mail de parecer.
           </p>
           <textarea
             id="notasInternas"
@@ -174,7 +174,7 @@ export function ParecerForm({
           <span className="font-normal text-ufsj-gray">(opcional)</span>
         </label>
         <p className="text-xs text-ufsj-gray">
-          Se preenchido, este texto é incluído no email enviado ao concluir o
+          Se preenchido, este texto é incluído no e-mail enviado ao concluir o
           parecer.
         </p>
         <textarea
@@ -218,7 +218,7 @@ export function ParecerForm({
         </button>
         <span className="text-xs text-ufsj-gray">
           {statusFinal
-            ? `Ao concluir, o email de parecer é enviado imediatamente para ${emailDiscente}.`
+            ? `Ao concluir, o e-mail de parecer é enviado imediatamente para ${emailDiscente}.`
             : "Escolha um parecer final (deferida, parcialmente deferida ou indeferida) para concluir."}
         </span>
       </div>

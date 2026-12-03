@@ -133,7 +133,7 @@ export async function extrairAlunosDoPdf(
           continue;
         }
         if (email && !RE_EMAIL.test(email)) {
-          problemas.push(`pág ${p}: email inválido: ${textoLinha}`);
+          problemas.push(`pág ${p}: e-mail inválido: ${textoLinha}`);
           continue;
         }
         alunos.push({

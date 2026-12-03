@@ -1,11 +1,11 @@
 "use server";
 
 import { randomInt } from "node:crypto";
-import { and, desc, eq, isNull, sql } from "drizzle-orm";
+import { and, desc, eq, isNull } from "drizzle-orm";
 import { z } from "zod";
 import { db, tables } from "@/db";
 import { cursoPorId, listarCursos } from "@/lib/cursos";
-import { iguaisConstante } from "@/lib/comparar";
+import { conferirCodigoAtomico } from "@/lib/codigo-verificacao";
 import { isUniqueViolation } from "@/lib/db-errors";
 import {
   ERRO_LIMITE,
@@ -22,7 +22,6 @@ import {
 
 const CODIGO_VALIDADE_MIN = 15;
 const REENVIO_COOLDOWN_S = 60;
-const MAX_TENTATIVAS = 5;
 
 /** Só emails institucionais podem pedir cadastro. */
 const DOMINIOS_PERMITIDOS = ["ufsj.edu.br", "aluno.ufsj.edu.br"];
@@ -31,10 +30,10 @@ const emailSchema = z
   .string()
   .trim()
   .toLowerCase()
-  .email("informe um email válido")
+  .email("informe um e-mail válido")
   .refine(
     (e) => DOMINIOS_PERMITIDOS.includes(e.slice(e.lastIndexOf("@") + 1)),
-    "use um email institucional (@ufsj.edu.br ou @aluno.ufsj.edu.br)",
+    "use um e-mail institucional (@ufsj.edu.br ou @aluno.ufsj.edu.br)",
   );
 
 export type CadastroResultado = { ok?: true; error?: string };
@@ -87,7 +86,7 @@ export async function enviarCodigoSolicitacaoCadastro(
     await enviarCodigoCadastro({ para: email, codigo });
   } catch (e) {
     console.error("falha ao enviar código de cadastro", e);
-    return { error: "Não foi possível enviar o email. Tente novamente." };
+    return { error: "Não foi possível enviar o e-mail. Tente novamente." };
   }
   return { ok: true };
 }
@@ -114,14 +113,16 @@ async function conferirCodigo(
 
   if (!row || row.expiraEm.getTime() < Date.now())
     return { error: "Código expirado. Peça um novo código." };
-  if (row.tentativas >= MAX_TENTATIVAS)
-    return { error: "Muitas tentativas. Peça um novo código." };
-  if (!iguaisConstante(row.codigo, codigo)) {
-    await db
-      .update(tables.codigoVerificacao)
-      .set({ tentativas: sql`${tables.codigoVerificacao.tentativas} + 1` })
-      .where(eq(tables.codigoVerificacao.id, row.id));
-    return { error: "Código incorreto." };
+  const conf = await conferirCodigoAtomico(row, email, codigo);
+  if (!conf.ok) {
+    return {
+      error:
+        conf.motivo === "incorreto"
+          ? "Código incorreto."
+          : conf.motivo === "limite"
+            ? ERRO_LIMITE
+            : "Muitas tentativas. Peça um novo código.",
+    };
   }
   return { rowId: row.id };
 }
@@ -183,7 +184,7 @@ export async function enviarSolicitacaoCadastro(entrada: {
     .select({ id: tables.usuario.id })
     .from(tables.usuario)
     .where(eq(tables.usuario.email, email));
-  if (existente) return { error: "Já existe uma conta com este email." };
+  if (existente) return { error: "Já existe uma conta com este e-mail." };
 
   let nova;
   try {
@@ -198,7 +199,7 @@ export async function enviarSolicitacaoCadastro(entrada: {
       .returning();
   } catch (e) {
     if (isUniqueViolation(e))
-      return { error: "Já há uma solicitação pendente para este email." };
+      return { error: "Já há uma solicitação pendente para este e-mail." };
     throw e;
   }
 

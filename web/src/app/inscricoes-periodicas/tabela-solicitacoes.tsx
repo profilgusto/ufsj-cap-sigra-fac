@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import { useBuscaUrl } from "@/components/use-busca-url";
 import { umDentre, useEstadoPersistido } from "@/components/estado-persistido";
 import { BotaoOrdenacao, DIRECOES, type Dir } from "@/components/ordenacao";
 import type { solicitacao, StatusSolicitacao, TipoSolicitacao } from "@/db/schema";
@@ -102,7 +103,7 @@ export function TabelaSolicitacoes({
   // Aviso de salvamento automático do rascunho ao fechar o modal de análise.
   const { notificar, toast } = useToast();
   // Busca por discente (nome/matrícula/email). Só filtra a lista já carregada.
-  const [busca, setBusca] = useState("");
+  const [busca, setBusca] = useBuscaUrl();
 
   // Clicar num campo já ativo inverte o sentido; num novo campo, assume o
   // sentido padrão (quando mais recente primeiro, os demais A→Z).
@@ -162,10 +163,13 @@ export function TabelaSolicitacoes({
                       Busca por discente
                     </span>
                     <input
+                      id="busca-discente"
+                      name="q"
+                      aria-label="Busca por discente"
                       type="search"
                       value={busca}
                       onChange={(e) => setBusca(e.target.value)}
-                      placeholder="Nome, matrícula ou email do discente…"
+                      placeholder="Nome, matrícula ou e-mail do discente…"
                       className="w-full max-w-md rounded border border-ufsj-gray/40 px-3 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-ufsj-red/40"
                     />
                   </div>

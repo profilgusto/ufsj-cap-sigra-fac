@@ -83,6 +83,8 @@ export function SeletorSemestre({
     <label className="flex items-center gap-2 text-sm text-ufsj-gray">
       <span>{rotulo}:</span>
       <select
+        id="seletor-semestre"
+        name="semestre"
         value={valorAtivo}
         disabled={desabilitado}
         title={desabilitado ? motivoDesabilitado : undefined}

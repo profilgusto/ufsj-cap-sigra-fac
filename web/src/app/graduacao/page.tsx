@@ -16,6 +16,9 @@ import { TabelaCursos } from "./tabela-cursos";
 import { TabelaPpcPorPeriodo } from "./tabela-ppc-por-periodo";
 import { BarraCursos, BarraSemestres, ListaSemestres } from "./graduacao-acoes";
 
+
+export const metadata = { title: "Gerenciar graduação" };
+
 export const dynamic = "force-dynamic";
 
 export default async function GraduacaoPage({
@@ -87,7 +90,7 @@ export default async function GraduacaoPage({
     <>
       <main className="flex-1">
         <Topbar
-          titulo="FAC · Gerenciar graduação"
+          titulo="FAC - Gerenciar graduação"
           subtitulo={
             <Link href="/inicio" className="hover:underline">
               ← Início

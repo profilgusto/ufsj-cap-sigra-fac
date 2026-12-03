@@ -98,6 +98,7 @@ function CampoArquivo({
   // navegador e não é traduzível via HTML. Escondemos o input (sr-only, ainda
   // focável para a validação nativa) e usamos um botão/label em português.
   const [nomeArquivo, setNomeArquivo] = useState<string | null>(null);
+  const [erro, setErro] = useState<string | null>(null);
   return (
     <div>
       <label htmlFor={name} className={labelClass}>
@@ -123,12 +124,32 @@ function CampoArquivo({
         accept={accept}
         required={required}
         onChange={(e) => {
-          const f = e.currentTarget.files?.[0] ?? null;
+          const input = e.currentTarget;
+          const f = input.files?.[0] ?? null;
+          // Feedback imediato: arquivo vazio ou acima do limite é descartado
+          // (o servidor revalida), em vez de travar o restante do formulário.
+          if (f && (f.size === 0 || f.size > MAX_ANEXO_BYTES)) {
+            setErro(
+              f.size === 0
+                ? `O arquivo "${f.name}" está vazio.`
+                : `O arquivo "${f.name}" excede o limite de 10 MB.`,
+            );
+            input.value = "";
+            setNomeArquivo(null);
+            onChange?.(null);
+            return;
+          }
+          setErro(null);
           setNomeArquivo(f?.name ?? null);
           onChange?.(f);
         }}
         className="sr-only"
       />
+      {erro && (
+        <p role="alert" className="mt-1 text-sm text-accent">
+          {erro}
+        </p>
+      )}
     </div>
   );
 }
@@ -226,7 +247,7 @@ export function FormularioSolicitacao({
         </p>
         <p className="mt-4 text-sm text-emerald-800">
           Enviamos um email de confirmação para <strong>{email}</strong>. O
-          parecer da coordenação também chegará por email.
+          parecer da coordenação também chegará por e-mail.
         </p>
         <p className="mt-4 text-sm">
           <a href="." className="text-emerald-900 underline hover:opacity-80">
@@ -438,7 +459,7 @@ export function FormularioSolicitacao({
       )}
       <div>
         <label htmlFor="email" className={labelClass}>
-          Email institucional *
+          E-mail institucional *
         </label>
         <input
           id="email"
@@ -449,7 +470,7 @@ export function FormularioSolicitacao({
           className={`mt-2 ${inputClass} ${lockedClass}`}
         />
         <p className="mt-1 text-xs text-ufsj-gray">
-          Email verificado no início. O parecer da coordenação será enviado para
+          E-mail verificado no início. O parecer da coordenação será enviado para
           este endereço.
         </p>
       </div>

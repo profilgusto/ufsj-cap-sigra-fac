@@ -118,6 +118,18 @@ function extrairCampos(formData: FormData) {
   };
 }
 
+/** Teto de HTML por campo do editor (texto absurdamente longo só quebra o PDF). */
+const MAX_CAMPO_HTML = 30_000;
+
+function erroTamanhoCampos(
+  campos: ReturnType<typeof extrairCampos>,
+): string | null {
+  const excedeu = Object.values(campos).some((v) => v.length > MAX_CAMPO_HTML);
+  return excedeu
+    ? "Um dos campos está longo demais. Resuma o texto (limite de cerca de 30 mil caracteres por campo)."
+    : null;
+}
+
 /** HTML "vazio" do editor (ex.: "<p></p>") não conta como preenchido. */
 function temConteudo(html: string): boolean {
   return html.replace(/<[^>]+>/g, "").trim().length > 0;
@@ -159,11 +171,15 @@ export async function salvarRascunho(
   // Salvar rascunho avança para "em_preenchimento", exceto durante uma revisão
   // devolvida (`em_revisao`): aí o plano segue no ciclo de correção até o
   // docente reenviar, então mantemos o status e só atualizamos o carimbo.
+  const campos = extrairCampos(formData);
+  const erroTam = erroTamanhoCampos(campos);
+  if (erroTam) return { ok: false, erro: erroTam };
+
   const agora = new Date();
   await db
     .update(tables.oferta)
     .set({
-      ...extrairCampos(formData),
+      ...campos,
       ...(status === "em_revisao" ? {} : { status: "em_preenchimento" }),
       rascunhoSalvoEm: agora,
       atualizadoEm: agora,
@@ -199,6 +215,8 @@ export async function enviarPlano(
     return { ok: false, erro: ERRO_BLOQUEADO };
 
   const campos = extrairCampos(formData);
+  const erroTam = erroTamanhoCampos(campos);
+  if (erroTam) return { ok: false, erro: erroTam };
 
   if (!temConteudo(campos.conteudoProgramatico))
     return { ok: false, erro: "Preencha o Conteúdo Programático." };

@@ -1,0 +1,1 @@
+ALTER TABLE "token_edicao" DROP COLUMN "token";

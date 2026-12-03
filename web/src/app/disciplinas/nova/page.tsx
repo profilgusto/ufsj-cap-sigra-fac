@@ -8,6 +8,9 @@ import { getUsuarioSessao, podeEditarCurso } from "@/lib/auth";
 import { nomeCursoAbreviado, resolverCursoAtivo } from "@/lib/cursos";
 import { DisciplinaForm } from "./disciplina-form";
 
+
+export const metadata = { title: "Nova disciplina" };
+
 export const dynamic = "force-dynamic";
 
 export default async function NovaDisciplinaPage({
@@ -66,7 +69,7 @@ export default async function NovaDisciplinaPage({
     <>
       <main className="flex-1">
         <Topbar
-          titulo={`FAC · Nova disciplina · ${nomeCursoAbreviado(cursoAtivo.nome)}`}
+          titulo={`FAC - Nova disciplina - ${nomeCursoAbreviado(cursoAtivo.nome)}`}
           subtitulo={
             <Link href="/disciplinas" className="hover:underline">
               ← Disciplinas

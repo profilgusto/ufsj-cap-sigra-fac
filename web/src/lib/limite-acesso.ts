@@ -27,6 +27,12 @@ const LIMITES: Record<AcaoTentativa, { email: number; ip: number }> = {
   // Código de verificação do pedido de cadastro: o email recebe mensagem de
   // um terceiro, então o teto por email é baixo; o IP contém o disparo em massa.
   codigo_cadastro: { email: 5, ip: 15 },
+  // Código de verificação do formulário do discente: mesmo raciocínio do
+  // cadastro (o destinatário é um terceiro).
+  codigo_inscricao: { email: 5, ip: 15 },
+  // Códigos ERRADOS digitados (qualquer dos dois fluxos): trava a varredura
+  // dos 1 milhão de combinações a partir de uma origem ou contra um e-mail.
+  palpite_codigo: { email: 15, ip: 40 },
 };
 
 /**

@@ -238,7 +238,7 @@ function formatarOptativa(op: {
   codigo: string;
   curso: string;
 }): string {
-  return `${op.nome}${op.codigo ? ` — ${op.codigo}` : ""}${op.curso ? ` (${op.curso})` : ""}`;
+  return `${op.nome}${op.codigo ? ` - ${op.codigo}` : ""}${op.curso ? ` (${op.curso})` : ""}`;
 }
 
 /**

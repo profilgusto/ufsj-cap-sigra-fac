@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useMemo, useState, useTransition, type ReactNode } from "react";
+import { useBuscaUrl } from "@/components/use-busca-url";
 import { DisciplinasMapa, LegendaMapa } from "./disciplinas-mapa";
 import { DisciplinasEquivalencias } from "./disciplinas-equivalencias";
 import { candidatasDe, type Candidata } from "./requisitos";
@@ -123,7 +124,7 @@ export function DisciplinasLista({
   disciplinasEquiv2010: DisciplinaInfo[];
   disciplinasEquiv2023: DisciplinaInfo[];
 }) {
-  const [busca, setBusca] = useState("");
+  const [busca, setBusca] = useBuscaUrl();
   // Curso selecionado no seletor (?curso=<sigla>), preservado nos links de PPC
   // e visão para não cair no curso padrão ao trocar de PPC/visão.
   const cursoParam = useSearchParams().get("curso");

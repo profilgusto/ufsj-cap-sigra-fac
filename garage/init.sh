@@ -11,6 +11,14 @@ KEY_NAME="planos-app"
 : "${S3_ACCESS_KEY:?S3_ACCESS_KEY não definido (formato GK + 24 hex)}"
 : "${S3_SECRET_KEY:?S3_SECRET_KEY não definido (64 hex)}"
 
+if [ "${FAC_PRODUCAO:-}" = "true" ]; then
+  case "$GARAGE_RPC_SECRET:$GARAGE_ADMIN_TOKEN:$S3_SECRET_KEY" in
+    0000000000000000000000000000000000000000000000000000000000000001:*|*:planos-admin-dev:*|*:0000000000000000000000000000000000000000000000000000000000000002)
+      echo "ERRO: GARAGE_RPC_SECRET/GARAGE_ADMIN_TOKEN/S3_SECRET_KEY estão com o valor padrão de dev. Gere valores próprios no .env." >&2
+      exit 1 ;;
+  esac
+fi
+
 echo "→ aguardando o Garage…"
 i=0
 until $G status >/dev/null 2>&1; do

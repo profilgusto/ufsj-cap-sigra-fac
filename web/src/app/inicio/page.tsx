@@ -11,6 +11,9 @@ import {
   podeVerNotificacaoRevisao,
 } from "@/lib/revisao-planos";
 
+
+export const metadata = { title: "Início" };
+
 const dadosDoSistema = [
   {
     href: "/disciplinas",

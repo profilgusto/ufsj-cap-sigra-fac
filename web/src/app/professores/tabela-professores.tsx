@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState, useTransition } from "react";
+import { useBuscaUrl } from "@/components/use-busca-url";
 import { ModalConfirmacao } from "@/components/modal-confirmacao";
 import { removerProfessor } from "./actions";
 import { umDentre, useEstadoPersistido } from "@/components/estado-persistido";
@@ -61,7 +62,7 @@ export function TabelaProfessores({
     }
   }
 
-  const [busca, setBusca] = useState("");
+  const [busca, setBusca] = useBuscaUrl();
 
   const ordenados = useMemo(() => {
     const sinal = dir === "asc" ? 1 : -1;
@@ -105,7 +106,7 @@ export function TabelaProfessores({
                 Departamento
               </BotaoOrdenacao>
             </th>
-            <th className="px-4 py-3 font-semibold">Email</th>
+            <th className="px-4 py-3 font-semibold">E-mail</th>
             {/* Lupa à direita; ao expandir cresce para a esquerda, por cima
                 do cabeçalho, sem alterar a largura das colunas. */}
             <th className="relative w-12 px-2">

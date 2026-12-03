@@ -138,7 +138,7 @@ export function BotaoEnviarLink({
             setAncora(null);
           }}
         >
-          Um novo link será gerado e enviado por email ao(à) docente desta
+          Um novo link será gerado e enviado por e-mail ao(à) docente desta
           disciplina. O andamento do processo deste plano de ensino não é
           afetado: ele continua exatamente na etapa em que está.
         </BalaoConfirmacao>
@@ -250,7 +250,7 @@ function BotaoEnvioEmMassa({
   const label = enviando
     ? "enviando…"
     : sucessoOk
-      ? `${estado.docentes} email(s) enviado(s)`
+      ? `${estado.docentes} e-mail(s) enviado(s)`
       : rotulo;
 
   const botao = (
@@ -358,7 +358,7 @@ export function BotaoEnviarTodos({
       titulo={`Enviar link para os faltantes (${quantidade})?`}
       aviso={
         <TabelaDestinatarios
-          texto="Ao continuar, um email será disparado aos docentes cujos planos de ensino ainda não tiveram links gerados/enviados."
+          texto="Ao continuar, um e-mail será disparado aos docentes cujos planos de ensino ainda não tiveram links gerados/enviados."
           itens={destinatarios}
         />
       }
@@ -389,7 +389,7 @@ export function BotaoEnviarSelecionados({
       titulo={`Enviar link para os ${quantidade} plano(s) selecionado(s)?`}
       aviso={
         <TabelaDestinatarios
-          texto="Ao continuar, um email com o link de preenchimento será disparado aos docentes dos planos de ensino selecionados."
+          texto="Ao continuar, um e-mail com o link de preenchimento será disparado aos docentes dos planos de ensino selecionados."
           itens={destinatarios}
         />
       }

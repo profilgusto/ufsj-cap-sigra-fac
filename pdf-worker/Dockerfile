@@ -9,5 +9,7 @@ RUN npm install --omit=dev
 COPY server.mjs ./
 
 ENV PORT=4000
+# Chromium sem privilégios de root (usuário já presente na imagem do Playwright).
+USER pwuser
 EXPOSE 4000
 CMD ["node", "server.mjs"]

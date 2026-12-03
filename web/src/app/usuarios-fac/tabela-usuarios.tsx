@@ -107,7 +107,7 @@ export function TabelaUsuarios({
                 dir={dir}
                 onClick={() => ordenarPor("email")}
               >
-                Email
+                E-mail
               </BotaoOrdenacao>
             </th>
             <th className="px-4 py-3 font-semibold">

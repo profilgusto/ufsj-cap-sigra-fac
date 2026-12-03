@@ -235,6 +235,8 @@ docker compose -f docker-compose.yml -f docker-compose.prod.yml up -d --build
 Requer um `.env` com senhas reais (veja `.env.example`) e SMTP institucional. Gere
 valores próprios para **todos** os segredos (`JWT_SECRET`, `POSTGRES_PASSWORD`,
 `S3_*`, `GARAGE_*`): os padrões do compose e do `.env.example` servem só para dev.
+O `docker-compose.prod.yml` exige essas variáveis (não sobe sem elas) e a aplicação
+recusa iniciar em produção se `S3_*`/`POSTGRES_PASSWORD` ainda tiverem os valores padrão.
 
 Atenção especial ao `JWT_SECRET`: ele assina os links de edição enviados aos
 professores. Se for trocado, todos os links já enviados deixam de funcionar.

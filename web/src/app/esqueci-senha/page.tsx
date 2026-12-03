@@ -2,6 +2,9 @@ import Link from "next/link";
 import { Topbar } from "@/components/topbar";
 import { EsqueciSenhaForm } from "./esqueci-senha-form";
 
+
+export const metadata = { title: "Esqueci minha senha" };
+
 export default function EsqueciSenhaPage() {
   return (
     <main className="flex-1">
@@ -13,7 +16,7 @@ export default function EsqueciSenhaPage() {
 
       <div className="mx-auto max-w-md px-6 py-8">
         <p className="mb-4 text-sm text-ufsj-gray">
-          Informe o email da sua conta. Se ele estiver cadastrado, você
+          Informe o e-mail da sua conta. Se ele estiver cadastrado, você
           receberá um link para redefinir a senha (válido por 1 hora).
         </p>
         <EsqueciSenhaForm />

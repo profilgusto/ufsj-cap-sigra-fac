@@ -2,7 +2,8 @@
  * Cria (ou promove) o usuário administrador inicial — bootstrap do login.
  *
  * Uso (na raiz de web/, com o Postgres do compose no ar e após as migrações):
- *   npm run criar:admin -- "Nome Completo" email@ufsj.edu.br senha
+ *   FAC_ADMIN_SENHA='...' npm run criar:admin -- "Nome Completo" email@ufsj.edu.br
+ *   (ou, menos seguro: npm run criar:admin -- "Nome Completo" email senha)
  *
  * Se o email já existir, atualiza nome/senha e garante papel admin + ativo.
  * Os demais usuários devem ser cadastrados pela própria app, em /usuarios.
@@ -13,7 +14,10 @@ import postgres from "postgres";
 import { usuario } from "../src/db/schema.ts";
 import { hashSenha } from "../src/lib/senha.ts";
 
-const [nome, emailBruto, senha] = process.argv.slice(2);
+// A senha pode vir de FAC_ADMIN_SENHA (não fica no histórico do shell nem na
+// lista de processos); o 3º argumento continua aceito por compatibilidade.
+const [nome, emailBruto, senhaArg] = process.argv.slice(2);
+const senha = process.env.FAC_ADMIN_SENHA ?? senhaArg;
 if (!nome || !emailBruto || !senha) {
   console.error('uso: npm run criar:admin -- "Nome Completo" email senha');
   process.exit(1);

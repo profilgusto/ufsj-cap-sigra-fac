@@ -11,14 +11,14 @@ import {
   limparTentativas,
   registrarTentativa,
 } from "@/lib/limite-acesso";
-import { verificarSenha } from "@/lib/senha";
+import { hashSenha, verificarSenha } from "@/lib/senha";
 import { criarSessao, encerrarSessao } from "@/lib/sessao";
 
 /** `email` volta no estado para repovoar o campo (o form reseta após a action). */
 export type LoginFormState = { error?: string; email?: string } | undefined;
 
 const loginSchema = z.object({
-  email: z.string().trim().toLowerCase().email("email inválido"),
+  email: z.string().trim().toLowerCase().email("e-mail inválido"),
   senha: z.string().min(1, "informe a senha"),
 });
 
@@ -36,6 +36,8 @@ function destinoSeguro(voltar: unknown): string {
   }
   return voltar;
 }
+
+const HASH_FALSO = hashSenha("senha-inexistente-para-equalizar-o-tempo");
 
 export async function entrar(
   _prev: LoginFormState,
@@ -64,14 +66,20 @@ export async function entrar(
 
   // Mensagem única para email inexistente, senha errada ou conta desativada:
   // não revelar qual foi o caso.
-  if (!u || !u.ativo || !verificarSenha(parsed.data.senha, u.senhaHash)) {
+  // Sem usuário, confere contra um hash descartável: o scrypt roda de todo
+  // jeito e o tempo de resposta não revela se o e-mail tem conta.
+  const senhaOk = verificarSenha(
+    parsed.data.senha,
+    u?.senhaHash ?? HASH_FALSO,
+  );
+  if (!u || !u.ativo || !senhaOk) {
     await registrarTentativa("login", parsed.data.email, ip);
-    return { error: "email ou senha incorretos", email: emailDigitado };
+    return { error: "e-mail ou senha incorretos", email: emailDigitado };
   }
 
   // Entrou: o contador do email zera para não punir quem só errou a digitação.
   await limparTentativas("login", parsed.data.email);
-  await criarSessao(u.id);
+  await criarSessao(u.id, u.senhaHash);
   redirect(destinoSeguro(formData.get("voltar")));
 }
 

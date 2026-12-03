@@ -7,6 +7,9 @@ import { db, tables } from "@/db";
 import { getUsuarioSessao, ROTULO_PAPEL, temPapel } from "@/lib/auth";
 import { TabelaFeedbacks } from "./tabela-feedbacks";
 
+
+export const metadata = { title: "Feedbacks" };
+
 export const dynamic = "force-dynamic";
 
 const fmtData = new Intl.DateTimeFormat("pt-BR", {
@@ -30,7 +33,7 @@ export default async function FeedbacksPage() {
     <>
       <main className="flex-1">
         <Topbar
-          titulo="FAC · Feedbacks"
+          titulo="FAC - Feedbacks"
           subtitulo={
             <Link href="/inicio" className="hover:underline">
               ← Início

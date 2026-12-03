@@ -14,6 +14,9 @@ import {
 import { SolicitacoesCadastro } from "./solicitacoes-cadastro";
 import { TabelaUsuarios } from "./tabela-usuarios";
 
+
+export const metadata = { title: "Usuários do FAC" };
+
 export const dynamic = "force-dynamic";
 
 export default async function UsuariosPage() {
@@ -36,7 +39,7 @@ export default async function UsuariosPage() {
     <CadastroUsuarioProvider>
       <main className="flex-1">
         <Topbar
-          titulo="FAC · Usuários"
+          titulo="FAC - Usuários"
           subtitulo={
             <Link href="/inicio" className="hover:underline">
               ← Início

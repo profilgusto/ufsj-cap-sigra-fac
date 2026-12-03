@@ -478,7 +478,7 @@ export function RevisaoModal({
       {mostrandoPdf && (
         <PdfPreview
           ofertaId={ofertaId}
-          titulo={`PDF preliminar — ${componente}`}
+          titulo={`PDF preliminar - ${componente}`}
           onClose={() => setMostrandoPdf(false)}
         />
       )}

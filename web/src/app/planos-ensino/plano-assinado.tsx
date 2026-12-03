@@ -143,7 +143,7 @@ export function BotaoPlanoAssinado({
         <PdfPreview
           ofertaId={ofertaId}
           arquivo="assinado"
-          titulo={`Plano assinado — ${componente}`}
+          titulo={`Plano assinado - ${componente}`}
           onClose={() => setVendo(false)}
         />
       )}

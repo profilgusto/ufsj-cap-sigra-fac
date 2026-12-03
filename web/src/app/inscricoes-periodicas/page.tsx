@@ -29,6 +29,9 @@ import { LinkFormulario } from "./link-formulario";
 import { ProgramacaoJanela } from "./programacao-janela";
 import { SolicitacoesPainel } from "./solicitacoes-painel";
 
+
+export const metadata = { title: "Inscrição periódica" };
+
 export const dynamic = "force-dynamic";
 
 export default async function SolicitacoesPage({
@@ -118,7 +121,7 @@ export default async function SolicitacoesPage({
     <>
       <main className="flex-1">
         <Topbar
-          titulo={`FAC · Inscrição Periódica${ativo ? ` — ${ativo.ano}/${ativo.numero}` : ""} · ${nomeCursoAbreviado(cursoAtivo.nome)}`}
+          titulo={`FAC - Inscrição Periódica${ativo ? ` - ${ativo.ano}/${ativo.numero}` : ""} - ${nomeCursoAbreviado(cursoAtivo.nome)}`}
           subtitulo={
             <Link href="/inicio" className="hover:underline">
               ← Início

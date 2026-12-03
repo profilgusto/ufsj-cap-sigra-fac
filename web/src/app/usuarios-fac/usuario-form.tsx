@@ -42,7 +42,7 @@ export function UsuarioForm({
         </div>
         <div>
           <label htmlFor="email" className="block text-sm font-medium">
-            Email
+            E-mail
           </label>
           <input
             id="email"
@@ -95,7 +95,7 @@ export function UsuarioForm({
         </div>
       )}
       <p className="mt-3 text-xs text-ufsj-gray">
-        A pessoa recebe por email um link para definir a própria senha
+        A pessoa recebe por e-mail um link para definir a própria senha
         (válido por 24 horas).
       </p>
       {state?.error && <p className="mt-3 text-sm text-accent">{state.error}</p>}

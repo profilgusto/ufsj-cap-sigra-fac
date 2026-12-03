@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 
 /** Esconde o "x" nativo de `type="search"` (usamos o `BotaoLimparBusca`). */
 const SEM_X_NATIVO =
@@ -62,6 +62,7 @@ export function BuscaExpansivel({
 }) {
   const [aberta, setAberta] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
+  const idCampo = useId();
   const expandida = aberta || valor !== "";
 
   useEffect(() => {
@@ -102,6 +103,9 @@ export function BuscaExpansivel({
       </button>
       <input
         ref={inputRef}
+        id={idCampo}
+        name="q"
+        aria-label={rotulo}
         type="search"
         value={valor}
         tabIndex={expandida ? 0 : -1}

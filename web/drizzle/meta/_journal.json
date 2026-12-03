@@ -281,6 +281,13 @@
       "when": 1796333316240,
       "tag": "0039_plano_pdf_arquivo_removido",
       "breakpoints": true
+    },
+    {
+      "idx": 40,
+      "version": "7",
+      "when": 1796339371607,
+      "tag": "0040_token_edicao_sem_jwt",
+      "breakpoints": true
     }
   ]
 }

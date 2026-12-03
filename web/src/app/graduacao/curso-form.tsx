@@ -145,7 +145,7 @@ export function CursoForm({
             className="block text-sm font-medium"
             htmlFor={`email-${curso?.id ?? "novo"}`}
           >
-            Email da coordenação (opcional)
+            E-mail da coordenação (opcional)
           </label>
           <input
             id={`email-${curso?.id ?? "novo"}`}

@@ -4,6 +4,7 @@ import { eq, inArray, or } from "drizzle-orm";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { z } from "zod";
+import { ehUuid } from "@/lib/uuid";
 import { db, tables } from "@/db";
 import type { ReferenciaBibliografica } from "@/db/schema";
 import { isForeignKeyViolation, isUniqueViolation } from "@/lib/db-errors";
@@ -133,6 +134,7 @@ export async function atualizarEquivalentes(
 export async function buscarDisciplinaDetalhe(
   id: string,
 ): Promise<DisciplinaDetalheDados | null> {
+  if (!ehUuid(id)) return null;
   // Sem exigir login: o portal público (`/`) abre estes detalhes. São dados do
   // catálogo do PPC (ementa, bibliografia), os mesmos do PDF público do curso.
 

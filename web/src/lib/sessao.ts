@@ -1,5 +1,6 @@
 import { SignJWT, jwtVerify } from "jose";
 import { cookies } from "next/headers";
+import { referenciaSenha } from "@/lib/senha";
 import { segredoJwt } from "@/lib/segredo-jwt";
 
 export const COOKIE_SESSAO = "fac_sessao";
@@ -13,9 +14,9 @@ const VALIDADE_DIAS = 7;
  * vai no token — é lido do banco a cada verificação (ver `lib/auth.ts`), para
  * que trocas de papel e desativações tenham efeito imediato.
  */
-export async function criarSessao(usuarioId: string) {
+export async function criarSessao(usuarioId: string, senhaHash: string) {
   const expiraEm = new Date(Date.now() + VALIDADE_DIAS * 24 * 60 * 60 * 1000);
-  const token = await new SignJWT({ escopo: "sessao" })
+  const token = await new SignJWT({ escopo: "sessao", ref: referenciaSenha(senhaHash) })
     .setProtectedHeader({ alg: "HS256" })
     .setSubject(usuarioId)
     .setIssuedAt()
@@ -41,12 +42,27 @@ export async function criarSessao(usuarioId: string) {
 export async function verificarTokenSessao(
   token: string | undefined,
 ): Promise<string | null> {
+  return (await lerTokenSessao(token))?.usuarioId ?? null;
+}
+
+/**
+ * Como `verificarTokenSessao`, mas devolve também `ref` — a referência do hash
+ * de senha vigente na emissão. `lib/auth.ts` a compara com a atual: trocar a
+ * senha invalida as sessões já abertas (inclusive a de quem a roubou).
+ */
+export async function lerTokenSessao(
+  token: string | undefined,
+): Promise<{ usuarioId: string; ref: string } | null> {
   if (!token) return null;
   try {
     const { payload } = await jwtVerify(token, segredoJwt());
-    if (payload.escopo !== "sessao" || typeof payload.sub !== "string")
+    if (
+      payload.escopo !== "sessao" ||
+      typeof payload.sub !== "string" ||
+      typeof payload.ref !== "string"
+    )
       return null;
-    return payload.sub;
+    return { usuarioId: payload.sub, ref: payload.ref };
   } catch {
     return null;
   }

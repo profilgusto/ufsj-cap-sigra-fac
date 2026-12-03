@@ -25,8 +25,10 @@ const professorSchema = z.object({
   email: z
     .string()
     .trim()
-    .email("email inválido")
-    .refine((e) => e.endsWith("@ufsj.edu.br"), "use o email institucional (@ufsj.edu.br)"),
+    // Normaliza antes de validar/gravar: a unicidade do banco diferencia caixa.
+    .toLowerCase()
+    .email("e-mail inválido")
+    .refine((e) => e.endsWith("@ufsj.edu.br"), "use o e-mail institucional (@ufsj.edu.br)"),
 });
 
 export type ProfessorFormState = { error?: string; ok?: boolean } | undefined;
@@ -52,7 +54,7 @@ export async function criarProfessor(
       .returning({ id: tables.professor.id });
     novoId = row.id;
   } catch (e) {
-    if (isUniqueViolation(e)) return { error: "email já cadastrado" };
+    if (isUniqueViolation(e)) return { error: "e-mail já cadastrado" };
     throw e;
   }
   await registrarEvento({
@@ -89,7 +91,7 @@ export async function atualizarProfessor(
       .set(parsed.data)
       .where(eq(tables.professor.id, id));
   } catch (e) {
-    if (isUniqueViolation(e)) return { error: "email já cadastrado" };
+    if (isUniqueViolation(e)) return { error: "e-mail já cadastrado" };
     throw e;
   }
   await registrarEvento({

@@ -1,12 +1,17 @@
 import { readFile } from "node:fs/promises";
 import path from "node:path";
-import nodemailer from "nodemailer";
+import nodemailer, { type SendMailOptions } from "nodemailer";
 
 /** Em dev aponta para o Mailpit do compose; em prod, SMTP institucional. */
+const SMTP_PORT = Number(process.env.SMTP_PORT ?? 1025);
 const transporter = nodemailer.createTransport({
   host: process.env.SMTP_HOST ?? "localhost",
-  port: Number(process.env.SMTP_PORT ?? 1025),
-  secure: false,
+  port: SMTP_PORT,
+  // 465 = TLS implícito; demais portas (587) = STARTTLS, que em produção é
+  // OBRIGATÓRIO (sem isso um MITM remove o STARTTLS e lê credenciais e links).
+  // Em dev (Mailpit, sem TLS) continua desligado.
+  secure: SMTP_PORT === 465,
+  requireTLS: process.env.NODE_ENV === "production" && SMTP_PORT !== 465,
   auth: process.env.SMTP_USER
     ? { user: process.env.SMTP_USER, pass: process.env.SMTP_PASSWORD }
     : undefined,
@@ -16,7 +21,7 @@ const transporter = nodemailer.createTransport({
 const LOGO_CID = "logo-cap@fac";
 
 /** Envia o email anexando o logo (inline, via CID) usado no cabeçalho. */
-async function enviar(msg: nodemailer.SendMailOptions) {
+async function enviar(msg: SendMailOptions) {
   let logo: Buffer | null = null;
   try {
     logo = await readFile(path.join(process.cwd(), "public", "logo-cap-email.png"));
@@ -223,7 +228,7 @@ function htmlCodigoVerificacao(codigo: string) {
   // compensa o espaçamento à direita do último dígito, mantendo-o centralizado.
   const corpo = `
 <tr><td style="padding:36px 32px 8px;">
-<h1 style="margin:0;font-family:${FONTE};font-size:20px;font-weight:700;color:#373435;">Confirme seu email</h1>
+<h1 style="margin:0;font-family:${FONTE};font-size:20px;font-weight:700;color:#373435;">Confirme seu e-mail</h1>
 <p style="margin:12px 0 0;font-family:${FONTE};font-size:15px;line-height:1.6;color:#514e4f;">
 Use o código abaixo na página de solicitações de inscrição para continuar.
 </p>
@@ -243,7 +248,7 @@ O código expira em <strong style="color:#373435;">15 minutos</strong>.
 
 <tr><td style="padding:20px 32px 0;">
 <p style="margin:0;font-family:${FONTE};font-size:12px;line-height:1.6;color:#727376;">
-Se você não solicitou este código, ignore este email.
+Se você não solicitou este código, ignore este e-mail.
 </p>
 </td></tr>`;
 
@@ -265,7 +270,7 @@ export async function enviarCodigoVerificacao(opts: {
       `Digite-o na página de solicitações de inscrição para continuar.`,
       `O código expira em 15 minutos.`,
       ``,
-      `Se você não solicitou este código, ignore este email.`,
+      `Se você não solicitou este código, ignore este e-mail.`,
       ``,
       ASSINATURA,
     ].join("\n"),
@@ -334,7 +339,7 @@ ${blocoTexto("Justificativa informada", opts.relato ?? "")}
 A coordenação vai analisar seu pedido. Assim que a análise for concluída, o <strong style="color:#373435;">parecer será enviado para este mesmo email</strong>. Você não precisa fazer mais nada agora.
 </p>
 <p style="margin:14px 0 0;font-family:${FONTE};font-size:13px;line-height:1.6;color:#5c595a;">
-Guarde o número do protocolo acima — ele identifica sua solicitação em qualquer contato com a coordenação. Confira os dados acima e, se algo estiver incorreto, responda a este email o quanto antes.
+Guarde o número do protocolo acima — ele identifica sua solicitação em qualquer contato com a coordenação. Confira os dados acima e, se algo estiver incorreto, responda a este e-mail o quanto antes.
 </p>
 </td></tr>
 `;
@@ -374,12 +379,12 @@ Guarde o número do protocolo acima — ele identifica sua solicitação em qual
   linhasTexto.push(
     ``,
     `Próximos passos: a coordenação vai analisar seu pedido e o parecer`,
-    `será enviado para este mesmo email após a análise. Você não precisa`,
+    `será enviado para este mesmo e-mail após a análise. Você não precisa`,
     `fazer mais nada agora.`,
     ``,
     `Guarde o número do protocolo — ele identifica sua solicitação em`,
     `qualquer contato com a coordenação. Confira os dados acima e, se algo`,
-    `estiver incorreto, responda a este email o quanto antes.`,
+    `estiver incorreto, responda a este e-mail o quanto antes.`,
     ``,
     assinaturaDe(opts.curso),
   );
@@ -539,12 +544,12 @@ Em caso de dúvidas sobre este parecer, responda a este email informando o proto
         ? [
             `Importante: confira seu atestado de matrícula no SIGAA para`,
             `confirmar se a(s) disciplina(s) foi(ram) corretamente matriculada(s).`,
-            `Caso encontre alguma divergência, responda a este email informando`,
+            `Caso encontre alguma divergência, responda a este e-mail informando`,
             `o protocolo ${opts.protocolo}.`,
             ``,
           ]
         : []),
-      `Em caso de dúvidas sobre este parecer, responda a este email`,
+      `Em caso de dúvidas sobre este parecer, responda a este e-mail`,
       `informando o protocolo ${opts.protocolo}.`,
       ``,
       assinaturaDe(opts.curso),
@@ -573,7 +578,7 @@ export async function enviarLinkSenha(opts: {
     : "recebemos um pedido para redefinir sua senha de acesso ao FAC. Use o botão abaixo para escolher uma nova senha.";
   const validade = opts.convite
     ? `O link expira em <strong style="color:#373435;">24 horas</strong>. Depois desse prazo, use "Esqueci minha senha" na página de login.`
-    : `O link expira em <strong style="color:#373435;">1 hora</strong>. Se você não pediu a redefinição, ignore este email — sua senha atual continua valendo.`;
+    : `O link expira em <strong style="color:#373435;">1 hora</strong>. Se você não pediu a redefinição, ignore este e-mail — sua senha atual continua valendo.`;
 
   const corpo = `
 <tr><td style="padding:36px 32px 8px;">
@@ -614,7 +619,7 @@ ${validade}
       ``,
       opts.convite
         ? `O link expira em 24 horas. Depois, use "Esqueci minha senha" na página de login.`
-        : `O link expira em 1 hora. Se você não pediu a redefinição, ignore este email.`,
+        : `O link expira em 1 hora. Se você não pediu a redefinição, ignore este e-mail.`,
       ``,
       ASSINATURA,
     ].join("\n"),
@@ -742,7 +747,7 @@ Agradecemos imensamente pela sua contribuição com o curso. Seu trabalho é fun
             `O link expira automaticamente.`,
           ]),
       ``,
-      `Caso precise de apoio, basta responder a este email.`,
+      `Caso precise de apoio, basta responder a este e-mail.`,
       ``,
       `Agradecemos imensamente pela sua contribuição com o curso.`,
       ``,
@@ -909,7 +914,7 @@ export async function enviarCodigoCadastro(opts: {
 }) {
   const corpo = `
 <tr><td style="padding:36px 32px 8px;">
-<h1 style="margin:0;font-family:${FONTE};font-size:20px;font-weight:700;color:#373435;">Confirme seu email</h1>
+<h1 style="margin:0;font-family:${FONTE};font-size:20px;font-weight:700;color:#373435;">Confirme seu e-mail</h1>
 <p style="margin:12px 0 0;font-family:${FONTE};font-size:15px;line-height:1.6;color:#514e4f;">
 Use o código abaixo no formulário de solicitação de cadastro no FAC para continuar.
 </p>
@@ -928,7 +933,7 @@ O código expira em <strong style="color:#373435;">15 minutos</strong>.
 
 <tr><td style="padding:20px 32px 0;">
 <p style="margin:0;font-family:${FONTE};font-size:12px;line-height:1.6;color:#727376;">
-Se você não solicitou este código, ignore este email.
+Se você não solicitou este código, ignore este e-mail.
 </p>
 </td></tr>`;
 
@@ -942,7 +947,7 @@ Se você não solicitou este código, ignore este email.
       `Digite-o no formulário de solicitação de cadastro no FAC para continuar.`,
       `O código expira em 15 minutos.`,
       ``,
-      `Se você não solicitou este código, ignore este email.`,
+      `Se você não solicitou este código, ignore este e-mail.`,
       ``,
       ASSINATURA,
     ].join("\n"),
@@ -972,7 +977,7 @@ Há uma nova solicitação de conta no FAC aguardando análise.
 <tr><td style="padding:6px 20px 14px;">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin-top:8px;">
 ${linhaDado("Nome", opts.nome)}
-${linhaDado("Email", opts.email)}
+${linhaDado("E-mail", opts.email)}
 ${linhaDado("Tipo de conta", opts.tipoConta)}
 </table>
 </td></tr>
@@ -994,7 +999,7 @@ ${linkCruEmail(opts.url)}
       `Há uma nova solicitação de conta no FAC aguardando análise.`,
       ``,
       `Nome: ${opts.nome}`,
-      `Email: ${opts.email}`,
+      `E-mail: ${opts.email}`,
       `Tipo de conta: ${opts.tipoConta}`,
       ``,
       `Analise em: ${opts.url}`,
@@ -1025,7 +1030,7 @@ ${esc(opts.nome)}, sua solicitação de cadastro no FAC (Ferramentas de Apoio à
 <tr><td style="padding:6px 20px 14px;">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin-top:8px;">
 ${linhaDado("Nome", opts.nome)}
-${linhaDado("Email", opts.para)}
+${linhaDado("E-mail", opts.para)}
 ${linhaDado("Tipo de conta", opts.tipoConta)}
 </table>
 </td></tr>
@@ -1038,7 +1043,7 @@ ${linhaDado("Tipo de conta", opts.tipoConta)}
 Se a solicitação for aceita, você receberá <strong style="color:#373435;">neste mesmo email</strong> um link para definir sua senha de acesso. Você não precisa fazer mais nada agora.
 </p>
 <p style="margin:14px 0 0;font-family:${FONTE};font-size:12px;line-height:1.6;color:#727376;">
-Se você não fez esta solicitação, ignore este email.
+Se você não fez esta solicitação, ignore este e-mail.
 </p>
 </td></tr>`;
 
@@ -1053,13 +1058,13 @@ Se você não fez esta solicitação, ignore este email.
       `foi enviada com sucesso e será analisada pela equipe o mais breve possível.`,
       ``,
       `Nome: ${opts.nome}`,
-      `Email: ${opts.para}`,
+      `E-mail: ${opts.para}`,
       `Tipo de conta: ${opts.tipoConta}`,
       ``,
-      `Se a solicitação for aceita, você receberá neste mesmo email um link para`,
+      `Se a solicitação for aceita, você receberá neste mesmo e-mail um link para`,
       `definir sua senha de acesso. Você não precisa fazer mais nada agora.`,
       ``,
-      `Se você não fez esta solicitação, ignore este email.`,
+      `Se você não fez esta solicitação, ignore este e-mail.`,
       ``,
       ASSINATURA,
     ].join("\n"),

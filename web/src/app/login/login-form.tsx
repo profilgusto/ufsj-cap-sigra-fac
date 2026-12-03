@@ -34,7 +34,7 @@ export function LoginForm({
       {titulo && <h2 className="mb-4 text-base font-bold">{titulo}</h2>}
       {voltar && <input type="hidden" name="voltar" value={voltar} />}
       <label htmlFor="email" className="block text-sm font-medium">
-        Email
+        E-mail
       </label>
       <input
         id="email"

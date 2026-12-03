@@ -3,6 +3,9 @@ import { Topbar } from "@/components/topbar";
 import { getUsuarioSessao } from "@/lib/auth";
 import { LoginForm } from "./login-form";
 
+
+export const metadata = { title: "Entrar" };
+
 export const dynamic = "force-dynamic";
 
 export default async function LoginPage({
@@ -18,7 +21,7 @@ export default async function LoginPage({
   return (
     <main className="flex-1">
       <Topbar
-        titulo="FAC — Entrar"
+        titulo="FAC - Entrar"
         subtitulo={null}
         sobretitulo="UFSJ — Campus Alto Paraopeba"
       />

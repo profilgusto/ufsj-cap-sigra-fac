@@ -134,6 +134,8 @@ export function montarHtmlPlano(d: DadosPlano, opts: OpcoesPlano = {}): string {
     font-family: Calibri, Carlito, Helvetica, Arial, sans-serif;
     font-size: 10.5pt;
     color: #000;
+    /* Palavras/URLs sem espaço não podem alargar a tabela nem estourar a página. */
+    overflow-wrap: anywhere;
   }
   .faixa-preliminar {
     background: #c2393e;

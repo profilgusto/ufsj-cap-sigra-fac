@@ -1,3 +1,4 @@
+import { ehUuid } from "@/lib/uuid";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { RodapeFacSessao } from "@/components/rodape-fac";
@@ -8,6 +9,9 @@ import { DisciplinaForm } from "../../nova/disciplina-form";
 import { atualizarDisciplina } from "../../actions";
 import { montarDefaults } from "@/lib/disciplina-defaults";
 
+
+export const metadata = { title: "Editar disciplina" };
+
 export const dynamic = "force-dynamic";
 
 export default async function EditarDisciplinaPage({
@@ -16,6 +20,7 @@ export default async function EditarDisciplinaPage({
   params: Promise<{ id: string }>;
 }) {
   const { id } = await params;
+  if (!ehUuid(id)) notFound();
 
   const [d] = await db
     .select()
@@ -88,7 +93,7 @@ export default async function EditarDisciplinaPage({
     <>
       <main className="flex-1">
         <Topbar
-          titulo="FAC · Editar disciplina"
+          titulo="FAC - Editar disciplina"
           subtitulo={
             <Link href={`/disciplinas/${id}`} className="hover:underline">
               ← {d.componenteCurricular}

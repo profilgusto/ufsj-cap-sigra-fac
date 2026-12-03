@@ -20,7 +20,7 @@ import {
 import { statusPlano } from "@/lib/plano-status";
 import { resolverSemestre, semestreParam } from "@/lib/semestre";
 import { SeletorSemestre } from "@/components/seletor-semestre";
-import { urlEdicao } from "@/lib/token";
+import { assinarTokenEdicao, urlEdicao } from "@/lib/token";
 import {
   BarraEdicaoPlanos,
   ModoPlanosProvider,
@@ -28,6 +28,9 @@ import {
 } from "./planos-acoes";
 import { type PlanoAssinadoInfo } from "./plano-assinado";
 import { TabelaPlanos, type LinhaPlano } from "./tabela-planos";
+
+
+export const metadata = { title: "Planos de ensino" };
 
 export const dynamic = "force-dynamic";
 
@@ -147,7 +150,7 @@ export default async function PlanosPage({
       .select({
         ofertaId: tables.tokenEdicao.ofertaId,
         professorId: tables.tokenEdicao.professorId,
-        token: tables.tokenEdicao.token,
+        jwtJti: tables.tokenEdicao.jwtJti,
         expiraEm: tables.tokenEdicao.expiraEm,
       })
       .from(tables.tokenEdicao)
@@ -163,7 +166,15 @@ export default async function PlanosPage({
       if (t.expiraEm <= agora) continue;
       // A ordenação por emissão garante que o primeiro visto é o mais recente.
       const chave = `${t.ofertaId}:${t.professorId}`;
-      if (!urlPorDocente.has(chave)) urlPorDocente.set(chave, urlEdicao(t.token));
+      if (!urlPorDocente.has(chave)) {
+        const token = await assinarTokenEdicao({
+          ofertaId: t.ofertaId,
+          professorId: t.professorId,
+          jwtJti: t.jwtJti,
+          expiraEm: t.expiraEm,
+        });
+        urlPorDocente.set(chave, urlEdicao(token));
+      }
     }
   }
 
@@ -305,7 +316,7 @@ export default async function PlanosPage({
     <ModoPlanosProvider>
       <main className="flex-1">
         <Topbar
-          titulo={`FAC · Planos de Ensino — ${ativo.ano}/${ativo.numero} · ${nomeCursoAbreviado(cursoAtivo.nome)}`}
+          titulo={`FAC - Planos de Ensino - ${ativo.ano}/${ativo.numero} - ${nomeCursoAbreviado(cursoAtivo.nome)}`}
           subtitulo={
             <Link href="/inicio" className="hover:underline">
               ← Início

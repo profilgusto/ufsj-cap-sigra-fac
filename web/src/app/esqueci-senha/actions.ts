@@ -23,7 +23,7 @@ export async function solicitarRedefinicao(
     .string()
     .trim()
     .toLowerCase()
-    .email("email inválido")
+    .email("e-mail inválido")
     .safeParse(formData.get("email"));
   if (!parsed.success) {
     return { error: parsed.error.issues[0].message };

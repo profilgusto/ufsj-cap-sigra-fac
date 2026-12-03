@@ -110,7 +110,7 @@ export function DisciplinaDetalheModal({
             )}
             <h2 className="truncate text-lg font-bold">
               {dados
-                ? `Disciplina - ${dados.componenteCurricular} · PPC ${dados.curriculo}`
+                ? `Disciplina - ${dados.componenteCurricular} - PPC ${dados.curriculo}`
                 : "Carregando…"}
             </h2>
           </div>

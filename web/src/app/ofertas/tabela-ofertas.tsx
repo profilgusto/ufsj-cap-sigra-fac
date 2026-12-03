@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState, type ReactNode } from "react";
+import { useBuscaUrl } from "@/components/use-busca-url";
 import { BuscaExpansivel } from "@/components/busca-expansivel";
 import { umDentre, useEstadoPersistido } from "@/components/estado-persistido";
 import { BotaoOrdenacao, DIRECOES, type Dir } from "@/components/ordenacao";
@@ -70,7 +71,7 @@ export function TabelaOfertas({
     }
   }
   const atribuindo = useAtribuirProfessores();
-  const [busca, setBusca] = useState("");
+  const [busca, setBusca] = useBuscaUrl();
   // As linhas já vêm do servidor conforme a grade "PPC por período" do semestre.
   const filtradas = useMemo(() => {
     const termo = normalizar(busca.trim());

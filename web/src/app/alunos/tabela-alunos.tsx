@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState, useTransition, type ReactNode } from "react";
+import { useBuscaUrl } from "@/components/use-busca-url";
 import { BuscaExpansivel } from "@/components/busca-expansivel";
 import { ModalConfirmacao } from "@/components/modal-confirmacao";
 import { removerAluno } from "./actions";
@@ -35,7 +36,7 @@ export function TabelaAlunos({
   const [apagandoAgora, iniciarExclusao] = useTransition();
   // Sair do modo "Apagar" fecha o modal pendente.
   const alvoModal = apagando ? paraApagar : null;
-  const [busca, setBusca] = useState("");
+  const [busca, setBusca] = useBuscaUrl();
   const [campo, setCampo] = useState<Campo>("nome");
   const [dir, setDir] = useState<Dir>("asc");
 

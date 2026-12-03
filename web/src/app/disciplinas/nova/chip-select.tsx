@@ -206,6 +206,9 @@ export function ChipSelect({
         ))}
         <input
           ref={inputRef}
+          id={`${listId}-busca`}
+          name={`${name}-busca`}
+          aria-label={placeholder}
           value={query}
           // Só exige preenchimento quando é obrigatório e nada foi escolhido.
           required={required && selected.length === 0}

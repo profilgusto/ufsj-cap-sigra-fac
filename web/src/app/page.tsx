@@ -3,6 +3,10 @@ import {
   type DisciplinasSearchParams,
 } from "./disciplinas/disciplinas-pagina";
 
+
+// O template do layout não vale para a página do mesmo segmento (raiz).
+export const metadata = { title: "Portal público - FAC" };
+
 export const dynamic = "force-dynamic";
 
 /**

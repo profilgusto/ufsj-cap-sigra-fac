@@ -4,7 +4,8 @@ import { redirect } from "next/navigation";
 import { eq } from "drizzle-orm";
 import { db, tables } from "@/db";
 import type { PapelUsuario } from "@/db/schema";
-import { COOKIE_SESSAO, verificarTokenSessao } from "@/lib/sessao";
+import { referenciaSenha } from "@/lib/senha";
+import { COOKIE_SESSAO, lerTokenSessao } from "@/lib/sessao";
 
 export type UsuarioSessao = {
   id: string;
@@ -44,8 +45,9 @@ export const ROTULO_PAPEL: Record<PapelUsuario, string> = {
 export const getUsuarioSessao = cache(
   async (): Promise<UsuarioSessao | null> => {
     const token = (await cookies()).get(COOKIE_SESSAO)?.value;
-    const usuarioId = await verificarTokenSessao(token);
-    if (!usuarioId) return null;
+    const sessao = await lerTokenSessao(token);
+    if (!sessao) return null;
+    const usuarioId = sessao.usuarioId;
 
     const [u] = await db
       .select({
@@ -55,10 +57,13 @@ export const getUsuarioSessao = cache(
         papel: tables.usuario.papel,
         cursoId: tables.usuario.cursoId,
         ativo: tables.usuario.ativo,
+        senhaHash: tables.usuario.senhaHash,
       })
       .from(tables.usuario)
       .where(eq(tables.usuario.id, usuarioId));
     if (!u || !u.ativo) return null;
+    // Senha trocada depois da emissão do cookie: a sessão deixa de valer.
+    if (sessao.ref !== referenciaSenha(u.senhaHash)) return null;
 
     return {
       id: u.id,

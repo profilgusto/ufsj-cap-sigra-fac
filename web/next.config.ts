@@ -1,6 +1,55 @@
 import type { NextConfig } from "next";
 
+const dev = process.env.NODE_ENV !== "production";
+
+/**
+ * CSP. O Next injeta scripts inline (hidratação, tema inicial), então
+ * `script-src` mantém 'unsafe-inline' (sem nonces); o restante é restritivo.
+ * Dev precisa de 'unsafe-eval' (React Refresh) e de websocket (HMR).
+ * PDFs/anexos são exibidos em <iframe> (blob: e /api/*, mesma origem).
+ */
+const csp = [
+  "default-src 'self'",
+  `script-src 'self' 'unsafe-inline'${dev ? " 'unsafe-eval'" : ""}`,
+  "style-src 'self' 'unsafe-inline'",
+  "img-src 'self' data: blob:",
+  "font-src 'self' data:",
+  `connect-src 'self'${dev ? " ws: wss:" : ""}`,
+  "frame-src 'self' blob:",
+  "frame-ancestors 'self'",
+  "base-uri 'self'",
+  "form-action 'self'",
+  "object-src 'none'",
+].join("; ");
+
+const headersSeguranca = [
+  { key: "Content-Security-Policy", value: csp },
+  { key: "X-Content-Type-Options", value: "nosniff" },
+  // Páginas com token na URL (links mágicos) não vazam o caminho para sites externos.
+  { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+  { key: "X-Frame-Options", value: "SAMEORIGIN" },
+  {
+    key: "Permissions-Policy",
+    value: "camera=(), microphone=(), geolocation=(), payment=(), usb=()",
+  },
+  { key: "Cross-Origin-Opener-Policy", value: "same-origin" },
+  // HSTS só em produção (a app fica atrás de TLS no reverse proxy).
+  ...(dev
+    ? []
+    : [
+        {
+          key: "Strict-Transport-Security",
+          value: "max-age=31536000; includeSubDomains",
+        },
+      ]),
+];
+
 const nextConfig: NextConfig = {
+  // Não anuncia a tecnologia do servidor.
+  poweredByHeader: false,
+  async headers() {
+    return [{ source: "/:path*", headers: headersSeguranca }];
+  },
   // Necessário para a imagem de produção enxuta (web/Dockerfile, estágio prod)
   output: "standalone",
   // Em produção a app é servida sob um sub-path (ex.: dominio/fac).

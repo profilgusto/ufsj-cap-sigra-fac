@@ -202,7 +202,7 @@ function ModalFeedback({
 
   const detalhes: [string, string][] = [
     ["Página", f.pagina],
-    ["Email", f.email],
+    ["E-mail", f.email],
     ...Object.entries(f.contexto),
   ];
 

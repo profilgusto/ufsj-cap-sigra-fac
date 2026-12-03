@@ -103,7 +103,7 @@ export function DetalheConteudo({
               <dd>
                 <p className="mb-1.5 text-xs text-ufsj-gray">
                   Marque as que o discente foi efetivamente matriculado —
-                  considerado no email de parecer.
+                  considerado no e-mail de parecer.
                 </p>
                 <DisciplinasMatricula
                   solicitacaoId={s.id}
@@ -162,7 +162,7 @@ export function DetalheConteudo({
               <dd>
                 <p className="mb-1.5 text-xs text-ufsj-gray">
                   Marque as que o discente foi efetivamente matriculado —
-                  considerado no email de parecer.
+                  considerado no e-mail de parecer.
                 </p>
                 <DisciplinasMatricula
                   solicitacaoId={s.id}

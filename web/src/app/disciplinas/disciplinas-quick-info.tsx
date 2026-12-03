@@ -316,7 +316,7 @@ export function QuickInfoProvider({
                         onClick={() => navegar(e.id)}
                         className="text-left text-ufsj-gray/60 hover:text-ufsj-gray hover:underline"
                       >
-                        {`${e.nome} · PPC ${outroAno}`}
+                        {`${e.nome} - PPC ${outroAno}`}
                       </button>
                     </div>
                   ))}

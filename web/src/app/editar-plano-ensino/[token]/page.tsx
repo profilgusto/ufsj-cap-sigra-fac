@@ -1,3 +1,4 @@
+import { notFound } from "next/navigation";
 import { asc, eq } from "drizzle-orm";
 import { db, tables } from "@/db";
 import { Topbar } from "@/components/topbar";
@@ -10,18 +11,10 @@ import { ProvedorAlteracoes } from "./alteracoes";
 import { EditorPlano } from "./editor-plano";
 import { formatarCarimbo } from "@/lib/carimbo";
 
-export const dynamic = "force-dynamic";
 
-function LinkInvalido() {
-  return (
-    <main className="mx-auto max-w-2xl px-6 py-24 text-center">
-      <h1 className="text-2xl font-bold text-accent">Link inválido ou expirado</h1>
-      <p className="mt-3 text-ufsj-gray">
-        Solicite um novo link à coordenação do curso (cemec@ufsj.edu.br).
-      </p>
-    </main>
-  );
-}
+export const metadata = { title: "Plano de ensino" };
+
+export const dynamic = "force-dynamic";
 
 export default async function EditarPage({
   params,
@@ -31,7 +24,7 @@ export default async function EditarPage({
   const { token } = await params;
 
   const auth = await verificarTokenEdicao(token);
-  if (!auth) return <LinkInvalido />;
+  if (!auth) notFound();
   const { ofertaId, professorId } = auth;
 
   const [row] = await db
@@ -46,7 +39,7 @@ export default async function EditarPage({
     .innerJoin(tables.semestre, eq(tables.oferta.semestreId, tables.semestre.id))
     .innerJoin(tables.curso, eq(tables.semestre.cursoId, tables.curso.id))
     .where(eq(tables.oferta.id, ofertaId));
-  if (!row) return <LinkInvalido />;
+  if (!row) notFound();
 
   const docentes = await db
     .select({ nome: tables.professor.nome })
@@ -86,7 +79,7 @@ export default async function EditarPage({
   return (
     <main className="flex-1">
       <Topbar
-        titulo={`FAC · Planos de Ensino - ${s.ano}/${s.numero}`}
+        titulo={`FAC - Planos de Ensino - ${s.ano}/${s.numero}`}
         subtitulo={<h2>{c.nomeCoordenadoria}</h2>}
         logoHref="/"
         semMenuUsuario

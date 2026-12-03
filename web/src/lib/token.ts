@@ -18,22 +18,36 @@ export async function criarTokenEdicao(ofertaId: string, professorId: string) {
   const jti = crypto.randomUUID();
   const expiraEm = new Date(Date.now() + VALIDADE_DIAS * 24 * 60 * 60 * 1000);
 
-  const token = await new SignJWT({ ofertaId, professorId })
-    .setProtectedHeader({ alg: "HS256" })
-    .setJti(jti)
-    .setIssuedAt()
-    .setExpirationTime(expiraEm)
-    .sign(segredoJwt());
-
+  // O banco guarda só o `jti` e a expiração — NUNCA o JWT. Um vazamento do
+  // banco (ou de um backup) não entrega links de edição válidos.
   await db.insert(tables.tokenEdicao).values({
     ofertaId,
     professorId,
     jwtJti: jti,
-    token,
     expiraEm,
   });
 
-  return token;
+  return assinarTokenEdicao({ ofertaId, professorId, jwtJti: jti, expiraEm });
+}
+
+/**
+ * Assina o JWT de um token de edição. Também serve para REEXIBIR um link já
+ * emitido: a validação (`verificarTokenEdicao`) confere a assinatura e a linha
+ * do `jti` no banco, então reassinar com o mesmo `jti` e a mesma expiração
+ * produz um link equivalente — e a revogação continua valendo.
+ */
+export async function assinarTokenEdicao(t: {
+  ofertaId: string;
+  professorId: string;
+  jwtJti: string;
+  expiraEm: Date;
+}): Promise<string> {
+  return new SignJWT({ ofertaId: t.ofertaId, professorId: t.professorId })
+    .setProtectedHeader({ alg: "HS256" })
+    .setJti(t.jwtJti)
+    .setIssuedAt()
+    .setExpirationTime(t.expiraEm)
+    .sign(segredoJwt());
 }
 
 /**

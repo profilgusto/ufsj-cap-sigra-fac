@@ -11,6 +11,9 @@ import {
 } from "./professores-acoes";
 import { TabelaProfessores } from "./tabela-professores";
 
+
+export const metadata = { title: "Professores" };
+
 export const dynamic = "force-dynamic";
 
 export default async function ProfessoresPage() {
@@ -45,7 +48,7 @@ export default async function ProfessoresPage() {
     <CadastroProfessorProvider>
       <main className="flex-1">
         <Topbar
-          titulo="FAC · Professores"
+          titulo="FAC - Professores"
           subtitulo={
             <Link href="/inicio" className="hover:underline">
               ← Início

@@ -1,6 +1,7 @@
 import { and, desc, eq, gt, isNull } from "drizzle-orm";
 import { db, tables } from "@/db";
 import type { StatusOferta } from "@/db/schema";
+import { assinarTokenEdicao } from "@/lib/token";
 
 /** Rótulo "disciplina" em ano/numero de uma oferta, para a auditoria. */
 export async function rotuloOferta(ofertaId: string): Promise<string> {
@@ -46,7 +47,9 @@ export async function ofertasDoDocente(
       ofertaId: tables.oferta.id,
       disciplina: tables.disciplina.componenteCurricular,
       status: tables.oferta.status,
-      token: tables.tokenEdicao.token,
+      ofertaIdToken: tables.tokenEdicao.ofertaId,
+      jwtJti: tables.tokenEdicao.jwtJti,
+      expiraEm: tables.tokenEdicao.expiraEm,
     })
     .from(tables.ofertaProfessor)
     .innerJoin(tables.oferta, eq(tables.ofertaProfessor.ofertaId, tables.oferta.id))
@@ -74,7 +77,20 @@ export async function ofertasDoDocente(
   // Uma linha por oferta: a ordenação por emissão garante que a primeira
   // ocorrência é o token mais recente (o mesmo docente pode ter reemissões).
   const porOferta = new Map<string, OfertaDoDocente>();
-  for (const l of linhas) if (!porOferta.has(l.ofertaId)) porOferta.set(l.ofertaId, l);
+  for (const l of linhas) {
+    if (porOferta.has(l.ofertaId)) continue;
+    porOferta.set(l.ofertaId, {
+      ofertaId: l.ofertaId,
+      disciplina: l.disciplina,
+      status: l.status,
+      token: await assinarTokenEdicao({
+        ofertaId: l.ofertaIdToken,
+        professorId,
+        jwtJti: l.jwtJti,
+        expiraEm: l.expiraEm,
+      }),
+    });
+  }
 
   return [...porOferta.values()].sort((a, b) =>
     a.disciplina.localeCompare(b.disciplina, "pt-BR"),

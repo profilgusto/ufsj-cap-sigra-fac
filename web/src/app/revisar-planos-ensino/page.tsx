@@ -17,6 +17,9 @@ import { resolverSemestre, semestreParam } from "@/lib/semestre";
 import type { LinhaPlano } from "@/app/planos-ensino/tabela-planos";
 import { TabelaRevisao } from "./tabela-revisao";
 
+
+export const metadata = { title: "Analisar planos de ensino" };
+
 export const dynamic = "force-dynamic";
 
 /**
@@ -52,7 +55,7 @@ export default async function RevisarPlanosEnsinoPage({
 
   const cabecalho = (rotulo: string) => (
     <Topbar
-      titulo={`FAC · Analisar Planos de Ensino${rotulo} · ${nomeCursoAbreviado(cursoAtivo.nome)}`}
+      titulo={`FAC - Analisar Planos de Ensino${rotulo} - ${nomeCursoAbreviado(cursoAtivo.nome)}`}
       subtitulo={
         <Link href="/inicio" className="hover:underline">
           ← Início
@@ -192,7 +195,7 @@ export default async function RevisarPlanosEnsinoPage({
   return (
     <>
       <main className="flex-1">
-        {cabecalho(` — ${ativo.ano}/${ativo.numero}`)}
+        {cabecalho(` - ${ativo.ano}/${ativo.numero}`)}
 
         {/* Só avisa quando há plano atribuído ao usuário na lista. */}
         {linhas.some((l) =>

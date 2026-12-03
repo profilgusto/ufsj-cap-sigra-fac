@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import { useBuscaUrl } from "@/components/use-busca-url";
 import { BotaoOrdenacao, type Dir } from "@/components/ordenacao";
 import { BuscaExpansivel } from "@/components/busca-expansivel";
 import { ChipToggle, IconeFunil } from "@/components/filtros-toggle";
@@ -41,7 +42,7 @@ export function TabelaRevisao({
   // Filtro "Atribuídos a mim": só os planos em que o usuário logado é revisor.
   const [soMeus, setSoMeus] = useState(false);
   // Busca por nome de disciplina ou docente.
-  const [busca, setBusca] = useState("");
+  const [busca, setBusca] = useBuscaUrl();
   // Plano aberto no modal de revisão (null = fechado).
   const [revisando, setRevisando] = useState<LinhaPlano | null>(null);
 

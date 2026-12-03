@@ -1,3 +1,4 @@
+import { ehUuid } from "@/lib/uuid";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { RodapeFacSessao } from "@/components/rodape-fac";
@@ -13,6 +14,9 @@ import {
   DisciplinasAcoes,
 } from "@/app/disciplinas/disciplinas-acoes";
 
+
+export const metadata = { title: "Disciplina" };
+
 export const dynamic = "force-dynamic";
 
 export default async function DisciplinaPage({
@@ -23,6 +27,7 @@ export default async function DisciplinaPage({
   searchParams: Promise<{ voltar?: string }>;
 }) {
   const { id } = await params;
+  if (!ehUuid(id)) notFound();
   const { voltar } = await searchParams;
 
   // Volta para a visualização de origem (lista/mapa) — só aceita caminho interno.
@@ -81,7 +86,7 @@ export default async function DisciplinaPage({
     <>
       <main className="flex-1">
         <Topbar
-          titulo={`FAC · ${d.componenteCurricular}`}
+          titulo={`FAC - ${d.componenteCurricular}`}
           subtitulo={
             <Link href={voltarHref} className="hover:underline">
               ← Disciplinas

@@ -8,6 +8,9 @@ import type { AcaoLog, EntidadeLog } from "@/db/schema";
 import { getUsuarioSessao, temPapel } from "@/lib/auth";
 import { classesBotao } from "@/components/botao";
 
+
+export const metadata = { title: "Log de atividades" };
+
 export const dynamic = "force-dynamic";
 
 /** Rótulo humano de cada ação registrada. */
@@ -156,7 +159,7 @@ export default async function AtividadePage({
     <>
       <main className="flex-1">
         <Topbar
-          titulo="FAC · Log de atividades"
+          titulo="FAC - Log de atividades"
           subtitulo={
             <Link href="/inicio" className="hover:underline">
               ← Início

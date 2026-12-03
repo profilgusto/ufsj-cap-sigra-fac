@@ -24,6 +24,9 @@ import {
 } from "./alunos-acoes";
 import { TabelaAlunos } from "./tabela-alunos";
 
+
+export const metadata = { title: "Alunos" };
+
 export const dynamic = "force-dynamic";
 
 export default async function AlunosPage({
@@ -54,7 +57,7 @@ export default async function AlunosPage({
     <SyncAlunosProvider cursoId={cursoAtivo.id}>
       <main className="flex-1">
         <Topbar
-          titulo={`FAC · Alunos · ${nomeCursoAbreviado(cursoAtivo.nome)}`}
+          titulo={`FAC - Alunos - ${nomeCursoAbreviado(cursoAtivo.nome)}`}
           subtitulo={
             <Link href="/inicio" className="hover:underline">
               ← Início

@@ -3,7 +3,10 @@ import Script from "next/script";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "FAC — Ferramentas de Apoio à Coordenação — UFSJ / Campus Alto Paraopeba",
+  title: {
+    default: "FAC - Ferramentas de Apoio à Coordenação - UFSJ / Campus Alto Paraopeba",
+    template: "%s - FAC",
+  },
   description:
     "Central de apoio às coordenações dos cursos do Campus Alto Paraopeba da UFSJ",
 };

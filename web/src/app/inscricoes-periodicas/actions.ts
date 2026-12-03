@@ -342,7 +342,7 @@ export async function salvarParecer(
 
   revalidatePath(`/inscricoes-periodicas/${id}`);
   revalidatePath("/inscricoes-periodicas");
-  return { ok: true, mensagem: "Parecer salvo (rascunho, sem email)." };
+  return { ok: true, mensagem: "Parecer salvo (rascunho, sem e-mail)." };
 }
 
 /** Conclui o parecer e envia o email de resposta ao discente. */
@@ -416,6 +416,6 @@ export async function concluirENotificar(
   revalidatePath("/inscricoes-periodicas");
   return {
     ok: true,
-    mensagem: `Parecer concluído. Email enviado para ${s.email}.`,
+    mensagem: `Parecer concluído. E-mail enviado para ${s.email}.`,
   };
 }

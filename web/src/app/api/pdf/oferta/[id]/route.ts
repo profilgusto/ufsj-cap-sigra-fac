@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { ehUuid } from "@/lib/uuid";
 import { GetObjectCommand } from "@aws-sdk/client-s3";
 import {
   getUsuarioSessao,
@@ -40,6 +41,9 @@ export async function GET(
   }
 
   const { id } = await params;
+  if (!ehUuid(id)) {
+    return NextResponse.json({ error: "não encontrado" }, { status: 404 });
+  }
   // `cursoDaOferta` lança quando a oferta não existe; aqui isso é só um 404.
   const cursoId = await cursoDaOferta(id).catch(() => null);
   if (!cursoId) {

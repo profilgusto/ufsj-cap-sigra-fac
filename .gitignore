@@ -12,3 +12,7 @@ _references/
 # máquina de cada dev — não deve ser compartilhado nem versionado).
 .claude/settings.local.json
 .claude/*.tmp.*
+
+# Core dumps (contêm memória do processo, inclusive segredos)
+core
+core.*

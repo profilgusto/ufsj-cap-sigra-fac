@@ -228,7 +228,7 @@ export async function DisciplinasPagina({
       <main className="flex-1">
         {publico ? (
           <Topbar
-            titulo="FAC"
+            titulo="SIGRA - FAC"
             subtitulo={
               <h2 className="font-normal">
                 Ferramentas de Apoio à Coordenação
@@ -240,7 +240,7 @@ export async function DisciplinasPagina({
           />
         ) : (
           <Topbar
-            titulo={`FAC · Disciplinas · ${nomeCursoAbreviado(cursoAtivo.nome)}`}
+            titulo={`FAC - Disciplinas - ${nomeCursoAbreviado(cursoAtivo.nome)}`}
             subtitulo={
               <Link href="/inicio" className="hover:underline">
                 ← Início

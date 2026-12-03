@@ -42,6 +42,10 @@ export function VerificacaoEmail() {
     return () => clearTimeout(t);
   }, [cooldown]);
 
+  // Só a ação mais recente mostra erro: sem isto, um erro antigo de "reenvio"
+  // continuava na tela ao lado do erro de um código digitado depois.
+  const [ultima, setUltima] = useState<"envio" | "verif">("envio");
+
   const email = envio?.fase === "codigo" ? envio.email : undefined;
 
   // Etapa de escolha do curso: o email verificado não consta no espelho de
@@ -89,7 +93,7 @@ export function VerificacaoEmail() {
         className="rounded-lg border border-ufsj-gray/30 bg-card p-5 shadow-sm"
       >
         <label htmlFor="email" className="block text-sm font-medium">
-          Email institucional
+          E-mail institucional
         </label>
         <div className="mt-2 flex flex-col gap-3 sm:flex-row">
           <input
@@ -118,7 +122,11 @@ export function VerificacaoEmail() {
         expira em 15 minutos.
       </p>
 
-      <form action={verificarAction} className="mt-4">
+      <form
+        action={verificarAction}
+        onSubmit={() => setUltima("verif")}
+        className="mt-4"
+      >
         <input type="hidden" name="email" value={email} />
         <label htmlFor="codigo" className="block text-sm font-medium">
           Código de verificação
@@ -139,20 +147,20 @@ export function VerificacaoEmail() {
             {verificando ? "Verificando…" : "Continuar"}
           </button>
         </div>
-        {verif?.error && (
+        {ultima === "verif" && verif?.error && (
           <p className="mt-3 text-sm text-accent">{verif.error}</p>
         )}
-        {escolha?.error && (
-          <p className="mt-3 text-sm text-accent">{escolha.error}</p>
-        )}
-        {envio?.error && (
+        {ultima === "envio" && envio?.error && (
           <p className="mt-3 text-sm text-accent">{envio.error}</p>
         )}
       </form>
 
       <form
         action={enviarAction}
-        onSubmit={() => setCooldown(60)}
+        onSubmit={() => {
+          setCooldown(60);
+          setUltima("envio");
+        }}
         className="mt-4"
       >
         <input type="hidden" name="email" value={email} />

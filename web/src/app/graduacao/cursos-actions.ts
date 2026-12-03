@@ -27,7 +27,7 @@ const cursoSchema = z.object({
   emailCoordenacao: z
     .string()
     .trim()
-    .email("email inválido")
+    .email("e-mail inválido")
     .nullable()
     .or(z.literal("").transform(() => null)),
   ativo: z.boolean(),
@@ -175,7 +175,7 @@ const ROTULO_CAMPO: Record<CampoCurso, string> = {
   nome: "nome",
   sigla: "sigla",
   nomeCoordenadoria: "coordenadoria",
-  emailCoordenacao: "email da coordenação",
+  emailCoordenacao: "e-mail da coordenação",
 };
 
 /** Altera um único campo de um curso (admin) — edição célula a célula da tabela. */

@@ -1,9 +1,11 @@
+import { ehUuid } from "@/lib/uuid";
 import { NextResponse } from "next/server";
 import { GetObjectCommand } from "@aws-sdk/client-s3";
 import { eq } from "drizzle-orm";
 import { db, tables } from "@/db";
 import { getUsuarioSessao, podeEditarCurso } from "@/lib/auth";
 import { cursoDaSolicitacao } from "@/lib/cursos";
+import { disposicaoPdf } from "@/lib/gerar-pdf";
 import { s3, S3_BUCKET } from "@/lib/s3";
 
 /**
@@ -27,6 +29,9 @@ export async function GET(
   }
 
   const { id } = await params;
+  if (!ehUuid(id)) {
+    return NextResponse.json({ error: "não encontrado" }, { status: 404 });
+  }
   const inline = new URL(req.url).searchParams.get("inline") === "1";
 
   const [anexo] = await db
@@ -45,12 +50,11 @@ export async function GET(
     new GetObjectCommand({ Bucket: S3_BUCKET, Key: anexo.minioKey }),
   );
   const bytes = await obj.Body!.transformToByteArray();
-  const nome = anexo.nomeOriginal.replaceAll('"', "");
 
   return new NextResponse(Buffer.from(bytes), {
     headers: {
       "content-type": anexo.contentType,
-      "content-disposition": `${inline ? "inline" : "attachment"}; filename="${nome}"`,
+      "content-disposition": disposicaoPdf(anexo.nomeOriginal, inline),
       "x-content-type-options": "nosniff",
     },
   });

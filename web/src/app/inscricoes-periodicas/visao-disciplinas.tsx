@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import { useBuscaUrl } from "@/components/use-busca-url";
 import { RotuloDisciplina } from "@/app/disciplinas/disciplinas-quick-info";
 import type { solicitacao, StatusSolicitacao, TipoSolicitacao } from "@/db/schema";
 import {
@@ -176,7 +177,7 @@ export function VisaoDisciplinas({
     "envio",
     umDentre(ORDENS),
   );
-  const [busca, setBusca] = useState("");
+  const [busca, setBusca] = useBuscaUrl();
   // Chip de busca: `null` = ninguém mexeu ainda, então a área acompanha se há
   // termo digitado (mesma convenção do chip de filtros).
   const buscaAtiva = busca.trim() !== "";
@@ -281,6 +282,9 @@ export function VisaoDisciplinas({
               Busca por disciplina
             </span>
             <input
+              id="busca-disciplina"
+              name="q"
+              aria-label="Busca por disciplina"
               type="search"
               value={busca}
               onChange={(e) => setBusca(e.target.value)}

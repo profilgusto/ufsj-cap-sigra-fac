@@ -22,7 +22,7 @@ export function EsqueciSenhaForm() {
     return (
       <div className="rounded-lg border border-ufsj-gray/30 bg-card p-5 shadow-sm">
         <p className="text-sm">
-          Se o email informado estiver cadastrado, o link de redefinição foi
+          Se o e-mail informado estiver cadastrado, o link de redefinição foi
           enviado. Confira sua caixa de entrada (e o spam).
         </p>
       </div>
@@ -35,7 +35,7 @@ export function EsqueciSenhaForm() {
       className="rounded-lg border border-ufsj-gray/30 bg-card p-5 shadow-sm"
     >
       <label htmlFor="email" className="block text-sm font-medium">
-        Email
+        E-mail
       </label>
       <div className="mt-2 flex flex-col gap-3 sm:flex-row">
         <input

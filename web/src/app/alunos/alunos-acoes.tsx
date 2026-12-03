@@ -521,7 +521,7 @@ function ModalUpload() {
               PDF da lista de e-mail dos alunos com vínculo gerada pelo SIGAA.
               Para gerar o PDF adequado, na área de coordenador do SIGAA, vá em{" "}
               <em>
-                Relatórios → Discentes → Lista de Email dos Alunos com Vínculo
+                Relatórios → Discentes → Lista de E-mail dos Alunos com Vínculo
               </em>
               ; na página que abrir, role até o final e clique em{" "}
               <em>Imprimir</em>, salvando a impressão como PDF. Faça o upload

@@ -1,5 +1,6 @@
 import { and, desc, eq } from "drizzle-orm";
 import Link from "next/link";
+import { notFound } from "next/navigation";
 import { Topbar } from "@/components/topbar";
 import { db, tables } from "@/db";
 import { cursoPorId, listarCursos } from "@/lib/cursos";
@@ -8,6 +9,9 @@ import { listarDisciplinasOpcoes } from "@/lib/disciplinas-opcoes";
 import { semestreAtivo } from "@/lib/semestre";
 import { verificarTokenInscricao } from "@/lib/token";
 import { FormularioSolicitacao } from "./formulario-solicitacao";
+
+
+export const metadata = { title: "Inscrição periódica" };
 
 export const dynamic = "force-dynamic";
 
@@ -36,13 +40,7 @@ export default async function FormularioPage({
   const { token } = await params;
 
   const verificado = await verificarTokenInscricao(token);
-  if (!verificado)
-    return (
-      <Invalido
-        titulo="Verificação expirada"
-        texto="Este link não é mais válido. Verifique seu email novamente para acessar o formulário."
-      />
-    );
+  if (!verificado) notFound();
   const { email } = verificado;
 
   // Identifica o discente na lista sincronizada do SIGAA para preencher e
@@ -56,7 +54,7 @@ export default async function FormularioPage({
     return (
       <Invalido
         titulo="Curso não encontrado"
-        texto="Verifique seu email novamente para acessar o formulário."
+        texto="Verifique seu e-mail novamente para acessar o formulário."
       />
     );
 
@@ -96,9 +94,9 @@ export default async function FormularioPage({
   return (
     <main className="flex-1">
       <Topbar
-        titulo={`Inscrição Periódica — ${ativo.ano}/${ativo.numero}`}
+        titulo={`Inscrição Periódica - ${ativo.ano}/${ativo.numero}`}
         subtitulo="Formulário para casos excepcionais"
-        sobretitulo={`${curso.nome} — UFSJ`}
+        sobretitulo={`${curso.nome} - UFSJ`}
       />
 
       <div className="mx-auto max-w-2xl px-4 py-6 sm:px-6 sm:py-8">

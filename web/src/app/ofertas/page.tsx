@@ -25,6 +25,9 @@ import {
 } from "./ofertas-acoes";
 import { TabelaOfertas } from "./tabela-ofertas";
 
+
+export const metadata = { title: "Ofertas do semestre" };
+
 export const dynamic = "force-dynamic";
 
 export default async function OfertasPage({
@@ -136,7 +139,7 @@ export default async function OfertasPage({
     <ModoOfertasProvider>
       <main className="flex-1">
         <Topbar
-          titulo={`FAC · Ofertas do semestre ${ativo.ano}/${ativo.numero} · ${nomeCursoAbreviado(cursoAtivo.nome)}`}
+          titulo={`FAC - Ofertas do semestre ${ativo.ano}/${ativo.numero} - ${nomeCursoAbreviado(cursoAtivo.nome)}`}
           subtitulo={
             <Link href="/inicio" className="hover:underline">
               ← Início

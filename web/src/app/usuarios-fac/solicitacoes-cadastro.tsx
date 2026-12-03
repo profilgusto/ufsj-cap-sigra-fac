@@ -59,7 +59,7 @@ export function SolicitacoesCadastro({
               <p className="font-medium">{s.nome}</p>
               <p className="text-ufsj-gray">
                 {s.email} · {s.curso
-                  ? `${s.papel === "colegiado" ? "Colegiado" : "Coordenação"} — ${s.curso}`
+                  ? `${s.papel === "colegiado" ? "Colegiado" : "Coordenação"} - ${s.curso}`
                   : "SIGRA"} ·{" "}
                 {new Date(s.criadoEm).toLocaleString("pt-BR")}
               </p>

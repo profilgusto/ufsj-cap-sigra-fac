@@ -1,4 +1,4 @@
-import { and, asc, desc, eq, isNotNull } from "drizzle-orm";
+import { and, desc, eq, isNotNull } from "drizzle-orm";
 import { db, tables } from "@/db";
 import { temAcessoTodosCursos, type UsuarioSessao } from "@/lib/auth";
 
@@ -9,18 +9,25 @@ export function nomeCursoAbreviado(nome: string): string {
   return nome.replace(/^Engenharia\s+/i, "Eng. ");
 }
 
+/**
+ * Ordem única dos cursos em toda a UI. Feita em JS (pt-BR, sem diferenciar
+ * caixa): a collation "C" do Postgres põe maiúsculas antes de minúsculas e
+ * deixava "Engenharia Química" antes de "Engenharia da Computação e IA".
+ */
+export function ordenarCursos<T extends { nome: string }>(cursos: T[]): T[] {
+  return [...cursos].sort((a, b) => a.nome.localeCompare(b.nome, "pt-BR"));
+}
+
 /** Cursos ativos, ordenados por nome (ordem dos seletores da UI). */
 export async function listarCursos(): Promise<Curso[]> {
-  return db
-    .select()
-    .from(tables.curso)
-    .where(eq(tables.curso.ativo, true))
-    .orderBy(asc(tables.curso.nome));
+  return ordenarCursos(
+    await db.select().from(tables.curso).where(eq(tables.curso.ativo, true)),
+  );
 }
 
 /** Todos os cursos, inclusive inativos (tela de administração). */
 export async function listarTodosCursos(): Promise<Curso[]> {
-  return db.select().from(tables.curso).orderBy(asc(tables.curso.nome));
+  return ordenarCursos(await db.select().from(tables.curso));
 }
 
 export async function cursoPorSigla(sigla: string): Promise<Curso | null> {

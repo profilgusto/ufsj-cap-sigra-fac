@@ -4,6 +4,9 @@ import { semestresAtivos } from "@/lib/semestre";
 import { DOMINIO_ALUNO } from "@/lib/solicitacoes";
 import { VerificacaoEmail } from "./verificacao-email";
 
+
+export const metadata = { title: "Inscrição periódica" };
+
 export const dynamic = "force-dynamic";
 
 export default async function InscricaoPage() {
@@ -38,7 +41,7 @@ export default async function InscricaoPage() {
               pelo SIGAA — use este formulário apenas para casos excepcionais.
             </p>
             <p className="mt-2 text-sm text-ufsj-gray">
-              Para começar, informe seu email institucional de discente. Você
+              Para começar, informe seu e-mail institucional de discente. Você
               receberá um código de verificação para acessar o formulário. O
               seu curso é identificado automaticamente pela lista de alunos.
             </p>
@@ -57,11 +60,11 @@ export default async function InscricaoPage() {
               </svg>
               <div className="text-sm text-ufsj-red">
                 <p>
-                  São aceitos somente os emails institucionais de discente, com
+                  São aceitos somente os e-mails institucionais de discente, com
                   o final <strong>{DOMINIO_ALUNO}</strong>.
                 </p>
                 <p className="mt-2">
-                  Caso esteja com dificuldades de acesso a seu email
+                  Caso esteja com dificuldades de acesso a seu e-mail
                   institucional, contate o NTInf-CAP pelo email{" "}
                   <strong>ntinf_cap@ufsj.edu.br</strong> ou telefone{" "}
                   <strong>(31) 3749-7321</strong>{" "}

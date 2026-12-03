@@ -96,7 +96,7 @@ export function SolicitarCadastroForm({
         <h2 className="mb-4 text-base font-bold">Solicitar cadastro no FAC</h2>
 
         <label htmlFor="cad-email" className="block text-sm font-medium">
-          Email
+          E-mail
         </label>
         <input
           id="cad-email"
@@ -112,7 +112,7 @@ export function SolicitarCadastroForm({
         {etapa === "email" && (
           <>
             <p className="mt-1 text-xs text-ufsj-gray">
-              Use um email institucional: @ufsj.edu.br ou @aluno.ufsj.edu.br.
+              Use um e-mail institucional: @ufsj.edu.br ou @aluno.ufsj.edu.br.
             </p>
             <button type="submit" disabled={pendente} className={`${buttonClass} mt-4`}>
               {pendente ? "Enviando…" : "Enviar código de validação"}
@@ -123,7 +123,7 @@ export function SolicitarCadastroForm({
         {etapa === "codigo" && (
           <>
             <p className="mt-3 text-xs text-ufsj-gray">
-              Enviamos um código de 6 dígitos para o email informado (expira em
+              Enviamos um código de 6 dígitos para o e-mail informado (expira em
               15 minutos).
             </p>
             <label htmlFor="cad-codigo" className="mt-3 block text-sm font-medium">

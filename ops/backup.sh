@@ -19,6 +19,9 @@ set -euo pipefail
 
 cd "$(dirname "$0")/.."   # raiz do repo
 
+# O pacote contém dados pessoais (históricos, matrículas): só o dono lê.
+umask 077
+
 MODE="${MODE:-both}"
 [ "$MODE" = "minio" ] && MODE=bucket   # alias legado
 case "$MODE" in
@@ -83,6 +86,7 @@ echo "→ [$STEP/$TOTAL] Empacotando…"
 
 tar -czf "$OUT.tar.gz" -C ops/backups "planos-backup-$STAMP"
 rm -rf "$OUT"
+chmod 600 "$OUT.tar.gz"
 
 echo
 echo "✔ Backup pronto: $OUT.tar.gz"

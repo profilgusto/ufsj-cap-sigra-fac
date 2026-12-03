@@ -21,10 +21,19 @@ async function getBrowser() {
 
 async function renderPdf(html, { footer = false } = {}) {
   const browser = await getBrowser();
-  const context = await browser.newContext();
+  // O HTML é gerado pela app a partir de dados já escapados/sanitizados; mesmo
+  // assim o navegador é tratado como não confiável (defesa em profundidade):
+  // sem JavaScript e sem nenhuma requisição de rede — só `data:`/`about:`.
+  const context = await browser.newContext({ javaScriptEnabled: false });
   try {
+    await context.route("**/*", (route) => {
+      const url = route.request().url();
+      return url.startsWith("data:") || url.startsWith("about:")
+        ? route.continue()
+        : route.abort();
+    });
     const page = await context.newPage();
-    await page.setContent(html, { waitUntil: "networkidle" });
+    await page.setContent(html, { waitUntil: "load" });
     return await page.pdf({
       format: "A4",
       printBackground: true,

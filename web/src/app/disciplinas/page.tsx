@@ -3,6 +3,9 @@ import {
   type DisciplinasSearchParams,
 } from "./disciplinas-pagina";
 
+
+export const metadata = { title: "Disciplinas" };
+
 export const dynamic = "force-dynamic";
 
 export default function DisciplinasPage({

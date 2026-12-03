@@ -24,7 +24,7 @@ function exigeCurso(papel: PapelUsuario): boolean {
 const usuarioSchema = z
   .object({
     nome: z.string().trim().min(3, "nome muito curto"),
-    email: z.string().trim().toLowerCase().email("email inválido"),
+    email: z.string().trim().toLowerCase().email("e-mail inválido"),
     papel: papelSchema,
     cursoId: z.string().uuid().nullable(),
   })
@@ -88,7 +88,7 @@ export async function criarUsuario(
       })
       .returning();
   } catch (e) {
-    if (isUniqueViolation(e)) return { error: "email já cadastrado" };
+    if (isUniqueViolation(e)) return { error: "e-mail já cadastrado" };
     throw e;
   }
 
@@ -249,7 +249,7 @@ export async function aceitarCadastro(id: string): Promise<UsuarioFormState> {
       })
       .returning();
   } catch (e) {
-    if (isUniqueViolation(e)) return { error: "já existe uma conta com este email" };
+    if (isUniqueViolation(e)) return { error: "já existe uma conta com este e-mail" };
     throw e;
   }
 

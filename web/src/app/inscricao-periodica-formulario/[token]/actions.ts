@@ -2,6 +2,7 @@
 
 import { PutObjectCommand } from "@aws-sdk/client-s3";
 import { revalidatePath } from "next/cache";
+import { and, count, eq } from "drizzle-orm";
 import { z } from "zod";
 import { db, tables } from "@/db";
 import type { TipoAnexo, TipoSolicitacao } from "@/db/schema";
@@ -48,23 +49,27 @@ const PEDE_QUEBRA: TipoSolicitacao[] = [
   "inconsistencia_historico",
 ];
 
+/** Teto de solicitações por e-mail verificado e semestre (contra spam/abuso). */
+const MAX_SOLICITACOES_POR_SEMESTRE = 10;
+
 const optativaItemSchema = z.object({
-  curso: z.string().trim(),
-  nome: z.string().trim(),
-  codigo: z.string().trim(),
+  curso: z.string().trim().max(200),
+  nome: z.string().trim().max(200),
+  codigo: z.string().trim().max(50),
 });
 
 const solicitacaoSchema = z
   .object({
-    nomeCompleto: z.string().trim().min(5, "informe o nome completo"),
-    matricula: z.string().trim().min(3, "informe a matrícula"),
+    nomeCompleto: z.string().trim().min(5, "informe o nome completo").max(200, "nome muito longo"),
+    matricula: z.string().trim().min(3, "informe a matrícula").max(30, "matrícula inválida"),
     tipo: z.enum(TIPOS, { message: "selecione o tipo de solicitação" }),
-    tipoOutro: z.string().trim(),
+    tipoOutro: z.string().trim().max(200, "descrição do tipo muito longa"),
     relato: z.string().trim().max(2000, "a justificativa deve ter até 2 mil caracteres"),
-    disciplinasMatricula: z.string().trim(),
+    disciplinasMatricula: z.string().trim().max(2000, "lista de disciplinas muito longa"),
     disciplinasMatriculaSelecao: z
       .string()
       .trim()
+      .max(10_000)
       .transform((s, ctx) => {
         if (!s) return [];
         try {
@@ -77,11 +82,12 @@ const solicitacaoSchema = z
           return z.NEVER;
         }
       }),
-    disciplinasDesmatricula: z.string().trim(),
-    disciplinaQuebra: z.string().trim(),
+    disciplinasDesmatricula: z.string().trim().max(2000, "lista de disciplinas muito longa"),
+    disciplinaQuebra: z.string().trim().max(500, "nome da disciplina muito longo"),
     optativas: z
       .string()
       .trim()
+      .max(10_000)
       .transform((s, ctx) => {
         if (!s) return [];
         try {
@@ -257,7 +263,7 @@ export async function enviarSolicitacao(
   if (!verificado)
     return {
       ok: false,
-      erro: "Sua verificação expirou. Volte ao início e verifique o email novamente.",
+      erro: "Sua verificação expirou. Volte ao início e verifique o e-mail novamente.",
     };
   const { email } = verificado;
 
@@ -288,6 +294,21 @@ export async function enviarSolicitacao(
   if (!parsed.success) return { ok: false, erro: parsed.error.issues[0].message };
 
   const dados = parsed.data;
+
+  const [{ n: jaEnviadas }] = await db
+    .select({ n: count() })
+    .from(tables.solicitacao)
+    .where(
+      and(
+        eq(tables.solicitacao.semestreId, ativo.id),
+        eq(tables.solicitacao.email, email),
+      ),
+    );
+  if (jaEnviadas >= MAX_SOLICITACOES_POR_SEMESTRE)
+    return {
+      ok: false,
+      erro: "Você atingiu o limite de solicitações neste semestre. Procure a coordenação do curso.",
+    };
 
   const anexosValidados = await validarAnexos(
     formData,

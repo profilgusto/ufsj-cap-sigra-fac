@@ -1,3 +1,4 @@
+import { ehUuid } from "@/lib/uuid";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Topbar } from "@/components/topbar";
@@ -9,6 +10,9 @@ import { LeitorPpc } from "./leitor-ppc";
 import { comBasePath } from "@/lib/base-path";
 import { EdicaoProvider, EditarBotao } from "./conferir-edicao";
 import { classesBotao } from "@/components/botao";
+
+
+export const metadata = { title: "Conferir disciplina" };
 
 export const dynamic = "force-dynamic";
 
@@ -23,6 +27,7 @@ export default async function ConferirPage({
   params: Promise<{ id: string }>;
 }) {
   const { id } = await params;
+  if (!ehUuid(id)) notFound();
 
   const [row] = await db
     .select({ disciplina: tables.disciplina, ppc: tables.ppc })
@@ -94,7 +99,7 @@ export default async function ConferirPage({
     <main className="flex h-screen flex-col">
       <EdicaoProvider>
       <Topbar
-        titulo="FAC · Conferir disciplina"
+        titulo="FAC - Conferir disciplina"
         subtitulo={
           <Link href="/disciplinas" className="hover:underline">
             ← Disciplinas
@@ -153,7 +158,7 @@ export default async function ConferirPage({
         <LeitorPpc
           url={comBasePath(arquivoPpc(ppc.ano))}
           pagina={d.paginaPpc ?? 1}
-          titulo={`PPC ${ppc.ano} — página ${d.paginaPpc ?? ""}`}
+          titulo={`PPC ${ppc.ano} - página ${d.paginaPpc ?? ""}`}
         />
 
         {/* Direita: conteúdo extraído (visão ou edição) */}

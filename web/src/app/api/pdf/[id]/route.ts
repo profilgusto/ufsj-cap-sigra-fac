@@ -1,3 +1,4 @@
+import { ehUuid } from "@/lib/uuid";
 import { NextResponse } from "next/server";
 import { GetObjectCommand } from "@aws-sdk/client-s3";
 import { eq } from "drizzle-orm";
@@ -20,6 +21,9 @@ export async function GET(
   }
 
   const { id } = await params;
+  if (!ehUuid(id)) {
+    return NextResponse.json({ error: "não encontrado" }, { status: 404 });
+  }
 
   const [plano] = await db
     .select()

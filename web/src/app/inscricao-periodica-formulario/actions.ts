@@ -1,13 +1,19 @@
 "use server";
 
 import { randomInt } from "node:crypto";
-import { and, desc, eq, isNull, sql } from "drizzle-orm";
+import { and, desc, eq, isNull } from "drizzle-orm";
 import { redirect } from "next/navigation";
 import { z } from "zod";
 import { db, tables } from "@/db";
-import { iguaisConstante } from "@/lib/comparar";
+import { conferirCodigoAtomico } from "@/lib/codigo-verificacao";
 import { listarCursos, type Curso } from "@/lib/cursos";
 import { buscarDiscentePorEmail } from "@/lib/discente";
+import {
+  ERRO_LIMITE,
+  excedeuLimite,
+  ipCliente,
+  registrarTentativa,
+} from "@/lib/limite-acesso";
 import { enviarCodigoVerificacao } from "@/lib/mailer";
 import { DOMINIO_ALUNO } from "@/lib/solicitacoes";
 import { semestresAtivos } from "@/lib/semestre";
@@ -15,7 +21,6 @@ import { criarTokenInscricao } from "@/lib/token";
 
 const CODIGO_VALIDADE_MIN = 15;
 const REENVIO_COOLDOWN_S = 60;
-const MAX_TENTATIVAS = 5;
 
 // Só o domínio de discente: o formulário é o canal do aluno, e aceitar o
 // domínio geral (@ufsj.edu.br) deixaria qualquer servidor/docente abrir
@@ -26,10 +31,10 @@ const emailSchema = z
   .string()
   .trim()
   .toLowerCase()
-  .email("email inválido")
+  .email("e-mail inválido")
   .refine(
     (e) => DOMINIOS_ACEITOS.some((d) => e.endsWith(d)),
-    `use o seu email institucional de discente (${DOMINIO_ALUNO})`,
+    `use o seu e-mail institucional de discente (${DOMINIO_ALUNO})`,
   );
 
 export type CursoAberto = { id: string; nome: string };
@@ -69,6 +74,11 @@ export async function enviarCodigo(
   if ((await cursosComJanelaAberta()).length === 0)
     return { error: "O período de solicitações não está aberto." };
 
+  // Teto por e-mail e por IP: o destinatário é um terceiro (bomba de e-mails).
+  const ip = await ipCliente();
+  if (await excedeuLimite("codigo_inscricao", email, ip))
+    return { fase: "codigo", email, error: ERRO_LIMITE };
+
   const [ultimo] = await db
     .select({ criadoEm: tables.codigoVerificacao.criadoEm })
     .from(tables.codigoVerificacao)
@@ -104,6 +114,7 @@ export async function enviarCodigo(
     expiraEm: new Date(Date.now() + CODIGO_VALIDADE_MIN * 60 * 1000),
   });
 
+  await registrarTentativa("codigo_inscricao", email, ip);
   await enviarCodigoVerificacao({ para: email, codigo });
   return { fase: "codigo", email };
 }
@@ -138,17 +149,15 @@ async function conferirCodigo(
       ok: false,
       estado: { ...invalido, error: "Código expirado. Peça um novo código." },
     };
-  if (row.tentativas >= MAX_TENTATIVAS)
-    return {
-      ok: false,
-      estado: { ...invalido, error: "Muitas tentativas. Peça um novo código." },
-    };
-  if (!iguaisConstante(row.codigo, codigo)) {
-    await db
-      .update(tables.codigoVerificacao)
-      .set({ tentativas: sql`${tables.codigoVerificacao.tentativas} + 1` })
-      .where(eq(tables.codigoVerificacao.id, row.id));
-    return { ok: false, estado: { ...invalido, error: "Código incorreto." } };
+  const conf = await conferirCodigoAtomico(row, email, codigo);
+  if (!conf.ok) {
+    const error =
+      conf.motivo === "incorreto"
+        ? "Código incorreto."
+        : conf.motivo === "limite"
+          ? ERRO_LIMITE
+          : "Muitas tentativas. Peça um novo código.";
+    return { ok: false, estado: { ...invalido, error } };
   }
   return { ok: true, rowId: row.id };
 }

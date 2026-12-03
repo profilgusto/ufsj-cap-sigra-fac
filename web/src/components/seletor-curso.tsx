@@ -42,6 +42,8 @@ export function SeletorCurso({
     <label className="flex items-center gap-2 text-sm text-ufsj-gray">
       <span>Curso:</span>
       <select
+        id="seletor-curso"
+        name="curso"
         value={siglaAtiva}
         onChange={(e) => trocar(e.target.value)}
         className="rounded border border-ufsj-gray/40 px-3 py-1.5 text-ink"
