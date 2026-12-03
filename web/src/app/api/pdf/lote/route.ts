@@ -1,6 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { GetObjectCommand } from "@aws-sdk/client-s3";
-import { desc, eq } from "drizzle-orm";
+import { and, desc, eq, isNull } from "drizzle-orm";
 import JSZip from "jszip";
 import { db, tables } from "@/db";
 import { getUsuarioSessao, podeLerFerramentaDoCurso } from "@/lib/auth";
@@ -46,7 +46,13 @@ export async function GET(request: NextRequest) {
     .select({ plano: tables.planoPdf })
     .from(tables.planoPdf)
     .innerJoin(tables.oferta, eq(tables.planoPdf.ofertaId, tables.oferta.id))
-    .where(eq(tables.oferta.semestreId, ativo.id))
+    .where(
+      and(
+        eq(tables.oferta.semestreId, ativo.id),
+        // Arquivos expirados (retenção de 1 ano) já não existem no Garage.
+        isNull(tables.planoPdf.arquivoRemovidoEm),
+      ),
+    )
     .orderBy(desc(tables.planoPdf.geradoEm));
 
   // Restringe às ofertas pedidas, quando informadas (`?ofertas=id1,id2,…`).

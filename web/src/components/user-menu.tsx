@@ -13,13 +13,19 @@ export function UserMenu({
   nome,
   papel,
   admin = false,
+  sigra = false,
   solicitacoesCadastro = 0,
+  feedbacksNovos = 0,
 }: {
   nome: string;
   papel: string;
   admin?: boolean;
+  /** SIGRA ou admin: acesso a Gerenciar graduação. */
+  sigra?: boolean;
   /** Pedidos de cadastro pendentes (só admin): vira um chip no item de usuários. */
   solicitacoesCadastro?: number;
+  /** Feedbacks ainda no estado "recebido" (só admin). */
+  feedbacksNovos?: number;
 }) {
   const [aberto, setAberto] = useState(false);
   const raizRef = useRef<HTMLDivElement>(null);
@@ -68,6 +74,22 @@ export function UserMenu({
             <p className="text-xs text-ufsj-gray">{papel}</p>
           </div>
 
+          {sigra && (
+            <div className="border-t border-ufsj-gray/20 py-1.5">
+              <p className="px-4 pb-1 text-xs font-semibold uppercase tracking-wide text-ufsj-gray">
+                Opções SIGRA
+              </p>
+              <Link
+                href="/graduacao"
+                role="menuitem"
+                onClick={fechar}
+                className="block w-full px-4 py-2.5 text-left text-ink hover:bg-ufsj-gray/10"
+              >
+                Gerenciar graduação
+              </Link>
+            </div>
+          )}
+
           {admin && (
             <div className="border-t border-ufsj-gray/20 py-1.5">
               <p className="px-4 pb-1 text-xs font-semibold uppercase tracking-wide text-ufsj-gray">
@@ -90,20 +112,28 @@ export function UserMenu({
                 )}
               </Link>
               <Link
-                href="/graduacao"
-                role="menuitem"
-                onClick={fechar}
-                className="block w-full px-4 py-2.5 text-left text-ink hover:bg-ufsj-gray/10"
-              >
-                Gerenciar graduação
-              </Link>
-              <Link
                 href="/atividade"
                 role="menuitem"
                 onClick={fechar}
                 className="block w-full px-4 py-2.5 text-left text-ink hover:bg-ufsj-gray/10"
               >
                 Log de Atividades
+              </Link>
+              <Link
+                href="/feedbacks"
+                role="menuitem"
+                onClick={fechar}
+                className="flex w-full items-center gap-2 px-4 py-2.5 text-left text-ink hover:bg-ufsj-gray/10"
+              >
+                Feedbacks
+                {feedbacksNovos > 0 && (
+                  <span
+                    className="rounded-full bg-ufsj-red px-2 py-0.5 text-xs font-semibold leading-none text-white"
+                    title={`${feedbacksNovos} feedback(s) ainda não tratado(s)`}
+                  >
+                    {feedbacksNovos}
+                  </span>
+                )}
               </Link>
             </div>
           )}

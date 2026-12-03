@@ -85,10 +85,10 @@ export default async function InscricaoPage() {
         ) : (
           <div className="rounded-lg border border-ufsj-gray/30 bg-card px-6 py-10 text-center shadow-sm">
             <h2 className="text-lg font-bold text-ufsj-red">
-              O período de solicitações não está aberto
+              O prazo de solicitações não está aberto
             </h2>
             <p className="mt-3 text-sm text-ufsj-gray">
-              Este formulário só aceita solicitações durante o período de
+              Este formulário só aceita solicitações durante o prazo de
               inscrições em disciplinas. Em caso de dúvida, contate a
               coordenação do seu curso.
             </p>

@@ -1,7 +1,7 @@
 /**
  * Sincronização-espelho da tabela `aluno` com a lista extraída do PDF do
  * SIGAA (src/lib/alunos-pdf.ts), POR CURSO: insere matrículas novas, atualiza
- * registros que mudaram (nome/email/período) e REMOVE quem não aparece mais
+ * registros que mudaram (nome/email/semestre de ingresso) e REMOVE quem não aparece mais
  * na lista — a tabela reflete sempre o último relatório importado daquele
  * curso; alunos dos demais cursos não são tocados. Determinística, por
  * comparação campo a campo; usada pela server action de upload (/alunos) e

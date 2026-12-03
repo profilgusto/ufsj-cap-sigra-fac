@@ -1,18 +1,19 @@
 "use server";
 
 import { DeleteObjectCommand, PutObjectCommand } from "@aws-sdk/client-s3";
-import { and, asc, desc, eq, gt, inArray, isNull } from "drizzle-orm";
+import { and, asc, desc, eq, gt, inArray, isNull, or } from "drizzle-orm";
 import { revalidatePath } from "next/cache";
 import { db, tables } from "@/db";
 import type { AcaoLog, ReferenciaBibliografica } from "@/db/schema";
-import { criarTokenEdicao, urlEdicao } from "@/lib/token";
+import { criarTokenEdicao, urlEdicao, urlRevisaoPlanos } from "@/lib/token";
 import {
   enviarLinkEdicao,
   enviarPlanoDevolvido,
   enviarPlanoValidado,
+  enviarRevisaoAtribuida,
 } from "@/lib/mailer";
 import { registrarEvento } from "@/lib/log";
-import { exigirEdicaoCurso, temPapel } from "@/lib/auth";
+import { exigirEdicaoCurso, exigirRevisaoCurso, temPapel } from "@/lib/auth";
 import { cursoDaOferta, cursoPorId } from "@/lib/cursos";
 import {
   coletarDadosPlano,
@@ -28,7 +29,7 @@ import {
   validarPdfAssinado,
 } from "@/lib/plano-assinado";
 import { s3, S3_BUCKET } from "@/lib/s3";
-import { semestreDoCurso } from "@/lib/semestre";
+import { semestreDoCurso, semestreParam } from "@/lib/semestre";
 
 /**
  * Estado do menu kebab: erro quando a reinicialização falha, `ok` quando
@@ -36,11 +37,35 @@ import { semestreDoCurso } from "@/lib/semestre";
  */
 export type ReinicioEstado = { error: string } | { ok: true } | null;
 
+/** Reinicializar é destrutivo e irreversível: só o papel admin pode. */
+function exigirAdminReinicio(usuario: { papel: "colegiado" | "coordenacao" | "sigra" | "admin" }) {
+  if (usuario.papel !== "admin")
+    throw new Error("Apenas o administrador pode reinicializar o preenchimento.");
+}
+
+/**
+ * Plano com PDF assinado arquivado é definitivo: não pode ser reinicializado
+ * (o assinado fica guardado permanentemente). Entre `ids`, devolve os que
+ * ainda NÃO têm assinado, ou seja, os reinicializáveis.
+ */
+async function semAssinado(ids: string[]): Promise<string[]> {
+  if (ids.length === 0) return [];
+  const comAssinado = await db
+    .select({ ofertaId: tables.planoAssinado.ofertaId })
+    .from(tables.planoAssinado)
+    .where(inArray(tables.planoAssinado.ofertaId, ids));
+  const bloqueados = new Set(comAssinado.map((a) => a.ofertaId));
+  return ids.filter((id) => !bloqueados.has(id));
+}
+
+const ERRO_ASSINADO =
+  "Este plano já tem o PDF assinado arquivado e não pode ser reinicializado.";
+
 /**
  * Zera o preenchimento de uma oferta: apaga o conteúdo digitado pelo docente,
  * remove os PDFs gerados (arquivos no Garage (S3) + registros), revoga os links de
  * edição já enviados e volta o status para "aguardando link" — a coordenação
- * precisa gerar e enviar um link novo.
+ * precisa gerar e enviar um link novo. Recusa planos já assinados.
  */
 export async function reinicializarPreenchimento(
   ofertaId: string,
@@ -49,6 +74,9 @@ export async function reinicializarPreenchimento(
 ): Promise<ReinicioEstado> {
   const cursoId = await cursoDaOferta(ofertaId);
   const usuario = await exigirEdicaoCurso(cursoId);
+  exigirAdminReinicio(usuario);
+  if ((await semAssinado([ofertaId])).length === 0)
+    return { error: ERRO_ASSINADO };
   const rotulo = await rotuloOferta(ofertaId);
 
   await zerarOferta(ofertaId);
@@ -76,6 +104,7 @@ export async function reinicializarTodosPreenchimentos(
   _formData: FormData,
 ): Promise<ReinicioEstado> {
   const usuario = await exigirEdicaoCurso(cursoId);
+  exigirAdminReinicio(usuario);
   const ativo = await semestreDoCurso(cursoId, semestreId);
   if (!ativo) return { ok: true };
 
@@ -83,7 +112,10 @@ export async function reinicializarTodosPreenchimentos(
     .select({ id: tables.oferta.id })
     .from(tables.oferta)
     .where(eq(tables.oferta.semestreId, ativo.id));
-  for (const o of ofertas) await zerarOferta(o.id);
+  // Planos já assinados ficam de fora (arquivados em definitivo).
+  const alvos = await semAssinado(ofertas.map((o) => o.id));
+  for (const id of alvos) await zerarOferta(id);
+  const poupadas = ofertas.length - alvos.length;
 
   await registrarEvento({
     acao: "oferta.preenchimento_reiniciado",
@@ -91,7 +123,55 @@ export async function reinicializarTodosPreenchimentos(
     entidadeId: ativo.id,
     cursoId,
     ator: usuario.nome,
-    descricao: `Preenchimento reinicializado de todas as ${ofertas.length} oferta(s) de ${ativo.ano}/${ativo.numero}`,
+    descricao:
+      `Preenchimento reinicializado de ${alvos.length} oferta(s) de ${ativo.ano}/${ativo.numero}` +
+      (poupadas > 0 ? ` (${poupadas} já assinada(s), preservada(s))` : ""),
+  });
+  revalidatePath("/planos-ensino");
+  return { ok: true };
+}
+
+/**
+ * Reinicializa o preenchimento das ofertas escolhidas na coluna "Seleção". Só
+ * aceita ofertas do semestre do curso — os ids vêm do cliente. Sem confirmação
+ * aqui: a tela pede antes de chamar.
+ */
+export async function reinicializarSelecionados(
+  cursoId: string,
+  semestreId: string,
+  ofertaIds: string[],
+  _prev: ReinicioEstado,
+  _formData: FormData,
+): Promise<ReinicioEstado> {
+  const usuario = await exigirEdicaoCurso(cursoId);
+  exigirAdminReinicio(usuario);
+  if (ofertaIds.length === 0) return { ok: true };
+  const ativo = await semestreDoCurso(cursoId, semestreId);
+  if (!ativo) return { ok: true };
+
+  const doSemestre = await db
+    .select({ id: tables.oferta.id })
+    .from(tables.oferta)
+    .where(
+      and(
+        eq(tables.oferta.semestreId, ativo.id),
+        inArray(tables.oferta.id, ofertaIds),
+      ),
+    );
+  // Planos já assinados ficam de fora (arquivados em definitivo).
+  const alvos = await semAssinado(doSemestre.map((o) => o.id));
+  for (const id of alvos) await zerarOferta(id);
+  const poupadas = doSemestre.length - alvos.length;
+
+  await registrarEvento({
+    acao: "oferta.preenchimento_reiniciado",
+    entidade: "semestre",
+    entidadeId: ativo.id,
+    cursoId,
+    ator: usuario.nome,
+    descricao:
+      `Preenchimento reinicializado de ${alvos.length} oferta(s) selecionada(s) de ${ativo.ano}/${ativo.numero}` +
+      (poupadas > 0 ? ` (${poupadas} já assinada(s), preservada(s))` : ""),
   });
   revalidatePath("/planos-ensino");
   return { ok: true };
@@ -117,20 +197,8 @@ async function zerarOferta(ofertaId: string) {
   }
   await db.delete(tables.planoPdf).where(eq(tables.planoPdf.ofertaId, ofertaId));
 
-  // O plano assinado arquivado também deixa de valer: o preenchimento volta ao
-  // início e o documento se refere a um plano que não existe mais.
-  const [assinado] = await db
-    .select({ minioKey: tables.planoAssinado.minioKey })
-    .from(tables.planoAssinado)
-    .where(eq(tables.planoAssinado.ofertaId, ofertaId));
-  if (assinado) {
-    await s3
-      .send(new DeleteObjectCommand({ Bucket: S3_BUCKET, Key: assinado.minioKey }))
-      .catch(() => {});
-    await db
-      .delete(tables.planoAssinado)
-      .where(eq(tables.planoAssinado.ofertaId, ofertaId));
-  }
+  // O plano assinado nunca é tocado aqui: ofertas com assinado são recusadas
+  // antes (`semAssinado`), pois o assinado é arquivado em definitivo.
 
   // Os links já enviados deixam de valer: a oferta volta a "aguardando link" e
   // a coordenação gera/envia um link novo.
@@ -182,6 +250,8 @@ async function prepararLinkOferta(
   ofertaId: string,
   cursoId: string,
   ator: string,
+  /** Se informado, gera o link só deste docente (envio individual). */
+  apenasProfessorId?: string,
 ): Promise<LinkOferta | null> {
   const [info] = await db
     .select({
@@ -195,18 +265,20 @@ async function prepararLinkOferta(
     .where(eq(tables.oferta.id, ofertaId));
   if (!info) return null;
 
-  const professores = await db
-    .select({
-      id: tables.professor.id,
-      nome: tables.professor.nome,
-      email: tables.professor.email,
-    })
-    .from(tables.ofertaProfessor)
-    .innerJoin(
-      tables.professor,
-      eq(tables.ofertaProfessor.professorId, tables.professor.id),
-    )
-    .where(eq(tables.ofertaProfessor.ofertaId, ofertaId));
+  const professores = (
+    await db
+      .select({
+        id: tables.professor.id,
+        nome: tables.professor.nome,
+        email: tables.professor.email,
+      })
+      .from(tables.ofertaProfessor)
+      .innerJoin(
+        tables.professor,
+        eq(tables.ofertaProfessor.professorId, tables.professor.id),
+      )
+      .where(eq(tables.ofertaProfessor.ofertaId, ofertaId))
+  ).filter((p) => !apenasProfessorId || p.id === apenasProfessorId);
   if (professores.length === 0) return null;
 
   // Um token por docente: cada um recebe o seu link, o que permite identificar
@@ -311,6 +383,31 @@ export async function gerarEnviarLink(
   if (preparada) await enviarLinksAgrupados([preparada], cursoId);
   revalidatePath("/planos-ensino");
   return { ok: true, docentes: preparada?.docentes.length ?? 0 };
+}
+
+/**
+ * Gera um novo link e o envia por email a um único docente da oferta (envio ou
+ * reenvio individual, pela coluna de link da tabela). Os demais docentes não
+ * são notificados nem têm o link alterado.
+ */
+export async function enviarLinkParaDocente(
+  ofertaId: string,
+  professorId: string,
+  _prev: EnvioEstado,
+  _formData: FormData,
+): Promise<EnvioEstado> {
+  const cursoId = await cursoDaOferta(ofertaId);
+  const usuario = await exigirEdicaoCurso(cursoId);
+  const preparada = await prepararLinkOferta(
+    ofertaId,
+    cursoId,
+    usuario.nome,
+    professorId,
+  );
+  if (!preparada) return { error: "Docente não encontrado nesta disciplina." };
+  await enviarLinksAgrupados([preparada], cursoId);
+  revalidatePath("/planos-ensino");
+  return { ok: true, docentes: 1 };
 }
 
 /**
@@ -475,6 +572,25 @@ async function docentesDaOferta(ofertaId: string) {
 export type RevisaoEstado = { ok: true } | { error: string } | null;
 
 /**
+ * O colegiado só revisa o que está à espera de revisão: devolver ou validar um
+ * plano em qualquer outro estado fica restrito a quem edita o curso. Devolve o
+ * erro a mostrar, ou null quando a ação pode seguir.
+ */
+async function exigirAguardandoRevisaoSeColegiado(
+  usuario: { papel: string },
+  ofertaId: string,
+): Promise<RevisaoEstado> {
+  if (usuario.papel !== "colegiado") return null;
+  const [o] = await db
+    .select({ status: tables.oferta.status })
+    .from(tables.oferta)
+    .where(eq(tables.oferta.id, ofertaId));
+  if (!o || o.status !== "aguardando_revisao")
+    return { error: "Este plano não está aguardando análise." };
+  return null;
+}
+
+/**
  * Devolve o plano ao docente para ajustes: grava o parecer, muda o status para
  * "em_revisao" (reabrindo a edição) e envia um email a cada docente com o
  * parecer e o link reaberto. Ao reenviar, o plano volta a "aguardando_revisao".
@@ -485,7 +601,9 @@ export async function devolverParaRevisao(
   formData: FormData,
 ): Promise<RevisaoEstado> {
   const cursoId = await cursoDaOferta(ofertaId);
-  const usuario = await exigirEdicaoCurso(cursoId);
+  const usuario = await exigirRevisaoCurso(cursoId);
+  const bloqueio = await exigirAguardandoRevisaoSeColegiado(usuario, ofertaId);
+  if (bloqueio) return bloqueio;
   const parecer = String(formData.get("parecer") ?? "").trim();
   if (!parecer)
     return { error: "Escreva um parecer antes de devolver o plano." };
@@ -560,7 +678,9 @@ export async function finalizarPlano(
   _formData: FormData,
 ): Promise<RevisaoEstado> {
   const cursoId = await cursoDaOferta(ofertaId);
-  const usuario = await exigirEdicaoCurso(cursoId);
+  const usuario = await exigirRevisaoCurso(cursoId);
+  const bloqueio = await exigirAguardandoRevisaoSeColegiado(usuario, ofertaId);
+  if (bloqueio) return bloqueio;
 
   const agora = new Date();
   await db
@@ -692,9 +812,9 @@ export type ColetaLoteEstado =
 /**
  * Coleta para assinatura, de uma vez, os planos JÁ VALIDADOS do semestre
  * — todos eles (`ofertaIds` nulo) ou apenas os escolhidos na coluna "Seleção".
- * Vale a mesma regra da coleta individual: só entra quem está em "finalizado",
- * então planos já coletados ou ainda em trâmite são simplesmente ignorados (o
- * id vem do cliente e nunca dispensa a conferência aqui).
+ * Só "finalizado" é carimbado como coletado (mesma regra da coleta individual);
+ * quem já estava coletado só entra no ZIP, sem mudar, e planos ainda em trâmite
+ * são ignorados (o id vem do cliente e nunca dispensa a conferência aqui).
  *
  * Depois de carimbar, garante o PDF vigente de cada oferta: o novo marco entra
  * no histórico do documento, e é esse arquivo que o ZIP entrega.
@@ -704,6 +824,11 @@ export async function coletarLoteParaAssinatura(
   semestreId: string,
   /** `null` = todos os validados do semestre. */
   ofertaIds: string[] | null,
+  /**
+   * `true` = só os ainda não coletados. `false` = também os já coletados:
+   * eles entram no ZIP sem mudar de status (nem de carimbo).
+   */
+  somenteNaoColetados: boolean,
   _prev: ColetaLoteEstado,
   _formData: FormData,
 ): Promise<ColetaLoteEstado> {
@@ -714,12 +839,17 @@ export async function coletarLoteParaAssinatura(
   if (!ativo) return { ok: true, ofertaIds: [] };
 
   const validadas = await db
-    .select({ id: tables.oferta.id })
+    .select({ id: tables.oferta.id, status: tables.oferta.status })
     .from(tables.oferta)
     .where(
       and(
         eq(tables.oferta.semestreId, ativo.id),
-        eq(tables.oferta.status, "finalizado"),
+        inArray(
+          tables.oferta.status,
+          somenteNaoColetados
+            ? ["finalizado"]
+            : ["finalizado", "coletado_assinatura"],
+        ),
         ...(ofertaIds ? [inArray(tables.oferta.id, ofertaIds)] : []),
       ),
     );
@@ -727,7 +857,12 @@ export async function coletarLoteParaAssinatura(
 
   const agora = new Date();
   const coletadas: string[] = [];
-  for (const { id } of validadas) {
+  // Já coletados (só no modo "todos"/selecionados): apenas entram no ZIP.
+  const jaColetados = validadas
+    .filter((v) => v.status === "coletado_assinatura")
+    .map((v) => v.id);
+  for (const { id, status } of validadas) {
+    if (status !== "finalizado") continue;
     // A condição de status na cláusula garante que uma coleta concorrente não
     // seja sobrescrita — quem não mudar nada fica de fora do ZIP.
     const feitas = await db
@@ -755,10 +890,11 @@ export async function coletarLoteParaAssinatura(
 
   // Sem isso o ZIP poderia servir um PDF anterior à validação/coleta (ou nem
   // existir, se ninguém tivesse baixado o plano ainda).
-  for (const id of coletadas) await garantirPdfOferta(id);
+  const paraZip = [...coletadas, ...jaColetados];
+  for (const id of paraZip) await garantirPdfOferta(id);
 
   revalidatePath("/planos-ensino");
-  return { ok: true, ofertaIds: coletadas };
+  return { ok: true, ofertaIds: paraZip };
 }
 
 /** Resultado do envio do plano assinado, consumido por `useActionState`. */
@@ -770,10 +906,10 @@ export type AssinadoEstado =
 /**
  * Arquiva o PDF do plano JÁ ASSINADO (docente + coordenação), enviado pela
  * coordenação depois da coleta. Só aceita PDF de até 1 MB, conferido pelos
- * magic bytes. Uma oferta guarda um único arquivo: reenviar SUBSTITUI o
- * anterior — ação restrita à coordenação do curso e registrada no log com
- * ação própria (`plano.assinado_substituido`), para que a troca do documento
- * arquivado nunca passe despercebida.
+ * magic bytes. Uma oferta tem um único arquivo "titular": reenviar o torna
+ * titular o mais recente e PRESERVA o anterior (`plano_assinado_anterior`) —
+ * ação restrita à coordenação do curso e registrada no log com ação própria
+ * (`plano.assinado_substituido`), para que a troca nunca passe despercebida.
  */
 export async function enviarPlanoAssinado(
   ofertaId: string,
@@ -797,12 +933,16 @@ export async function enviarPlanoAssinado(
   const [atual] = await db
     .select({
       id: tables.planoAssinado.id,
+      nomeOriginal: tables.planoAssinado.nomeOriginal,
+      tamanhoBytes: tables.planoAssinado.tamanhoBytes,
       minioKey: tables.planoAssinado.minioKey,
+      enviadoPor: tables.planoAssinado.enviadoPor,
+      enviadoEm: tables.planoAssinado.enviadoEm,
     })
     .from(tables.planoAssinado)
     .where(eq(tables.planoAssinado.ofertaId, ofertaId));
 
-  // Substituir apaga o documento arquivado: exige o papel de coordenação (a
+  // Substituir troca o titular arquivado: exige o papel de coordenação (a
   // edição do curso, por si, já é dela hoje — a checagem explícita mantém a
   // restrição caso outro papel ganhe permissão de edição no futuro).
   if (atual && !temPapel(usuario.papel, "coordenacao"))
@@ -833,15 +973,24 @@ export async function enviarPlanoAssinado(
     enviadoEm: agora,
   };
   if (atual) {
-    await db
-      .update(tables.planoAssinado)
-      .set(valores)
-      .where(eq(tables.planoAssinado.id, atual.id));
-    // O arquivo antigo sai do Garage (S3) só depois de o registro já apontar para o
-    // novo; um objeto ausente lá não deve derrubar a substituição.
-    await s3
-      .send(new DeleteObjectCommand({ Bucket: S3_BUCKET, Key: atual.minioKey }))
-      .catch(() => {});
+    // O novo vira o titular e o antigo é preservado (registro + objeto no
+    // Garage (S3), que NÃO é apagado): planos assinados são permanentes.
+    await db.transaction(async (tx) => {
+      await tx.insert(tables.planoAssinadoAnterior).values({
+        ofertaId,
+        nomeOriginal: atual.nomeOriginal,
+        tamanhoBytes: atual.tamanhoBytes,
+        minioKey: atual.minioKey,
+        enviadoPor: atual.enviadoPor,
+        enviadoEm: atual.enviadoEm,
+        substituidoEm: agora,
+        substituidoPor: usuario.nome,
+      });
+      await tx
+        .update(tables.planoAssinado)
+        .set(valores)
+        .where(eq(tables.planoAssinado.id, atual.id));
+    });
   } else {
     await db.insert(tables.planoAssinado).values({ ofertaId, ...valores });
   }
@@ -854,7 +1003,7 @@ export async function enviarPlanoAssinado(
     cursoId,
     ator: usuario.nome,
     descricao: atual
-      ? `Plano assinado SUBSTITUÍDO — ${rotulo} (novo arquivo: ${validado.nome})`
+      ? `Plano assinado SUBSTITUÍDO — ${rotulo} (novo titular: ${validado.nome}; o anterior, ${atual.nomeOriginal}, foi preservado)`
       : `Plano assinado arquivado — ${rotulo} (${validado.nome})`,
     dados: {
       nomeArquivo: validado.nome,
@@ -931,7 +1080,9 @@ export async function carregarHistoricoPlano(
   ofertaId: string,
 ): Promise<EventoHistorico[]> {
   const cursoId = await cursoDaOferta(ofertaId);
-  await exigirEdicaoCurso(cursoId);
+  const usuario = await exigirRevisaoCurso(cursoId);
+  // O colegiado só enxerga planos à espera de revisão.
+  if (await exigirAguardandoRevisaoSeColegiado(usuario, ofertaId)) return [];
 
   const [o] = await db
     .select({
@@ -1068,7 +1219,9 @@ export async function carregarPlanoRevisao(
   ofertaId: string,
 ): Promise<PlanoRevisao | null> {
   const cursoId = await cursoDaOferta(ofertaId);
-  await exigirEdicaoCurso(cursoId);
+  const usuario = await exigirRevisaoCurso(cursoId);
+  // O colegiado só enxerga planos à espera de revisão.
+  if (await exigirAguardandoRevisaoSeColegiado(usuario, ofertaId)) return null;
 
   const [o] = await db
     .select({
@@ -1106,4 +1259,189 @@ export async function carregarPlanoRevisao(
       bibliografiaComplementar: d.bibliografiaComplementar,
     },
   };
+}
+
+/** Revisão de um plano: o conjunto FINAL de revisores que a coordenação quer. */
+export type AlteracaoRevisores = { ofertaId: string; usuarioIds: string[] };
+
+export type SalvarRevisoresEstado =
+  | { ok: true; atribuicoes: number; remocoes: number; emails: number }
+  | { error: string };
+
+/**
+ * Salva, de uma vez, o rascunho de atribuições de revisão feito na tela: para
+ * cada plano alterado, o conjunto final de revisores (membros do colegiado ou
+ * coordenadores do MESMO curso). O servidor compara com o que está gravado,
+ * aplica só as diferenças e registra cada uma no log. Quem foi atribuído agora
+ * recebe UM e-mail (com a lista dos seus planos) com o link para
+ * /revisar-planos-ensino no semestre dos planos. Os ids vêm do cliente: o
+ * semestre, as ofertas e a elegibilidade de cada revisor são conferidos aqui.
+ */
+export async function salvarAtribuicoesRevisao(
+  cursoId: string,
+  semestreId: string,
+  alteracoes: AlteracaoRevisores[],
+): Promise<SalvarRevisoresEstado> {
+  const ator = await exigirEdicaoCurso(cursoId);
+  const semestre = await semestreDoCurso(cursoId, semestreId);
+  if (!semestre) return { error: "Semestre não encontrado." };
+  if (alteracoes.length === 0)
+    return { ok: true, atribuicoes: 0, remocoes: 0, emails: 0 };
+
+  // Só ofertas deste semestre (e, portanto, deste curso).
+  const ofertas = await db
+    .select({
+      id: tables.oferta.id,
+      componente: tables.disciplina.componenteCurricular,
+    })
+    .from(tables.oferta)
+    .innerJoin(
+      tables.disciplina,
+      eq(tables.oferta.disciplinaId, tables.disciplina.id),
+    )
+    .where(
+      and(
+        eq(tables.oferta.semestreId, semestre.id),
+        // Só planos aguardando análise ("Plano submetido"/"Revisão submetida")
+        // recebem ou perdem analista; os demais são ignorados.
+        eq(tables.oferta.status, "aguardando_revisao"),
+        inArray(
+          tables.oferta.id,
+          alteracoes.map((a) => a.ofertaId),
+        ),
+      ),
+    );
+  const ofertaPorId = new Map(ofertas.map((o) => [o.id, o]));
+
+  // Revisores elegíveis: colegiado e coordenação ativos do curso, mais admin
+  // ativo (que atua em todos os cursos).
+  const elegiveis = await db
+    .select({
+      id: tables.usuario.id,
+      nome: tables.usuario.nome,
+      email: tables.usuario.email,
+    })
+    .from(tables.usuario)
+    .where(
+      and(
+        eq(tables.usuario.ativo, true),
+        or(
+          and(
+            eq(tables.usuario.cursoId, cursoId),
+            inArray(tables.usuario.papel, ["colegiado", "coordenacao"]),
+          ),
+          eq(tables.usuario.papel, "admin"),
+        ),
+      ),
+    );
+  const elegivelPorId = new Map(elegiveis.map((u) => [u.id, u]));
+
+  const atuais = await db
+    .select({
+      ofertaId: tables.ofertaRevisor.ofertaId,
+      usuarioId: tables.ofertaRevisor.usuarioId,
+    })
+    .from(tables.ofertaRevisor)
+    .where(
+      inArray(
+        tables.ofertaRevisor.ofertaId,
+        ofertas.map((o) => o.id),
+      ),
+    );
+  const atuaisPorOferta = new Map<string, Set<string>>();
+  for (const a of atuais) {
+    const s = atuaisPorOferta.get(a.ofertaId) ?? new Set<string>();
+    s.add(a.usuarioId);
+    atuaisPorOferta.set(a.ofertaId, s);
+  }
+
+  let atribuicoes = 0;
+  let remocoes = 0;
+  // Planos atribuídos agora a cada revisor — base dos e-mails.
+  const novosPorRevisor = new Map<string, string[]>();
+
+  for (const alt of alteracoes) {
+    const oferta = ofertaPorId.get(alt.ofertaId);
+    if (!oferta) continue;
+    const atual = atuaisPorOferta.get(oferta.id) ?? new Set<string>();
+    const desejado = new Set(
+      alt.usuarioIds.filter((id) => elegivelPorId.has(id)),
+    );
+
+    for (const usuarioId of desejado) {
+      if (atual.has(usuarioId)) continue;
+      const revisor = elegivelPorId.get(usuarioId)!;
+      await db
+        .insert(tables.ofertaRevisor)
+        .values({ ofertaId: oferta.id, usuarioId })
+        .onConflictDoNothing();
+      atribuicoes++;
+      const lista = novosPorRevisor.get(usuarioId) ?? [];
+      lista.push(oferta.componente);
+      novosPorRevisor.set(usuarioId, lista);
+      await registrarEvento({
+        acao: "oferta.revisor_atribuido",
+        entidade: "oferta",
+        entidadeId: oferta.id,
+        cursoId,
+        ator: ator.nome,
+        descricao: `Análise atribuída a ${revisor.nome} — ${await rotuloOferta(oferta.id)}`,
+        dados: { usuarioId },
+      });
+    }
+
+    for (const usuarioId of atual) {
+      if (desejado.has(usuarioId)) continue;
+      await db
+        .delete(tables.ofertaRevisor)
+        .where(
+          and(
+            eq(tables.ofertaRevisor.ofertaId, oferta.id),
+            eq(tables.ofertaRevisor.usuarioId, usuarioId),
+          ),
+        );
+      remocoes++;
+      const [removido] = await db
+        .select({ nome: tables.usuario.nome })
+        .from(tables.usuario)
+        .where(eq(tables.usuario.id, usuarioId));
+      await registrarEvento({
+        acao: "oferta.revisor_removido",
+        entidade: "oferta",
+        entidadeId: oferta.id,
+        cursoId,
+        ator: ator.nome,
+        descricao: `Análise desatribuída de ${removido?.nome ?? "analista"} — ${await rotuloOferta(oferta.id)}`,
+        dados: { usuarioId },
+      });
+    }
+  }
+
+  // Um e-mail por revisor. Falha de SMTP não desfaz a atribuição (já gravada):
+  // fica no log do servidor e só deixa de contar nos e-mails enviados.
+  const curso = await cursoPorId(cursoId);
+  const rotuloSemestre = `${semestre.ano}/${semestre.numero}`;
+  const url = urlRevisaoPlanos(semestreParam(semestre));
+  let emails = 0;
+  for (const [usuarioId, disciplinas] of novosPorRevisor) {
+    const revisor = elegivelPorId.get(usuarioId)!;
+    try {
+      await enviarRevisaoAtribuida({
+        para: revisor.email,
+        nome: revisor.nome,
+        semestre: rotuloSemestre,
+        disciplinas: disciplinas.sort((a, b) => a.localeCompare(b, "pt-BR")),
+        url,
+        curso: curso
+          ? { nome: curso.nome, emailCoordenacao: curso.emailCoordenacao }
+          : undefined,
+      });
+      emails++;
+    } catch (erro) {
+      console.error("[planos-ensino] falha ao avisar revisor da atribuição:", erro);
+    }
+  }
+
+  revalidatePath("/planos-ensino");
+  return { ok: true, atribuicoes, remocoes, emails };
 }

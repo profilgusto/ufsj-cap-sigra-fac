@@ -1,0 +1,1 @@
+ALTER TABLE "plano_pdf" ADD COLUMN "arquivo_removido_em" timestamp with time zone;

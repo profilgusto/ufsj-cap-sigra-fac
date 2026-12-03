@@ -12,7 +12,8 @@ import {
   useEditMode,
   useResetEditModeOnMount,
 } from "@/components/edit-mode";
-import { Botao, classesBotao } from "@/components/botao";
+import { classesBotao } from "@/components/botao";
+import { BotaoFechar } from "@/components/botao-fechar";
 import { BarraModoEdicao, Colapsavel } from "@/components/barra-modo-edicao";
 
 const OfertasContext = createContext<{
@@ -55,7 +56,14 @@ export function AcoesOfertas({ podeEditar }: { podeEditar: boolean }) {
  * Barra do modo edição de /ofertas: expande logo abaixo da topbar e abriga o
  * botão "Atribuir", cujo painel explica o que o modo libera na tabela.
  */
-export function BarraEdicaoOfertas({ podeEditar }: { podeEditar: boolean }) {
+export function BarraEdicaoOfertas({
+  podeEditar,
+  semestre,
+}: {
+  podeEditar: boolean;
+  /** Semestre exibido, no formato "2027/1". */
+  semestre: string;
+}) {
   const { atribuindo, setAtribuindo } = useOfertasModo();
   const { enabled } = useEditMode();
 
@@ -73,12 +81,11 @@ export function BarraEdicaoOfertas({ podeEditar }: { podeEditar: boolean }) {
             <hr className="border-ufsj-gray/30" />
             <div className="flex items-center gap-3 pt-4 pb-1">
               <h2 className="text-base font-semibold text-ink">
-                Atribuir professor(a) à disciplina
+                Atribuir professor(a) às disciplinas do semestre{" "}
+                <strong className="text-lg font-bold">{semestre}</strong>
               </h2>
               <div className="ml-auto">
-                <Botao tamanho="xs" onClick={() => setAtribuindo(false)}>
-                  Fechar atribuição
-                </Botao>
+                <BotaoFechar rotulo="Fechar atribuição" onClick={() => setAtribuindo(false)} />
               </div>
             </div>
             <p className="pb-4 text-sm text-ufsj-gray">

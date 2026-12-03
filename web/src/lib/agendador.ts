@@ -1,10 +1,15 @@
 import { purgarTentativasAntigas } from "@/lib/limite-acesso";
+import { expirarPdfsAntigos } from "@/lib/retencao-pdf";
 import { aplicarProgramacoesVencidas } from "@/lib/semestre";
 
 /** Cadência da verificação. A UI programa com precisão de minuto. */
 const INTERVALO_MS = 60_000;
 
+/** A retenção de PDFs não precisa da cadência de minuto: roda no máx. 1x/hora. */
+const INTERVALO_RETENCAO_MS = 60 * 60_000;
+
 let iniciado = false;
+let ultimaRetencao = 0;
 
 /**
  * Job agendado em processo: a cada minuto efetiva as programações de
@@ -32,6 +37,16 @@ export function iniciarAgendadorProgramacao() {
       await purgarTentativasAntigas();
     } catch (erro) {
       console.error("[agendador] falha ao purgar tentativas de acesso:", erro);
+    }
+    // Retenção de 1 ano dos PDFs gerados (os assinados são permanentes).
+    if (Date.now() - ultimaRetencao >= INTERVALO_RETENCAO_MS) {
+      ultimaRetencao = Date.now();
+      try {
+        const n = await expirarPdfsAntigos();
+        if (n > 0) console.log(`[agendador] ${n} PDF(s) expirado(s) removido(s)`);
+      } catch (erro) {
+        console.error("[agendador] falha na retenção de PDFs:", erro);
+      }
     }
   };
 

@@ -5,11 +5,10 @@ import type { PapelUsuario } from "@/db/schema";
 import type { CursoOpcao } from "./linha-usuario";
 import { criarUsuario, type UsuarioFormState } from "./actions";
 import { classesBotao } from "@/components/botao";
+import { useDestaqueAlteracoes } from "@/components/guarda-alteracoes";
 
 const inputClass =
   "w-full rounded border border-ufsj-gray/40 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-ufsj-red/40";
-const buttonClass =
-  classesBotao({ tamanho: "lg" });
 
 /**
  * Cadastro de usuário: sem campo de senha — o sistema envia por email um
@@ -29,6 +28,8 @@ export function UsuarioForm({
     undefined,
   );
   const [papel, setPapel] = useState<PapelUsuario>("coordenacao");
+  // Com o aviso de descarte visível, "Cadastrar" chama atenção.
+  const destacar = useDestaqueAlteracoes();
 
   return (
     <form ref={formRef} action={action}>
@@ -69,7 +70,7 @@ export function UsuarioForm({
             <option value="admin">admin</option>
           </select>
         </div>
-        <button type="submit" disabled={pending} className={buttonClass}>
+        <button type="submit" disabled={pending} className={classesBotao({ tom: destacar ? "confirmar" : "neutro", tamanho: "lg" })}>
           {pending ? "Enviando…" : "Cadastrar"}
         </button>
       </div>

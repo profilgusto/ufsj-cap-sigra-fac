@@ -24,7 +24,14 @@ const loginSchema = z.object({
 
 /** Destinos permitidos após o login: apenas caminhos internos da app. */
 function destinoSeguro(voltar: unknown): string {
-  if (typeof voltar !== "string" || !voltar.startsWith("/") || voltar.startsWith("//")) {
+  // Barra invertida e caracteres de controle (tab, CR, LF…) são normalizados
+  // por alguns navegadores ("/\evil.com" vira "//evil.com"): rejeitar.
+  if (
+    typeof voltar !== "string" ||
+    !voltar.startsWith("/") ||
+    voltar.startsWith("//") ||
+    /[\\\u0000-\u001f\u007f]/.test(voltar)
+  ) {
     return "/inicio";
   }
   return voltar;

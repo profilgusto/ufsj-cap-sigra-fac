@@ -59,7 +59,13 @@ function BotaoColetaEmMassa({
   titulo,
   aviso,
   motivoDesabilitado,
+  tomHover,
+  somenteNaoColetados,
 }: {
+  /** `true` = baixa só os ainda não coletados; `false` = inclui os já coletados. */
+  somenteNaoColetados: boolean;
+  /** Cor que o botão ganha no hover (em repouso é cinza). */
+  tomHover: "info-hover" | "alerta-hover";
   cursoId: string;
   /** Sigla do curso — a rota do ZIP a usa, com o semestre, para achar as ofertas. */
   cursoSigla: string;
@@ -74,7 +80,13 @@ function BotaoColetaEmMassa({
   motivoDesabilitado: string;
 }) {
   const [estado, acao, coletando] = useActionState<ColetaLoteEstado, FormData>(
-    coletarLoteParaAssinatura.bind(null, cursoId, semestreId, ofertaIds),
+    coletarLoteParaAssinatura.bind(
+      null,
+      cursoId,
+      semestreId,
+      ofertaIds,
+      somenteNaoColetados,
+    ),
     null,
   );
   const [confirmando, setConfirmando] = useState(false);
@@ -92,21 +104,18 @@ function BotaoColetaEmMassa({
       return;
     }
     if (estado.ofertaIds.length === 0) {
-      notificar("Nenhum plano validado para coletar.", "erro");
+      notificar("Nenhum plano validado para baixar.", "erro");
       return;
     }
     baixarZip(cursoSigla, semestreId, estado.ofertaIds);
-    notificar(
-      `${estado.ofertaIds.length} plano(s) coletado(s) para assinatura.`,
-      "sucesso",
-    );
+    notificar(`${estado.ofertaIds.length} PDF(s) baixado(s).`, "sucesso");
   }, [estado, cursoSigla, semestreId, notificar]);
 
   const desabilitado = quantidade === 0;
   const botao = (
     <Botao
       type="button"
-      tom="confirmar"
+      tom={tomHover}
       onClick={() => setConfirmando(true)}
       disabled={coletando || desabilitado}
       aria-busy={coletando}
@@ -160,7 +169,7 @@ export function BotaoColetarTodos({
   cursoId: string;
   cursoSigla: string;
   semestreId: string;
-  /** Planos em "Plano validado" na tela — o mesmo conjunto que a action coleta. */
+  /** Planos validados (coletados ou não) — o mesmo conjunto que a action baixa. */
   quantidade: number;
 }) {
   return (
@@ -169,11 +178,43 @@ export function BotaoColetarTodos({
       cursoSigla={cursoSigla}
       semestreId={semestreId}
       ofertaIds={null}
+      somenteNaoColetados={false}
       quantidade={quantidade}
-      rotulo={`Coletar todos os planos validados (${quantidade})`}
-      titulo={`Coletar os ${quantidade} plano(s) validado(s)?`}
-      aviso="Ao continuar, todos os planos de ensino já validados na revisão serão marcados como coletados para assinatura e um ZIP com os PDFs oficiais será baixado. A edição já estava fechada para os docentes e continua assim."
-      motivoDesabilitado="Botão desabilitado pois nenhum plano validado está aguardando coleta"
+      tomHover="alerta-hover"
+      rotulo={`Baixar PDF de todos os planos validados (${quantidade})`}
+      titulo={`Baixar o PDF dos ${quantidade} plano(s) validado(s)?`}
+      aviso="Ao continuar, um ZIP com os PDFs oficiais de todos os planos validados será baixado. Os que ainda não tinham sido coletados serão marcados como coletados para assinatura."
+      motivoDesabilitado="Botão desabilitado pois nenhum plano foi validado ainda"
+    />
+  );
+}
+
+/** Baixa só os planos validados que ainda não foram coletados para assinatura. */
+export function BotaoColetarNaoColetados({
+  cursoId,
+  cursoSigla,
+  semestreId,
+  quantidade,
+}: {
+  cursoId: string;
+  cursoSigla: string;
+  semestreId: string;
+  /** Planos em "Plano validado" (ainda não coletados). */
+  quantidade: number;
+}) {
+  return (
+    <BotaoColetaEmMassa
+      cursoId={cursoId}
+      cursoSigla={cursoSigla}
+      semestreId={semestreId}
+      ofertaIds={null}
+      somenteNaoColetados
+      quantidade={quantidade}
+      tomHover="alerta-hover"
+      rotulo={`Baixar PDF de todos não coletados para assinatura (${quantidade})`}
+      titulo={`Baixar o PDF dos ${quantidade} plano(s) ainda não coletado(s)?`}
+      aviso="Ao continuar, um ZIP com os PDFs oficiais dos planos validados que ainda não foram coletados será baixado, e eles serão marcados como coletados para assinatura."
+      motivoDesabilitado="Botão desabilitado pois todos os planos validados já foram coletados para assinatura"
     />
   );
 }
@@ -197,11 +238,13 @@ export function BotaoColetarSelecionados({
       cursoSigla={cursoSigla}
       semestreId={semestreId}
       ofertaIds={ofertaIds}
+      somenteNaoColetados={false}
       quantidade={quantidade}
-      rotulo={`Coletar para assinatura os planos selecionados (${quantidade})`}
-      titulo={`Coletar os ${quantidade} plano(s) selecionado(s)?`}
-      aviso="Ao continuar, os planos de ensino selecionados serão marcados como coletados para assinatura e um ZIP com os PDFs oficiais será baixado."
-      motivoDesabilitado="Botão desabilitado pois nenhum plano validado está selecionado"
+      tomHover="info-hover"
+      rotulo={`Baixar PDF de selecionados (${quantidade})`}
+      titulo={`Baixar o PDF dos ${quantidade} plano(s) selecionado(s)?`}
+      aviso="Ao continuar, um ZIP com os PDFs oficiais dos planos selecionados será baixado. Os que ainda não tinham sido coletados serão marcados como coletados para assinatura."
+      motivoDesabilitado="Selecione um ou mais planos validados na tabela abaixo para habilitar este botão"
     />
   );
 }

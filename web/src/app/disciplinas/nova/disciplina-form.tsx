@@ -1,12 +1,13 @@
 "use client";
 
-import { useActionState, useState } from "react";
+import { useActionState, useRef, useState } from "react";
 import Link from "next/link";
 import type { ReferenciaBibliografica } from "@/db/schema";
 import { criarDisciplina, type DisciplinaFormState } from "../actions";
 import { ChipSelect } from "./chip-select";
 import { BibliografiaEditor } from "./bibliografia-editor";
 import { classesBotao } from "@/components/botao";
+import { PreviaPlano } from "./previa-plano";
 
 type PpcOption = { id: string; ano: number; rotulo: string };
 
@@ -109,7 +110,6 @@ export function DisciplinaForm({
   ppcs,
   ppcSelecionado,
   unidades,
-  disciplinasNomes,
   equivalenciaOpcoes = [],
   onSubmit = criarDisciplina,
   defaults,
@@ -120,8 +120,10 @@ export function DisciplinaForm({
   ppcs: PpcOption[];
   ppcSelecionado: string | undefined;
   unidades: string[];
-  disciplinasNomes: string[];
-  /** Todas as disciplinas (de ambos PPCs) candidatas a equivalente. */
+  /**
+   * Disciplinas do curso (todos os PPCs dele): candidatas a equivalente (outro
+   * PPC) e a pré/correquisito (mesmo PPC).
+   */
   equivalenciaOpcoes?: EquivalenciaOpcao[];
   onSubmit?: Acao;
   defaults?: DisciplinaDefaults;
@@ -131,6 +133,9 @@ export function DisciplinaForm({
   onCancel?: () => void;
 }) {
   const [state, action, pending] = useActionState(onSubmit, undefined);
+  const formRef = useRef<HTMLFormElement>(null);
+  // Valores do formulário capturados ao pedir a prévia do plano de ensino.
+  const [previa, setPrevia] = useState<FormData | null>(null);
   const [natureza, setNatureza] = useState(defaults?.natureza ?? "Optativa");
   const [periodo, setPeriodo] = useState(defaults?.periodo ?? "Optativa");
   // O PPC é controlado para filtrar os equivalentes ao currículo oposto.
@@ -138,13 +143,28 @@ export function DisciplinaForm({
     defaults?.ppcId ?? ppcSelecionado ?? ppcs.at(-1)?.id ?? "",
   );
 
+  // Pré/correquisitos são sempre do mesmo PPC (e, portanto, do mesmo curso):
+  // sugere só as disciplinas do PPC selecionado, sem a própria disciplina.
+  const mesmoPpcOriginal = defaults?.ppcId === ppcId;
+  const nomesRequisito = [
+    ...new Set(
+      equivalenciaOpcoes
+        .filter(
+          (o) =>
+            o.ppcId === ppcId &&
+            !(mesmoPpcOriginal && o.nome === defaults?.componenteCurricular),
+        )
+        .map((o) => o.nome),
+    ),
+  ];
+
   // Equivalentes só fazem sentido no OUTRO currículo: filtra o PPC selecionado.
   const opcoesEquivalentes = equivalenciaOpcoes
     .filter((o) => o.ppcId !== ppcId)
     .map((o) => ({ value: o.id, label: o.nome }));
 
   return (
-    <form action={action} className="space-y-8">
+    <form ref={formRef} action={action} className="space-y-8">
       <fieldset className="grid grid-cols-1 gap-4 rounded-lg border border-ufsj-gray/30 bg-card p-6 shadow-sm sm:grid-cols-2">
         <Campo rotulo="Componente curricular *">
           <input
@@ -180,7 +200,14 @@ export function DisciplinaForm({
               const nova = e.target.value;
               setNatureza(nova);
               // Optativa não tem período fixo — seleciona "Optativa" automaticamente.
-              if (nova === "Optativa") setPeriodo("Optativa");
+              // Obrigatória precisa de um período numérico: sai do "Optativa".
+              setPeriodo(
+                nova === "Optativa"
+                  ? "Optativa"
+                  : /^\d/.test(periodo)
+                    ? periodo
+                    : "1º",
+              );
             }}
             className={inputCls}
           >
@@ -196,11 +223,17 @@ export function DisciplinaForm({
             onChange={(e) => setPeriodo(e.target.value)}
             className={inputCls}
           >
-            {PERIODOS.map((p) => (
-              <option key={p} value={p}>
-                {/^\d/.test(p) ? `${p} período` : p}
-              </option>
-            ))}
+            {natureza === "Optativa" ? (
+              // Optativa não tem período: o valor gravado continua "Optativa"
+              // (é o que agrupa a disciplina em "Optativas"), exibido como "-".
+              <option value="Optativa">-</option>
+            ) : (
+              PERIODOS.filter((p) => /^\d/.test(p)).map((p) => (
+                <option key={p} value={p}>
+                  {p} período
+                </option>
+              ))
+            )}
           </select>
         </Campo>
 
@@ -282,9 +315,11 @@ export function DisciplinaForm({
 
         <Campo rotulo="Pré-requisito (vazio = não há)">
           <ChipSelect
+            // Remonta ao trocar de PPC: as escolhas do outro currículo não valem.
+            key={`pre-${ppcId}`}
             name="preRequisito"
-            options={disciplinasNomes}
-            defaultValues={defaults?.preRequisito}
+            options={nomesRequisito}
+            defaultValues={mesmoPpcOriginal ? defaults?.preRequisito : []}
             multiple
             emptyValue="não há"
             placeholder="Buscar disciplinas…"
@@ -293,9 +328,10 @@ export function DisciplinaForm({
         </Campo>
         <Campo rotulo="Correquisito (vazio = não há)">
           <ChipSelect
+            key={`co-${ppcId}`}
             name="correquisito"
-            options={disciplinasNomes}
-            defaultValues={defaults?.correquisito}
+            options={nomesRequisito}
+            defaultValues={mesmoPpcOriginal ? defaults?.correquisito : []}
             multiple
             emptyValue="não há"
             placeholder="Buscar disciplinas…"
@@ -353,14 +389,7 @@ export function DisciplinaForm({
 
       {state?.error && <p className="text-sm text-accent">{state.error}</p>}
 
-      <div className="flex items-center gap-3">
-        <button
-          type="submit"
-          disabled={pending}
-          className={classesBotao({ tamanho: "lg" })}
-        >
-          {pending ? savingLabel : submitLabel}
-        </button>
+      <div className="flex flex-wrap items-center justify-center gap-3">
         {onCancel ? (
           <button
             type="button"
@@ -374,7 +403,32 @@ export function DisciplinaForm({
             Cancelar
           </Link>
         )}
+        <button
+          type="button"
+          onClick={() => {
+            if (formRef.current)
+              setPrevia(new FormData(formRef.current));
+          }}
+          className={classesBotao({ tom: "info-hover", tamanho: "lg" })}
+        >
+          Pré-visualizar Plano de Ensino
+        </button>
+        <button
+          type="submit"
+          disabled={pending}
+          className={classesBotao({ tom: "confirmar-hover", tamanho: "lg" })}
+        >
+          {pending ? savingLabel : submitLabel}
+        </button>
       </div>
+
+      {previa && (
+        <PreviaPlano
+          formData={previa}
+          titulo="Pré-visualização do plano de ensino"
+          onClose={() => setPrevia(null)}
+        />
+      )}
     </form>
   );
 }

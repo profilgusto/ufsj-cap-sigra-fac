@@ -72,7 +72,7 @@ export function BuscaExpansivel({
     <div
       className={`flex h-9 items-center overflow-hidden rounded-md transition-[width] duration-200 ${
         expandida
-          ? `${larguraAberta} max-w-full border border-ufsj-gray/40 focus-within:border-ufsj-red`
+          ? `${larguraAberta} max-w-full border border-ufsj-gray/40 bg-card focus-within:border-ufsj-red`
           : "w-9"
       }`}
     >
@@ -84,7 +84,7 @@ export function BuscaExpansivel({
         onClick={() =>
           expandida ? inputRef.current?.focus() : setAberta(true)
         }
-        className="grid h-9 w-9 shrink-0 place-items-center rounded-md text-ufsj-gray transition hover:bg-ufsj-gray/15"
+        className="grid h-9 w-9 shrink-0 place-items-center rounded-md text-ufsj-gray transition hover:text-accent"
       >
         <svg
           viewBox="0 0 24 24"

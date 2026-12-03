@@ -12,7 +12,11 @@ import {
   podeUsarFerramentas,
   temAcessoTodosCursos,
 } from "@/lib/auth";
-import { listarCursos, resolverCursoAtivo } from "@/lib/cursos";
+import {
+  listarCursos,
+  nomeCursoAbreviado,
+  resolverCursoAtivo,
+} from "@/lib/cursos";
 import { carregarInfoDisciplinas } from "@/lib/disciplinas-info";
 import { listarCatalogoDisciplinas } from "@/lib/disciplinas-opcoes";
 import { resolverSemestre, semestreParam } from "@/lib/semestre";
@@ -85,7 +89,7 @@ export default async function SolicitacoesPage({
           .orderBy(desc(tables.solicitacao.criadoEm))
       : [];
 
-  // Período de ingresso dos solicitantes (para a visão por disciplina) — a
+  // Semestre de ingresso dos solicitantes (para a visão por disciplina) — a
   // solicitação só guarda a matrícula, então cruza com a lista de alunos
   // sincronizada do SIGAA. Ausente = discente fora da lista atual.
   const matriculas = [...new Set(solicitacoes.map((s) => s.matricula))];
@@ -114,7 +118,7 @@ export default async function SolicitacoesPage({
     <>
       <main className="flex-1">
         <Topbar
-          titulo={`FAC · Inscrição Periódica${ativo ? ` — ${ativo.ano}/${ativo.numero}` : ""}`}
+          titulo={`FAC · Inscrição Periódica${ativo ? ` — ${ativo.ano}/${ativo.numero}` : ""} · ${nomeCursoAbreviado(cursoAtivo.nome)}`}
           subtitulo={
             <Link href="/inicio" className="hover:underline">
               ← Início
@@ -197,7 +201,7 @@ export default async function SolicitacoesPage({
             <p className="rounded border border-amber-300 bg-amber-50 px-4 py-3 text-sm text-amber-800">
               Nenhum semestre criado para {cursoAtivo.nome}. Crie um semestre em{" "}
               <Link
-                href={`/graduacao?curso=${cursoAtivo.sigla}`}
+                href={`/graduacao`}
                 className="underline"
               >
                 Gerenciar graduação

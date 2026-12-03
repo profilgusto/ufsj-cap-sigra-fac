@@ -64,8 +64,8 @@ export default async function FormularioPage({
   if (!ativo || !ativo.inscricoesAbertas)
     return (
       <Invalido
-        titulo="Período encerrado"
-        texto={`O período de solicitações de inscrição de ${curso.nome} não está mais aberto.`}
+        titulo="Prazo encerrado"
+        texto={`O prazo de solicitações de inscrição de ${curso.nome} não está mais aberto.`}
       />
     );
 

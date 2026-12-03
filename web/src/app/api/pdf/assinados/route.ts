@@ -1,6 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { GetObjectCommand } from "@aws-sdk/client-s3";
-import { desc, eq } from "drizzle-orm";
+import { and, desc, eq, inArray } from "drizzle-orm";
 import JSZip from "jszip";
 import { db, tables } from "@/db";
 import { getUsuarioSessao, podeLerFerramentaDoCurso } from "@/lib/auth";
@@ -12,7 +12,8 @@ import { semestreDoCurso } from "@/lib/semestre";
 
 /**
  * ZIP com os PDFs JÁ ASSINADOS arquivados no FAC para o semestre do
- * curso (`?curso=<sigla>&semestreId=<id>`). Espelha a rota do lote de PDFs gerados, mas lê a
+ * curso (`?curso=<sigla>&semestreId=<id>`; `&ofertas=<id>,<id>` restringe às
+ * ofertas dadas). Espelha a rota do lote de PDFs gerados, mas lê a
  * tabela `plano_assinado` (uma linha por oferta).
  */
 export async function GET(request: NextRequest) {
@@ -43,6 +44,11 @@ export async function GET(request: NextRequest) {
     );
   }
 
+  const idsParam = request.nextUrl.searchParams.get("ofertas");
+  const filtro = idsParam
+    ? new Set(idsParam.split(",").map((s) => s.trim()).filter(Boolean))
+    : null;
+
   const assinados = await db
     .select({ assinado: tables.planoAssinado })
     .from(tables.planoAssinado)
@@ -50,7 +56,13 @@ export async function GET(request: NextRequest) {
       tables.oferta,
       eq(tables.planoAssinado.ofertaId, tables.oferta.id),
     )
-    .where(eq(tables.oferta.semestreId, ativo.id));
+    .where(
+      and(
+        eq(tables.oferta.semestreId, ativo.id),
+        // `?ofertas=id1,id2,…` restringe às ofertas escolhidas.
+        ...(filtro ? [inArray(tables.oferta.id, [...filtro])] : []),
+      ),
+    );
 
   if (assinados.length === 0) {
     return NextResponse.json(
@@ -85,7 +97,7 @@ export async function GET(request: NextRequest) {
     );
     const snapshot = snapshots.get(assinado.ofertaId);
     const nome = snapshot
-      ? nomeArquivoPlano(snapshot).replace(/\.pdf$/, "_assinado.pdf")
+      ? nomeArquivoPlano(snapshot).replace(/\.pdf$/, " - assinado.pdf")
       : assinado.nomeOriginal;
     const repetido = usados.get(nome) ?? 0;
     usados.set(nome, repetido + 1);

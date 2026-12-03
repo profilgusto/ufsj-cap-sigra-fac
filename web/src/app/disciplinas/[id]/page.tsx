@@ -7,6 +7,11 @@ import { db, tables } from "@/db";
 import { candidatasDe, type Candidata } from "@/app/disciplinas/requisitos";
 import { DisciplinaDetalhe } from "@/app/disciplinas/disciplina-detalhe";
 import { classesBotao } from "@/components/botao";
+import { getUsuarioSessao, podeEditarCurso } from "@/lib/auth";
+import {
+  BarraEdicaoDetalhe,
+  DisciplinasAcoes,
+} from "@/app/disciplinas/disciplinas-acoes";
 
 export const dynamic = "force-dynamic";
 
@@ -29,6 +34,14 @@ export default async function DisciplinaPage({
     .from(tables.disciplina)
     .where(eq(tables.disciplina.id, id));
   if (!d) notFound();
+
+  const [ppc] = await db
+    .select({ cursoId: tables.ppc.cursoId })
+    .from(tables.ppc)
+    .where(eq(tables.ppc.id, d.ppcId));
+  const usuario = await getUsuarioSessao();
+  const podeEditar =
+    usuario !== null && !!ppc && podeEditarCurso(usuario, ppc.cursoId);
 
   // Demais disciplinas do mesmo PPC: candidatas a serem citadas nos requisitos.
   const irmas = await db
@@ -74,14 +87,11 @@ export default async function DisciplinaPage({
               ← Disciplinas
             </Link>
           }
-          acoes={
-            <Link
-              href={`/disciplinas/${d.id}/editar`}
-              className={classesBotao({ tom: "claro" })}
-            >
-              Editar
-            </Link>
-          }
+          acoes={<DisciplinasAcoes podeEditar={podeEditar} />}
+        />
+        <BarraEdicaoDetalhe
+          editarHref={`/disciplinas/${d.id}/editar`}
+          podeEditar={podeEditar}
         />
 
         <div className="mx-auto max-w-4xl space-y-8 px-6 py-8">

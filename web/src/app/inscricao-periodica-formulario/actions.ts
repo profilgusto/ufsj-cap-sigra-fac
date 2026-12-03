@@ -5,6 +5,7 @@ import { and, desc, eq, isNull, sql } from "drizzle-orm";
 import { redirect } from "next/navigation";
 import { z } from "zod";
 import { db, tables } from "@/db";
+import { iguaisConstante } from "@/lib/comparar";
 import { listarCursos, type Curso } from "@/lib/cursos";
 import { buscarDiscentePorEmail } from "@/lib/discente";
 import { enviarCodigoVerificacao } from "@/lib/mailer";
@@ -142,7 +143,7 @@ async function conferirCodigo(
       ok: false,
       estado: { ...invalido, error: "Muitas tentativas. Peça um novo código." },
     };
-  if (row.codigo !== codigo) {
+  if (!iguaisConstante(row.codigo, codigo)) {
     await db
       .update(tables.codigoVerificacao)
       .set({ tentativas: sql`${tables.codigoVerificacao.tentativas} + 1` })

@@ -11,6 +11,7 @@ import {
 } from "react";
 import { BarraModoEdicao, Colapsavel } from "@/components/barra-modo-edicao";
 import { Botao, classesBotao } from "@/components/botao";
+import { BotaoFechar } from "@/components/botao-fechar";
 import {
   EditModeToggle,
   useEditMode,
@@ -18,6 +19,7 @@ import {
 } from "@/components/edit-mode";
 import type { CursoOpcao } from "./linha-usuario";
 import { UsuarioForm } from "./usuario-form";
+import { useChamarAtencao } from "@/components/guarda-alteracoes";
 
 const ModoContext = createContext<{
   /** Painel "Cadastro" aberto. */
@@ -208,6 +210,8 @@ export function BarraEdicaoUsuarios({ cursos }: { cursos: CursoOpcao[] }) {
   }
 
   const descartar = () => confirmando && executar(confirmando.alvo);
+  // Com o aviso de descarte visível, os botões de salvar chamam atenção.
+  useChamarAtencao(confirmando !== null);
 
   return (
     <BarraModoEdicao
@@ -226,12 +230,7 @@ export function BarraEdicaoUsuarios({ cursos }: { cursos: CursoOpcao[] }) {
                   {confirmando?.onde === "cadastro" && (
                     <PerguntaDescartar onDescartar={descartar} />
                   )}
-                  <Botao
-                    tamanho="xs"
-                    onClick={() => pedirFechamento("cadastro")}
-                  >
-                    Fechar cadastro
-                  </Botao>
+                  <BotaoFechar rotulo="Fechar cadastro" onClick={() => pedirFechamento("cadastro")} />
                 </div>
               </div>
               {/* Voltar a editar dispensa a pergunta de descarte. */}
@@ -254,9 +253,7 @@ export function BarraEdicaoUsuarios({ cursos }: { cursos: CursoOpcao[] }) {
                   {confirmando?.onde === "edicao" && (
                     <PerguntaDescartar onDescartar={descartar} />
                   )}
-                  <Botao tamanho="xs" onClick={() => pedirFechamento("edicao")}>
-                    Fechar edição
-                  </Botao>
+                  <BotaoFechar rotulo="Fechar edição" onClick={() => pedirFechamento("edicao")} />
                 </div>
               </div>
               <p className="pb-4 text-sm text-ufsj-gray">
@@ -273,9 +270,7 @@ export function BarraEdicaoUsuarios({ cursos }: { cursos: CursoOpcao[] }) {
                   Apagar registro
                 </h2>
                 <div className="ml-auto">
-                  <Botao tamanho="xs" onClick={() => setApagando(false)}>
-                    Fechar exclusão
-                  </Botao>
+                  <BotaoFechar rotulo="Fechar exclusão" onClick={() => setApagando(false)} />
                 </div>
               </div>
               <p className="pb-4 text-sm text-ufsj-gray">
@@ -293,9 +288,7 @@ export function BarraEdicaoUsuarios({ cursos }: { cursos: CursoOpcao[] }) {
                   Enviar link de senha
                 </h2>
                 <div className="ml-auto">
-                  <Botao tamanho="xs" onClick={() => setEnviando(false)}>
-                    Fechar envio
-                  </Botao>
+                  <BotaoFechar rotulo="Fechar envio" onClick={() => setEnviando(false)} />
                 </div>
               </div>
               <p className="pb-4 text-sm text-ufsj-gray">

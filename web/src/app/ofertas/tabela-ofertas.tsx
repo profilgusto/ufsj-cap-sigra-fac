@@ -33,13 +33,6 @@ function ordemPeriodo(p: string): number {
   return Number.isNaN(n) ? 999 : n;
 }
 
-const classeChip = (ativo: boolean) =>
-  `rounded-full border px-4 py-1.5 text-sm font-medium ${
-    ativo
-      ? "border-ufsj-red bg-ufsj-red text-ufsj-white"
-      : "border-ufsj-gray/40 text-ufsj-gray hover:border-ufsj-red hover:text-accent"
-  }`;
-
 export function TabelaOfertas({
   linhas,
   professores,
@@ -50,7 +43,7 @@ export function TabelaOfertas({
   linhas: LinhaOferta[];
   professores: ProfessorOpcao[];
   podeEditar: boolean;
-  /** Seletores de curso e semestre, renderizados na mesma linha dos chips de PPC. */
+  /** Seletores de curso e semestre. */
   seletorCurso?: ReactNode;
   /** Semestre exibido: as atribuições feitas na tela valem para ele. */
   semestreId: string;
@@ -78,27 +71,16 @@ export function TabelaOfertas({
   }
   const atribuindo = useAtribuirProfessores();
   const [busca, setBusca] = useState("");
-  // PPC exibido: por padrão o mais recente (escolha só vale enquanto existir).
-  const ppcs = useMemo(
-    () => [...new Set(linhas.map((l) => l.curriculo))].sort(),
-    [linhas],
-  );
-  const [ppcEscolhido, setPpcEscolhido] = useState<string | null>(null);
-  const ppcAtivo =
-    ppcEscolhido && ppcs.includes(ppcEscolhido)
-      ? ppcEscolhido
-      : (ppcs.at(-1) ?? null);
-
+  // As linhas já vêm do servidor conforme a grade "PPC por período" do semestre.
   const filtradas = useMemo(() => {
     const termo = normalizar(busca.trim());
-    const doPpc = linhas.filter((l) => l.curriculo === ppcAtivo);
-    if (!termo) return doPpc;
-    return doPpc.filter((l) =>
+    if (!termo) return linhas;
+    return linhas.filter((l) =>
       normalizar(
         `${l.componenteCurricular} ${l.docentes.map((d) => d.nome).join(" ")}`,
       ).includes(termo),
     );
-  }, [linhas, busca, ppcAtivo]);
+  }, [linhas, busca]);
 
   const porNome = (a: LinhaOferta, b: LinhaOferta) =>
     a.componenteCurricular.localeCompare(b.componenteCurricular, "pt-BR");
@@ -142,8 +124,7 @@ export function TabelaOfertas({
       <div
         className={`${atribuindo ? "" : "overflow-x-auto"} rounded-lg border border-ufsj-gray/30 bg-card shadow-sm`}
       >
-        {/* Larguras fixas: com layout automático, as colunas mudavam de
-            largura conforme o conteúdo do PPC exibido. */}
+        {/* Larguras fixas, para as colunas não mudarem com o conteúdo. */}
         <table className="w-full table-fixed text-sm">
           <colgroup>
             <col className="w-[9%]" />
@@ -296,29 +277,6 @@ export function TabelaOfertas({
     <>
       <div className="flex flex-wrap items-center gap-x-4 gap-y-3">
         {seletorCurso}
-        {ppcs.length > 0 && (
-          <>
-            {seletorCurso && (
-              <span
-                aria-hidden
-                className="hidden h-6 border-l border-ufsj-gray/30 sm:block"
-              />
-            )}
-            <nav aria-label="PPC" className="flex flex-wrap items-center gap-2">
-              {ppcs.map((p) => (
-                <button
-                  key={p}
-                  type="button"
-                  onClick={() => setPpcEscolhido(p)}
-                  aria-pressed={ppcAtivo === p}
-                  className={classeChip(ppcAtivo === p)}
-                >
-                  PPC {p}
-                </button>
-              ))}
-            </nav>
-          </>
-        )}
       </div>
 
       {renderTabela(ordenadas)}

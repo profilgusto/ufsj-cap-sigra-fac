@@ -87,10 +87,15 @@ export function DisciplinasMapa({
   disciplinas,
   filtro = "",
   cursoSigla,
+  modo = null,
+  aoClicarCard,
 }: {
   disciplinas: Disciplina[];
   filtro?: string;
   cursoSigla?: string;
+  /** Ação ativa do modo edição; o clique no card passa a valer por `aoClicarCard`. */
+  modo?: "editar" | "revisar" | "apagar" | null;
+  aoClicarCard?: (e: React.MouseEvent, id: string) => void;
 }) {
   const viewRef = useRef<HTMLDivElement>(null);
   const gradeRef = useRef<HTMLDivElement>(null);
@@ -384,6 +389,9 @@ export function DisciplinasMapa({
         onMouseLeave={aoSair}
         onFocus={() => aoEntrar(d.id)}
         onBlur={aoSair}
+        onClickCapture={
+          modo && aoClicarCard ? (e) => aoClicarCard(e, d.id) : undefined
+        }
         onClick={(e) => abrir(d.id, e)}
         title={d.componenteCurricular}
         className={`group relative flex min-h-16 flex-col rounded border border-black/40 p-1.5 text-left text-[11px] leading-tight text-black shadow-sm transition-[opacity,box-shadow] duration-150 ${
@@ -391,7 +399,13 @@ export function DisciplinasMapa({
             ? "opacity-20"
             : destacada
               ? "z-10 shadow-md ring-2 ring-ufsj-red"
-              : ""
+              : modo === "editar"
+                ? "hover:ring-2 hover:ring-yellow-400"
+                : modo === "revisar"
+                  ? "hover:ring-2 hover:ring-blue-500"
+                  : modo === "apagar"
+                    ? "hover:ring-2 hover:ring-ufsj-red"
+                    : ""
         }`}
         style={{ backgroundColor: GRUPOS[meta.grupo].cor }}
       >

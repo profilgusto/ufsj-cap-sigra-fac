@@ -1,3 +1,5 @@
+import { readFile } from "node:fs/promises";
+import path from "node:path";
 import nodemailer from "nodemailer";
 
 /** Em dev aponta para o Mailpit do compose; em prod, SMTP institucional. */
@@ -9,6 +11,34 @@ const transporter = nodemailer.createTransport({
     ? { user: process.env.SMTP_USER, pass: process.env.SMTP_PASSWORD }
     : undefined,
 });
+
+/** Logo do CAP/UFSJ (PNG: SVG não renderiza em Gmail/Outlook), embutido por CID. */
+const LOGO_CID = "logo-cap@fac";
+
+/** Envia o email anexando o logo (inline, via CID) usado no cabeçalho. */
+async function enviar(msg: nodemailer.SendMailOptions) {
+  let logo: Buffer | null = null;
+  try {
+    logo = await readFile(path.join(process.cwd(), "public", "logo-cap-email.png"));
+  } catch {
+    // Sem o arquivo, o email segue sem o logo (o cabeçalho continua legível).
+  }
+  const attachments = [
+    ...(msg.attachments ?? []),
+    ...(logo
+      ? [
+          {
+            filename: "logo-cap.png",
+            content: logo,
+            contentType: "image/png",
+            cid: LOGO_CID,
+            contentDisposition: "inline" as const,
+          },
+        ]
+      : []),
+  ];
+  await transporter.sendMail({ ...msg, attachments });
+}
 
 /**
  * Endereço remetente único aceito pelo SMTP institucional. Só o *nome exibido*
@@ -56,7 +86,7 @@ function assinaturaDe(curso?: CursoEmail) {
 }
 
 function cabecalhoDe(curso?: CursoEmail) {
-  return curso ? `${curso.nome} — UFSJ` : "UFSJ — Campus Alto Paraopeba";
+  return curso ? `Coordenação do Curso de ${curso.nome}` : "Campus Alto Paraopeba";
 }
 
 const FONTE = "Arial,Helvetica,sans-serif";
@@ -94,8 +124,13 @@ function shellEmail(opts: {
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:520px;background:#ffffff;border-radius:14px;overflow:hidden;box-shadow:0 1px 3px rgba(55,52,53,0.12);">
 
 <tr><td style="background:#c2393e;padding:24px 32px;">
-<div style="font-family:${FONTE};font-size:15px;font-weight:600;color:#ffffff;letter-spacing:.3px;">${esc(cabecalhoDe(opts.curso))}</div>
-<div style="font-family:${FONTE};font-size:12px;color:rgba(255,255,255,0.82);margin-top:2px;">${esc(opts.subtitulo)}</div>
+<table role="presentation" cellpadding="0" cellspacing="0"><tr>
+<td style="padding-right:16px;vertical-align:middle;"><img src="cid:${LOGO_CID}" width="88" alt="CAP/UFSJ" style="display:block;border:0;height:auto;"></td>
+<td style="vertical-align:middle;">
+<h1 style="margin:0;font-family:${FONTE};font-size:22px;line-height:1.25;font-weight:700;color:#ffffff;letter-spacing:.3px;">UFSJ - CAP - SIGRA/FAC</h1>
+<div style="font-family:${FONTE};font-size:14px;color:rgba(255,255,255,0.9);margin-top:4px;">${esc(cabecalhoDe(opts.curso))}</div>
+</td>
+</tr></table>
 </td></tr>
 
 ${opts.corpo}
@@ -220,7 +255,7 @@ export async function enviarCodigoVerificacao(opts: {
   para: string;
   codigo: string;
 }) {
-  await transporter.sendMail({
+  await enviar({
     from: remetenteDe(),
     to: opts.para,
     subject: `Código de verificação: ${opts.codigo} — Solicitações de Inscrição`,
@@ -349,7 +384,7 @@ Guarde o número do protocolo acima — ele identifica sua solicitação em qual
     assinaturaDe(opts.curso),
   );
 
-  await transporter.sendMail({
+  await enviar({
     from: remetenteDe(opts.curso),
     to: opts.para,
     replyTo: opts.curso?.emailCoordenacao ?? undefined,
@@ -476,7 +511,7 @@ Em caso de dúvidas sobre este parecer, responda a este email informando o proto
 </td></tr>
 `;
 
-  await transporter.sendMail({
+  await enviar({
     from: remetenteDe(opts.curso),
     to: opts.para,
     replyTo: opts.curso?.emailCoordenacao ?? undefined,
@@ -559,7 +594,7 @@ ${validade}
 </p>
 </td></tr>`;
 
-  await transporter.sendMail({
+  await enviar({
     from: remetenteDe(),
     to: opts.para,
     subject: opts.convite
@@ -636,11 +671,11 @@ export async function enviarLinkEdicao(opts: {
     varias ? "Planos de ensino a preencher" : "Plano de ensino a preencher"
   }</h1>
 <p style="margin:12px 0 0;font-family:${FONTE};font-size:15px;line-height:1.6;color:#514e4f;">
-Prof. ${esc(opts.nomeProfessor)}, por favor preencha ${
+Prezado(a) Prof(a). ${esc(opts.nomeProfessor)}, esperamos que esteja bem! Pedimos por gentileza que preencha ${
     varias
       ? `os planos de ensino das disciplinas abaixo`
       : `o plano de ensino da disciplina abaixo`
-  } do semestre ${esc(opts.semestre)}${varias ? "" : " usando o botão de acesso"}.
+  } do semestre ${esc(opts.semestre)}${varias ? "" : ", usando o botão de acesso"}. Caso precise de qualquer apoio durante o preenchimento, basta responder a este email.
 </p>
 </td></tr>
 
@@ -667,24 +702,28 @@ ${
     : "O link expira automaticamente."
 }
 </p>
+<p style="margin:14px 0 0;font-family:${FONTE};font-size:15px;line-height:1.6;color:#514e4f;">
+Agradecemos imensamente pela sua contribuição com o curso. Seu trabalho é fundamental para a nossa formação!
+</p>
 </td></tr>`;
 
   const subject = varias
     ? `Planos de Ensino ${opts.semestre} — ${disciplinas.length} disciplinas`
     : `Plano de Ensino ${opts.semestre} — ${disciplinas[0].disciplina}`;
 
-  await transporter.sendMail({
+  await enviar({
     from: remetenteDe(opts.curso),
     to: opts.para,
     replyTo: opts.curso?.emailCoordenacao ?? undefined,
     subject,
     text: [
-      `Prof. ${opts.nomeProfessor},`,
+      `Prezado(a) Prof(a). ${opts.nomeProfessor},`,
       ``,
+      `Esperamos que esteja bem! Pedimos por gentileza que preencha`,
       varias
-        ? `Por favor, preencha os campos do plano de ensino das disciplinas abaixo`
-        : `Por favor, preencha os campos do plano de ensino da disciplina abaixo`,
-      `para o semestre ${opts.semestre}:`,
+        ? `os planos de ensino das disciplinas abaixo`
+        : `o plano de ensino da disciplina abaixo`,
+      `do semestre ${opts.semestre}:`,
       ``,
       ...(varias
         ? [
@@ -702,6 +741,10 @@ ${
             ``,
             `O link expira automaticamente.`,
           ]),
+      ``,
+      `Caso precise de apoio, basta responder a este email.`,
+      ``,
+      `Agradecemos imensamente pela sua contribuição com o curso.`,
       ``,
       assinaturaDe(opts.curso),
     ].join("\n"),
@@ -735,7 +778,7 @@ export async function enviarPlanoDevolvido(opts: {
 <div style="display:inline-block;font-family:${FONTE};font-size:12px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:#9a6b00;background:#fef7e6;border:1px solid #f2df9f;border-radius:20px;padding:6px 14px;">Ajustes solicitados</div>
 <h1 style="margin:16px 0 0;font-family:${FONTE};font-size:20px;font-weight:700;color:#373435;">Seu plano de ensino precisa de ajustes</h1>
 <p style="margin:12px 0 0;font-family:${FONTE};font-size:15px;line-height:1.6;color:#514e4f;">
-Prof. ${esc(opts.nomeProfessor)}, a coordenação revisou o plano de ensino da disciplina <strong style="color:#373435;">${esc(opts.disciplina)}</strong> (${esc(opts.semestre)}) e solicitou os ajustes descritos abaixo. O plano foi reaberto para edição — corrija os pontos indicados e reenvie pelo mesmo link.
+Prezado(a) Prof(a). ${esc(opts.nomeProfessor)}, muito obrigado por enviar o plano de ensino da disciplina <strong style="color:#373435;">${esc(opts.disciplina)}</strong> (${esc(opts.semestre)}). Ao analisá-lo, a coordenação sugeriu alguns ajustes, descritos abaixo. O plano foi reaberto para edição: quando puder, faça os ajustes indicados e reenvie pelo mesmo link. Agradecemos a sua atenção e a sua colaboração!
 </p>
 </td></tr>
 ${blocoTexto("Parecer da coordenação", opts.parecer)}
@@ -747,20 +790,21 @@ ${linkCruEmail(opts.url)}
 
 <tr><td style="padding:20px 32px 8px;">
 <p style="margin:0;font-family:${FONTE};font-size:13px;line-height:1.6;color:#5c595a;">
-Após corrigir, use o botão "Enviar à coordenação" na página do plano. Ele voltará para a fila de revisão.
+Após corrigir, use o botão "Enviar à coordenação" na página do plano. Ele voltará para a fila de análise.
 </p>
 </td></tr>`;
 
-  await transporter.sendMail({
+  await enviar({
     from: remetenteDe(opts.curso),
     to: opts.para,
     replyTo: opts.curso?.emailCoordenacao ?? undefined,
     subject: `Plano de Ensino ${opts.semestre} — ajustes solicitados (${opts.disciplina})`,
     text: [
-      `Prof. ${opts.nomeProfessor},`,
+      `Prezado(a) Prof(a). ${opts.nomeProfessor},`,
       ``,
-      `A coordenação revisou o plano de ensino da disciplina ${opts.disciplina}`,
-      `(${opts.semestre}) e solicitou ajustes. O plano foi reaberto para edição.`,
+      `Muito obrigado por enviar o plano de ensino da disciplina ${opts.disciplina}`,
+      `(${opts.semestre}). Ao analisá-lo, a coordenação sugeriu alguns ajustes.`,
+      `O plano foi reaberto para edição. Agradecemos a sua colaboração!`,
       ``,
       `Parecer da coordenação:`,
       opts.parecer,
@@ -769,7 +813,7 @@ Após corrigir, use o botão "Enviar à coordenação" na página do plano. Ele 
       opts.url,
       ``,
       `Após corrigir, use "Enviar à coordenação" na página do plano — ele`,
-      `voltará para a fila de revisão.`,
+      `voltará para a fila de análise.`,
       ``,
       assinaturaDe(opts.curso),
     ].join("\n"),
@@ -805,7 +849,7 @@ export async function enviarPlanoValidado(opts: {
 <div style="display:inline-block;font-family:${FONTE};font-size:12px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:#146c43;background:#e8f6ee;border:1px solid #b7e0c8;border-radius:20px;padding:6px 14px;">Plano validado</div>
 <h1 style="margin:16px 0 0;font-family:${FONTE};font-size:20px;font-weight:700;color:#373435;">Seu plano de ensino foi validado</h1>
 <p style="margin:12px 0 0;font-family:${FONTE};font-size:15px;line-height:1.6;color:#514e4f;">
-Prof. ${esc(opts.nomeProfessor)}, a coordenação validou o plano de ensino da disciplina <strong style="color:#373435;">${esc(opts.disciplina)}</strong> (${esc(opts.semestre)}). Segue em anexo o PDF do plano validado, com o histórico completo do trâmite.
+Prezado(a) Prof(a). ${esc(opts.nomeProfessor)}, temos o prazer de informar que a coordenação validou o plano de ensino da disciplina <strong style="color:#373435;">${esc(opts.disciplina)}</strong> (${esc(opts.semestre)}). Segue em anexo o PDF do plano validado, com o histórico completo do trâmite. Muito obrigado pela sua contribuição com o curso!
 </p>
 </td></tr>
 
@@ -823,17 +867,18 @@ Não é preciso fazer nada: o plano está encerrado para edição e a coordenaç
 </p>
 </td></tr>`;
 
-  await transporter.sendMail({
+  await enviar({
     from: remetenteDe(opts.curso),
     to: opts.para,
     replyTo: opts.curso?.emailCoordenacao ?? undefined,
     subject: `Plano de Ensino ${opts.semestre} — validado (${opts.disciplina})`,
     text: [
-      `Prof. ${opts.nomeProfessor},`,
+      `Prezado(a) Prof(a). ${opts.nomeProfessor},`,
       ``,
-      `A coordenação validou o plano de ensino da disciplina ${opts.disciplina}`,
-      `(${opts.semestre}). Segue em anexo o PDF do plano validado, com o`,
-      `histórico completo do trâmite.`,
+      `Temos o prazer de informar que a coordenação validou o plano de ensino`,
+      `da disciplina ${opts.disciplina} (${opts.semestre}). Segue em anexo o PDF`,
+      `do plano validado, com o histórico completo do trâmite.`,
+      `Muito obrigado pela sua contribuição com o curso!`,
       ``,
       `Anexo: ${opts.nomeArquivo}`,
       ``,
@@ -887,7 +932,7 @@ Se você não solicitou este código, ignore este email.
 </p>
 </td></tr>`;
 
-  await transporter.sendMail({
+  await enviar({
     from: remetenteDe(),
     to: opts.para,
     subject: `Código de verificação: ${opts.codigo} — Cadastro no FAC`,
@@ -939,7 +984,7 @@ ${botaoEmail("Analisar solicitação", opts.url)}
 ${linkCruEmail(opts.url)}
 </td></tr>`;
 
-  await transporter.sendMail({
+  await enviar({
     from: remetenteDe(),
     // Cópia oculta: um admin não precisa ver os endereços dos demais.
     to: FROM_ADDRESS,
@@ -997,7 +1042,7 @@ Se você não fez esta solicitação, ignore este email.
 </p>
 </td></tr>`;
 
-  await transporter.sendMail({
+  await enviar({
     from: remetenteDe(),
     to: opts.para,
     subject: "Solicitação de cadastro recebida — FAC",
@@ -1019,5 +1064,71 @@ Se você não fez esta solicitação, ignore este email.
       ASSINATURA,
     ].join("\n"),
     html: shellEmail({ subtitulo: "Solicitação de cadastro", corpo }),
+  });
+}
+
+/**
+ * Aviso de atribuição de análise: a coordenação entregou a um membro do
+ * colegiado (ou a um coordenador) a análise de planos de ensino do semestre.
+ * O link leva a /revisar-planos-ensino no semestre dos planos; quem ainda não
+ * está logado passa pelo login e é devolvido a essa página.
+ */
+export async function enviarRevisaoAtribuida(opts: {
+  para: string;
+  nome: string;
+  semestre: string;
+  /** Disciplinas cujos planos foram atribuídos a esta pessoa agora. */
+  disciplinas: string[];
+  /** Link direto para a área de análise, já no semestre dos planos. */
+  url: string;
+  curso?: CursoEmail;
+}) {
+  const varias = opts.disciplinas.length > 1;
+  const corpo = `
+<tr><td style="padding:36px 32px 8px;">
+<div style="display:inline-block;font-family:${FONTE};font-size:12px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:#9a6b00;background:#fef7e6;border:1px solid #f2df9f;border-radius:20px;padding:6px 14px;">Análise atribuída</div>
+<h1 style="margin:16px 0 0;font-family:${FONTE};font-size:20px;font-weight:700;color:#373435;">${varias ? "Planos de ensino aguardam a sua análise" : "Um plano de ensino aguarda a sua análise"}</h1>
+<p style="margin:12px 0 0;font-family:${FONTE};font-size:15px;line-height:1.6;color:#514e4f;">
+Prezado(a) ${esc(opts.nome)}, a coordenação atribuiu a você a análise ${varias ? "dos planos de ensino das disciplinas abaixo" : "do plano de ensino da disciplina abaixo"} (${esc(opts.semestre)}). Pelo FAC você poderá devolvê-${varias ? "los" : "lo"} ao docente com um parecer ou marcá-${varias ? "los" : "lo"} como ${varias ? "válidos" : "válido"}.
+</p>
+</td></tr>
+${blocoLista(varias ? "Planos atribuídos" : "Plano atribuído", opts.disciplinas)}
+
+<tr><td style="padding:28px 32px 4px;" align="center">
+${botaoEmail("Analisar planos de ensino", opts.url)}
+${linkCruEmail(opts.url)}
+</td></tr>
+
+<tr><td style="padding:20px 32px 8px;">
+<p style="margin:0;font-family:${FONTE};font-size:13px;line-height:1.6;color:#5c595a;">
+Se você ainda não estiver conectado ao FAC, será pedido o login e, em seguida, você será levado à página de análise.
+</p>
+</td></tr>`;
+
+  await enviar({
+    from: remetenteDe(opts.curso),
+    to: opts.para,
+    replyTo: opts.curso?.emailCoordenacao ?? undefined,
+    subject: `Análise de Planos de Ensino ${opts.semestre} — ${
+      varias ? `${opts.disciplinas.length} planos` : opts.disciplinas[0]
+    }`,
+    text: [
+      `Prezado(a) ${opts.nome},`,
+      ``,
+      `A coordenação atribuiu a você a análise ${
+        varias ? "dos planos de ensino das disciplinas abaixo" : "do plano de ensino da disciplina abaixo"
+      } (${opts.semestre}):`,
+      ``,
+      ...opts.disciplinas.map((d) => `- ${d}`),
+      ``,
+      `Acesse a área de análise do FAC:`,
+      opts.url,
+      ``,
+      `Se você ainda não estiver conectado, será pedido o login e, em seguida,`,
+      `você será levado à página de análise.`,
+      ``,
+      assinaturaDe(opts.curso),
+    ].join("\n"),
+    html: shellEmail({ subtitulo: "Análise atribuída", corpo, curso: opts.curso }),
   });
 }

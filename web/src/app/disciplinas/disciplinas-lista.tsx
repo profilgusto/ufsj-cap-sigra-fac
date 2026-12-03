@@ -8,7 +8,7 @@ import { DisciplinasEquivalencias } from "./disciplinas-equivalencias";
 import { candidatasDe, type Candidata } from "./requisitos";
 import type { ItemEquivalencia, LinhaEquivalencia } from "./equivalencias";
 import {
-  GatilhoDisciplina,
+  LinhaDisciplina,
   QuickInfoProvider,
   TextoComDisciplinas,
   type ConjuntoDisciplinas,
@@ -135,6 +135,7 @@ export function DisciplinasLista({
   const editando = modo === "editar" && !somenteLeitura;
   const revisando = modo === "revisar" && !somenteLeitura;
   const apagando = modo === "apagar" && !somenteLeitura;
+  const modoMapa = somenteLeitura ? null : modo;
   const [paraApagar, setParaApagar] = useState<Disciplina | null>(null);
   const [erroExclusao, setErroExclusao] = useState<string | null>(null);
   const [apagandoAgora, iniciarExclusao] = useTransition();
@@ -215,7 +216,7 @@ export function DisciplinasLista({
   const classeChip = (ativo: boolean) =>
     `rounded-full border px-4 py-1.5 text-sm font-medium ${
       ativo
-        ? "border-ufsj-red bg-ufsj-red text-ufsj-white"
+        ? "border-ufsj-red font-bold text-accent"
         : "border-ufsj-gray/40 text-ufsj-gray hover:border-ufsj-red hover:text-accent"
     }`;
   const chipsPpc = ppcs.map((p) => (
@@ -280,7 +281,7 @@ export function DisciplinasLista({
                 cresce para a esquerda, sem empurrar os chips. */}
             {!somenteLeitura && (
               <div className="relative size-9">
-                <div className="absolute right-0 top-0 z-10 rounded-md bg-card">
+                <div className="absolute right-0 top-0 z-10 rounded-md">
                   <BuscaExpansivel
                     valor={busca}
                     onChange={setBusca}
@@ -350,6 +351,11 @@ export function DisciplinasLista({
               disciplinas={disciplinas}
               filtro={busca}
               cursoSigla={cursoSigla}
+              modo={modoMapa}
+              aoClicarCard={(e, id) => {
+                const d = disciplinas.find((x) => x.id === id);
+                if (d) aoClicarLinha(e, d);
+              }}
             />
             <LegendaMapa className="ml-auto mt-4 w-fit" />
           </div>
@@ -422,23 +428,22 @@ export function DisciplinasLista({
                   </thead>
                   <tbody className="divide-y divide-ufsj-gray/15">
                     {porPeriodo.get(periodo)!.map((d) => (
-                      <tr
+                      <LinhaDisciplina
                         key={d.id}
+                        id={d.id}
                         onClickCapture={(e) => aoClicarLinha(e, d)}
                         className={`align-top ${
                           editando
-                            ? "cursor-pointer hover:bg-yellow-300/40"
+                            ? "hover:!bg-yellow-300/40"
                             : revisando
-                              ? "cursor-pointer hover:bg-blue-400/25"
+                              ? "hover:!bg-blue-400/25"
                               : apagando
-                              ? "cursor-pointer hover:bg-ufsj-red/15"
-                              : ""
+                                ? "hover:!bg-ufsj-red/15"
+                                : ""
                         }`}
                       >
-                        <td className="px-4 py-3">
-                          <GatilhoDisciplina id={d.id} className="font-medium">
-                            {d.componenteCurricular}
-                          </GatilhoDisciplina>
+                        <td className="px-4 py-3 font-medium">
+                          {d.componenteCurricular}
                         </td>
                         <td className="px-4 py-3 whitespace-nowrap text-ufsj-gray">
                           {d.chTotal}
@@ -473,7 +478,7 @@ export function DisciplinasLista({
                             </div>
                           </td>
                         )}
-                      </tr>
+                      </LinhaDisciplina>
                     ))}
                   </tbody>
                 </table>

@@ -21,6 +21,7 @@ type Item = { href: string; rotulo: string };
 export function RodapeFac({ usuario }: { usuario: UsuarioSessao }) {
   const ferramentas = podeUsarFerramentas(usuario);
   const admin = temPapel(usuario.papel, "admin");
+  const sigra = temPapel(usuario.papel, "sigra");
 
   const curriculo: Item[] = [
     { href: "/disciplinas", rotulo: "Disciplinas" },
@@ -35,7 +36,14 @@ export function RodapeFac({ usuario }: { usuario: UsuarioSessao }) {
     { href: "/ofertas", rotulo: "Ofertas do Semestre" },
     ...(ferramentas
       ? [{ href: "/planos-ensino", rotulo: "Planos de Ensino" }]
-      : []),
+      : usuario.papel === "colegiado"
+        ? [
+            {
+              href: "/revisar-planos-ensino",
+              rotulo: "Analisar Planos de Ensino",
+            },
+          ]
+        : []),
   ];
   const discentes: Item[] = [
     ...(podeVerAlunos(usuario)
@@ -50,9 +58,9 @@ export function RodapeFac({ usuario }: { usuario: UsuarioSessao }) {
       ? [
           { href: "/atividade", rotulo: "Log de Atividades" },
           { href: "/usuarios-fac", rotulo: "Usuários do FAC" },
-          { href: "/graduacao", rotulo: "Gerenciar graduação" },
         ]
       : []),
+    ...(sigra ? [{ href: "/graduacao", rotulo: "Gerenciar graduação" }] : []),
   ];
 
   const colunas: { id: string; titulo: string; itens: Item[] }[] = [

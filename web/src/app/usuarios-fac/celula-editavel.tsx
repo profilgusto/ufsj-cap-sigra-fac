@@ -8,6 +8,7 @@ import { useEdicaoUnica } from "@/components/edicao-unica";
 import { atualizarUsuario } from "./actions";
 import type { CursoOpcao } from "./linha-usuario";
 import { useMarcarSujo } from "./usuarios-cadastro";
+import { useDestaqueAlteracoes } from "@/components/guarda-alteracoes";
 
 export type UsuarioEditavel = {
   id: string;
@@ -110,6 +111,8 @@ export function CelulaEditavel({
   const marcarSujo = useMarcarSujo();
   const idSujo = `${usuario.id}:${campo}`;
   const sujo = editando && mudou;
+  // Aviso de descarte visível: os botões desta célula (a suja) chamam atenção.
+  const destacar = useDestaqueAlteracoes() && sujo;
   useEffect(() => {
     marcarSujo(idSujo, sujo);
   }, [marcarSujo, idSujo, sujo]);
@@ -245,7 +248,7 @@ export function CelulaEditavel({
       {/* Suspensos acima, à direita do campo (respeitam a viewport). */}
       <BotoesEdicaoFlutuantes>
         <Botao
-          tom="confirmar-hover"
+          tom={destacar ? "confirmar" : "confirmar-hover"}
           tamanho="xs"
           onClick={salvar}
           disabled={!podeSalvar || pendente}
@@ -253,7 +256,7 @@ export function CelulaEditavel({
           {pendente ? "Salvando…" : "Salvar"}
         </Botao>
         <Botao
-          tom="critico-hover"
+          tom={destacar ? "critico" : "critico-hover"}
           tamanho="xs"
           onClick={descartar}
           disabled={pendente}

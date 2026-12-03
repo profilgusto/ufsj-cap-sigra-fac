@@ -6,6 +6,7 @@ import type { StatusOferta } from "@/db/schema";
 import type { OfertaDoDocente } from "@/lib/oferta";
 import { useAlteracoes } from "./alteracoes";
 import { classesBotao } from "@/components/botao";
+import { chamarAtencao } from "@/components/guarda-alteracoes";
 
 /** Situação do plano na visão do docente (a da coordenação vive em plano-status.ts). */
 export function rotuloStatus(status: StatusOferta): string {
@@ -91,6 +92,12 @@ export function SeletorDisciplinas({
     router.push(`/editar-plano-ensino/${destino.token}`);
   }
 
+  // Ficou na disciplina com edições não salvas: chama atenção para "Salvar rascunho".
+  function cancelarTroca() {
+    setPendente(null);
+    chamarAtencao();
+  }
+
   function escolher(destino: OfertaDoDocente) {
     setAberto(false);
     if (destino.ofertaId === ofertaAtual) return;
@@ -165,7 +172,7 @@ export function SeletorDisciplinas({
         <div
           className="fixed inset-0 z-50 flex items-center justify-center bg-ufsj-gray/40 p-4 backdrop-blur-sm"
           onPointerDown={(e) => {
-            if (e.target === e.currentTarget) setPendente(null);
+            if (e.target === e.currentTarget) cancelarTroca();
           }}
         >
           <div
@@ -189,7 +196,7 @@ export function SeletorDisciplinas({
             <div className="mt-6 flex flex-wrap justify-end gap-3">
               <button
                 type="button"
-                onClick={() => setPendente(null)}
+                onClick={() => cancelarTroca()}
                 className={classesBotao({ tamanho: "md" })}
               >
                 Continuar nesta disciplina

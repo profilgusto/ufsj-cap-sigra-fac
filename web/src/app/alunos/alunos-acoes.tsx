@@ -26,6 +26,8 @@ import {
 } from "./actions";
 import type { AlunoResumo, PreviaSync } from "@/lib/alunos-sync";
 import { Botao, classesBotao } from "@/components/botao";
+import { BotaoFechar } from "@/components/botao-fechar";
+import { useChamarAtencao } from "@/components/guarda-alteracoes";
 
 type SyncContexto = {
   /** Curso exibido na página (alvo de cadastro e sincronização). */
@@ -233,6 +235,8 @@ export function BarraEdicaoAlunos({ podeEditar }: { podeEditar: boolean }) {
   } | null>(null);
   // Qualquer nova modificação nos campos dispensa a pergunta pendente.
   const confirmando = pedido?.versao === versaoEdicao ? pedido : null;
+  // Com o aviso de descarte visível, os botões de salvar chamam atenção.
+  useChamarAtencao(confirmando !== null);
   const [chave, setChave] = useState(0);
 
   // Ao sair do modo edição (por qualquer caminho), tudo se fecha.
@@ -296,9 +300,7 @@ export function BarraEdicaoAlunos({ podeEditar }: { podeEditar: boolean }) {
                   onDescartar={() => confirmando && executar(confirmando.alvo)}
                 />
               )}
-              <Botao tamanho="xs" onClick={() => pedirFechamento("cadastro")}>
-                Fechar cadastro
-              </Botao>
+              <BotaoFechar rotulo="Fechar cadastro" onClick={() => pedirFechamento("cadastro")} />
             </div>
           </div>
           {/* Voltar a editar dispensa a pergunta de descarte. */}
@@ -322,9 +324,7 @@ export function BarraEdicaoAlunos({ podeEditar }: { podeEditar: boolean }) {
                   onDescartar={() => confirmando && executar(confirmando.alvo)}
                 />
               )}
-              <Botao tamanho="xs" onClick={() => pedirFechamento("edicao")}>
-                Fechar edição
-              </Botao>
+              <BotaoFechar rotulo="Fechar edição" onClick={() => pedirFechamento("edicao")} />
             </div>
           </div>
           <p className="pb-4 text-sm text-ufsj-gray">
@@ -340,9 +340,7 @@ export function BarraEdicaoAlunos({ podeEditar }: { podeEditar: boolean }) {
               Apagar registro
             </h2>
             <div className="ml-auto">
-              <Botao tamanho="xs" onClick={() => setApagando(false)}>
-                Fechar exclusão
-              </Botao>
+              <BotaoFechar rotulo="Fechar exclusão" onClick={() => setApagando(false)} />
             </div>
           </div>
           <p className="pb-4 text-sm text-ufsj-gray">

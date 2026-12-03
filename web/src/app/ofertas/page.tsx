@@ -9,8 +9,14 @@ import {
   podeEditarCurso,
   temAcessoTodosCursos,
 } from "@/lib/auth";
-import { listarCursos, resolverCursoAtivo } from "@/lib/cursos";
+import {
+  listarCursos,
+  nomeCursoAbreviado,
+  resolverCursoAtivo,
+} from "@/lib/cursos";
 import { resolverSemestre, semestreParam } from "@/lib/semestre";
+import { gradeEfetiva } from "@/lib/ppc-grade-db";
+import { disciplinaNaGrade } from "@/lib/ppc-grade";
 import { SeletorSemestre } from "@/components/seletor-semestre";
 import {
   AcoesOfertas,
@@ -52,7 +58,7 @@ export default async function OfertasPage({
         <p className="text-ufsj-gray">
           Nenhum semestre criado para {cursoAtivo.nome}.{" "}
           <Link
-            href={`/graduacao?curso=${cursoAtivo.sigla}`}
+            href={`/graduacao`}
             className="text-accent underline"
           >
             Crie um semestre
@@ -77,22 +83,33 @@ export default async function OfertasPage({
     </>
   );
 
-  const disciplinas = await db
-    .select({ disciplina: tables.disciplina })
+  const disciplinasDoCurso = await db
+    .select({ disciplina: tables.disciplina, ppcAno: tables.ppc.ano })
     .from(tables.disciplina)
     .innerJoin(tables.ppc, eq(tables.disciplina.ppcId, tables.ppc.id))
     .where(eq(tables.ppc.cursoId, cursoAtivo.id))
     .orderBy(
       asc(tables.disciplina.periodo),
       asc(tables.disciplina.componenteCurricular),
-    )
-    .then((rows) => rows.map((r) => r.disciplina));
+    );
 
   const ofertas = await db
     .select()
     .from(tables.oferta)
     .where(eq(tables.oferta.semestreId, ativo.id));
   const ofertaPorDisciplina = new Map(ofertas.map((o) => [o.disciplinaId, o]));
+
+  // "PPC por período" do semestre: cada período oferta as disciplinas do PPC
+  // vigente nele (ex.: 9º período no PPC 2010 em 2026/2). Optativas valem
+  // sempre; disciplina que já tem oferta no semestre continua aparecendo.
+  const grade = await gradeEfetiva(cursoAtivo.id, ativo.id);
+  const disciplinas = disciplinasDoCurso
+    .filter(
+      (r) =>
+        disciplinaNaGrade(r.disciplina.periodo, r.ppcAno, grade.anos) ||
+        ofertaPorDisciplina.has(r.disciplina.id),
+    )
+    .map((r) => r.disciplina);
 
   const ofertaIds = ofertas.map((o) => o.id);
   const atribuicoes = ofertaIds.length
@@ -119,7 +136,7 @@ export default async function OfertasPage({
     <ModoOfertasProvider>
       <main className="flex-1">
         <Topbar
-          titulo={`FAC · Ofertas do semestre ${ativo.ano}/${ativo.numero}`}
+          titulo={`FAC · Ofertas do semestre ${ativo.ano}/${ativo.numero} · ${nomeCursoAbreviado(cursoAtivo.nome)}`}
           subtitulo={
             <Link href="/inicio" className="hover:underline">
               ← Início
@@ -127,7 +144,10 @@ export default async function OfertasPage({
           }
           acoes={<AcoesOfertas podeEditar={podeEditar} />}
         />
-        <BarraEdicaoOfertas podeEditar={podeEditar} />
+        <BarraEdicaoOfertas
+          podeEditar={podeEditar}
+          semestre={`${ativo.ano}/${ativo.numero}`}
+        />
 
         <section className="mx-auto max-w-6xl space-y-6 px-6 py-8">
           {professores.length === 0 && (

@@ -3,15 +3,15 @@
 import { useEffect, useRef, useState, useTransition } from "react";
 import { createPortal } from "react-dom";
 import { Botao } from "@/components/botao";
+import { DicaHover } from "@/components/dica-hover";
 import { PdfPreview } from "@/components/pdf-preview";
 import { useToast } from "@/components/toast";
-import { baixarPlanoPdf } from "@/lib/baixar-plano-pdf";
 import {
   erroDoArquivo,
   formatarTamanho,
   ROTULO_MAX_PLANO_ASSINADO,
 } from "@/lib/plano-assinado";
-import { coletarParaAssinatura, enviarPlanoAssinado } from "./actions";
+import { enviarPlanoAssinado } from "./actions";
 
 /** Ícone de upload (seta saindo de uma bandeja). */
 function IconeUpload() {
@@ -29,27 +29,6 @@ function IconeUpload() {
       <path d="M12 15V3" />
       <path d="m7 8 5-5 5 5" />
       <path d="M5 21h14" />
-    </svg>
-  );
-}
-
-/** Ícone de documento com lupa — a pré-visualização do plano gerado. */
-function IconeDocumentoLupa() {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      className="h-4 w-4"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth={2}
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-    >
-      <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h4" />
-      <path d="M14 3v5h5" />
-      <circle cx="16.5" cy="16.5" r="3.5" />
-      <path d="m19 19 2.5 2.5" />
     </svg>
   );
 }
@@ -102,76 +81,24 @@ export function BotaoPlanoAssinado({
 }) {
   const [modalAberto, setModalAberto] = useState(false);
   const [vendo, setVendo] = useState(false);
-  const [vendoGerado, setVendoGerado] = useState(false);
-  const [coletando, iniciarColeta] = useTransition();
   const { notificar, toast } = useToast();
-
-  /**
-   * Coleta a partir da pré-visualização: carimba o status, baixa o PDF oficial
-   * e fecha o popup — o toast fica atrás dele, então avisar de portas abertas
-   * não seria visto.
-   */
-  function coletar() {
-    iniciarColeta(async () => {
-      const r = await coletarParaAssinatura(ofertaId, null, new FormData());
-      if (r && "error" in r) {
-        notificar(r.error, "erro");
-        return;
-      }
-      setVendoGerado(false);
-      baixarPlanoPdf(ofertaId);
-      notificar(`Plano de ${componente} coletado para assinatura.`, "sucesso");
-    });
-  }
-
-  const botaoColetar = (
-    <Botao
-      tamanho="sm"
-      tom="confirmar"
-      onClick={coletar}
-      disabled={coletando}
-      aria-busy={coletando}
-    >
-      {coletando ? "coletando…" : "Coletar para assinatura"}
-    </Botao>
-  );
 
   if (!assinado) {
     return (
       <>
-        {/* `w-fit` + `items-stretch`: a coluna encolhe até o botão mais largo e
-            os demais acompanham essa largura. */}
-        <div className="mx-auto flex w-fit flex-col items-stretch gap-1">
-          {/* O PDF oficial já saiu no download da coleta; aqui fica o acesso
-              para quem precisar vê-lo de novo (conferência, reimpressão). */}
-          <Botao
-            tamanho="xs"
-            onClick={() => setVendoGerado(true)}
-            title="Ver o PDF oficial do plano de ensino"
-            className="whitespace-nowrap"
-          >
-            <IconeDocumentoLupa />
-            Ver plano p/ assinatura
-          </Botao>
-          <Botao
-            tamanho="xs"
-            tom="confirmar"
+        <DicaHover
+          className="inline-flex"
+          aviso="Subir o PDF do plano já assinado para arquivamento"
+        >
+          <button
+            type="button"
             onClick={() => setModalAberto(true)}
-            title="Enviar o PDF do plano já assinado para arquivamento"
-            className="whitespace-nowrap"
+            aria-label={`Subir plano assinado de ${componente}`}
+            className="grid h-7 w-7 place-items-center rounded-md text-ufsj-gray transition-colors hover:bg-ufsj-gray/10 hover:text-accent"
           >
             <IconeUpload />
-            Subir plano assinado
-          </Botao>
-        </div>
-        {vendoGerado && (
-          <PdfPreview
-            ofertaId={ofertaId}
-            titulo={`Plano de ensino — ${componente}`}
-            acao={botaoColetar}
-            onClose={() => setVendoGerado(false)}
-          />
-        )}
+          </button>
+        </DicaHover>
         {modalAberto && (
           <ModalPlanoAssinado
             ofertaId={ofertaId}
@@ -333,9 +260,10 @@ function ModalPlanoAssinado({
         {substituindo && (
           <p className="mt-3 rounded border border-ufsj-red/50 px-3 py-2 text-sm text-accent">
             O arquivo atual (<em>{substituindo.nomeOriginal}</em>, arquivado em{" "}
-            {substituindo.enviadoEm} por {substituindo.enviadoPor}) será
-            apagado e substituído. A substituição fica registrada no log de
-            atividade do FAC.
+            {substituindo.enviadoEm} por {substituindo.enviadoPor}) deixará de
+            ser o titular: o novo arquivo passa a ser o plano assinado vigente
+            e o atual fica guardado como versão anterior. A substituição fica
+            registrada no log de atividade do FAC.
           </p>
         )}
 

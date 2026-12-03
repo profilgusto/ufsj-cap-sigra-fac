@@ -112,8 +112,7 @@ export function SolicitarCadastroForm({
         {etapa === "email" && (
           <>
             <p className="mt-1 text-xs text-ufsj-gray">
-              Informe um email válido, de preferência @ufsj.edu.br ou
-              @aluno.ufsj.edu.br.
+              Use um email institucional: @ufsj.edu.br ou @aluno.ufsj.edu.br.
             </p>
             <button type="submit" disabled={pendente} className={`${buttonClass} mt-4`}>
               {pendente ? "Enviando…" : "Enviar código de validação"}

@@ -10,6 +10,7 @@ import {
 import { criarProfessor } from "./actions";
 import { ChipSelect } from "../disciplinas/nova/chip-select";
 import { Botao } from "@/components/botao";
+import { useDestaqueAlteracoes } from "@/components/guarda-alteracoes";
 
 const EMAIL_INSTITUCIONAL = /^[^@\s]+@ufsj\.edu\.br$/i;
 
@@ -33,6 +34,8 @@ export function ProfessorForm({
   onSalvo: () => void;
 }) {
   const [state, action, pending] = useActionState(criarProfessor, undefined);
+  // Com o aviso de descarte visível, "Cadastrar" chama atenção.
+  const destacar = useDestaqueAlteracoes();
   const [avisoDepto, setAvisoDepto] = useState<string | null>(null);
   const [avisoEmail, setAvisoEmail] = useState<string | null>(null);
 
@@ -89,7 +92,7 @@ export function ProfessorForm({
       />
       <Botao
         type="submit"
-        tom="confirmar-hover"
+        tom={destacar ? "confirmar" : "confirmar-hover"}
         tamanho="lg"
         disabled={pending}
       >

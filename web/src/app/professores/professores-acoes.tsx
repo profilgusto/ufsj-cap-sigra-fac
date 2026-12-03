@@ -17,7 +17,9 @@ import {
 } from "@/components/edit-mode";
 import { ProfessorForm, formularioSujo } from "./professor-form";
 import { Botao, classesBotao } from "@/components/botao";
+import { BotaoFechar } from "@/components/botao-fechar";
 import { Colapsavel } from "@/components/barra-modo-edicao";
+import { useChamarAtencao } from "@/components/guarda-alteracoes";
 
 const CadastroContext = createContext<{
   aberto: boolean;
@@ -145,6 +147,8 @@ export function BarraEdicaoProfessores({
   } | null>(null);
   const [chave, setChave] = useState(0);
   const { toggle } = useEditMode();
+  // Com o aviso de descarte visível, os botões de salvar chamam atenção.
+  useChamarAtencao(confirmando !== null);
 
   // Qualquer nova modificação nos campos dispensa a pergunta pendente.
   useEffect(() => {
@@ -203,7 +207,7 @@ export function BarraEdicaoProfessores({
   return (
     <Colapsavel aberto={visivel}>
         <div className="border-b border-ufsj-gray/30 bg-card">
-          <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-3 px-6 py-3">
+          <div className="relative mx-auto flex max-w-6xl flex-wrap items-center gap-3 py-3 pl-6 pr-14">
             <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-ink">
               <EditIcon className="h-4 w-4" />
               Modo edição
@@ -251,13 +255,11 @@ export function BarraEdicaoProfessores({
                 Apagar
               </button>
             )}
-            <Botao
-              tamanho="xs"
-              className="ml-auto"
+            <BotaoFechar
+              rotulo="Fechar modo edição"
+              className="absolute right-6 top-3"
               onClick={() => pedirFechamento("modo")}
-            >
-              Fechar modo edição
-            </Botao>
+            />
           </div>
           {/* Conteúdo da funcionalidade, separado por uma régua e animado. O
               formulário continua montado durante a retração (para a animação
@@ -273,12 +275,7 @@ export function BarraEdicaoProfessores({
                     {confirmando?.onde === "cadastro" && (
                       <PerguntaDescartar onDescartar={descartar} />
                     )}
-                    <Botao
-                      tamanho="xs"
-                      onClick={() => pedirFechamento("cadastro")}
-                    >
-                      Fechar cadastro
-                    </Botao>
+                    <BotaoFechar rotulo="Fechar cadastro" onClick={() => pedirFechamento("cadastro")} />
                   </div>
                 </div>
                 {/* Voltar a editar dispensa a pergunta de descarte. */}
@@ -306,9 +303,7 @@ export function BarraEdicaoProfessores({
                   {confirmando?.onde === "edicao" && (
                     <PerguntaDescartar onDescartar={descartar} />
                   )}
-                  <Botao tamanho="xs" onClick={() => pedirFechamento("edicao")}>
-                    Fechar edição
-                  </Botao>
+                  <BotaoFechar rotulo="Fechar edição" onClick={() => pedirFechamento("edicao")} />
                 </div>
               </div>
               <p className="pb-4 text-sm text-ufsj-gray">
@@ -325,9 +320,7 @@ export function BarraEdicaoProfessores({
                   Apagar registro
                 </h2>
                 <div className="ml-auto">
-                  <Botao tamanho="xs" onClick={() => setApagando(false)}>
-                    Fechar exclusão
-                  </Botao>
+                  <BotaoFechar rotulo="Fechar exclusão" onClick={() => setApagando(false)} />
                 </div>
               </div>
               <p className="pb-4 text-sm text-ufsj-gray">

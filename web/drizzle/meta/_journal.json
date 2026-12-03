@@ -239,6 +239,48 @@
       "when": 1796224452980,
       "tag": "0033_curso_periodos",
       "breakpoints": true
+    },
+    {
+      "idx": 34,
+      "version": "7",
+      "when": 1796232917804,
+      "tag": "0034_semestre_ppc",
+      "breakpoints": true
+    },
+    {
+      "idx": 35,
+      "version": "7",
+      "when": 1796319317804,
+      "tag": "0035_presenca_docente",
+      "breakpoints": true
+    },
+    {
+      "idx": 36,
+      "version": "7",
+      "when": 1796319377804,
+      "tag": "0036_oferta_revisor",
+      "breakpoints": true
+    },
+    {
+      "idx": 37,
+      "version": "7",
+      "when": 1796327971655,
+      "tag": "0037_feedback",
+      "breakpoints": true
+    },
+    {
+      "idx": 38,
+      "version": "7",
+      "when": 1796333212292,
+      "tag": "0038_plano_assinado_anterior",
+      "breakpoints": true
+    },
+    {
+      "idx": 39,
+      "version": "7",
+      "when": 1796333316240,
+      "tag": "0039_plano_pdf_arquivo_removido",
+      "breakpoints": true
     }
   ]
 }

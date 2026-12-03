@@ -74,7 +74,7 @@ function agrupar(
 /**
  * Ordena os discentes de um grupo pela política de prioridade escolhida:
  * "envio" (quem solicitou primeiro) ou "periodo" (quem ingressou há mais
- * tempo). Em ambos os casos, período de ingresso desconhecido (discente fora
+ * tempo). Em ambos os casos, semestre de ingresso desconhecido (discente fora
  * da lista sincronizada) vai para o fim, e o desempate é pela data de envio.
  */
 function ordenarItens(itens: Item[], ordem: Ordem): Item[] {
@@ -146,7 +146,7 @@ function BotaoOrdem({
       onClick={onClick}
       className={`rounded-full border px-3 py-1 text-sm ${
         ativo
-          ? "border-ufsj-red bg-ufsj-red text-ufsj-white"
+          ? "border-ufsj-red font-bold text-accent"
           : "border-ufsj-gray/40 text-ufsj-gray hover:border-ufsj-red hover:text-accent"
       }`}
     >
@@ -249,7 +249,7 @@ export function VisaoDisciplinas({
               ativo={prioridadeVigente && ordem === "periodo"}
               onClick={() => priorizarPor("periodo")}
             >
-              Período (mais veterano primeiro)
+              Semestre de ingresso (mais veterano primeiro)
             </BotaoOrdem>
           </div>
           <div className="flex flex-wrap items-center gap-1.5">
@@ -357,7 +357,7 @@ export function VisaoDisciplinas({
                       dir={dir}
                       onClick={() => ordenarPor("periodo")}
                     >
-                      Período de ingresso
+                      Semestre de ingresso
                     </BotaoOrdenacao>
                   </th>
                   <th className="whitespace-nowrap px-4 py-2 font-medium">

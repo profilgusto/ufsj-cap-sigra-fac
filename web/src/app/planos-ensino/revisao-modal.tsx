@@ -8,6 +8,8 @@ import {
   carregarPlanoRevisao,
   devolverParaRevisao,
   finalizarPlano,
+  coletarParaAssinatura,
+  type ColetaEstado,
   type EmentaRevisao,
   type PlanoRevisao,
   type RevisaoEstado,
@@ -16,6 +18,8 @@ import { HistoricoPlano } from "./historico-plano";
 import { Secao } from "./secao-plano";
 import { Bibliografia } from "@/components/bibliografia";
 import { classesBotao } from "@/components/botao";
+import { comBasePath } from "@/lib/base-path";
+import { baixarPlanoPdf } from "@/lib/baixar-plano-pdf";
 import { PainelExpansivelDiv } from "@/components/filtros-toggle";
 import { PdfPreview } from "@/components/pdf-preview";
 
@@ -150,12 +154,23 @@ export function RevisaoModal({
   componente,
   docentes,
   status,
+  banner,
+  bannerCls,
+  assinadoEm,
+  semPdf = false,
   onClose,
 }: {
+  /** Colegiado: sem nenhum acesso a PDF (prévia, download, assinado). */
+  semPdf?: boolean;
   ofertaId: string;
   componente: string;
   docentes: string[];
   status: StatusOferta;
+  /** Mensagem e classes de cor da faixa de status (iguais às do chip). */
+  banner: string;
+  bannerCls: string;
+  /** Data (dd/mm/aaaa) do arquivamento do plano assinado; null = ainda não finalizado. */
+  assinadoEm: string | null;
   onClose: () => void;
 }) {
   const router = useRouter();
@@ -179,9 +194,24 @@ export function RevisaoModal({
     FormData
   >(finalizarPlano.bind(null, ofertaId), null);
 
+  // "Download PDF": baixa o PDF oficial e marca o plano como coletado para
+  // assinatura (mesma ação do botão da coluna "Baixar PDF" da tabela).
+  const [estColetar, actColetar, coletando] = useActionState<
+    ColetaEstado,
+    FormData
+  >(coletarParaAssinatura.bind(null, ofertaId), null);
+
   useEffect(() => {
     carregarPlanoRevisao(ofertaId).then(setDados);
   }, [ofertaId]);
+
+  const coletouOk = estColetar !== null && "ok" in estColetar;
+  useEffect(() => {
+    if (!coletouOk) return;
+    baixarPlanoPdf(ofertaId);
+    router.refresh();
+    onClose();
+  }, [coletouOk, ofertaId, router, onClose]);
 
   // Fecha e atualiza a tabela quando qualquer das ações conclui com sucesso.
   const devolveuOk = estDevolver !== null && "ok" in estDevolver;
@@ -207,13 +237,13 @@ export function RevisaoModal({
   const aguardando = status === "aguardando_revisao";
   const emRevisao = status === "em_revisao";
   const finalizado = planoFinalizado(status);
-  const coletado = status === "coletado_assinatura";
   const erro =
     (estDevolver && "error" in estDevolver ? estDevolver.error : null) ??
-    (estFinalizar && "error" in estFinalizar ? estFinalizar.error : null);
+    (estFinalizar && "error" in estFinalizar ? estFinalizar.error : null) ??
+    (estColetar && "error" in estColetar ? estColetar.error : null);
   // Depois de validado o PDF oficial já é o da tabela (e o do e-mail); aqui só
   // faz sentido a prévia de quem ainda está revisando.
-  const preverPdf = submetido && !finalizado;
+  const preverPdf = submetido && !finalizado && !semPdf;
 
   return (
     <div
@@ -225,7 +255,7 @@ export function RevisaoModal({
         aria-modal="true"
         aria-label={
           submetido
-            ? `Revisar plano de ${componente}`
+            ? `Analisar plano de ${componente}`
             : `Histórico do plano de ${componente}`
         }
         className="w-full max-w-3xl rounded-lg bg-card shadow-xl"
@@ -235,7 +265,7 @@ export function RevisaoModal({
           <div className="min-w-0">
             <p className="text-xs font-medium uppercase tracking-wide opacity-90">
               {submetido
-                ? "Revisão do plano de ensino"
+                ? "Análise do plano de ensino"
                 : "Acompanhamento do plano de ensino"}
             </p>
             <h2 className="truncate text-lg font-bold">{componente}</h2>
@@ -254,6 +284,14 @@ export function RevisaoModal({
             ×
           </button>
         </div>
+
+        {/* Faixa de status, na cor do chip da tabela. Com o PDF assinado
+            arquivado, a data é a do arquivamento. */}
+        <p
+          className={`border-b px-6 py-2 text-center text-sm ${bannerCls}`}
+        >
+          {assinadoEm ? `Plano assinado e finalizado em ${assinadoEm}` : banner}
+        </p>
 
         {dados && (
           <div
@@ -274,6 +312,40 @@ export function RevisaoModal({
             >
               Histórico
             </button>
+            {/* Plano assinado e arquivado: baixa o PDF assinado. */}
+            {assinadoEm && !semPdf && (
+              <a
+                href={comBasePath(`/api/plano-assinado/${ofertaId}`)}
+                className={classesBotao({ tom: "info-hover", tamanho: "md" })}
+              >
+                Download PDF do Plano Assinado
+              </a>
+            )}
+            {/* Plano validado (ainda não coletado): baixa o PDF oficial e o
+                marca como "Coletado para assinatura". */}
+            {status === "finalizado" && !semPdf && (
+              <form action={actColetar} className="inline-flex">
+                <button
+                  type="submit"
+                  disabled={coletando}
+                  aria-busy={coletando}
+                  className={classesBotao({ tom: "info-hover", tamanho: "md" })}
+                >
+                  {coletando ? "Baixando…" : "Download PDF"}
+                </button>
+              </form>
+            )}
+            {/* Já coletado (e ainda sem PDF assinado): baixa o PDF oficial de
+                novo, sem mexer no status. */}
+            {status === "coletado_assinatura" && !assinadoEm && !semPdf && (
+              <button
+                type="button"
+                onClick={() => baixarPlanoPdf(ofertaId)}
+                className={classesBotao({ tom: "info-hover", tamanho: "md" })}
+              >
+                Download PDF
+              </button>
+            )}
             {/* Sem submissão não há plano para gerar PDF. */}
             {preverPdf && (
               <button
@@ -297,7 +369,7 @@ export function RevisaoModal({
                   aria-expanded={parecerAberto}
                   disabled={devolvendo || finalizando}
                   className={classesBotao({
-                    tom: parecerAberto ? "atencao-ativo" : "atencao",
+                    tom: parecerAberto ? "atencao-ativo" : "atencao-hover",
                     tamanho: "md",
                   })}
                 >
@@ -307,7 +379,7 @@ export function RevisaoModal({
                   type="button"
                   onClick={() => setConfirmandoFinalizar(true)}
                   disabled={devolvendo || finalizando}
-                  className={classesBotao({ tom: "confirmar", tamanho: "md" })}
+                  className={classesBotao({ tom: "confirmar-hover", tamanho: "md" })}
                 >
                   Marcar como válido
                 </button>
@@ -347,9 +419,9 @@ export function RevisaoModal({
                     type="button"
                     onClick={() => setConfirmandoDevolver(true)}
                     disabled={devolvendo || finalizando || parecer.trim() === ""}
-                    className={classesBotao({ tom: "critico", tamanho: "md" })}
+                    className={classesBotao({ tom: "critico-hover", tamanho: "md" })}
                   >
-                    {devolvendo ? "Enviando…" : "Enviar revisão para o docente"}
+                    {devolvendo ? "Enviando…" : "Enviar parecer para o docente"}
                   </button>
                 </div>
               </form>
@@ -366,28 +438,11 @@ export function RevisaoModal({
           )}
           {dados && !submetido && (
             <>
-              <p className="rounded border border-sky-300 bg-sky-50 px-4 py-2 text-sm text-sky-800 dark:border-sky-500/40 dark:bg-sky-500/10 dark:text-sky-300">
-                O docente ainda não submeteu este plano de ensino. Por enquanto,
-                só há o histórico do trâmite abaixo.
-              </p>
               <HistoricoPlano ofertaId={ofertaId} aberto={historicoAberto} />
             </>
           )}
           {dados && submetido && (
             <>
-              {emRevisao && (
-                <p className="rounded border border-orange-300 bg-orange-50 px-4 py-2 text-sm text-orange-800 dark:border-orange-500/40 dark:bg-orange-500/10 dark:text-orange-300">
-                  Plano devolvido — aguardando o docente aplicar os ajustes e
-                  reenviar. Reenviado, ele volta para "Aguardando revisão".
-                </p>
-              )}
-              {finalizado && (
-                <p className="rounded border border-green-300 bg-green-50 px-4 py-2 text-sm text-green-800 dark:border-green-500/40 dark:bg-green-500/10 dark:text-green-300">
-                  Plano finalizado.{coletado && " Já foi coletado para assinatura."}{" "}
-                  O PDF oficial pode ser baixado no modo “Assinatura” da tabela.
-                </p>
-              )}
-
               {/* Histórico e ementa num bloco só: assim o espaço entre os dois
                   acompanha a animação do histórico, em vez de ficar preso ao
                   `space-y` do container. */}
@@ -443,7 +498,7 @@ export function RevisaoModal({
             onClick={(e) => e.stopPropagation()}
           >
             <h3 className="text-lg font-bold text-accent">
-              Enviar revisão para o docente?
+              Enviar parecer para o docente?
             </h3>
             <p className="mt-3 text-sm leading-relaxed text-ink/80">
               O plano volta para <strong>em revisão</strong> e o docente recebe um{" "}

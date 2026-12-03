@@ -72,7 +72,7 @@ export function SolicitacoesPainel({
               onClick={() => setAba(valor)}
               className={`rounded-full border px-4 py-1.5 text-sm font-medium ${
                 aba === valor
-                  ? "border-ufsj-red bg-ufsj-red text-ufsj-white"
+                  ? "border-ufsj-red font-bold text-accent"
                   : "border-ufsj-gray/40 text-ufsj-gray hover:border-ufsj-red hover:text-accent"
               }`}
             >

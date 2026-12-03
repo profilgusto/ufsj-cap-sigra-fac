@@ -36,17 +36,13 @@ export default async function EditarDisciplinaPage({
   const ppcIds = ppcs.map((p) => p.id);
 
   // Sugestões dos autocompletes — mesma origem da tela de cadastro.
-  const [unidadesDisc, unidadesProf, nomesRows] = await Promise.all([
+  const [unidadesDisc, unidadesProf] = await Promise.all([
     db
       .selectDistinct({ v: tables.disciplina.unidadeAcademica })
       .from(tables.disciplina),
     db
       .selectDistinct({ v: tables.professor.departamento })
       .from(tables.professor),
-    db
-      .selectDistinct({ v: tables.disciplina.componenteCurricular })
-      .from(tables.disciplina)
-      .orderBy(asc(tables.disciplina.componenteCurricular)),
   ]);
 
   const unidades = [
@@ -54,7 +50,6 @@ export default async function EditarDisciplinaPage({
   ]
     .filter((v) => v && v !== "–")
     .sort((a, b) => a.localeCompare(b, "pt-BR"));
-  const disciplinasNomes = nomesRows.map((r) => r.v);
 
   // Disciplinas do curso (todos os PPCs dele) como candidatas a equivalente, e
   // os ids já equivalentes a esta (linhas onde ela aparece em qualquer coluna).
@@ -82,7 +77,12 @@ export default async function EditarDisciplinaPage({
     p.disciplinaAId === id ? p.disciplinaBId : p.disciplinaAId,
   );
 
-  const defaults = montarDefaults(d, disciplinasNomes, equivalentes);
+  // Os requisitos salvos são nomes de disciplinas do mesmo PPC.
+  const defaults = montarDefaults(
+    d,
+    equivalenciaOpcoes.filter((o) => o.ppcId === d.ppcId).map((o) => o.nome),
+    equivalentes,
+  );
 
   return (
     <>
@@ -101,7 +101,6 @@ export default async function EditarDisciplinaPage({
             ppcs={ppcs}
             ppcSelecionado={undefined}
             unidades={unidades}
-            disciplinasNomes={disciplinasNomes}
             equivalenciaOpcoes={equivalenciaOpcoes}
             onSubmit={atualizarDisciplina.bind(null, id, `/disciplinas/${id}`)}
             defaults={defaults}

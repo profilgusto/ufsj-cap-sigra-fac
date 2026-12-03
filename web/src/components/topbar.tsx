@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { FeedbackBotao } from "@/components/feedback-botao";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { UserMenu } from "@/components/user-menu";
 import { count, eq } from "drizzle-orm";
@@ -52,6 +53,16 @@ export async function Topbar({
     solicitacoesCadastro = linha?.n ?? 0;
   }
 
+  // Chip do menu: feedbacks ainda não tratados (só admin).
+  let feedbacksNovos = 0;
+  if (usuario && !semMenuUsuario && temPapel(usuario.papel, "admin")) {
+    const [linha] = await db
+      .select({ n: count() })
+      .from(tables.feedback)
+      .where(eq(tables.feedback.status, "recebido"));
+    feedbacksNovos = linha?.n ?? 0;
+  }
+
   return (
     <div className="bg-ufsj-red text-ufsj-white border-b border-white/20">
       <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-6 gap-y-3 px-6 py-3 min-h-[5.5rem]">
@@ -77,13 +88,16 @@ export async function Topbar({
         <div className="flex shrink-0 flex-wrap items-center justify-end gap-4">
           {acoes}
           <div className="flex items-center gap-3">
+            {usuario && !semMenuUsuario && <FeedbackBotao />}
             <ThemeToggle />
             {usuario && !semMenuUsuario && (
               <UserMenu
                 nome={usuario.nome}
                 papel={ROTULO_PAPEL[usuario.papel]}
                 admin={temPapel(usuario.papel, "admin")}
+                sigra={temPapel(usuario.papel, "sigra")}
                 solicitacoesCadastro={solicitacoesCadastro}
+                feedbacksNovos={feedbacksNovos}
               />
             )}
           </div>

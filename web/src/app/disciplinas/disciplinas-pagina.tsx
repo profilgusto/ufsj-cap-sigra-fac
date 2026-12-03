@@ -8,10 +8,15 @@ import { Topbar } from "@/components/topbar";
 import { db, tables } from "@/db";
 import {
   getUsuarioSessao,
+  podeApagarDisciplinas,
   podeEditarCurso,
   temAcessoTodosCursos,
 } from "@/lib/auth";
-import { listarCursos, resolverCursoAtivo } from "@/lib/cursos";
+import {
+  listarCursos,
+  nomeCursoAbreviado,
+  resolverCursoAtivo,
+} from "@/lib/cursos";
 import { DisciplinasLista } from "./disciplinas-lista";
 import {
   BarraEdicaoDisciplinas,
@@ -58,7 +63,9 @@ export async function DisciplinasPagina({
     publico || (usuario !== null && temAcessoTodosCursos(usuario));
   const podeEditar =
     !publico && usuario !== null && podeEditarCurso(usuario, cursoAtivo.id);
-  const visaoPadrao = publico ? "mapa" : "lista";
+  const podeApagar =
+    !publico && usuario !== null && podeApagarDisciplinas(usuario, cursoAtivo.id);
+  const visaoPadrao = "mapa";
   const visao =
     visaoParam === "mapa" ||
     visaoParam === "equivalencias" ||
@@ -233,7 +240,7 @@ export async function DisciplinasPagina({
           />
         ) : (
           <Topbar
-            titulo="FAC · Disciplinas"
+            titulo={`FAC · Disciplinas · ${nomeCursoAbreviado(cursoAtivo.nome)}`}
             subtitulo={
               <Link href="/inicio" className="hover:underline">
                 ← Início
@@ -247,6 +254,7 @@ export async function DisciplinasPagina({
             ppcAtivoAno={ppcAtivo?.ano}
             cursoSigla={cursoAtivo.sigla}
             podeEditar={podeEditar}
+            podeApagar={podeApagar}
           />
         )}
 

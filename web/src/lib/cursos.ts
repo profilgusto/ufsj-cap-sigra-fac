@@ -1,8 +1,13 @@
-import { asc, eq } from "drizzle-orm";
+import { and, asc, desc, eq, isNotNull } from "drizzle-orm";
 import { db, tables } from "@/db";
 import { temAcessoTodosCursos, type UsuarioSessao } from "@/lib/auth";
 
 export type Curso = typeof tables.curso.$inferSelect;
+
+/** Nome curto para a topbar: "Engenharia Mecatrônica" → "Eng. Mecatrônica". */
+export function nomeCursoAbreviado(nome: string): string {
+  return nome.replace(/^Engenharia\s+/i, "Eng. ");
+}
 
 /** Cursos ativos, ordenados por nome (ordem dos seletores da UI). */
 export async function listarCursos(): Promise<Curso[]> {
@@ -103,4 +108,43 @@ export async function resolverCursoAtivo(
     if (proprio) return proprio;
   }
   return cursos[0];
+}
+
+/**
+ * Mantém `curso.nomeCoordenador` (assinatura do PDF e coluna de /graduacao)
+ * igual ao nome da coordenação do curso: o usuário ATIVO de papel coordenação
+ * mais recentemente cadastrado. Sem nenhum, o campo fica vazio. Só grava quando
+ * o valor muda, então é barato chamar após qualquer mudança de usuário.
+ */
+export async function sincronizarCoordenadores(): Promise<void> {
+  const coordenadores = await db
+    .select({ cursoId: tables.usuario.cursoId, nome: tables.usuario.nome })
+    .from(tables.usuario)
+    .where(
+      and(
+        eq(tables.usuario.papel, "coordenacao"),
+        eq(tables.usuario.ativo, true),
+        isNotNull(tables.usuario.cursoId),
+      ),
+    )
+    .orderBy(desc(tables.usuario.criadoEm));
+  const nomePorCurso = new Map<string, string>();
+  for (const c of coordenadores) {
+    if (c.cursoId && !nomePorCurso.has(c.cursoId)) {
+      nomePorCurso.set(c.cursoId, c.nome);
+    }
+  }
+
+  const cursos = await db
+    .select({ id: tables.curso.id, nomeCoordenador: tables.curso.nomeCoordenador })
+    .from(tables.curso);
+  for (const c of cursos) {
+    const novo = nomePorCurso.get(c.id) ?? null;
+    if (novo !== c.nomeCoordenador) {
+      await db
+        .update(tables.curso)
+        .set({ nomeCoordenador: novo })
+        .where(eq(tables.curso.id, c.id));
+    }
+  }
 }

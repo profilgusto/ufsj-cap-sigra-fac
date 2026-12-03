@@ -38,6 +38,7 @@ export type TomBotao =
   | "confirmar-hover"
   | "atencao-hover"
   | "info-hover"
+  | "alerta-hover"
   | "critico-hover"
   | "modo-editar"
   | "modo-revisar"
@@ -79,6 +80,8 @@ const TONS: Record<TomBotao, string> = {
     "border-ufsj-gray/40 text-ufsj-gray not-disabled:hover:border-orange-600 not-disabled:hover:bg-orange-600/10 not-disabled:hover:text-orange-700 dark:not-disabled:hover:border-orange-500 dark:not-disabled:hover:bg-orange-500/10 dark:not-disabled:hover:text-orange-400",
   "info-hover":
     "border-ufsj-gray/40 text-ufsj-gray not-disabled:hover:border-blue-700 not-disabled:hover:bg-blue-700/10 not-disabled:hover:text-blue-700 dark:not-disabled:hover:border-blue-500 dark:not-disabled:hover:bg-blue-500/10 dark:not-disabled:hover:text-blue-400",
+  "alerta-hover":
+    "border-ufsj-gray/40 text-ufsj-gray not-disabled:hover:border-yellow-500 not-disabled:hover:bg-yellow-500/10 not-disabled:hover:text-yellow-800 dark:not-disabled:hover:text-yellow-300",
   "critico-hover":
     "border-ufsj-gray/40 text-ufsj-gray enabled:hover:border-ufsj-red enabled:hover:bg-ufsj-red/10 enabled:hover:text-accent",
   // Toggles que pintam as linhas da lista: no hover e quando pressionados

@@ -5,7 +5,7 @@ import { Topbar } from "@/components/topbar";
 import { db, tables } from "@/db";
 import { redirect } from "next/navigation";
 import { getUsuarioSessao, podeEditarCurso } from "@/lib/auth";
-import { resolverCursoAtivo } from "@/lib/cursos";
+import { nomeCursoAbreviado, resolverCursoAtivo } from "@/lib/cursos";
 import { DisciplinaForm } from "./disciplina-form";
 
 export const dynamic = "force-dynamic";
@@ -32,17 +32,13 @@ export default async function NovaDisciplinaPage({
   const ppcSelecionado = ppcs.find((p) => String(p.ano) === ppcParam)?.id;
 
   // Sugestões dos autocompletes, a partir dos dados já cadastrados.
-  const [unidadesDisc, unidadesProf, nomesRows] = await Promise.all([
+  const [unidadesDisc, unidadesProf] = await Promise.all([
     db
       .selectDistinct({ v: tables.disciplina.unidadeAcademica })
       .from(tables.disciplina),
     db
       .selectDistinct({ v: tables.professor.departamento })
       .from(tables.professor),
-    db
-      .selectDistinct({ v: tables.disciplina.componenteCurricular })
-      .from(tables.disciplina)
-      .orderBy(asc(tables.disciplina.componenteCurricular)),
   ]);
 
   const unidades = [
@@ -50,7 +46,6 @@ export default async function NovaDisciplinaPage({
   ]
     .filter((v) => v && v !== "–")
     .sort((a, b) => a.localeCompare(b, "pt-BR"));
-  const disciplinasNomes = nomesRows.map((r) => r.v);
 
   // Disciplinas do curso (todos os PPCs dele) como candidatas a equivalente.
   const equivalenciaOpcoes = ppcIds.length
@@ -71,7 +66,7 @@ export default async function NovaDisciplinaPage({
     <>
       <main className="flex-1">
         <Topbar
-          titulo="FAC · Nova disciplina"
+          titulo={`FAC · Nova disciplina · ${nomeCursoAbreviado(cursoAtivo.nome)}`}
           subtitulo={
             <Link href="/disciplinas" className="hover:underline">
               ← Disciplinas
@@ -90,7 +85,6 @@ export default async function NovaDisciplinaPage({
               ppcs={ppcs}
               ppcSelecionado={ppcSelecionado}
               unidades={unidades}
-              disciplinasNomes={disciplinasNomes}
               equivalenciaOpcoes={equivalenciaOpcoes}
             />
           )}

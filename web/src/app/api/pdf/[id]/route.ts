@@ -32,6 +32,17 @@ export async function GET(
   if (!cursoId || !podeLerFerramentaDoCurso(usuario, cursoId)) {
     return NextResponse.json({ error: "acesso negado" }, { status: 403 });
   }
+  // Retenção de 1 ano: o arquivo já saiu do Garage; o PDF pode ser gerado de
+  // novo pelo download da oferta (/api/pdf/oferta/<id>).
+  if (plano.arquivoRemovidoEm) {
+    return NextResponse.json(
+      {
+        error:
+          "arquivo expirado (retenção de 1 ano); gere o PDF novamente pela oferta",
+      },
+      { status: 410 },
+    );
+  }
 
   const obj = await s3.send(
     new GetObjectCommand({ Bucket: S3_BUCKET, Key: plano.minioKey }),

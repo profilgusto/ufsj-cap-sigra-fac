@@ -14,7 +14,8 @@ import {
   useResetEditModeOnMount,
 } from "@/components/edit-mode";
 import { BarraModoEdicao, Colapsavel } from "@/components/barra-modo-edicao";
-import { Botao, classesBotao } from "@/components/botao";
+import { classesBotao } from "@/components/botao";
+import { BotaoFechar } from "@/components/botao-fechar";
 
 type Modo = "editar" | "revisar" | "apagar" | null;
 
@@ -64,11 +65,14 @@ export function BarraEdicaoDisciplinas({
   ppcAtivoAno,
   cursoSigla,
   podeEditar,
+  podeApagar,
 }: {
   ppcAtivoAno?: number;
   /** Sigla do curso selecionado, propagada ao cadastro de nova disciplina. */
   cursoSigla?: string;
   podeEditar: boolean;
+  /** Só coordenação do curso e admin veem/usam "Apagar". */
+  podeApagar: boolean;
 }) {
   const ctx = useContext(ModoContext);
   if (!ctx) throw new Error("BarraEdicaoDisciplinas fora de ModoDisciplinasProvider");
@@ -86,6 +90,21 @@ export function BarraEdicaoDisciplinas({
   return (
     <BarraModoEdicao
       podeEditar={podeEditar}
+      acoesDireita={
+        podeApagar ? (
+          <button
+            type="button"
+            onClick={() => alternar("apagar")}
+            aria-pressed={modo === "apagar"}
+            className={classesBotao({
+              tom: "modo-apagar",
+              tamanho: "md",
+            })}
+          >
+            Apagar
+          </button>
+        ) : undefined
+      }
       paineis={
         <>
           <Colapsavel aberto={modo === "editar"}>
@@ -107,7 +126,7 @@ export function BarraEdicaoDisciplinas({
               PPC do curso
             </PainelModo>
           </Colapsavel>
-          <Colapsavel aberto={modo === "apagar"}>
+          <Colapsavel aberto={modo === "apagar" && podeApagar}>
             <PainelModo
               titulo="Apagar registro"
               onFechar={() => setModo(null)}
@@ -145,19 +164,28 @@ export function BarraEdicaoDisciplinas({
           tamanho: "md",
         })}
       >
-        Revisar
+        Revisar com o PPC
       </button>
-      <button
-        type="button"
-        onClick={() => alternar("apagar")}
-        aria-pressed={modo === "apagar"}
-        className={classesBotao({
-          tom: "modo-apagar",
-          tamanho: "md",
-        })}
+    </BarraModoEdicao>
+  );
+}
+
+/** Barra do modo edição na página de detalhes de uma disciplina: só "Editar". */
+export function BarraEdicaoDetalhe({
+  editarHref,
+  podeEditar,
+}: {
+  editarHref: string;
+  podeEditar: boolean;
+}) {
+  return (
+    <BarraModoEdicao podeEditar={podeEditar}>
+      <Link
+        href={editarHref}
+        className={classesBotao({ tom: "modo-editar", tamanho: "md" })}
       >
-        Apagar
-      </button>
+        Editar
+      </Link>
     </BarraModoEdicao>
   );
 }
@@ -179,9 +207,7 @@ function PainelModo({
       <div className="flex items-center gap-3 pt-4 pb-1">
         <h2 className="text-base font-semibold text-ink">{titulo}</h2>
         <div className="ml-auto">
-          <Botao tamanho="xs" onClick={onFechar}>
-            {rotuloFechar}
-          </Botao>
+          <BotaoFechar rotulo={rotuloFechar} onClick={onFechar} />
         </div>
       </div>
       <p className="pb-4 text-sm text-ufsj-gray">{children}</p>

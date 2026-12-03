@@ -53,7 +53,7 @@ function Pill({
       href={href}
       className={`rounded-full border px-2.5 py-0.5 text-xs ${
         ativo
-          ? "border-ufsj-red bg-ufsj-red text-ufsj-white"
+          ? "border-ufsj-red font-bold text-accent"
           : "border-ufsj-gray/40 text-ufsj-gray hover:border-ufsj-red hover:text-accent"
       }`}
     >
@@ -78,7 +78,7 @@ function PillCoringa({
       href={href}
       className={`rounded-full border px-2 py-0.5 text-xs ${
         ativo
-          ? "border-ufsj-red bg-ufsj-red text-ufsj-white"
+          ? "border-ufsj-red font-bold text-accent"
           : "border-ufsj-gray/30 text-ufsj-gray/70 hover:border-ufsj-red hover:text-accent"
       }`}
     >

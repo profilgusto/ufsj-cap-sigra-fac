@@ -8,11 +8,10 @@ import {
 } from "react";
 import { atualizarCurso, criarCurso, type CursoFormState } from "./cursos-actions";
 import { classesBotao } from "@/components/botao";
+import { useDestaqueAlteracoes } from "@/components/guarda-alteracoes";
 
 const inputClass =
   "w-full rounded border border-ufsj-gray/40 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-ufsj-red/40";
-const buttonClass =
-  classesBotao({ tamanho: "lg" });
 
 export type CursoDados = {
   id: string;
@@ -60,6 +59,8 @@ export function CursoForm({
     action,
     undefined,
   );
+  // Com o aviso de descarte visível, o botão de salvar chama atenção.
+  const destacar = useDestaqueAlteracoes();
 
   useEffect(() => {
     if (state?.ok) onSalvo?.();
@@ -128,14 +129,14 @@ export function CursoForm({
             className="block text-sm font-medium"
             htmlFor={`coordenadoria-${curso?.id ?? "novo"}`}
           >
-            Nome da coordenadoria (cabeçalho do PDF)
+            Nome da coordenadoria
           </label>
           <input
             id={`coordenadoria-${curso?.id ?? "novo"}`}
             name="nomeCoordenadoria"
             required
             defaultValue={curso?.nomeCoordenadoria}
-            placeholder="COORDENADORIA DO CURSO DE ENGENHARIA CIVIL"
+            placeholder="Coordenadoria do Curso de Engenharia Civil"
             className={`${inputClass} mt-2`}
           />
         </div>
@@ -155,24 +156,6 @@ export function CursoForm({
             className={`${inputClass} mt-2`}
           />
         </div>
-        {/* No cadastro, o nome do(a) coordenador(a) fica de fora: ele virá de
-            um usuário de coordenação criado depois para o curso. */}
-        {curso && (
-          <div>
-            <label
-              className="block text-sm font-medium"
-              htmlFor={`coordenador-${curso?.id ?? "novo"}`}
-            >
-              Nome do(a) coordenador(a) (assinatura do PDF, opcional)
-            </label>
-            <input
-              id={`coordenador-${curso?.id ?? "novo"}`}
-              name="nomeCoordenador"
-              defaultValue={curso?.nomeCoordenador ?? ""}
-              className={`${inputClass} mt-2`}
-            />
-          </div>
-        )}
       </div>
       <div className="mt-4 flex items-center justify-between gap-4">
         <label className="flex items-center gap-2 text-sm">
@@ -184,7 +167,7 @@ export function CursoForm({
           />
           Curso ativo (aparece nos seletores)
         </label>
-        <button type="submit" disabled={pending} className={buttonClass}>
+        <button type="submit" disabled={pending} className={classesBotao({ tom: destacar ? "confirmar" : "neutro", tamanho: "lg" })}>
           {pending ? "Salvando…" : curso ? "Salvar" : "Cadastrar"}
         </button>
       </div>

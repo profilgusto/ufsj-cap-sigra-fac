@@ -12,9 +12,10 @@ import {
   type ReactNode,
 } from "react";
 import { createPortal } from "react-dom";
-import { chaveNome, GRUPOS, metaDisciplina } from "./mapa-metadados";
+import { chaveNome } from "./mapa-metadados";
 import { trechosRequisito, type Candidata } from "./requisitos";
 import type { ItemEquivalencia } from "./equivalencias";
+import { classesBotao } from "@/components/botao";
 import { DisciplinaDetalheModal } from "./disciplina-detalhe-modal";
 
 export type Disciplina = {
@@ -117,7 +118,6 @@ export function QuickInfoProvider({
   conjuntos,
   equivalentesPorId = {},
   voltarUrl,
-  cursoSigla,
   detalheSobreposto = false,
   children,
 }: {
@@ -125,7 +125,7 @@ export function QuickInfoProvider({
   /** id da disciplina → equivalentes no outro currículo (nome/CH/id). */
   equivalentesPorId?: Record<string, ItemEquivalencia[]>;
   voltarUrl?: string;
-  /** Curso ativo, para a cor da disciplina seguir o mesmo critério do mapa. */
+  /** Curso ativo (hoje sem uso na caixa; mantido para os chamadores). */
   cursoSigla?: string;
   /**
    * "Ver detalhes da disciplina" abre um modal sobreposto em vez de navegar
@@ -334,7 +334,6 @@ export function QuickInfoProvider({
     const d = porId.get(caixa.id);
     if (!d) return null;
     const req = requisitos.get(caixa.id);
-    const meta = metaDisciplina(d.componenteCurricular, d.natureza, cursoSigla);
     const anoPpc = metaPpc.get(caixa.id);
     const outroAno = anoPpc === 2010 ? 2023 : 2010;
     // Equivalentes da própria disciplina, exibidas sob o título.
@@ -385,12 +384,7 @@ export function QuickInfoProvider({
           </button>
         )}
         <div className="flex items-start gap-2">
-          <span
-            aria-hidden
-            className="mt-0.5 h-3 w-3 shrink-0 rounded-sm border border-black/30"
-            style={{ backgroundColor: GRUPOS[meta.grupo].cor }}
-          />
-          <div className="flex-1">
+          <div className="flex-1 text-center">
             <h3 className="text-sm font-bold leading-tight">
               {d.componenteCurricular}
               {anoPpc ? ` · PPC ${anoPpc}` : ""}
@@ -402,84 +396,24 @@ export function QuickInfoProvider({
                     <button
                       type="button"
                       onClick={() => navegar(e.id)}
-                      className="text-left text-ufsj-gray/60 hover:text-ufsj-gray hover:underline"
+                      className="text-center text-ufsj-gray hover:text-accent hover:underline"
                     >
-                      {`${e.nome} · PPC ${outroAno}`}
+                      {`Equiv. PPC ${outroAno}: ${e.nome}`}
                     </button>
                   </li>
                 ))}
               </ul>
             )}
           </div>
-          {(() => {
-            const classe =
-              "group/link relative shrink-0 rounded p-0.5 text-ufsj-gray transition-colors hover:bg-ufsj-red/10 hover:text-accent";
-            const conteudo = (
-              <>
-                <svg
-                  aria-hidden
-                  viewBox="0 0 24 24"
-                  className="h-4 w-4"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                >
-                  <path d="M14 3v4a1 1 0 0 0 1 1h4" />
-                  <path d="M17 21H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7l5 5v11a2 2 0 0 1-2 2z" />
-                  <path d="M9 9h1" />
-                  <path d="M9 13h6" />
-                  <path d="M9 17h6" />
-                </svg>
-                {/* Balão de dica: surge na hora (sem delay do title nativo). */}
-                <span
-                  role="tooltip"
-                  className="pointer-events-none absolute right-0 top-full z-10 mt-1.5 whitespace-nowrap rounded-md bg-ufsj-gray px-2 py-1 text-[11px] font-medium text-white opacity-0 shadow-md transition-opacity duration-75 group-hover/link:opacity-100 group-focus-visible/link:opacity-100"
-                >
-                  <span
-                    aria-hidden
-                    className="absolute -top-1 right-2 h-2 w-2 rotate-45 bg-ufsj-gray"
-                  />
-                  Ver detalhes da disciplina
-                </span>
-              </>
-            );
-            // Na análise de solicitação, abre os detalhes sobrepostos (sem sair
-            // da página); nas telas de disciplinas, navega normalmente.
-            return detalheSobreposto ? (
-              <button
-                type="button"
-                aria-label="Ver detalhes da disciplina"
-                className={classe}
-                onClick={() => {
-                  setDetalheId(caixa.id);
-                  setCaixa(null);
-                }}
-              >
-                {conteudo}
-              </button>
-            ) : (
-              <Link
-                href={detalheUrl(caixa.id)}
-                aria-label="Ver detalhes da disciplina"
-                className={classe}
-              >
-                {conteudo}
-              </Link>
-            );
-          })()}
         </div>
+
+        <p className="mt-2 text-center text-xs font-medium">
+          {d.unidadeAcademica || "—"} · {d.natureza || "—"}
+        </p>
 
         <table className="mt-2 w-full border-collapse text-center text-[11px]">
           <thead className="text-ufsj-gray">
             <tr>
-              <th
-                rowSpan={2}
-                className="border-r border-ufsj-gray/20 px-1 align-middle font-medium"
-              >
-                Dep.
-              </th>
               <th colSpan={3} className="px-1 pb-0.5 font-medium">
                 CH
               </th>
@@ -492,9 +426,6 @@ export function QuickInfoProvider({
           </thead>
           <tbody className="font-medium">
             <tr>
-              <td className="border-r border-t border-ufsj-gray/20 px-1 py-0.5">
-                {d.unidadeAcademica || "—"}
-              </td>
               <td className="border-t border-ufsj-gray/20 px-1 py-0.5">
                 {d.chTeorica ?? "—"}
               </td>
@@ -528,6 +459,30 @@ export function QuickInfoProvider({
             "Desbloqueia",
             anoPpc,
             anoPpc !== 2023,
+          )}
+        </div>
+
+        <div className="mt-3 flex justify-center border-t border-ufsj-gray/20 pt-3">
+          {/* Na análise de solicitação, abre os detalhes sobrepostos (sem sair
+              da página); nas telas de disciplinas, navega normalmente. */}
+          {detalheSobreposto ? (
+            <button
+              type="button"
+              className={classesBotao({ tom: "info-hover", tamanho: "xs" })}
+              onClick={() => {
+                setDetalheId(caixa.id);
+                setCaixa(null);
+              }}
+            >
+              Ver detalhes
+            </button>
+          ) : (
+            <Link
+              href={detalheUrl(caixa.id)}
+              className={classesBotao({ tom: "info-hover", tamanho: "xs" })}
+            >
+              Ver detalhes
+            </Link>
           )}
         </div>
       </div>,
@@ -588,6 +543,42 @@ export function GatilhoDisciplina({
     >
       {children}
     </button>
+  );
+}
+
+/**
+ * Linha de tabela que abre a caixa de informações rápidas ao ser clicada (ou
+ * acionada por Enter/Espaço). Marcada como gatilho para que o clique na mesma
+ * linha alterne (feche) a caixa em vez de reabri-la.
+ */
+export function LinhaDisciplina({
+  id,
+  className = "",
+  children,
+  ...resto
+}: {
+  id: string;
+  className?: string;
+  children: ReactNode;
+} & Omit<React.ComponentProps<"tr">, "id" | "className" | "children">) {
+  const { abrir } = useQuickInfo();
+  return (
+    <tr
+      {...resto}
+      data-quick-info-trigger
+      tabIndex={0}
+      onClick={(e) => abrir(id, e)}
+      onKeyDown={(e) => {
+        if (e.target !== e.currentTarget) return;
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          e.currentTarget.click();
+        }
+      }}
+      className={`cursor-pointer transition-colors hover:bg-blue-500/15 focus-visible:bg-blue-500/15 focus-visible:outline-none ${className}`}
+    >
+      {children}
+    </tr>
   );
 }
 

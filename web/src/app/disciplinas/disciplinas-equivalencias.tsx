@@ -77,15 +77,20 @@ function CelulaItens({
     <ul className="space-y-2">
       {itens.map((item) => (
         <li key={item.id}>
-          <div className="flex items-baseline gap-2">
-            <button
-              type="button"
-              data-quick-info-trigger
-              onClick={(e) => abrir(item.id, e)}
-              className="text-left font-medium hover:text-accent"
-            >
-              {item.nome}
-            </button>
+          <div
+            data-quick-info-trigger
+            role="button"
+            tabIndex={0}
+            onClick={(e) => abrir(item.id, e)}
+            onKeyDown={(e) => {
+              if (e.key === "Enter" || e.key === " ") {
+                e.preventDefault();
+                e.currentTarget.click();
+              }
+            }}
+            className="-mx-4 -my-1 flex cursor-pointer items-baseline gap-2 px-4 py-1 transition-colors hover:bg-blue-500/15 focus-visible:bg-blue-500/15 focus-visible:outline-none"
+          >
+            <span className="text-left font-medium">{item.nome}</span>
             <span className="shrink-0 whitespace-nowrap text-xs text-ufsj-gray">
               CH {item.ch}
             </span>
@@ -136,7 +141,7 @@ export function DisciplinasEquivalencias({
     <div className="space-y-3">
       <p className="text-sm text-ufsj-gray">
         Equivalência de disciplinas entre os currículos 2010 e 2023 (Tabela 2 do
-        PPC 2023). Clique no nome de uma disciplina para ver suas informações.
+        PPC 2023). Clique em uma disciplina para ver suas informações.
         {edicao
           ? " No modo edição, ajuste as equivalentes de cada disciplina abaixo do nome."
           : ""}

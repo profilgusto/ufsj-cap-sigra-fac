@@ -1,5 +1,5 @@
 import { PutObjectCommand } from "@aws-sdk/client-s3";
-import { and, asc, desc, eq, gt, inArray } from "drizzle-orm";
+import { and, asc, desc, eq, gt, inArray, isNull } from "drizzle-orm";
 import { db, tables } from "@/db";
 import type { StatusOferta } from "@/db/schema";
 import { s3, S3_BUCKET } from "@/lib/s3";
@@ -169,21 +169,21 @@ function slug(s: string): string {
 }
 
 /**
- * Um bloco do nome do arquivo: sai o que os sistemas de arquivos não aceitam,
- * e espaços (ou hifens já existentes) viram um único hífen. Acentos ficam.
+ * Um bloco do nome do arquivo: sai o que os sistemas de arquivos não aceitam
+ * e os espaços repetidos são reduzidos a um. Acentos ficam.
  */
 function blocoNome(texto: string): string {
   return texto
-    .replace(/[\\/:*?"<>|\u0000-\u001f-]/g, " ")
-    .trim()
-    .replace(/[\s-]+/g, "-");
+    .replace(/[\\/:*?"<>|\u0000-\u001f]/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
 }
 
 /**
  * Nome com que o PDF chega ao usuário:
- * `<ANO>-<SEMESTRE>_<Nome-da-Disciplina>_<Primeiro>-<Último>.pdf`
- * (ex.: `2026-1_Automação-Industrial_Filipe-Rocha.pdf`). Do docente entram só
- * o primeiro e o último nome; com mais de um na oferta usa-se o primeiro da
+ * `<ANO>-<SEMESTRE> - <Nome da Disciplina> - <Primeiro> <Último>.pdf`
+ * (ex.: `2026-1 - Automação Industrial - Filipe Rocha.pdf`). Do docente entram
+ * só o primeiro e o último nome; com mais de um na oferta usa-se o primeiro da
  * lista (ordenada por nome), e sem nenhum o terceiro bloco é omitido.
  */
 export function nomeArquivoPlano(dados: DadosPlano): string {
@@ -194,7 +194,7 @@ export function nomeArquivoPlano(dados: DadosPlano): string {
     const curto = nomes.length > 1 ? [nomes[0], nomes[nomes.length - 1]] : nomes;
     blocos.push(blocoNome(curto.join(" ")));
   }
-  return `${blocos.join("_")}.pdf`;
+  return `${blocos.join(" - ")}.pdf`;
 }
 
 /**
@@ -309,7 +309,16 @@ export async function garantirPdfOferta(
       snapshot: tables.planoPdf.snapshot,
     })
     .from(tables.planoPdf)
-    .where(eq(tables.planoPdf.ofertaId, ofertaId))
+    // Só conta PDF cujo arquivo ainda existe: passada a retenção de 1 ano o
+    // arquivo sai do Garage (o registro/snapshot ficam), e aí um novo é gerado.
+    // A expiração é por idade, então se o mais recente expirou os anteriores
+    // também expiraram.
+    .where(
+      and(
+        eq(tables.planoPdf.ofertaId, ofertaId),
+        isNull(tables.planoPdf.arquivoRemovidoEm),
+      ),
+    )
     .orderBy(desc(tables.planoPdf.geradoEm))
     .limit(1);
 

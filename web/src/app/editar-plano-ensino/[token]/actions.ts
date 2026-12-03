@@ -1,6 +1,6 @@
 "use server";
 
-import { eq } from "drizzle-orm";
+import { and, asc, eq, gt, ne } from "drizzle-orm";
 import { revalidatePath } from "next/cache";
 import { db, tables } from "@/db";
 import type { StatusOferta } from "@/db/schema";
@@ -49,6 +49,54 @@ export async function marcarTutorialVisto(token: string): Promise<void> {
     .update(tables.professor)
     .set({ tutorialEditorVistoEm: new Date() })
     .where(eq(tables.professor.id, auth.professorId));
+}
+
+/** Janela em que um co-docente ainda conta como "com o editor aberto". */
+const JANELA_PRESENCA_MS = 75_000;
+
+/**
+ * Batimento da tela de edição: registra que ESTE docente está com o plano
+ * aberto agora e devolve os nomes dos OUTROS docentes da oferta que também
+ * estão (sinal recente). Alimenta o banner de edição simultânea; é só um
+ * aviso, não bloqueia nada. Falhas devolvem lista vazia para não incomodar.
+ */
+export async function registrarPresenca(token: string): Promise<string[]> {
+  try {
+    const auth = await verificarTokenEdicao(token);
+    if (!auth) return [];
+    const { ofertaId, professorId } = auth;
+    const agora = new Date();
+
+    await db
+      .update(tables.ofertaProfessor)
+      .set({ presencaEm: agora })
+      .where(
+        and(
+          eq(tables.ofertaProfessor.ofertaId, ofertaId),
+          eq(tables.ofertaProfessor.professorId, professorId),
+        ),
+      );
+
+    const limite = new Date(agora.getTime() - JANELA_PRESENCA_MS);
+    const outros = await db
+      .select({ nome: tables.professor.nome })
+      .from(tables.ofertaProfessor)
+      .innerJoin(
+        tables.professor,
+        eq(tables.ofertaProfessor.professorId, tables.professor.id),
+      )
+      .where(
+        and(
+          eq(tables.ofertaProfessor.ofertaId, ofertaId),
+          ne(tables.ofertaProfessor.professorId, professorId),
+          gt(tables.ofertaProfessor.presencaEm, limite),
+        ),
+      )
+      .orderBy(asc(tables.professor.nome));
+    return outros.map((o) => o.nome);
+  } catch {
+    return [];
+  }
 }
 
 export type EditarFormState =

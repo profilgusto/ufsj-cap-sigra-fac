@@ -2,6 +2,7 @@
 
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useEffect } from "react";
+import { bloquearSePendente } from "@/components/guarda-alteracoes";
 
 export type CursoSeletorOpcao = { sigla: string; nome: string };
 
@@ -29,6 +30,7 @@ export function SeletorCurso({
   if (cursos.length <= 1) return null;
 
   function trocar(sigla: string) {
+    if (bloquearSePendente()) return;
     const params = new URLSearchParams(searchParams.toString());
     params.set("curso", sigla);
     // Troca de curso invalida seleções dependentes dele (ex.: ?semestre=).

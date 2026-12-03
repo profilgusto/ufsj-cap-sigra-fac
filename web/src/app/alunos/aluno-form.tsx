@@ -10,6 +10,7 @@ import {
 import { Botao } from "@/components/botao";
 import { criarAluno } from "./actions";
 import { useCursoIdAlunos } from "./alunos-acoes";
+import { useDestaqueAlteracoes } from "@/components/guarda-alteracoes";
 
 const EMAIL_DISCENTE = /^[^@\s]+@aluno\.ufsj\.edu\.br$/i;
 
@@ -25,6 +26,8 @@ export function AlunoForm({
 }) {
   const cursoId = useCursoIdAlunos();
   const [state, action, pending] = useActionState(criarAluno, undefined);
+  // Com o aviso de descarte visível, "Cadastrar" chama atenção.
+  const destacar = useDestaqueAlteracoes();
   const [aviso, setAviso] = useState<string | null>(null);
   const [avisoEmail, setAvisoEmail] = useState<string | null>(null);
 
@@ -86,7 +89,12 @@ export function AlunoForm({
         }}
         className={INPUT}
       />
-      <Botao type="submit" tom="confirmar-hover" tamanho="lg" disabled={pending}>
+      <Botao
+        type="submit"
+        tom={destacar ? "confirmar" : "confirmar-hover"}
+        tamanho="lg"
+        disabled={pending}
+      >
         {pending ? "Salvando…" : "Cadastrar"}
       </Botao>
       {[aviso, avisoEmail, state?.error]

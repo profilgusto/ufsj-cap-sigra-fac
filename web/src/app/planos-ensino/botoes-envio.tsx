@@ -228,7 +228,10 @@ function BotaoEnvioEmMassa({
   aviso,
   desabilitado = false,
   motivoDesabilitado,
+  tomHover,
 }: {
+  /** Cor que o botão ganha no hover (em repouso é cinza). */
+  tomHover: "info-hover" | "alerta-hover";
   acaoLigada: (prev: EnvioEstado, formData: FormData) => Promise<EnvioEstado>;
   rotulo: string;
   titulo: string;
@@ -253,7 +256,7 @@ function BotaoEnvioEmMassa({
   const botao = (
     <Botao
       type="button"
-      tom={sucesso ? "sucesso" : "critico"}
+      tom={sucesso ? "sucesso" : tomHover}
       onClick={() => setConfirmando(true)}
       disabled={enviando || desabilitado}
       aria-busy={enviando}
@@ -297,22 +300,68 @@ function BotaoEnvioEmMassa({
   );
 }
 
+/** Plano de ensino e docentes que vão receber o link (para o modal de confirmação). */
+export type DestinatarioLink = { disciplina: string; docentes: string[] };
+
+/** Tabela concisa de quem receberá o link, exibida na confirmação do envio. */
+export function TabelaDestinatarios({
+  texto,
+  itens,
+}: {
+  texto: React.ReactNode;
+  itens: DestinatarioLink[];
+}) {
+  return (
+    <div className="space-y-3">
+      <p>{texto}</p>
+      {itens.length > 0 && (
+        <div className="max-h-56 overflow-y-auto rounded border border-ufsj-gray/30">
+          <table className="w-full text-left text-xs">
+            <thead className="sticky top-0 bg-card text-ufsj-gray">
+              <tr className="border-b border-ufsj-gray/30">
+                <th className="px-3 py-1.5 font-semibold">Plano de ensino</th>
+                <th className="px-3 py-1.5 font-semibold">Docente(s)</th>
+              </tr>
+            </thead>
+            <tbody>
+              {itens.map((d, i) => (
+                <tr key={i} className="border-b border-ufsj-gray/15 last:border-0">
+                  <td className="px-3 py-1.5">{d.disciplina}</td>
+                  <td className="px-3 py-1.5">{d.docentes.join(" · ")}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
+    </div>
+  );
+}
+
 /** Envia o link às ofertas que ainda aguardam o envio. */
 export function BotaoEnviarTodos({
   cursoId,
   semestreId,
   quantidade,
+  destinatarios,
 }: {
   cursoId: string;
   semestreId: string;
   quantidade: number;
+  destinatarios: DestinatarioLink[];
 }) {
   return (
     <BotaoEnvioEmMassa
+      tomHover="alerta-hover"
       acaoLigada={enviarLinkParaTodos.bind(null, cursoId, semestreId)}
       rotulo={`Enviar link para os faltantes (${quantidade})`}
       titulo={`Enviar link para os faltantes (${quantidade})?`}
-      aviso="Ao continuar, um email será disparado aos docentes cujos planos de ensino ainda não tiveram links gerados/enviados."
+      aviso={
+        <TabelaDestinatarios
+          texto="Ao continuar, um email será disparado aos docentes cujos planos de ensino ainda não tiveram links gerados/enviados."
+          itens={destinatarios}
+        />
+      }
       desabilitado={quantidade === 0}
       motivoDesabilitado="Botão desabilitado pois todas as disciplinas já receberam o link de preenchimento"
     />
@@ -324,20 +373,28 @@ export function BotaoEnviarSelecionados({
   cursoId,
   semestreId,
   ofertaIds,
+  destinatarios,
 }: {
   cursoId: string;
   semestreId: string;
   ofertaIds: string[];
+  destinatarios: DestinatarioLink[];
 }) {
   const quantidade = ofertaIds.length;
   return (
     <BotaoEnvioEmMassa
+      tomHover="info-hover"
       acaoLigada={enviarLinkParaSelecionados.bind(null, cursoId, semestreId, ofertaIds)}
       rotulo={`Enviar link para selecionados (${quantidade})`}
       titulo={`Enviar link para os ${quantidade} plano(s) selecionado(s)?`}
-      aviso="Ao continuar, um email com o link de preenchimento será disparado aos docentes dos planos de ensino selecionados."
+      aviso={
+        <TabelaDestinatarios
+          texto="Ao continuar, um email com o link de preenchimento será disparado aos docentes dos planos de ensino selecionados."
+          itens={destinatarios}
+        />
+      }
       desabilitado={quantidade === 0}
-      motivoDesabilitado="Botão desabilitado pois nenhuma disciplina que ainda aguarda o link está selecionada"
+      motivoDesabilitado="Selecione uma ou mais planos de ensino na tabela abaixo para habilitar este botão"
     />
   );
 }

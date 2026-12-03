@@ -50,19 +50,14 @@ export default async function ConferirPage({
   const pendentes = todas.filter((t) => !t.revisado).length;
 
   // Dados para o modo de edição do painel (mesmas fontes da tela de cadastro).
-  const [ppcs, unidadesDisc, unidadesProf, nomesRows] = await Promise.all([
+  const [ppcs, unidadesDisc, unidadesProf] = await Promise.all([
     db.select().from(tables.ppc).orderBy(asc(tables.ppc.ano)),
     db.selectDistinct({ v: tables.disciplina.unidadeAcademica }).from(tables.disciplina),
     db.selectDistinct({ v: tables.professor.departamento }).from(tables.professor),
-    db
-      .selectDistinct({ v: tables.disciplina.componenteCurricular })
-      .from(tables.disciplina)
-      .orderBy(asc(tables.disciplina.componenteCurricular)),
   ]);
   const unidades = [...new Set([...unidadesDisc, ...unidadesProf].map((r) => r.v))]
     .filter((v) => v && v !== "–")
     .sort((a, b) => a.localeCompare(b, "pt-BR"));
-  const disciplinasNomes = nomesRows.map((r) => r.v);
 
   // Candidatas a equivalente (todos os PPCs) e ids já equivalentes a esta.
   const [equivalenciaOpcoes, paresAtuais] = await Promise.all([
@@ -166,7 +161,6 @@ export default async function ConferirPage({
           d={d}
           ppcs={ppcs}
           unidades={unidades}
-          disciplinasNomes={disciplinasNomes}
           equivalenciaOpcoes={equivalenciaOpcoes}
           equivalentes={equivalentes}
           onSubmit={atualizar}

@@ -9,6 +9,7 @@ import {
 } from "react";
 import { createPortal } from "react-dom";
 import { Botao } from "@/components/botao";
+import { bloquearSePendente } from "@/components/guarda-alteracoes";
 
 /**
  * "Modo edição" global. Quando ligado, revela as ações destrutivas/de escrita
@@ -84,6 +85,8 @@ export function EditModeToggle() {
   function aoClicar() {
     // Ligado → desliga direto. Desligado → pede confirmação junto ao botão.
     if (enabled) {
+      // Com alterações não salvas (ex.: atribuições de análise), só avisa.
+      if (bloquearSePendente()) return;
       toggle();
       return;
     }

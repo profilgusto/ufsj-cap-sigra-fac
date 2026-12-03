@@ -144,3 +144,85 @@ export async function aplicarProgramacoesVencidas(): Promise<number> {
   for (const s of vencidas) await aplicarProgramacaoPendente(s);
   return vencidas.length;
 }
+
+/**
+ * Chave (`ano-número`) do semestre vigente do CAP: o ativo na maioria dos
+ * cursos (empate: o mais recente). Semestres letivos valem para todos os
+ * cursos; cada curso guarda a própria linha em `semestre`, e o normal é todas
+ * apontarem o mesmo vigente.
+ */
+export function chaveVigente(
+  semestres: { ano: number; numero: number; ativo: boolean }[],
+): string | null {
+  const contagem = new Map<string, { n: number; ano: number; numero: number }>();
+  for (const s of semestres) {
+    if (!s.ativo) continue;
+    const k = `${s.ano}-${s.numero}`;
+    const c = contagem.get(k) ?? { n: 0, ano: s.ano, numero: s.numero };
+    c.n++;
+    contagem.set(k, c);
+  }
+  const [melhor] = [...contagem.entries()].sort(
+    ([, a], [, b]) => b.n - a.n || b.ano - a.ano || b.numero - a.numero,
+  );
+  return melhor ? melhor[0] : null;
+}
+
+/**
+ * Mantém os semestres letivos iguais em todos os cursos do CAP: cria, em cada
+ * curso, os semestres que existem em algum outro; e, num curso sem semestre
+ * vigente (ex.: recém-criado), adota o vigente do CAP. Idempotente.
+ */
+export async function sincronizarSemestres(): Promise<void> {
+  const cursos = await db.select({ id: tables.curso.id }).from(tables.curso);
+  const existentes = await db.select().from(tables.semestre);
+
+  const chaves = new Map<string, { ano: number; numero: number }>();
+  for (const s of existentes) chaves.set(`${s.ano}-${s.numero}`, s);
+
+  const faltando: { cursoId: string; ano: number; numero: number }[] = [];
+  for (const c of cursos) {
+    for (const [k, s] of chaves) {
+      if (!existentes.some((e) => e.cursoId === c.id && `${e.ano}-${e.numero}` === k)) {
+        faltando.push({ cursoId: c.id, ano: s.ano, numero: s.numero });
+      }
+    }
+  }
+  if (faltando.length > 0) {
+    await db.insert(tables.semestre).values(faltando).onConflictDoNothing();
+  }
+
+  const vigente = chaveVigente(existentes);
+  if (!vigente) return;
+  const [ano, numero] = vigente.split("-").map(Number);
+  for (const c of cursos) {
+    if (existentes.some((e) => e.cursoId === c.id && e.ativo)) continue;
+    await db
+      .update(tables.semestre)
+      .set({ ativo: true })
+      .where(
+        and(
+          eq(tables.semestre.cursoId, c.id),
+          eq(tables.semestre.ano, ano),
+          eq(tables.semestre.numero, numero),
+        ),
+      );
+  }
+}
+
+/**
+ * Semestre que vem depois do mais recente já criado: X/1 → X/2, X/2 → (X+1)/1.
+ * Sem nenhum semestre, começa em `anoPadrao`/1.
+ */
+export function proximoSemestre(
+  semestres: { ano: number; numero: number }[],
+  anoPadrao: number,
+): { ano: number; numero: number } {
+  const maisRecente = [...semestres].sort(
+    (a, b) => b.ano - a.ano || b.numero - a.numero,
+  )[0];
+  if (!maisRecente) return { ano: anoPadrao, numero: 1 };
+  return maisRecente.numero === 1
+    ? { ano: maisRecente.ano, numero: 2 }
+    : { ano: maisRecente.ano + 1, numero: 1 };
+}

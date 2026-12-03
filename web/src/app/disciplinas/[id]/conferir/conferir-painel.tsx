@@ -36,7 +36,6 @@ export function ConferirPainel({
   d,
   ppcs,
   unidades,
-  disciplinasNomes,
   equivalenciaOpcoes,
   equivalentes,
   onSubmit,
@@ -44,7 +43,6 @@ export function ConferirPainel({
   d: DisciplinaRow;
   ppcs: PpcOption[];
   unidades: string[];
-  disciplinasNomes: string[];
   equivalenciaOpcoes: EquivalenciaOpcao[];
   equivalentes: string[];
   onSubmit: Acao;
@@ -58,10 +56,13 @@ export function ConferirPainel({
           ppcs={ppcs}
           ppcSelecionado={undefined}
           unidades={unidades}
-          disciplinasNomes={disciplinasNomes}
           equivalenciaOpcoes={equivalenciaOpcoes}
           onSubmit={onSubmit}
-          defaults={montarDefaults(d, disciplinasNomes, equivalentes)}
+          defaults={montarDefaults(
+            d,
+            equivalenciaOpcoes.filter((o) => o.ppcId === d.ppcId).map((o) => o.nome),
+            equivalentes,
+          )}
           submitLabel="Salvar alterações"
           savingLabel="Salvando…"
           onCancel={() => setEditando(false)}

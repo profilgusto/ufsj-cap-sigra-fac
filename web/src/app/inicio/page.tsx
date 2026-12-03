@@ -6,6 +6,10 @@ import {
   podeUsarFerramentas,
   podeVerAlunos,
 } from "@/lib/auth";
+import {
+  contarPlanosParaRevisar,
+  podeVerNotificacaoRevisao,
+} from "@/lib/revisao-planos";
 
 const dadosDoSistema = [
   {
@@ -46,10 +50,49 @@ const ferramentas = [
   },
 ];
 
+/** Única ferramenta do colegiado: analisar os planos de ensino do próprio curso. */
+const ferramentasColegiado = [
+  {
+    href: "/revisar-planos-ensino",
+    titulo: "Analisar Planos de Ensino",
+    descricao:
+      "Planos de ensino do curso à espera de análise: devolver ao docente ou marcar como válido",
+  },
+];
+
+export const dynamic = "force-dynamic";
+
 export default async function InicioPage() {
   const usuario = await getUsuarioSessao();
-  // O colegiado só enxerga os cards de "Dados" (em leitura); as ferramentas
-  // são de coordenação, SIGRA e admin.
+  const revisao =
+    usuario !== null
+      ? await contarPlanosParaRevisar(usuario)
+      : { atribuidos: 0, total: 0, href: "/revisar-planos-ensino" };
+  const cardAnalise = {
+    ...ferramentasColegiado[0],
+    href: revisao.href,
+  };
+  const temRevisao = revisao.total > 0;
+  const cardsBase =
+    usuario === null
+      ? []
+      : podeUsarFerramentas(usuario)
+        ? ferramentas
+        : usuario.papel === "colegiado"
+          ? [cardAnalise]
+          : [];
+  // Admin e coordenação só veem a análise quando há planos à espera dela
+  // (o colegiado a vê sempre).
+  const cardsFerramentas =
+    usuario !== null &&
+    podeUsarFerramentas(usuario) &&
+    podeVerNotificacaoRevisao(usuario) &&
+    temRevisao
+      ? [...cardsBase, cardAnalise]
+      : cardsBase;
+  // O colegiado enxerga os cards de "Dados" (em leitura) e, em "Ferramentas",
+  // só a análise de planos; as demais ferramentas são de coordenação, SIGRA e
+  // admin.
   const verAlunos = usuario !== null && podeVerAlunos(usuario);
   const secoes = [
     {
@@ -58,7 +101,7 @@ export default async function InicioPage() {
     },
     {
       titulo: "Ferramentas",
-      cards: usuario !== null && podeUsarFerramentas(usuario) ? ferramentas : [],
+      cards: cardsFerramentas,
     },
   ];
   const secoesVisiveis = secoes.filter((s) => s.cards.length > 0);
@@ -84,8 +127,17 @@ export default async function InicioPage() {
                   <Link
                     key={href}
                     href={href}
-                    className="group rounded-lg border border-ufsj-gray/30 bg-card p-5 shadow-sm transition hover:border-ufsj-red hover:shadow"
+                    className="group relative rounded-lg border border-ufsj-gray/30 bg-card p-5 shadow-sm transition hover:border-ufsj-red hover:shadow"
                   >
+                    {href === cardAnalise.href && temRevisao && (
+                      <span
+                        title={`${revisao.atribuidos} plano(s) atribuído(s) a você de ${revisao.total} à espera de revisão`}
+                        aria-label={`${revisao.atribuidos} de ${revisao.total} planos à espera de revisão`}
+                        className="absolute right-3 top-3 rounded-full bg-ufsj-red px-2 py-0.5 text-xs font-bold text-white shadow"
+                      >
+                        {revisao.atribuidos}/{revisao.total}
+                      </span>
+                    )}
                     <h3 className="font-semibold text-accent group-hover:underline">
                       {titulo} →
                     </h3>

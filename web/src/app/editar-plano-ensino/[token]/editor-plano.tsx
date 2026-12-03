@@ -14,6 +14,7 @@ import { TableKit } from "@tiptap/extension-table";
 import type { StatusOferta } from "@/db/schema";
 import type { OfertaDoDocente } from "@/lib/oferta";
 import { enviarPlano, salvarRascunho, type EditarFormState } from "./actions";
+import { AvisoCoedicao } from "./aviso-coedicao";
 import { Recuo } from "./recuo";
 import { useAlteracoes } from "./alteracoes";
 import { SeletorDisciplinas } from "./seletor-disciplinas";
@@ -22,6 +23,7 @@ import { PreviewPdf } from "./preview-pdf";
 import { classesBotao } from "@/components/botao";
 import { DicaHover } from "@/components/dica-hover";
 import { useToast } from "@/components/toast";
+import { useDestaqueAlteracoes } from "@/components/guarda-alteracoes";
 
 function BotaoBarra({
   onClick,
@@ -649,6 +651,8 @@ export function EditorPlano({
   // salva o rascunho primeiro e só abre o PDF quando a gravação confirma.
   const [previewPendente, setPreviewPendente] = useState(false);
   const { marcarSujo } = useAlteracoes();
+  // Depois do aviso de troca de disciplina, "Salvar rascunho" chama atenção.
+  const destacarSalvar = useDestaqueAlteracoes();
   const onChange = (name: string, html: string) => {
     setValores((v) => ({ ...v, [name]: html }));
     // O TipTap só dispara onUpdate em edição de fato, não ao carregar o
@@ -741,6 +745,8 @@ export function EditorPlano({
             </p>
           )}
 
+          {!bloqueado && <AvisoCoedicao token={token} />}
+
           {status === "em_revisao" && parecerRevisao && (
             <div className="rounded border border-orange-300 bg-orange-50 px-4 py-3 text-sm text-orange-900 dark:border-orange-500/40 dark:bg-orange-500/10 dark:text-orange-200">
               <p className="font-semibold">A coordenação solicitou ajustes:</p>
@@ -815,7 +821,10 @@ export function EditorPlano({
                 <button
                   formAction={salvarAction}
                   disabled={salvando || enviando}
-                  className={classesBotao({ tamanho: "lg" })}
+                  className={classesBotao({
+                    tom: destacarSalvar ? "confirmar" : "neutro",
+                    tamanho: "lg",
+                  })}
                 >
                   <span className="flex flex-col items-center">
                     <span>{salvando ? "Salvando…" : "Salvar rascunho"}</span>

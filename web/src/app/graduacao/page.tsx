@@ -1,43 +1,39 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import { SeletorCurso } from "@/components/seletor-curso";
+import { PainelEdicao } from "@/components/painel-edicao";
+import { gradeEfetiva } from "@/lib/ppc-grade-db";
 import { RodapeFacSessao } from "@/components/rodape-fac";
 import { Topbar } from "@/components/topbar";
-import { classesBotao } from "@/components/botao";
 import { desc } from "drizzle-orm";
 import { db, tables } from "@/db";
 import { getUsuarioSessao, temPapel } from "@/lib/auth";
 import {
-  listarCursos,
   listarTodosCursos,
-  resolverCursoAtivo,
+  sincronizarCoordenadores,
 } from "@/lib/cursos";
-import { semestresDoCurso } from "@/lib/semestre";
+import { chaveVigente, proximoSemestre, sincronizarSemestres } from "@/lib/semestre";
 import { TabelaCursos } from "./tabela-cursos";
 import { TabelaPpcPorPeriodo } from "./tabela-ppc-por-periodo";
-import {
-  AcoesGraduacao,
-  BarraEdicaoGraduacao,
-  ModoGraduacaoProvider,
-} from "./graduacao-acoes";
-import { ativarSemestre, criarSemestre } from "./semestres-actions";
+import { BarraCursos, BarraSemestres, ListaSemestres } from "./graduacao-acoes";
 
 export const dynamic = "force-dynamic";
 
 export default async function GraduacaoPage({
   searchParams,
 }: {
-  searchParams: Promise<{ curso?: string }>;
+  searchParams: Promise<{ semestre?: string }>;
 }) {
-  const { curso: cursoParam } = await searchParams;
+  const { semestre: semestreParam } = await searchParams;
   const usuario = await getUsuarioSessao();
   if (!usuario) redirect("/login");
-  if (!temPapel(usuario.papel, "admin")) redirect("/inicio");
+  // Admin e SIGRA gerem a graduação (cursos, semestres letivos, PPC por período).
+  if (!temPapel(usuario.papel, "sigra")) redirect("/inicio");
 
+  // Garante o(a) coordenador(a) de cada curso em dia com os usuários de coordenação.
+  await sincronizarCoordenadores();
+  // Semestres letivos valem para todos os cursos: completa o que faltar em algum.
+  await sincronizarSemestres();
   const todosCursos = await listarTodosCursos();
-  const cursosAtivos = await listarCursos();
-  const cursoAtivo = await resolverCursoAtivo(cursoParam, usuario);
-  const semestres = await semestresDoCurso(cursoAtivo.id);
   const anosPpc = await db
     .select({ cursoId: tables.ppc.cursoId, ano: tables.ppc.ano })
     .from(tables.ppc)
@@ -50,22 +46,45 @@ export default async function GraduacaoPage({
     .select()
     .from(tables.ppc)
     .orderBy(desc(tables.ppc.ano));
-  const cursosPpcPorPeriodo = todosCursos.map((c) => ({
-    id: c.id,
-    nome: c.nome,
-    periodos: c.periodos,
-    ppcs: ppcsPorCurso
-      .filter((p) => p.cursoId === c.id)
-      .map((p) => ({
-        ano: p.ano,
-        vigenteDe: p.vigenteDe,
-        vigenteAte: p.vigenteAte,
-      })),
-  }));
-  const anoAtual = new Date().getFullYear();
+  // Semestres letivos de todos os cursos, para o seletor da grade: um valor
+  // (ano-número) por semestre existente em algum curso.
+  const todosSemestres = await db.select().from(tables.semestre);
+  const chaveDe = (x: { ano: number; numero: number }) => `${x.ano}-${x.numero}`;
+  const opcoesSemestre = [
+    ...new Map(todosSemestres.map((x) => [chaveDe(x), x])).values(),
+  ].sort((a, b) => b.ano - a.ano || b.numero - a.numero);
+  // Vigente do CAP (ativo na maioria dos cursos, normalmente em todos).
+  const chaveVig = chaveVigente(todosSemestres);
+  const vigentes = opcoesSemestre.filter((o) => chaveDe(o) === chaveVig);
+  const semestreSel =
+    opcoesSemestre.find((o) => chaveDe(o) === semestreParam) ??
+    vigentes[0] ??
+    opcoesSemestre[0] ??
+    null;
+
+  const cursosPpcPorPeriodo = await Promise.all(
+    todosCursos.map(async (c) => {
+      const sem = semestreSel
+        ? todosSemestres.find(
+            (x) => x.cursoId === c.id && chaveDe(x) === chaveDe(semestreSel),
+          )
+        : undefined;
+      const grade = sem ? await gradeEfetiva(c.id, sem.id) : null;
+      return {
+        id: c.id,
+        nome: c.nome,
+        periodos: c.periodos,
+        semestreId: sem?.id ?? null,
+        anos: grade?.anos ?? [],
+        origem: grade?.fonte === "herdada" ? grade.origem : null,
+        ppcs: ppcsPorCurso.filter((p) => p.cursoId === c.id).map((p) => p.ano),
+      };
+    }),
+  );
+  const proximo = proximoSemestre(todosSemestres, new Date().getFullYear());
 
   return (
-    <ModoGraduacaoProvider>
+    <>
       <main className="flex-1">
         <Topbar
           titulo="FAC · Gerenciar graduação"
@@ -74,101 +93,61 @@ export default async function GraduacaoPage({
               ← Início
             </Link>
           }
-          acoes={<AcoesGraduacao podeEditar />}
         />
-        <BarraEdicaoGraduacao podeEditar />
 
         <section className="mx-auto max-w-5xl space-y-10 px-6 py-8">
-          <div className="space-y-4 rounded-lg border border-ufsj-gray/30 p-5">
-            <h2 className="text-lg font-semibold">Cursos do CAP</h2>
+          <PainelEdicao titulo="Cursos do CAP" barra={<BarraCursos />}>
             <TabelaCursos cursos={cursosComPpc} />
-          </div>
+          </PainelEdicao>
 
-          <div className="space-y-4 rounded-lg border border-ufsj-gray/30 p-5">
-            <h2 className="text-lg font-semibold">PPC por período</h2>
-            <TabelaPpcPorPeriodo cursos={cursosPpcPorPeriodo} />
-          </div>
-
-          <div className="space-y-4 rounded-lg border border-ufsj-gray/30 p-5">
-            <h2 className="text-lg font-semibold">Semestres letivos</h2>
-            <p className="text-sm text-ufsj-gray">
-              Crie os semestres do curso e marque o vigente. As páginas por
-              semestre (Ofertas, Planos de Ensino e Inscrição Periódica) abrem
-              no vigente, mas permitem consultar qualquer um.
-            </p>
-
-            <SeletorCurso
-              cursos={cursosAtivos.map((c) => ({
-                sigla: c.sigla,
-                nome: c.nome,
-              }))}
-              siglaAtiva={cursoAtivo.sigla}
-            />
-
-            <form
-              action={criarSemestre}
-              className="flex flex-wrap items-center gap-3 rounded-lg border border-ufsj-gray/30 bg-card p-4 shadow-sm"
-            >
-              <input type="hidden" name="cursoId" value={cursoAtivo.id} />
-              <input
-                name="ano"
-                type="number"
-                defaultValue={anoAtual}
-                min={2010}
-                max={2100}
-                required
-                className="w-28 rounded border border-ufsj-gray/40 px-3 py-2"
+          <PainelEdicao
+            titulo="Semestres letivos"
+            barra={
+              <BarraSemestres
+                proximo={proximo}
+                podeApagar={temPapel(usuario.papel, "admin")}
               />
-              <select
-                name="numero"
-                required
-                className="rounded border border-ufsj-gray/40 px-3 py-2"
-              >
-                <option value="1">1º semestre</option>
-                <option value="2">2º semestre</option>
-              </select>
-              <button type="submit" className={classesBotao({ tamanho: "lg" })}>
-                Criar semestre
-              </button>
-            </form>
+            }
+          >
+            <p className="text-sm text-ufsj-gray">
+              Os semestres letivos valem para todos os cursos do CAP, e o
+              vigente é o mesmo para todos. As páginas por semestre (Ofertas,
+              Planos de Ensino e Inscrição Periódica) abrem no vigente, mas
+              permitem consultar qualquer um.
+            </p>
+            <ListaSemestres
+              semestres={opcoesSemestre.map((o) => ({
+                ano: o.ano,
+                numero: o.numero,
+                vigente: chaveDe(o) === chaveVig,
+              }))}
+            />
+          </PainelEdicao>
 
-            <ul className="divide-y divide-ufsj-gray/15 rounded-lg border border-ufsj-gray/30 bg-card shadow-sm">
-              {semestres.map((s) => (
-                <li
-                  key={s.id}
-                  className="flex items-center justify-between px-4 py-3"
-                >
-                  <p className="font-medium">
-                    {s.ano}/{s.numero}
-                    {s.ativo && (
-                      <span className="ml-3 rounded-full bg-green-100 px-3 py-0.5 text-xs font-medium text-green-800">
-                        vigente
-                      </span>
-                    )}
-                  </p>
-                  {!s.ativo && (
-                    <form action={ativarSemestre.bind(null, s.id)}>
-                      <button
-                        type="submit"
-                        className={classesBotao({ tamanho: "xs" })}
-                      >
-                        definir como vigente
-                      </button>
-                    </form>
-                  )}
-                </li>
-              ))}
-              {semestres.length === 0 && (
-                <li className="px-4 py-6 text-center text-ufsj-gray">
-                  Nenhum semestre criado para {cursoAtivo.nome}. Crie os
-                  semestres acima e marque o vigente.
-                </li>
-              )}
-            </ul>
-          </div>
+          <PainelEdicao
+            titulo="PPC por período"
+            descricao="Cada chip é o PPC vigente num trecho de períodos do semestre selecionado, e define quais disciplinas obrigatórias são ofertadas em cada período. Arraste a borda direita de um chip para fazê-lo avançar (ou recuar) sobre os períodos seguintes; a borda esquerda do primeiro chip cria um novo trecho com outro PPC do curso. Clique em qualquer ponto do chip (fora das bordas) para trocar o PPC do trecho inteiro. As alterações só valem depois de Salvar."
+          >
+            <TabelaPpcPorPeriodo
+              cursos={cursosPpcPorPeriodo}
+              seletor={
+                semestreSel
+                  ? {
+                      semestres: opcoesSemestre.map((o) => ({
+                        valor: chaveDe(o),
+                        rotulo: `${o.ano}/${o.numero}`,
+                        vigente: vigentes.some((v) => chaveDe(v) === chaveDe(o)),
+                      })),
+                      valorAtivo: chaveDe(semestreSel),
+                      rotulo: `${semestreSel.ano}/${semestreSel.numero}`,
+                    }
+                  : null
+              }
+            />
+          </PainelEdicao>
         </section>
       </main>
       <RodapeFacSessao />
-    </ModoGraduacaoProvider>
+    </>
   );
 }

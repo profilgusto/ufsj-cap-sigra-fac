@@ -11,7 +11,11 @@ import {
   podeVerAlunos,
   temAcessoTodosCursos,
 } from "@/lib/auth";
-import { listarCursos, resolverCursoAtivo } from "@/lib/cursos";
+import {
+  listarCursos,
+  nomeCursoAbreviado,
+  resolverCursoAtivo,
+} from "@/lib/cursos";
 import {
   AcoesAlunos,
   BannerResultadoSync,
@@ -50,7 +54,7 @@ export default async function AlunosPage({
     <SyncAlunosProvider cursoId={cursoAtivo.id}>
       <main className="flex-1">
         <Topbar
-          titulo="FAC · Alunos"
+          titulo={`FAC · Alunos · ${nomeCursoAbreviado(cursoAtivo.nome)}`}
           subtitulo={
             <Link href="/inicio" className="hover:underline">
               ← Início

@@ -65,9 +65,10 @@ export const curso = pgTable("curso", {
  *   ferramentas). Futuramente terá função própria na revisão dos planos.
  * - coordenação — vinculada a um curso (`cursoId` obrigatório); lê e edita
  *   Dados e Ferramentas, restrita a esse curso (nem vê o seletor de curso).
- * - sigra — como a coordenação, porém de todos os cursos (`cursoId` NULL).
+ * - sigra — como a coordenação, porém de todos os cursos (`cursoId` NULL), e
+ *   também gere a graduação (cursos, semestres letivos, PPC por período).
  * - admin — tudo, em todos os cursos, mais as funções exclusivas (usuários,
- *   cursos/semestres, log de atividades, exclusões).
+ *   log de atividades, exclusões).
  */
 export type PapelUsuario = "colegiado" | "coordenacao" | "sigra" | "admin";
 
@@ -221,7 +222,7 @@ export const aluno = pgTable("aluno", {
   matricula: text("matricula").notNull().unique(),
   nome: text("nome").notNull(),
   email: text("email"),
-  /** Ano-período de ingresso no formato do SIGAA, ex.: "2022.2". */
+  /** Ano-semestre de ingresso no formato do SIGAA, ex.: "2022.2". */
   periodoIngresso: text("periodo_ingresso").notNull().default(""),
 });
 
@@ -241,7 +242,7 @@ export const professor = pgTable("professor", {
   }),
 });
 
-/** Período letivo de um curso (Ano/Semestre do plano); no máximo um ativo por curso. */
+/** Semestre letivo de um curso (Ano/Semestre do plano); no máximo um ativo por curso. */
 export const semestre = pgTable(
   "semestre",
   {
@@ -272,6 +273,28 @@ export const semestre = pgTable(
       .on(t.cursoId)
       .where(sql`ativo`),
   ],
+);
+
+/**
+ * Grade "PPC por período" de um semestre letivo: qual PPC rege cada período do
+ * curso naquele semestre (o PPC novo começa no 1º período e avança a cada
+ * semestre). Semestre sem linhas herda a grade do semestre anterior do curso
+ * (ver lib/ppc-grade.ts). A do semestre ativo é espelhada em `ppc.vigente_de/ate`,
+ * que as demais telas já leem.
+ */
+export const semestrePpc = pgTable(
+  "semestre_ppc",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    semestreId: uuid("semestre_id")
+      .notNull()
+      .references(() => semestre.id, { onDelete: "cascade" }),
+    periodo: integer("periodo").notNull(), // 1..curso.periodos
+    ppcId: uuid("ppc_id")
+      .notNull()
+      .references(() => ppc.id),
+  },
+  (t) => [unique().on(t.semestreId, t.periodo)],
 );
 
 /**
@@ -362,8 +385,35 @@ export const ofertaProfessor = pgTable(
     professorId: uuid("professor_id")
       .notNull()
       .references(() => professor.id, { onDelete: "cascade" }),
+    /**
+     * Último sinal de vida do docente com a tela de edição do plano aberta
+     * (batimento periódico do cliente). Alimenta o aviso de edição simultânea
+     * entre co-docentes; não é auditoria.
+     */
+    presencaEm: timestamp("presenca_em", { withTimezone: true }),
   },
   (t) => [primaryKey({ columns: [t.ofertaId, t.professorId] })],
+);
+
+/**
+ * Revisores atribuídos a um plano de ensino (N:N): membros do colegiado ou
+ * coordenadores do curso da oferta a quem a revisão daquele plano foi
+ * entregue. Só organiza a quem cabe revisar — não restringe quem pode.
+ */
+export const ofertaRevisor = pgTable(
+  "oferta_revisor",
+  {
+    ofertaId: uuid("oferta_id")
+      .notNull()
+      .references(() => oferta.id, { onDelete: "cascade" }),
+    usuarioId: uuid("usuario_id")
+      .notNull()
+      .references(() => usuario.id, { onDelete: "cascade" }),
+    atribuidoEm: timestamp("atribuido_em", { withTimezone: true })
+      .notNull()
+      .defaultNow(),
+  },
+  (t) => [primaryKey({ columns: [t.ofertaId, t.usuarioId] })],
 );
 
 /** Link mágico de edição do professor (JWT com jti para revogação). */
@@ -392,7 +442,12 @@ export const tokenEdicao = pgTable("token_edicao", {
   revogadoEm: timestamp("revogado_em", { withTimezone: true }),
 });
 
-/** PDF gerado: snapshot congelado de todos os campos + arquivo no Garage (S3). */
+/**
+ * PDF gerado: snapshot congelado de todos os campos + arquivo no Garage (S3).
+ * Retenção: o ARQUIVO é apagado 1 ano após `geradoEm` (lib/retencao-pdf.ts) e
+ * `arquivoRemovidoEm` é preenchido; o registro e o snapshot permanecem, então o
+ * PDF pode ser gerado de novo a qualquer momento.
+ */
 export const planoPdf = pgTable("plano_pdf", {
   id: uuid("id").primaryKey().defaultRandom(),
   ofertaId: uuid("oferta_id")
@@ -403,13 +458,15 @@ export const planoPdf = pgTable("plano_pdf", {
   geradoEm: timestamp("gerado_em", { withTimezone: true })
     .notNull()
     .defaultNow(),
+  /** Quando o arquivo expirou e saiu do Garage; null = arquivo ainda existe. */
+  arquivoRemovidoEm: timestamp("arquivo_removido_em", { withTimezone: true }),
 });
 
 /**
  * PDF do plano JÁ ASSINADO (docente + coordenação), enviado pela coordenação
  * depois da coleta e arquivado pelo FAC para consulta futura. Uma linha por
- * oferta: reenviar substitui o arquivo vigente (o antigo sai do Garage (S3)), e a
- * troca fica registrada no log de atividade.
+ * oferta (o "titular"): reenviar substitui o arquivo vigente, e o antigo é
+ * preservado em `plano_assinado_anterior`. A troca fica no log de atividade.
  */
 export const planoAssinado = pgTable("plano_assinado", {
   id: uuid("id").primaryKey().defaultRandom(),
@@ -426,6 +483,28 @@ export const planoAssinado = pgTable("plano_assinado", {
   enviadoEm: timestamp("enviado_em", { withTimezone: true })
     .notNull()
     .defaultNow(),
+});
+
+/**
+ * Versões anteriores do plano assinado. Ao reenviar, o arquivo novo vira o
+ * titular (`plano_assinado`) e o antigo passa para cá, com o objeto mantido no
+ * Garage (S3): planos assinados nunca são apagados.
+ */
+export const planoAssinadoAnterior = pgTable("plano_assinado_anterior", {
+  id: uuid("id").primaryKey().defaultRandom(),
+  ofertaId: uuid("oferta_id")
+    .notNull()
+    .references(() => oferta.id, { onDelete: "cascade" }),
+  nomeOriginal: text("nome_original").notNull(),
+  tamanhoBytes: integer("tamanho_bytes").notNull(),
+  minioKey: text("minio_key").notNull(),
+  enviadoPor: text("enviado_por").notNull(),
+  enviadoEm: timestamp("enviado_em", { withTimezone: true }).notNull(),
+  /** Quando e por quem deixou de ser o titular. */
+  substituidoEm: timestamp("substituido_em", { withTimezone: true })
+    .notNull()
+    .defaultNow(),
+  substituidoPor: text("substituido_por").notNull(),
 });
 
 /** Tipo da solicitação de inscrição (casos omissos), espelha o formulário. */
@@ -617,9 +696,12 @@ export type AcaoLog =
   | "disciplina.equivalencia_atualizada"
   | "semestre.criado"
   | "semestre.ativado"
+  | "semestre.removido"
   | "oferta.criada"
   | "oferta.professor_atribuido"
   | "oferta.professor_removido"
+  | "oferta.revisor_atribuido"
+  | "oferta.revisor_removido"
   | "oferta.pdf_gerado"
   | "oferta.link_enviado"
   | "oferta.preenchimento_reiniciado"
@@ -630,6 +712,7 @@ export type AcaoLog =
   | "plano.coletado_assinatura"
   | "plano.assinado_arquivado"
   | "plano.assinado_substituido"
+  | "plano.pdf_expirado"
   | "aluno.lista_sincronizada"
   | "aluno.criado"
   | "aluno.atualizado"
@@ -689,4 +772,43 @@ export const logAtividade = pgTable(
   },
   // Ordenação/paginação da tela de auditoria é sempre por data desc.
   (t) => [index("log_atividade_criado_em_idx").on(t.criadoEm.desc())],
+);
+
+/** Andamento de um feedback: recebido → em tratamento → finalizado. */
+export type StatusFeedback = "recebido" | "em_tratamento" | "finalizado";
+
+/**
+ * Feedback enviado por um usuário logado (bug, erro, sugestão). Guarda uma
+ * cópia (snapshot) de quem enviou e do contexto técnico no momento do envio,
+ * para auxiliar o debug mesmo que o usuário seja alterado ou removido depois.
+ * `nota` é privada do admin que trata o feedback.
+ */
+export const feedback = pgTable(
+  "feedback",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    criadoEm: timestamp("criado_em", { withTimezone: true })
+      .notNull()
+      .defaultNow(),
+    mensagem: text("mensagem").notNull(),
+    status: text("status")
+      .$type<StatusFeedback>()
+      .notNull()
+      .default("recebido"),
+    nota: text("nota"),
+    atualizadoEm: timestamp("atualizado_em", { withTimezone: true }),
+    usuarioId: uuid("usuario_id").references(() => usuario.id, {
+      onDelete: "set null",
+    }),
+    usuarioNome: text("usuario_nome").notNull(),
+    usuarioEmail: text("usuario_email").notNull(),
+    usuarioPapel: text("usuario_papel").$type<PapelUsuario>().notNull(),
+    /** Nome do curso do usuário no envio (null para SIGRA/admin). */
+    cursoNome: text("curso_nome"),
+    /** Caminho (com query) da página em que o usuário estava. */
+    pagina: text("pagina").notNull(),
+    /** user-agent, viewport, tema, idioma etc. */
+    contexto: jsonb("contexto").$type<Record<string, string>>(),
+  },
+  (t) => [index("feedback_criado_em_idx").on(t.criadoEm.desc())],
 );

@@ -102,7 +102,7 @@ export function ChipToggle({
       title={rotulo}
       className={`flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-medium transition-colors ${
         aberto || destacado
-          ? "border-ufsj-red bg-ufsj-red text-ufsj-white"
+          ? "border-ufsj-red font-bold text-accent"
           : "border-ufsj-gray/40 text-ufsj-gray hover:border-ufsj-red hover:text-accent"
       }`}
     >
@@ -182,7 +182,17 @@ export function FiltrosToggle({
   busca,
   assinatura,
   menu,
+  buscaTitulo,
+  abrirFiltros,
+  aoFecharFiltros,
 }: {
+  /** Chamado quando o usuário recolhe a área de filtros pelo chip "Filtros". */
+  aoFecharFiltros?: () => void;
+  /**
+   * Sinal para expandir a área de filtros por fora: cada vez que o número muda,
+   * a área abre (como se o chip "Filtros" tivesse sido clicado).
+   */
+  abrirFiltros?: number;
   /** Texto/elemento exibido no centro da barra de título. */
   titulo: React.ReactNode;
   /** Número de colunas da tabela — para os `colSpan` das linhas geradas. */
@@ -231,12 +241,21 @@ export function FiltrosToggle({
   };
   /** Elemento opcional (ex.: menu kebab) colocado à direita do chip "Filtros". */
   menu?: React.ReactNode;
+  /** Elemento opcional (ex.: `BuscaExpansivel`) colocado logo à esquerda do chip "Filtros". */
+  buscaTitulo?: React.ReactNode;
 }) {
   // `null` = ninguém mexeu no chip ainda, então a área acompanha `ativo` —
   // inclusive quando os filtros salvos são reaplicados depois da montagem
   // (ver filtros-persistidos), que reescreve a URL sem remontar a tabela.
   const [abertoFiltros, setAbertoFiltros] = useState<boolean | null>(null);
   const filtrosExpandido = abertoFiltros ?? ativo;
+  // Abertura pedida pelo pai: ajusta o estado durante o render, ao notar que o
+  // sinal mudou (sem efeito, que causaria um render a mais).
+  const [sinalVisto, setSinalVisto] = useState(abrirFiltros);
+  if (sinalVisto !== abrirFiltros) {
+    setSinalVisto(abrirFiltros);
+    setAbertoFiltros(true);
+  }
 
   const [abertoBusca, setAbertoBusca] = useState<boolean | null>(null);
   const buscaExpandido = busca ? (abertoBusca ?? busca.ativo) : false;
@@ -285,12 +304,16 @@ export function FiltrosToggle({
                 className="mx-1 h-5 w-px flex-none bg-ufsj-gray/25"
               />
             )}
+            {buscaTitulo}
             <ChipToggle
               rotulo="Filtros"
               icone={<IconeFunil />}
               aberto={filtrosExpandido}
               destacado={ativo}
-              onClick={() => setAbertoFiltros(!filtrosExpandido)}
+              onClick={() => {
+                if (filtrosExpandido) aoFecharFiltros?.();
+                setAbertoFiltros(!filtrosExpandido);
+              }}
             />
             {menu}
           </div>

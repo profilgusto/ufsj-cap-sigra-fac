@@ -96,6 +96,20 @@ export function podeEditarCurso(u: UsuarioSessao, cursoId: string): boolean {
 }
 
 /**
+ * Pode APAGAR disciplinas do curso informado? Mais restrito que editar: só o
+ * admin ou a coordenação do próprio curso (SIGRA e colegiado não).
+ */
+export function podeApagarDisciplinas(
+  u: UsuarioSessao,
+  cursoId: string,
+): boolean {
+  if (u.papel === "admin") return true;
+  return (
+    u.papel === "coordenacao" && u.cursoId !== null && u.cursoId === cursoId
+  );
+}
+
+/**
  * Usa as ferramentas (Planos de Ensino, Inscrição Periódica)? Admin, SIGRA e
  * coordenação; o colegiado só lê os cards de "Dados" do /inicio.
  */
@@ -120,6 +134,30 @@ export function podeLerFerramentaDoCurso(
   cursoId: string,
 ): boolean {
   return podeUsarFerramentas(u) && podeAcessarCurso(u, cursoId);
+}
+
+/**
+ * Pode REVISAR os planos de ensino do curso (abrir o modal de revisão, devolver
+ * ao docente ou marcar como válido)? Quem edita o curso (admin, SIGRA,
+ * coordenação) e também o colegiado do PRÓPRIO curso — é a única escrita que
+ * ele tem, e só sobre planos à espera de revisão (ver as actions).
+ */
+export function podeRevisarPlanosDoCurso(
+  u: UsuarioSessao,
+  cursoId: string,
+): boolean {
+  return podeAcessarCurso(u, cursoId);
+}
+
+/** Exige sessão de quem pode revisar os planos do curso informado. */
+export async function exigirRevisaoCurso(
+  cursoId: string,
+): Promise<UsuarioSessao> {
+  const usuario = await exigirUsuario();
+  if (!podeRevisarPlanosDoCurso(usuario, cursoId)) {
+    throw new Error("ação restrita aos membros deste curso");
+  }
+  return usuario;
 }
 
 /**

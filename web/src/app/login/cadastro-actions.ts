@@ -5,6 +5,7 @@ import { and, desc, eq, isNull, sql } from "drizzle-orm";
 import { z } from "zod";
 import { db, tables } from "@/db";
 import { cursoPorId, listarCursos } from "@/lib/cursos";
+import { iguaisConstante } from "@/lib/comparar";
 import { isUniqueViolation } from "@/lib/db-errors";
 import {
   ERRO_LIMITE,
@@ -23,12 +24,18 @@ const CODIGO_VALIDADE_MIN = 15;
 const REENVIO_COOLDOWN_S = 60;
 const MAX_TENTATIVAS = 5;
 
-/** Qualquer email válido é aceito; @ufsj.edu.br / @aluno.ufsj.edu.br são os esperados. */
+/** Só emails institucionais podem pedir cadastro. */
+const DOMINIOS_PERMITIDOS = ["ufsj.edu.br", "aluno.ufsj.edu.br"];
+
 const emailSchema = z
   .string()
   .trim()
   .toLowerCase()
-  .email("informe um email válido");
+  .email("informe um email válido")
+  .refine(
+    (e) => DOMINIOS_PERMITIDOS.includes(e.slice(e.lastIndexOf("@") + 1)),
+    "use um email institucional (@ufsj.edu.br ou @aluno.ufsj.edu.br)",
+  );
 
 export type CadastroResultado = { ok?: true; error?: string };
 
@@ -109,7 +116,7 @@ async function conferirCodigo(
     return { error: "Código expirado. Peça um novo código." };
   if (row.tentativas >= MAX_TENTATIVAS)
     return { error: "Muitas tentativas. Peça um novo código." };
-  if (row.codigo !== codigo) {
+  if (!iguaisConstante(row.codigo, codigo)) {
     await db
       .update(tables.codigoVerificacao)
       .set({ tentativas: sql`${tables.codigoVerificacao.tentativas} + 1` })

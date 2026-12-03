@@ -2,7 +2,7 @@
 
 import { useState, type ReactNode } from "react";
 import { EditIcon, useEditMode } from "@/components/edit-mode";
-import { Botao } from "@/components/botao";
+import { BotaoFechar } from "@/components/botao-fechar";
 
 /**
  * Barra do modo edição, exibida logo abaixo da topbar: expande (com animação
@@ -16,7 +16,10 @@ export function BarraModoEdicao({
   children,
   descricao,
   paineis,
+  acoesDireita,
   onFechar,
+  aberto,
+  compacta = false,
 }: {
   /** Quem não pode editar nunca vê a barra (nem o switch na topbar). */
   podeEditar: boolean;
@@ -26,15 +29,34 @@ export function BarraModoEdicao({
   descricao?: ReactNode;
   /** Painéis expansíveis (`Colapsavel`) abaixo da linha de botões. */
   paineis?: ReactNode;
+  /** Botões alinhados à direita, logo à esquerda de "Fechar modo edição". */
+  acoesDireita?: ReactNode;
   /** Substitui o fechamento padrão (desligar o modo edição). */
   onFechar?: () => void;
+  /**
+   * Controla a abertura no lugar do modo edição global — para barras locais a
+   * um bloco da página (ex.: /graduacao), cada qual com seu próprio lápis.
+   */
+  aberto?: boolean;
+  /** Barra local: caixa com borda própria, em vez da faixa de largura total. */
+  compacta?: boolean;
 }) {
   const { enabled, toggle } = useEditMode();
 
   return (
-    <Colapsavel aberto={podeEditar && enabled}>
-      <div className="border-b border-ufsj-gray/30 bg-card">
-        <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-3 px-6 py-3">
+    <Colapsavel aberto={aberto ?? (podeEditar && enabled)}>
+      <div
+        className={
+          compacta
+            ? "rounded-lg border border-ufsj-gray/30 bg-card"
+            : "border-b border-ufsj-gray/30 bg-card"
+        }
+      >
+        <div
+          className={`relative flex flex-wrap items-center gap-3 py-3 ${
+            compacta ? "pl-4 pr-12" : "mx-auto max-w-6xl pl-6 pr-14"
+          }`}
+        >
           <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-ink">
             <EditIcon className="h-4 w-4" />
             Modo edição
@@ -43,9 +65,15 @@ export function BarraModoEdicao({
           {descricao && (
             <span className="text-sm text-ufsj-gray">{descricao}</span>
           )}
-          <Botao tamanho="xs" className="ml-auto" onClick={onFechar ?? toggle}>
-            Fechar modo edição
-          </Botao>
+          {acoesDireita && (
+            <div className="ml-auto flex items-center gap-3">{acoesDireita}</div>
+          )}
+          {/* Fixo no topo-direita da barra, mesmo quando a linha quebra. */}
+          <BotaoFechar
+            rotulo="Fechar modo edição"
+            onClick={onFechar ?? toggle}
+            className={`absolute top-3 ${compacta ? "right-4" : "right-6"}`}
+          />
         </div>
         {paineis}
       </div>

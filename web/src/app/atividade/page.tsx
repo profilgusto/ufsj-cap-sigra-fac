@@ -26,9 +26,12 @@ const ROTULO_ACAO: Record<AcaoLog, string> = {
   "disciplina.equivalencia_atualizada": "Equivalências atualizadas",
   "semestre.criado": "Semestre criado",
   "semestre.ativado": "Semestre ativado",
+  "semestre.removido": "Semestre removido",
   "oferta.criada": "Oferta criada",
   "oferta.professor_atribuido": "Docente atribuído",
   "oferta.professor_removido": "Docente removido",
+  "oferta.revisor_atribuido": "Analista atribuído",
+  "oferta.revisor_removido": "Analista removido",
   "oferta.pdf_gerado": "PDF gerado",
   "oferta.link_enviado": "Link enviado",
   "oferta.preenchimento_reiniciado": "Preenchimento reinicializado",
@@ -39,6 +42,7 @@ const ROTULO_ACAO: Record<AcaoLog, string> = {
   "plano.coletado_assinatura": "Plano coletado para assinatura",
   "plano.assinado_arquivado": "Plano assinado arquivado",
   "plano.assinado_substituido": "Plano assinado substituído",
+  "plano.pdf_expirado": "PDFs expirados (retenção de 1 ano)",
   "solicitacao.recebida": "Solicitação recebida",
   "solicitacao.parecer_salvo": "Parecer salvo",
   "solicitacao.concluida": "Solicitação concluída",
@@ -167,7 +171,7 @@ export default async function AtividadePage({
               className={`rounded-full border px-3 py-1 text-sm ${
                 entidade
                   ? "border-ufsj-gray/40 text-ufsj-gray hover:border-ufsj-red hover:text-accent"
-                  : "border-ufsj-red bg-ufsj-red text-ufsj-white"
+                  : "border-ufsj-red font-bold text-accent"
               }`}
             >
               Todas
@@ -178,7 +182,7 @@ export default async function AtividadePage({
                 href={comParams(base, { entidade: e.valor, pagina: 1 })}
                 className={`rounded-full border px-3 py-1 text-sm ${
                   entidade === e.valor
-                    ? "border-ufsj-red bg-ufsj-red text-ufsj-white"
+                    ? "border-ufsj-red font-bold text-accent"
                     : "border-ufsj-gray/40 text-ufsj-gray hover:border-ufsj-red hover:text-accent"
                 }`}
               >

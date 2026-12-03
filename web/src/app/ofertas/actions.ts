@@ -8,6 +8,8 @@ import { exigirEdicaoCurso } from "@/lib/auth";
 import { cursoDaDisciplina, cursoDaOferta } from "@/lib/cursos";
 import { rotuloOferta } from "@/lib/oferta";
 import { semestreDoCurso } from "@/lib/semestre";
+import { gradeEfetiva } from "@/lib/ppc-grade-db";
+import { disciplinaNaGrade } from "@/lib/ppc-grade";
 
 /**
  * Garante a oferta (disciplina × semestre escolhido) e retorna seu id. O
@@ -31,6 +33,17 @@ async function garantirOferta(
       ),
     );
   if (existente) return existente.id;
+
+  // Só se oferta disciplina do PPC que a grade "PPC por período" define para o
+  // período dela neste semestre (o id vem do cliente).
+  const [d] = await db
+    .select({ periodo: tables.disciplina.periodo, ppcAno: tables.ppc.ano })
+    .from(tables.disciplina)
+    .innerJoin(tables.ppc, eq(tables.disciplina.ppcId, tables.ppc.id))
+    .where(eq(tables.disciplina.id, disciplinaId));
+  if (!d) return null;
+  const grade = await gradeEfetiva(cursoId, semestreId);
+  if (!disciplinaNaGrade(d.periodo, d.ppcAno, grade.anos)) return null;
 
   const [nova] = await db
     .insert(tables.oferta)

@@ -145,6 +145,16 @@ export async function verificarTokenInscricao(
   return { email: payload.email, cursoId: payload.cursoId };
 }
 
+/**
+ * URL pública da área de revisão do colegiado, já no semestre indicado
+ * (`semestre` = "ano-número"). Sem sessão, o proxy leva ao login e devolve para
+ * esta mesma URL.
+ */
+export function urlRevisaoPlanos(semestre: string) {
+  const base = process.env.APP_URL ?? "http://localhost:3000";
+  return `${base}/revisar-planos-ensino?semestre=${encodeURIComponent(semestre)}`;
+}
+
 /** URL pública do link de edição. */
 export function urlEdicao(token: string) {
   const base = process.env.APP_URL ?? "http://localhost:3000";

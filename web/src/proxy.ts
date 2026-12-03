@@ -28,6 +28,15 @@ const PREFIXOS_PUBLICOS = [
 export default async function proxy(req: NextRequest) {
   const { pathname } = req.nextUrl;
 
+  // Rotas de desenvolvimento não existem em produção: 404 já no proxy, sem
+  // depender de cada rota se bloquear (defesa em profundidade).
+  if (
+    process.env.NODE_ENV === "production" &&
+    (pathname === "/api/dev" || pathname.startsWith("/api/dev/"))
+  ) {
+    return NextResponse.json({ error: "not found" }, { status: 404 });
+  }
+
   if (PREFIXOS_PUBLICOS.some((p) => pathname === p || pathname.startsWith(`${p}/`))) {
     return NextResponse.next();
   }
@@ -41,10 +50,12 @@ export default async function proxy(req: NextRequest) {
     return NextResponse.json({ error: "não autenticado" }, { status: 401 });
   }
   // clone() preserva o basePath (ex.: /fac) — `new URL("/login", …)` o perderia.
+  const destino = pathname + req.nextUrl.search;
   const url = req.nextUrl.clone();
   url.pathname = "/login";
   url.search = "";
-  url.searchParams.set("voltar", pathname);
+  // O destino leva a query junto (ex.: ?semestre=…), para o login devolver à mesma vista.
+  url.searchParams.set("voltar", destino);
   return NextResponse.redirect(url);
 }
 

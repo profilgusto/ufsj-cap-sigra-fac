@@ -86,9 +86,10 @@ export default async function EditarPage({
   return (
     <main className="flex-1">
       <Topbar
-        titulo={`Plano de Ensino — ${s.ano}/${s.numero}`}
-        subtitulo={null}
-        sobretitulo={c.nomeCoordenadoria}
+        titulo={`FAC · Planos de Ensino - ${s.ano}/${s.numero}`}
+        subtitulo={<h2>{c.nomeCoordenadoria}</h2>}
+        logoHref="/"
+        semMenuUsuario
       />
 
       <ProvedorAlteracoes>

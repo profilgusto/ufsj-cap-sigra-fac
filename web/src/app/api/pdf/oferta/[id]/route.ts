@@ -22,7 +22,8 @@ import { s3, S3_BUCKET } from "@/lib/s3";
  * em profundidade.
  *
  * O download é restrito a quem usa a ferramenta (coordenação, SIGRA e admin)
- * e, para a coordenação, ao próprio curso. GERAR, porém, é escrita — grava no
+ * e, para a coordenação, ao próprio curso; o colegiado nunca acessa PDFs.
+ * GERAR, porém, é escrita — grava no
  * Garage (S3), insere em `plano_pdf` e registra na auditoria em nome de quem
  * pediu — e por isso fica limitado a quem pode editar o curso.
  *
@@ -45,6 +46,8 @@ export async function GET(
     return NextResponse.json({ error: "não encontrado" }, { status: 404 });
   }
 
+  // O colegiado NÃO acessa PDFs (nem lê, nem gera): revisa pelo conteúdo no
+  // modal de revisão.
   if (!podeLerFerramentaDoCurso(usuario, cursoId)) {
     return NextResponse.json({ error: "acesso negado" }, { status: 403 });
   }

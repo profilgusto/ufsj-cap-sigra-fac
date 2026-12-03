@@ -8,8 +8,15 @@ import { db, tables } from "@/db";
 import type { ReferenciaBibliografica } from "@/db/schema";
 import { isForeignKeyViolation, isUniqueViolation } from "@/lib/db-errors";
 import { registrarEvento } from "@/lib/log";
-import { exigirEdicaoCurso, exigirUsuario, podeEditarCurso } from "@/lib/auth";
+import {
+  exigirEdicaoCurso,
+  exigirUsuario,
+  podeApagarDisciplinas,
+  podeEditarCurso,
+} from "@/lib/auth";
 import { cursoDaDisciplina } from "@/lib/cursos";
+import { renderizarPdf } from "@/lib/gerar-pdf";
+import type { DadosPlano } from "@/lib/plano-html";
 import { candidatasDe } from "./requisitos";
 import type { DisciplinaDetalheDados } from "./disciplina-detalhe";
 
@@ -237,10 +244,14 @@ function parseBibliografia(raw: string): ReferenciaBibliografica[] {
     if (!Array.isArray(linha)) continue;
     const segmentos = linha
       .filter(
-        (s): s is { texto: string; bold?: boolean } =>
+        (s): s is { texto: string; bold?: boolean; italic?: boolean } =>
           !!s && typeof s.texto === "string" && s.texto.length > 0,
       )
-      .map((s) => (s.bold ? { texto: s.texto, bold: true } : { texto: s.texto }));
+      .map((s) => ({
+        texto: s.texto,
+        ...(s.bold ? { bold: true } : {}),
+        ...(s.italic ? { italic: true } : {}),
+      }));
     if (segmentos.some((s) => s.texto.trim() !== "")) {
       refs.push({ ordem: refs.length + 1, segmentos });
     }
@@ -318,6 +329,86 @@ function normalizarCh(chTeorica: number, chPratica: number) {
     chTeorica,
     chPratica,
   };
+}
+
+export type PreviaPlanoResultado =
+  | { pdf: string; nome: string }
+  | { error: string };
+
+/**
+ * Prévia do plano de ensino da disciplina que está sendo cadastrada/editada
+ * (sem gravar nada): monta o PDF com os valores atuais do formulário, no mesmo
+ * template dos planos. Validação branda — o objetivo é enxergar o texto (p.ex.
+ * a bibliografia) enquanto ele é escrito, então campos ainda vazios saem em
+ * branco em vez de bloquear a prévia. O PDF volta em base64.
+ */
+export async function previsualizarPlanoDisciplina(
+  formData: FormData,
+): Promise<PreviaPlanoResultado> {
+  const usuario = await exigirUsuario("coordenacao");
+
+  const ppcId = String(formData.get("ppcId") ?? "");
+  const [linha] = z.string().uuid().safeParse(ppcId).success
+    ? await db
+        .select({ ppc: tables.ppc, curso: tables.curso })
+        .from(tables.ppc)
+        .innerJoin(tables.curso, eq(tables.ppc.cursoId, tables.curso.id))
+        .where(eq(tables.ppc.id, ppcId))
+    : [];
+  if (!linha) return { error: "Selecione o PPC para pré-visualizar." };
+  if (!podeEditarCurso(usuario, linha.curso.id)) {
+    return { error: "ação restrita à coordenação deste curso" };
+  }
+
+  const texto = (nome: string) => String(formData.get(nome) ?? "").trim();
+  const numero = (nome: string) => {
+    const n = Number(formData.get(nome));
+    return Number.isFinite(n) && n > 0 ? n : 0;
+  };
+  const chTeorica = numero("chTeorica");
+  const chPratica = numero("chPratica");
+  const agora = new Date();
+
+  const dados: DadosPlano = {
+    curso: {
+      nome: linha.curso.nome,
+      nomeCoordenadoria: linha.curso.nomeCoordenadoria,
+      nomeCoordenador: linha.curso.nomeCoordenador,
+    },
+    disciplina: texto("componenteCurricular"),
+    periodo: texto("periodo"),
+    curriculo: String(linha.ppc.ano),
+    unidadeAcademica: texto("unidadeAcademica"),
+    grau: texto("grau"),
+    preRequisito: texto("preRequisito") || "não há",
+    correquisito: texto("correquisito") || "não há",
+    chTotal: chTeorica + chPratica,
+    chTeorica,
+    chPratica,
+    ementa: texto("ementa"),
+    objetivos: texto("objetivos"),
+    bibliografiaBasica: parseBibliografia(texto("bibliografiaBasica")),
+    bibliografiaComplementar: parseBibliografia(
+      texto("bibliografiaComplementar"),
+    ),
+    // Preenchidos pelo docente depois; a prévia mostra só a parte do PPC.
+    conteudoProgramatico: "",
+    metodologiaEnsino: "",
+    controleFreqAvaliacao: "",
+    docentes: [],
+    ano: agora.getFullYear(),
+    semestre: agora.getMonth() < 6 ? 1 : 2,
+  };
+
+  try {
+    const pdf = await renderizarPdf(dados, { preliminar: true });
+    return {
+      pdf: pdf.toString("base64"),
+      nome: `Prévia - ${dados.disciplina || "Nova disciplina"}.pdf`,
+    };
+  } catch {
+    return { error: "Não foi possível gerar a prévia agora. Tente de novo." };
+  }
 }
 
 /**
@@ -476,7 +567,10 @@ export async function excluirDisciplina(
     .where(eq(tables.disciplina.id, disciplinaId));
   if (!disc) return { error: "disciplina não encontrada" };
   const cursoId = await cursoDaDisciplina(disciplinaId);
-  const usuario = await exigirEdicaoCurso(cursoId);
+  const usuario = await exigirUsuario("coordenacao");
+  if (!podeApagarDisciplinas(usuario, cursoId)) {
+    return { error: "ação restrita à coordenação do curso ou ao admin" };
+  }
 
   try {
     await db

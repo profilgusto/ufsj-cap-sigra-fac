@@ -69,7 +69,7 @@ Os campos editáveis pelos professores deve ser texto rico, permitindo negrito, 
 | Campo | Definição |
 |---|---|
 | Docente(s) Responsável(is) | lista de professores atribuída por disciplina, a cada semestre (aparece no cabeçalho e na assinatura) |
-| Ano | do período letivo corrente (global) |
+| Ano | do semestre letivo corrente (global) |
 | Semestre | 1 ou 2 (global) |
 
 ---
@@ -92,7 +92,7 @@ Semestre (2026/2)   │
   turmas dos **8 primeiros períodos** usam o PPC novo (2023); períodos posteriores usam o antigo (2010).
 - **Disciplina** — campos fixos; pertence a um PPC. Não editável pela app.
 - **Professor** — nome + email institucional.
-- **Semestre** — período letivo (ano + semestre); global.
+- **Semestre** — semestre letivo (ano + número); global.
 - **Oferta** — entidade central: `Disciplina × Semestre`, com os campos variáveis e o status.
   Relaciona-se N:N com Professor (docentes responsáveis).
 - **TokenEdicao** — JWT assinado e expirável atrelado a uma Oferta; dá acesso de edição sem login.
@@ -319,7 +319,7 @@ conferência disciplina-a-disciplina** (`disciplina.revisado`) → publicação.
 ### 9.1 Área da Coordenação (admin, com login)
 
 1. **Login** — NextAuth.
-2. **Semestres** — criar/ativar período letivo (define Ano/Semestre globais); clonar atribuições do anterior.
+2. **Semestres** — criar/ativar semestre letivo (define Ano/Semestre globais); clonar atribuições do anterior.
 3. **Disciplinas por PPC** — lista filtrável por PPC/período; atrelar professor(es) a cada disciplina no semestre ativo → cria Oferta.
 4. **Professores** — CRUD (nome + email institucional).
 5. **Painel do semestre** — status por oferta (Não iniciado / Em edição / Enviado / PDF gerado),
@@ -354,6 +354,17 @@ snapshot congelado (plano_pdf.snapshot) + arquivo no Garage (S3)
         ▼
 link de download (individual) / ZIP (lote)
 ```
+
+### Retenção de PDFs
+
+- **PDFs gerados** (`plano_pdf`, preliminares e anteriores à assinatura): o arquivo no
+  Garage é apagado **1 ano** após `gerado_em` (`lib/retencao-pdf.ts`, disparado pelo
+  agendador em processo, no máximo 1×/hora). O registro e o snapshot **permanecem**
+  (`arquivo_removido_em` marca a expiração); o PDF pode ser gerado de novo a qualquer
+  momento pelo download da oferta.
+- **Planos assinados** (`plano_assinado`): **permanentes**. Reenviar torna o mais recente o
+  titular e preserva o anterior (`plano_assinado_anterior`, objeto mantido no Garage).
+  Ofertas com plano assinado **não podem ser reinicializadas**.
 
 ---
 

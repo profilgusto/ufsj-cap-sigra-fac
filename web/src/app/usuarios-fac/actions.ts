@@ -9,6 +9,7 @@ import type { PapelUsuario } from "@/db/schema";
 import { exigirUsuario, ROTULO_PAPEL } from "@/lib/auth";
 import { isUniqueViolation } from "@/lib/db-errors";
 import { registrarEvento } from "@/lib/log";
+import { sincronizarCoordenadores } from "@/lib/cursos";
 import { enviarLinkSenha } from "@/lib/mailer";
 import { hashSenha } from "@/lib/senha";
 import { criarTokenRedefinicaoSenha, urlRedefinicaoSenha } from "@/lib/token";
@@ -99,6 +100,7 @@ export async function criarUsuario(
     convite: true,
   });
 
+  await sincronizarCoordenadores();
   await registrarEvento({
     acao: "usuario.criado",
     entidade: "usuario",
@@ -158,6 +160,7 @@ export async function atualizarUsuario(
     .returning();
   if (!u) return { error: "usuário não encontrado" };
 
+  await sincronizarCoordenadores();
   await registrarEvento({
     acao: "usuario.atualizado",
     entidade: "usuario",
@@ -186,6 +189,7 @@ export async function excluirUsuario(id: string): Promise<UsuarioFormState> {
     .returning();
   if (!u) return { error: "usuário não encontrado" };
 
+  await sincronizarCoordenadores();
   await registrarEvento({
     acao: "usuario.removido",
     entidade: "usuario",
@@ -262,6 +266,7 @@ export async function aceitarCadastro(id: string): Promise<UsuarioFormState> {
     convite: true,
   });
 
+  await sincronizarCoordenadores();
   await registrarEvento({
     acao: "usuario.cadastro_aceito",
     entidade: "usuario",
