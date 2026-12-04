@@ -12,6 +12,7 @@ import {
 import { BarraModoEdicao, Colapsavel } from "@/components/barra-modo-edicao";
 import { Botao, classesBotao } from "@/components/botao";
 import { BotaoFechar } from "@/components/botao-fechar";
+import { CabecalhoPainel } from "@/components/dica-ajuda";
 import {
   EditModeToggle,
   useEditMode,
@@ -222,7 +223,7 @@ export function BarraEdicaoUsuarios({ cursos }: { cursos: CursoOpcao[] }) {
           <Colapsavel aberto={aberto}>
             <div className="mx-auto max-w-6xl px-6">
               <hr className="border-ufsj-gray/30" />
-              <div className="flex items-center gap-3 pt-4 pb-3">
+              <div className="flex items-center gap-3 pt-2 pb-1.5">
                 <h2 className="text-base font-semibold text-ink">
                   Cadastro de usuário
                 </h2>
@@ -234,7 +235,7 @@ export function BarraEdicaoUsuarios({ cursos }: { cursos: CursoOpcao[] }) {
                 </div>
               </div>
               {/* Voltar a editar dispensa a pergunta de descarte. */}
-              <div className="pb-4" onInput={() => setConfirmando(null)}>
+              <div className="pb-2" onInput={() => setConfirmando(null)}>
                 {chave > 0 && (
                   <UsuarioForm key={chave} cursos={cursos} formRef={formRef} />
                 )}
@@ -245,56 +246,40 @@ export function BarraEdicaoUsuarios({ cursos }: { cursos: CursoOpcao[] }) {
           <Colapsavel aberto={editando}>
             <div className="mx-auto max-w-6xl px-6">
               <hr className="border-ufsj-gray/30" />
-              <div className="flex items-center gap-3 pt-4 pb-1">
-                <h2 className="text-base font-semibold text-ink">
-                  Editar registro de usuário
-                </h2>
-                <div className="ml-auto flex items-center gap-3">
-                  {confirmando?.onde === "edicao" && (
-                    <PerguntaDescartar onDescartar={descartar} />
-                  )}
-                  <BotaoFechar rotulo="Fechar edição" onClick={() => pedirFechamento("edicao")} />
-                </div>
-              </div>
-              <p className="pb-4 text-sm text-ufsj-gray">
-                Clique no campo que deseja editar (nome, papel, curso ou situação)
-              </p>
+              <CabecalhoPainel
+                titulo="Editar registro de usuário"
+                ajuda="Clique no campo que deseja editar (nome, papel, curso ou situação)"
+                direita={
+                  <div className="flex items-center gap-3">
+                    {confirmando?.onde === "edicao" && (
+                      <PerguntaDescartar onDescartar={descartar} />
+                    )}
+                    <BotaoFechar rotulo="Fechar edição" onClick={() => pedirFechamento("edicao")} />
+                  </div>
+                }
+              />
             </div>
           </Colapsavel>
           {/* Exclusão: a linha clicada pede confirmação num modal. */}
           <Colapsavel aberto={apagando}>
             <div className="mx-auto max-w-6xl px-6">
               <hr className="border-ufsj-gray/30" />
-              <div className="flex items-center gap-3 pt-4 pb-1">
-                <h2 className="text-base font-semibold text-ink">
-                  Apagar registro
-                </h2>
-                <div className="ml-auto">
-                  <BotaoFechar rotulo="Fechar exclusão" onClick={() => setApagando(false)} />
-                </div>
-              </div>
-              <p className="pb-4 text-sm text-ufsj-gray">
-                Selecione a linha de registro que deseja remover e então
-                confirme
-              </p>
+              <CabecalhoPainel
+                titulo="Apagar registro"
+                ajuda="Selecione a linha de registro que deseja remover e então confirme"
+                direita={<BotaoFechar rotulo="Fechar exclusão" onClick={() => setApagando(false)} />}
+              />
             </div>
           </Colapsavel>
           {/* Envio de link de senha: a linha clicada pede confirmação num modal. */}
           <Colapsavel aberto={enviando}>
             <div className="mx-auto max-w-6xl px-6">
               <hr className="border-ufsj-gray/30" />
-              <div className="flex items-center gap-3 pt-4 pb-1">
-                <h2 className="text-base font-semibold text-ink">
-                  Enviar link de senha
-                </h2>
-                <div className="ml-auto">
-                  <BotaoFechar rotulo="Fechar envio" onClick={() => setEnviando(false)} />
-                </div>
-              </div>
-              <p className="pb-4 text-sm text-ufsj-gray">
-                Selecione a linha do usuário que deve receber o link para
-                definir ou redefinir a senha e então confirme
-              </p>
+              <CabecalhoPainel
+                titulo="Enviar link de senha"
+                ajuda="Selecione a linha do usuário que deve receber o link para definir ou redefinir a senha e então confirme"
+                direita={<BotaoFechar rotulo="Fechar envio" onClick={() => setEnviando(false)} />}
+              />
             </div>
           </Colapsavel>
         </>

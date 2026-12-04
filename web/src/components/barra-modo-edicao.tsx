@@ -3,6 +3,7 @@
 import { useState, type ReactNode } from "react";
 import { EditIcon, useEditMode } from "@/components/edit-mode";
 import { BotaoFechar } from "@/components/botao-fechar";
+import { BotaoAjuda, TextoAjuda, useAjuda } from "@/components/dica-ajuda";
 
 /**
  * Barra do modo edição, exibida logo abaixo da topbar: expande (com animação
@@ -42,9 +43,10 @@ export function BarraModoEdicao({
   compacta?: boolean;
 }) {
   const { enabled, toggle } = useEditMode();
+  const ajuda = useAjuda();
 
   return (
-    <Colapsavel aberto={aberto ?? (podeEditar && enabled)}>
+    <Colapsavel aberto={aberto ?? (podeEditar && enabled)} fixo={!compacta}>
       <div
         className={
           compacta
@@ -53,7 +55,7 @@ export function BarraModoEdicao({
         }
       >
         <div
-          className={`relative flex flex-wrap items-center gap-3 py-3 ${
+          className={`relative flex flex-wrap items-center gap-3 py-1.5 ${
             compacta ? "pl-4 pr-12" : "mx-auto max-w-6xl pl-6 pr-14"
           }`}
         >
@@ -61,10 +63,10 @@ export function BarraModoEdicao({
             <EditIcon className="h-4 w-4" />
             Modo edição
           </span>
-          {children}
           {descricao && (
-            <span className="text-sm text-ufsj-gray">{descricao}</span>
+            <BotaoAjuda aberto={ajuda.aberta} onClick={ajuda.alternar} />
           )}
+          {children}
           {acoesDireita && (
             <div className="ml-auto flex items-center gap-3">{acoesDireita}</div>
           )}
@@ -72,9 +74,16 @@ export function BarraModoEdicao({
           <BotaoFechar
             rotulo="Fechar modo edição"
             onClick={onFechar ?? toggle}
-            className={`absolute top-3 ${compacta ? "right-4" : "right-6"}`}
+            className={`absolute top-1 sm:top-3 ${compacta ? "right-4" : "right-6"}`}
           />
         </div>
+        {descricao && (
+          <div className={compacta ? "px-4" : "mx-auto max-w-6xl px-6"}>
+            <TextoAjuda aberta={ajuda.aberta} className="pb-2">
+              <p>{descricao}</p>
+            </TextoAjuda>
+          </div>
+        )}
         {paineis}
       </div>
     </Colapsavel>
@@ -89,9 +98,15 @@ export function BarraModoEdicao({
 export function Colapsavel({
   aberto,
   children,
+  fixo = false,
 }: {
   aberto: boolean;
   children: ReactNode;
+  /**
+   * Fixa o bloco logo abaixo da topbar (que é sticky) ao rolar a página. Só para
+   * a subbar de nível superior; se for mais alta que a janela, rola por dentro.
+   */
+  fixo?: boolean;
 }) {
   const [livre, setLivre] = useState(false);
   // Ao mudar `aberto`, volta a cortar até a transição terminar.
@@ -105,7 +120,7 @@ export function Colapsavel({
     <div
       className={`grid transition-[grid-template-rows] duration-200 ease-out ${
         aberto ? "grid-rows-[1fr]" : "grid-rows-[0fr]"
-      }`}
+      } ${fixo ? "sticky top-[var(--topbar-h,0px)] z-30" : ""}`}
       aria-hidden={!aberto}
       inert={!aberto}
       onTransitionEnd={(e) => {
@@ -113,7 +128,13 @@ export function Colapsavel({
       }}
     >
       <div
-        className={`min-h-0 ${aberto && livre ? "overflow-visible" : "overflow-hidden"}`}
+        className={`min-h-0 ${
+          aberto && livre
+            ? fixo
+              ? "max-h-[calc(100dvh-var(--topbar-h,0px))] overflow-y-auto"
+              : "overflow-visible"
+            : "overflow-hidden"
+        }`}
       >
         {children}
       </div>

@@ -261,7 +261,7 @@ export function DisciplinasLista({
   );
 
   const linhaControles = (
-    <div className="flex flex-wrap items-center gap-x-4 gap-y-3">
+    <div className="flex flex-wrap items-center gap-x-4 gap-y-3 max-sm:justify-center">
       {seletorCurso}
       {ppcs.length > 0 && (
         <>
@@ -271,12 +271,12 @@ export function DisciplinasLista({
               className="hidden h-6 border-l border-ufsj-gray/30 sm:block"
             />
           )}
-          <nav aria-label="PPC" className="flex flex-wrap items-center gap-2">
+          <nav aria-label="PPC" className="flex flex-wrap items-center gap-2 max-sm:w-full max-sm:justify-center">
             {chipsPpc}
           </nav>
           <nav
             aria-label="Visão"
-            className="ml-auto flex flex-wrap items-center gap-2 max-sm:ml-0 max-sm:w-full"
+            className="ml-auto flex flex-wrap items-center gap-2 max-sm:ml-0 max-sm:w-full max-sm:justify-center"
           >
             {/* Lupa na linha dos chips, à esquerda de "Lista"; ao expandir
                 cresce para a esquerda, sem empurrar os chips. */}
@@ -358,7 +358,7 @@ export function DisciplinasLista({
                 if (d) aoClicarLinha(e, d);
               }}
             />
-            <LegendaMapa className="ml-auto mt-4 w-fit" />
+            <LegendaMapa className="ml-auto mt-4 w-fit max-sm:mx-auto" />
           </div>
         </QuickInfoProvider>
       )}

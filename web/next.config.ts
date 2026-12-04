@@ -45,6 +45,19 @@ const headersSeguranca = [
 ];
 
 const nextConfig: NextConfig = {
+  // Só vale no `next dev` (ignorado no build de produção): sem isso, abrir o
+  // app em dev pelo celular (IP da LAN, Tailscale ou túnel) recebe 403 nos
+  // scripts do cliente — a página renderiza, mas não hidrata (botões mortos).
+  // Cada `*` cobre um rótulo do hostname; `**` (só no início) cobre vários.
+  allowedDevOrigins: [
+    "192.168.*.*",
+    "10.*.*.*",
+    "172.*.*.*",
+    "100.*.*.*", // Tailscale (CGNAT)
+    "lenovair", // Tailscale MagicDNS (nome curto desta máquina)
+    "**.ts.net", // Tailscale MagicDNS (nome completo)
+    "**.local", // mDNS (ex.: meu-pc.local)
+  ],
   // Não anuncia a tecnologia do servidor.
   poweredByHeader: false,
   async headers() {

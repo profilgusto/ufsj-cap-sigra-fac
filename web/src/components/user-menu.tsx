@@ -59,7 +59,7 @@ export function UserMenu({
         aria-expanded={aberto}
         aria-label={`Menu de ${nome}`}
         title={nome}
-        className="grid h-11 w-11 sm:h-9 sm:w-9 place-items-center rounded-md text-sm font-semibold text-ufsj-white/90 transition hover:bg-ufsj-white/15"
+        className="grid h-9 w-9 sm:h-8 sm:w-8 place-items-center rounded-md text-sm font-semibold text-ufsj-white/90 transition hover:bg-ufsj-white/15"
       >
         {inicial}
       </button>

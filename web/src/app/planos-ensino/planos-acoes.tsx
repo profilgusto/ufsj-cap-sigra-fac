@@ -15,6 +15,7 @@ import {
 import { BarraModoEdicao, Colapsavel } from "@/components/barra-modo-edicao";
 import { classesBotao } from "@/components/botao";
 import { BotaoFechar } from "@/components/botao-fechar";
+import { BotaoAjuda, TextoAjuda, useAjuda } from "@/components/dica-ajuda";
 import { bloquearSePendente } from "@/components/guarda-alteracoes";
 import { IconeReinicio } from "./botoes-reinicio";
 
@@ -200,6 +201,7 @@ export function BarraEdicaoPlanos({
   // Os modos são exclusivos: ativar um desliga o outro.
   const alternar = (alvo: Exclude<Modo, null>) =>
     setModo(modo === alvo ? null : alvo);
+  const ajudaAtribuir = useAjuda();
 
   return (
     <BarraModoEdicao
@@ -251,35 +253,42 @@ export function BarraEdicaoPlanos({
               titulo="Análise"
               rotuloFechar="Fechar análise"
               onFechar={() => setModo(null)}
+              acoes={
+                <button
+                  type="button"
+                  onClick={() => setAtribuindoRevisao(!atribuindoRevisao)}
+                  aria-pressed={atribuindoRevisao}
+                  className={classesBotao({
+                    tom: atribuindoRevisao ? "critico" : "neutro",
+                    tamanho: "sm",
+                  })}
+                >
+                  Atribuir Análises
+                </button>
+              }
             >
               Os planos que aguardam análise ficam em amarelo. Clique na linha
               (ou no título da disciplina) para abrir o plano, devolvê-lo ao
               docente para revisão ou marcá-lo como válido.
             </PainelModo>
             {/* Sub-painel da Análise: atribuição manual e sorteio das análises. */}
-            <div className="mx-auto max-w-6xl px-6 pb-4">
-              <button
-                type="button"
-                onClick={() => setAtribuindoRevisao(!atribuindoRevisao)}
-                aria-pressed={atribuindoRevisao}
-                className={classesBotao({
-                  tom: atribuindoRevisao ? "critico" : "neutro",
-                  tamanho: "md",
-                })}
-              >
-                Atribuir Análises
-              </button>
+            <div className="mx-auto max-w-6xl px-6 pb-2">
               <Colapsavel aberto={atribuindoRevisao}>
-                <div className="mt-3 rounded border border-ufsj-gray/30 px-4 py-3">
-                  <div className="flex items-center gap-3">
+                <div className="mt-1 rounded border border-ufsj-gray/30 px-4 py-3">
+                  <div className="flex items-center gap-2">
                     <h3 className="text-sm font-semibold text-ink">
                       Atribuir Análises
                     </h3>
+                    <BotaoAjuda
+                      aberto={ajudaAtribuir.aberta}
+                      onClick={ajudaAtribuir.alternar}
+                    />
                     <div className="ml-auto">
                       <BotaoFechar rotulo="Fechar atribuição" onClick={() => setAtribuindoRevisao(false)} />
                     </div>
                   </div>
-                  <p className="mt-1 text-sm text-ufsj-gray">
+                  <TextoAjuda aberta={ajudaAtribuir.aberta} className="pt-1">
+                  <p>
                     Na coluna “Atribuído a”, clique em “+” e escolha um membro
                     do colegiado ou um(a) coordenador(a) deste curso, ou
                     ainda um admin, para entregar a análise daquele plano de ensino — só planos
@@ -289,12 +298,13 @@ export function BarraEdicaoPlanos({
                     nome da pessoa. Enquanto este modo estiver ativo, a linha
                     não abre mais o plano: use o título da disciplina.
                   </p>
-                  <p className="mt-1 text-sm text-ufsj-gray">
+                  <p className="mt-1">
                     As alterações, inclusive as do sorteio, são só um
                     rascunho: elas valem quando você clica em “Salvar
                     Atribuições”, e os membros atribuídos recebem então um
                     e-mail com o link da área de análise.
                   </p>
+                  </TextoAjuda>
                   <SecaoSorteio ativa={atribuindoRevisao} slotRef={setSlotSorteio} />
                 </div>
               </Colapsavel>
@@ -420,8 +430,11 @@ function PainelModo({
   rotuloFechar,
   onFechar,
   slotRef,
+  acoes,
   children,
 }: {
+  /** Botões de sub-ferramentas, na linha do título (logo após o "?"). */
+  acoes?: ReactNode;
   titulo: string;
   rotuloFechar: string;
   onFechar: () => void;
@@ -429,19 +442,22 @@ function PainelModo({
   slotRef?: (el: HTMLElement | null) => void;
   children: ReactNode;
 }) {
+  const ajuda = useAjuda();
   return (
     <div className="mx-auto max-w-6xl px-6">
       <hr className="border-ufsj-gray/30" />
-      <div className="flex items-center gap-3 pt-4 pb-1">
+      <div className="flex items-center gap-2 pt-2 pb-0.5">
         <h2 className="text-base font-semibold text-ink">{titulo}</h2>
+        <BotaoAjuda aberto={ajuda.aberta} onClick={ajuda.alternar} />
+        {acoes && <div className="ml-2 flex items-center gap-2">{acoes}</div>}
         <div className="ml-auto">
           <BotaoFechar rotulo={rotuloFechar} onClick={onFechar} />
         </div>
       </div>
-      <p className={`text-sm text-ufsj-gray ${slotRef ? "pb-3" : "pb-4"}`}>
-        {children}
-      </p>
-      {slotRef && <div ref={slotRef} className="pb-4" />}
+      <TextoAjuda aberta={ajuda.aberta} className="pb-2">
+        <p>{children}</p>
+      </TextoAjuda>
+      {slotRef && <div ref={slotRef} className="pb-2" />}
     </div>
   );
 }
@@ -465,13 +481,15 @@ function SecaoSorteio({
     setAtivaAnterior(ativa);
     if (!ativa) setAberta(false);
   }
+  const ajuda = useAjuda();
   return (
-    <div className="mt-3 rounded border border-ufsj-gray/30">
+    <div className="mt-2 rounded border border-ufsj-gray/30">
+      <div className="flex items-center gap-2 px-4 py-1.5">
       <button
         type="button"
         onClick={() => setAberta(!aberta)}
         aria-expanded={aberta}
-        className="flex w-full items-center gap-2 px-4 py-2 text-left"
+        className="flex items-center gap-2 text-left"
       >
         <span className="text-sm font-semibold text-ink">
           Sortear Atribuições
@@ -493,16 +511,22 @@ function SecaoSorteio({
           <path d="M4 6 8 10 12 6" />
         </svg>
       </button>
+      {aberta && (
+        <BotaoAjuda aberto={ajuda.aberta} onClick={ajuda.alternar} />
+      )}
+      </div>
       <Colapsavel aberto={aberta}>
-        <div className="px-4 pb-3">
-          <p className="text-sm text-ufsj-gray">
-            Marque os membros que participam do sorteio e clique em “Sortear”.
-            Os planos submetidos ainda sem analista são repartidos
-            entre os participantes procurando equilibrar o total de análises
-            de cada um no semestre — as já atribuídas contam.
-          </p>
+        <div className="px-4 pb-2">
+          <TextoAjuda aberta={aberta && ajuda.aberta} className="pb-2">
+            <p>
+              Marque os membros que participam do sorteio e clique em “Sortear”.
+              Os planos submetidos ainda sem analista são repartidos
+              entre os participantes procurando equilibrar o total de análises
+              de cada um no semestre — as já atribuídas contam.
+            </p>
+          </TextoAjuda>
           {/* Participantes + Sortear, encaixados pela tabela. */}
-          <div ref={slotRef} className="mt-3 empty:hidden" />
+          <div ref={slotRef} className="empty:hidden" />
         </div>
       </Colapsavel>
     </div>

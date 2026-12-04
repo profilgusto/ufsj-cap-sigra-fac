@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { MenuNavegacao } from "@/components/menu-navegacao";
 import { FeedbackBotao } from "@/components/feedback-botao";
+import { TopbarFixa } from "@/components/topbar-fixa";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { UserMenu } from "@/components/user-menu";
 import { count, eq } from "drizzle-orm";
@@ -31,6 +32,7 @@ export async function Topbar({
   acoes,
   logoHref = "/inicio",
   semMenuUsuario = false,
+  acaoUsuario,
 }: {
   titulo?: ReactNode;
   subtitulo?: ReactNode;
@@ -42,8 +44,18 @@ export async function Topbar({
   logoHref?: string;
   /** Oculta o menu do usuário (o portal público já traz o seu em `acoes`). */
   semMenuUsuario?: boolean;
+  /** Botão de conta (ex.: login do portal público), sempre no canto direito. */
+  acaoUsuario?: ReactNode;
 }) {
   const usuario = await getUsuarioSessao();
+
+  // Títulos "FAC - Página - Curso…": no celular sobra só "Página".
+  let tituloCurto: { curto: string; resto: string } | null = null;
+  if (typeof titulo === "string" && titulo.startsWith("FAC - ")) {
+    const corpo = titulo.slice("FAC - ".length);
+    const curto = corpo.split(" - ")[0];
+    tituloCurto = { curto, resto: corpo.slice(curto.length) };
+  }
 
   // Chip do menu: pedidos de cadastro pendentes, só para quem os analisa.
   let solicitacoesCadastro = 0;
@@ -66,32 +78,45 @@ export async function Topbar({
   }
 
   return (
+    <TopbarFixa>
     <div className="bg-ufsj-red text-ufsj-white border-b border-white/20">
-      <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-6 gap-y-1 px-4 py-2 sm:gap-y-3 sm:px-6 sm:py-3 sm:min-h-[5.5rem]">
-        <div className="flex min-w-0 items-center gap-3 sm:gap-4">
+      <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-3 gap-y-0 px-3 py-1.5 sm:gap-x-6 sm:gap-y-1 sm:px-6 sm:py-1.5">
+        <div className="flex min-w-0 flex-1 items-center gap-2 sm:flex-none sm:gap-4">
           <Link href={logoHref} className="shrink-0 hover:opacity-90" title="FAC — Início">
             <Image
               src={comBasePath("/logo-cap.svg")}
               alt="UFSJ — Campus Alto Paraopeba"
               width={132}
               height={72}
-              className="h-10 w-auto sm:h-14"
+              className="h-8 w-auto sm:h-10"
               priority
             />
           </Link>
           <div className="min-w-0 leading-tight">
             {sobretitulo && (
-              <div className="topbar-sub text-sm opacity-90">{sobretitulo}</div>
+              <div className="topbar-sub text-xs opacity-90 sm:text-[0.8rem]">{sobretitulo}</div>
             )}
-            <h1 className="truncate text-xl font-bold">{titulo}</h1>
+            <h1 className="text-sm font-bold max-sm:line-clamp-2 sm:truncate sm:text-lg">
+              {tituloCurto ? (
+                <>
+                  {/* No celular só a 1ª parte do título (sem o prefixo "FAC - " e
+                      sem curso/semestre, que já aparecem na página). */}
+                  <span className="max-sm:hidden">FAC - </span>
+                  {tituloCurto.curto}
+                  <span className="max-sm:hidden">{tituloCurto.resto}</span>
+                </>
+              ) : (
+                titulo
+              )}
+            </h1>
             {subtitulo && (
-              <div className="topbar-sub text-sm opacity-90">{subtitulo}</div>
+              <div className="topbar-sub text-xs opacity-90 sm:text-[0.8rem]">{subtitulo}</div>
             )}
           </div>
         </div>
-        <div className="flex shrink-0 flex-wrap items-center justify-end gap-2 sm:gap-4">
+        <div className="ml-auto flex shrink-0 items-center justify-end gap-0.5 sm:gap-4">
           {acoes}
-          <div className="flex items-center gap-1 sm:gap-3">
+          <div className="flex items-center gap-0.5 sm:gap-3">
             {usuario && !semMenuUsuario && (
               <MenuNavegacao grupos={gruposNavegacao(usuario)} />
             )}
@@ -107,9 +132,11 @@ export async function Topbar({
                 feedbacksNovos={feedbacksNovos}
               />
             )}
+            {acaoUsuario}
           </div>
         </div>
       </div>
     </div>
+    </TopbarFixa>
   );
 }

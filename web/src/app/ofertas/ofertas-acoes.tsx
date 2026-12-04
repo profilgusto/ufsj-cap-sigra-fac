@@ -14,6 +14,7 @@ import {
 } from "@/components/edit-mode";
 import { classesBotao } from "@/components/botao";
 import { BotaoFechar } from "@/components/botao-fechar";
+import { CabecalhoPainel } from "@/components/dica-ajuda";
 import { BarraModoEdicao, Colapsavel } from "@/components/barra-modo-edicao";
 
 const OfertasContext = createContext<{
@@ -79,21 +80,16 @@ export function BarraEdicaoOfertas({
         <Colapsavel aberto={atribuindo}>
           <div className="mx-auto max-w-6xl px-6">
             <hr className="border-ufsj-gray/30" />
-            <div className="flex items-center gap-3 pt-4 pb-1">
-              <h2 className="text-base font-semibold text-ink">
-                Atribuir professor(a) às disciplinas do semestre{" "}
-                <strong className="text-lg font-bold">{semestre}</strong>
-              </h2>
-              <div className="ml-auto">
-                <BotaoFechar rotulo="Fechar atribuição" onClick={() => setAtribuindo(false)} />
-              </div>
-            </div>
-            <p className="pb-4 text-sm text-ufsj-gray">
-              Na coluna “Professores”, escolha um(a) docente na lista de cada
-              disciplina e clique em “+” para atribuí-lo(a) à oferta do
-              semestre. Para remover uma atribuição, clique no nome do(a)
-              docente.
-            </p>
+            <CabecalhoPainel
+              titulo={
+                <>
+                  Atribuir professor(a) às disciplinas do semestre{" "}
+                  <strong className="text-lg font-bold">{semestre}</strong>
+                </>
+              }
+              ajuda="Na coluna “Professores”, escolha um(a) docente na lista de cada disciplina e clique em “+” para atribuí-lo(a) à oferta do semestre. Para remover uma atribuição, clique no nome do(a) docente."
+              direita={<BotaoFechar rotulo="Fechar atribuição" onClick={() => setAtribuindo(false)} />}
+            />
           </div>
         </Colapsavel>
       }

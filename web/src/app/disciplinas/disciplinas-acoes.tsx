@@ -16,6 +16,7 @@ import {
 import { BarraModoEdicao, Colapsavel } from "@/components/barra-modo-edicao";
 import { classesBotao } from "@/components/botao";
 import { BotaoFechar } from "@/components/botao-fechar";
+import { CabecalhoPainel } from "@/components/dica-ajuda";
 
 type Modo = "editar" | "revisar" | "apagar" | null;
 
@@ -204,13 +205,11 @@ function PainelModo({
   return (
     <div className="mx-auto max-w-6xl px-6">
       <hr className="border-ufsj-gray/30" />
-      <div className="flex items-center gap-3 pt-4 pb-1">
-        <h2 className="text-base font-semibold text-ink">{titulo}</h2>
-        <div className="ml-auto">
-          <BotaoFechar rotulo={rotuloFechar} onClick={onFechar} />
-        </div>
-      </div>
-      <p className="pb-4 text-sm text-ufsj-gray">{children}</p>
+      <CabecalhoPainel
+        titulo={titulo}
+        ajuda={children}
+        direita={<BotaoFechar rotulo={rotuloFechar} onClick={onFechar} />}
+      />
     </div>
   );
 }

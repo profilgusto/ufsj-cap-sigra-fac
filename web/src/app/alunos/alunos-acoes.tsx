@@ -27,6 +27,7 @@ import {
 import type { AlunoResumo, PreviaSync } from "@/lib/alunos-sync";
 import { Botao, classesBotao } from "@/components/botao";
 import { BotaoFechar } from "@/components/botao-fechar";
+import { CabecalhoPainel } from "@/components/dica-ajuda";
 import { useChamarAtencao } from "@/components/guarda-alteracoes";
 
 type SyncContexto = {
@@ -290,7 +291,7 @@ export function BarraEdicaoAlunos({ podeEditar }: { podeEditar: boolean }) {
       <Colapsavel aberto={aberto}>
         <div className="mx-auto max-w-6xl px-6">
           <hr className="border-ufsj-gray/30" />
-          <div className="flex items-center gap-3 pt-4 pb-3">
+          <div className="flex items-center gap-3 pt-2 pb-1.5">
             <h2 className="text-base font-semibold text-ink">
               Cadastro de aluno(a)
             </h2>
@@ -304,7 +305,7 @@ export function BarraEdicaoAlunos({ podeEditar }: { podeEditar: boolean }) {
             </div>
           </div>
           {/* Voltar a editar dispensa a pergunta de descarte. */}
-          <div className="pb-4" onInput={() => setConfirmando(null)}>
+          <div className="pb-2" onInput={() => setConfirmando(null)}>
             {chave > 0 && (
               <AlunoForm key={chave} formRef={formRef} onSalvo={fechar} />
             )}
@@ -314,38 +315,32 @@ export function BarraEdicaoAlunos({ podeEditar }: { podeEditar: boolean }) {
       <Colapsavel aberto={editando}>
         <div className="mx-auto max-w-6xl px-6">
           <hr className="border-ufsj-gray/30" />
-          <div className="flex items-center gap-3 pt-4 pb-1">
-            <h2 className="text-base font-semibold text-ink">
-              Editar registro de aluno(a)
-            </h2>
-            <div className="ml-auto flex items-center gap-3">
-              {confirmando?.onde === "edicao" && (
-                <PerguntaDescartar
-                  onDescartar={() => confirmando && executar(confirmando.alvo)}
-                />
-              )}
-              <BotaoFechar rotulo="Fechar edição" onClick={() => pedirFechamento("edicao")} />
-            </div>
-          </div>
-          <p className="pb-4 text-sm text-ufsj-gray">
-            Clique no campo que deseja editar
-          </p>
+          <CabecalhoPainel
+            titulo="Editar registro de aluno(a)"
+            ajuda="Clique no campo que deseja editar"
+            direita={
+              <div className="flex items-center gap-3">
+                {confirmando?.onde === "edicao" && (
+                  <PerguntaDescartar
+                    onDescartar={() => confirmando && executar(confirmando.alvo)}
+                  />
+                )}
+                <BotaoFechar rotulo="Fechar edição" onClick={() => pedirFechamento("edicao")} />
+              </div>
+            }
+          />
         </div>
       </Colapsavel>
       <Colapsavel aberto={apagando}>
         <div className="mx-auto max-w-6xl px-6">
           <hr className="border-ufsj-gray/30" />
-          <div className="flex items-center gap-3 pt-4 pb-1">
-            <h2 className="text-base font-semibold text-ink">
-              Apagar registro
-            </h2>
-            <div className="ml-auto">
+          <CabecalhoPainel
+            titulo="Apagar registro"
+            ajuda="Selecione a linha de registro que deseja remover e então confirme"
+            direita={
               <BotaoFechar rotulo="Fechar exclusão" onClick={() => setApagando(false)} />
-            </div>
-          </div>
-          <p className="pb-4 text-sm text-ufsj-gray">
-            Selecione a linha de registro que deseja remover e então confirme
-          </p>
+            }
+          />
         </div>
       </Colapsavel>
     </>

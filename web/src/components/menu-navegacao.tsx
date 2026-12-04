@@ -41,7 +41,7 @@ export function MenuNavegacao({ grupos }: { grupos: GrupoNavegacao[] }) {
         aria-expanded={aberto}
         aria-label="Menu de navegação"
         title="Navegação"
-        className="grid h-11 w-11 place-items-center rounded-md text-ufsj-white/90 transition hover:bg-ufsj-white/15"
+        className="grid h-9 w-9 sm:h-8 sm:w-8 place-items-center rounded-md text-ufsj-white/90 transition hover:bg-ufsj-white/15"
       >
         <svg
           viewBox="0 0 24 24"

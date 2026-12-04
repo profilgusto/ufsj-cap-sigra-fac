@@ -18,6 +18,7 @@ import {
 import { ProfessorForm, formularioSujo } from "./professor-form";
 import { Botao, classesBotao } from "@/components/botao";
 import { BotaoFechar } from "@/components/botao-fechar";
+import { CabecalhoPainel } from "@/components/dica-ajuda";
 import { Colapsavel } from "@/components/barra-modo-edicao";
 import { useChamarAtencao } from "@/components/guarda-alteracoes";
 
@@ -205,9 +206,9 @@ export function BarraEdicaoProfessores({
   }
 
   return (
-    <Colapsavel aberto={visivel}>
+    <Colapsavel aberto={visivel} fixo>
         <div className="border-b border-ufsj-gray/30 bg-card">
-          <div className="relative mx-auto flex max-w-6xl flex-wrap items-center gap-3 py-3 pl-6 pr-14">
+          <div className="relative mx-auto flex max-w-6xl flex-wrap items-center gap-3 py-1.5 pl-6 pr-14">
             <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-ink">
               <EditIcon className="h-4 w-4" />
               Modo edição
@@ -257,7 +258,7 @@ export function BarraEdicaoProfessores({
             )}
             <BotaoFechar
               rotulo="Fechar modo edição"
-              className="absolute right-6 top-3"
+              className="absolute right-6 top-1 sm:top-3"
               onClick={() => pedirFechamento("modo")}
             />
           </div>
@@ -267,7 +268,7 @@ export function BarraEdicaoProfessores({
           <Colapsavel aberto={aberto}>
               <div className="mx-auto max-w-6xl px-6">
                 <hr className="border-ufsj-gray/30" />
-                <div className="flex items-center gap-3 pt-4 pb-3">
+                <div className="flex items-center gap-3 pt-2 pb-1.5">
                   <h2 className="text-base font-semibold text-ink">
                     Cadastro de professor(a)
                   </h2>
@@ -279,7 +280,7 @@ export function BarraEdicaoProfessores({
                   </div>
                 </div>
                 {/* Voltar a editar dispensa a pergunta de descarte. */}
-                <div className="pb-4" onInput={() => setConfirmando(null)}>
+                <div className="pb-2" onInput={() => setConfirmando(null)}>
                   {chave > 0 && (
                     <ProfessorForm
                       key={chave}
@@ -295,38 +296,31 @@ export function BarraEdicaoProfessores({
           <Colapsavel aberto={editando}>
             <div className="mx-auto max-w-6xl px-6">
               <hr className="border-ufsj-gray/30" />
-              <div className="flex items-center gap-3 pt-4 pb-1">
-                <h2 className="text-base font-semibold text-ink">
-                  Editar registro de professor(a)
-                </h2>
-                <div className="ml-auto flex items-center gap-3">
-                  {confirmando?.onde === "edicao" && (
-                    <PerguntaDescartar onDescartar={descartar} />
-                  )}
-                  <BotaoFechar rotulo="Fechar edição" onClick={() => pedirFechamento("edicao")} />
-                </div>
-              </div>
-              <p className="pb-4 text-sm text-ufsj-gray">
-                Clique no campo que deseja editar
-              </p>
+              <CabecalhoPainel
+                titulo="Editar registro de professor(a)"
+                ajuda="Clique no campo que deseja editar"
+                direita={
+                  <div className="flex items-center gap-3">
+                    {confirmando?.onde === "edicao" && (
+                      <PerguntaDescartar onDescartar={descartar} />
+                    )}
+                    <BotaoFechar rotulo="Fechar edição" onClick={() => pedirFechamento("edicao")} />
+                  </div>
+                }
+              />
             </div>
           </Colapsavel>
           {/* Exclusão: a linha clicada pede confirmação num modal. */}
           <Colapsavel aberto={apagando}>
             <div className="mx-auto max-w-6xl px-6">
               <hr className="border-ufsj-gray/30" />
-              <div className="flex items-center gap-3 pt-4 pb-1">
-                <h2 className="text-base font-semibold text-ink">
-                  Apagar registro
-                </h2>
-                <div className="ml-auto">
+              <CabecalhoPainel
+                titulo="Apagar registro"
+                ajuda="Selecione a linha de registro que deseja remover e então confirme"
+                direita={
                   <BotaoFechar rotulo="Fechar exclusão" onClick={() => setApagando(false)} />
-                </div>
-              </div>
-              <p className="pb-4 text-sm text-ufsj-gray">
-                Selecione a linha de registro que deseja remover e então
-                confirme
-              </p>
+                }
+              />
             </div>
           </Colapsavel>
         </div>

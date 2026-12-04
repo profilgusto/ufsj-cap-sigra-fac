@@ -3,6 +3,7 @@
 import { useCallback, useRef, useState, useTransition } from "react";
 import { Botao, classesBotao } from "@/components/botao";
 import { BotaoFechar } from "@/components/botao-fechar";
+import { CabecalhoPainel } from "@/components/dica-ajuda";
 import { ModalConfirmacao } from "@/components/modal-confirmacao";
 import { BarraModoEdicao, Colapsavel } from "@/components/barra-modo-edicao";
 import { usePainelEdicao } from "@/components/painel-edicao";
@@ -80,25 +81,17 @@ export function BarraCursos() {
         <Colapsavel aberto={editandoCampos}>
           <div className="px-4">
             <hr className="border-ufsj-gray/30" />
-            <div className="flex items-center gap-3 pt-4 pb-1">
-              <h3 className="text-base font-semibold text-ink">
-                Editar registro de curso
-              </h3>
-              <div className="ml-auto">
-                <BotaoFechar rotulo="Fechar edição" onClick={() => setModo(null)} />
-              </div>
-            </div>
-            <p className="pb-4 text-sm text-ufsj-gray">
-              Clique no campo que deseja editar. O(a) coordenador(a) é
-              preenchido(a) automaticamente a partir dos usuários de papel
-              coordenação do curso.
-            </p>
+            <CabecalhoPainel
+              titulo="Editar registro de curso"
+              ajuda="Clique no campo que deseja editar. O(a) coordenador(a) é preenchido(a) automaticamente a partir dos usuários de papel coordenação do curso."
+              direita={<BotaoFechar rotulo="Fechar edição" onClick={() => setModo(null)} />}
+            />
           </div>
         </Colapsavel>
         <Colapsavel aberto={cadastrando}>
           <div className="px-4">
             <hr className="border-ufsj-gray/30" />
-            <div className="flex items-center gap-3 pt-4 pb-3">
+            <div className="flex items-center gap-3 pt-2 pb-1.5">
               <h3 className="text-base font-semibold text-ink">
                 Cadastro de curso
               </h3>
@@ -126,7 +119,7 @@ export function BarraCursos() {
               </div>
             </div>
             {/* Voltar a editar dispensa a pergunta de descarte. */}
-            <div className="pb-4" onInput={() => setConfirmando(null)}>
+            <div className="pb-2" onInput={() => setConfirmando(null)}>
               {chave > 0 && (
                 <CursoForm
                   key={chave}
@@ -222,58 +215,35 @@ export function BarraSemestres({
         <Colapsavel aberto={alterandoVigente}>
           <div className="px-4">
             <hr className="border-ufsj-gray/30" />
-            <div className="flex items-center gap-3 pt-4 pb-1">
-              <h3 className="text-base font-semibold text-ink">
-                Alterar semestre vigente
-              </h3>
-              <div className="ml-auto">
-                <BotaoFechar rotulo="Fechar alteração" onClick={() => setModo(null)} />
-              </div>
-            </div>
-            <p className="pb-4 text-sm text-ufsj-gray">
-              Selecione, na lista, o semestre que passará a ser o vigente de
-              todos os cursos e então confirme.
-            </p>
+            <CabecalhoPainel
+              titulo="Alterar semestre vigente"
+              ajuda="Selecione, na lista, o semestre que passará a ser o vigente de todos os cursos e então confirme."
+              direita={<BotaoFechar rotulo="Fechar alteração" onClick={() => setModo(null)} />}
+            />
           </div>
         </Colapsavel>
         {/* Exclusão: a linha clicada pede confirmação num modal. */}
         <Colapsavel aberto={apagando}>
           <div className="px-4">
             <hr className="border-ufsj-gray/30" />
-            <div className="flex items-center gap-3 pt-4 pb-1">
-              <h3 className="text-base font-semibold text-ink">
-                Apagar semestre
-              </h3>
-              <div className="ml-auto">
-                <BotaoFechar rotulo="Fechar exclusão" onClick={() => setModo(null)} />
-              </div>
-            </div>
-            <p className="pb-4 text-sm text-ufsj-gray">
-              Selecione, na lista, o semestre que deseja apagar e então
-              confirme. O semestre é removido de todos os cursos; não é
-              possível apagar o vigente nem um semestre que já tenha ofertas ou
-              solicitações.
-            </p>
+            <CabecalhoPainel
+              titulo="Apagar semestre"
+              ajuda="Selecione, na lista, o semestre que deseja apagar e então confirme. O semestre é removido de todos os cursos; não é possível apagar o vigente nem um semestre que já tenha ofertas ou solicitações."
+              direita={<BotaoFechar rotulo="Fechar exclusão" onClick={() => setModo(null)} />}
+            />
           </div>
         </Colapsavel>
         <Colapsavel aberto={criando}>
           <div className="px-4">
             <hr className="border-ufsj-gray/30" />
-            <div className="flex items-center gap-3 pt-4 pb-3">
-              <h3 className="text-base font-semibold text-ink">
-                Criar semestre
-              </h3>
-              <div className="ml-auto">
-                <BotaoFechar rotulo="Fechar criação" onClick={() => setCriando(false)} />
-              </div>
-            </div>
-            <div className="flex flex-wrap items-center gap-3 pb-4">
+            <CabecalhoPainel
+              titulo="Criar semestre"
+              ajuda="Próximo semestre após o mais recente — criado para todos os cursos do CAP."
+              direita={<BotaoFechar rotulo="Fechar criação" onClick={() => setCriando(false)} />}
+            />
+            <div className="flex flex-wrap items-center gap-3 pb-2">
               <span className="rounded border border-ufsj-gray/30 bg-ufsj-gray/10 px-3 py-2 text-sm font-semibold text-ink">
                 {proximo.ano}/{proximo.numero}
-              </span>
-              <span className="text-sm text-ufsj-gray">
-                Próximo semestre após o mais recente — criado para todos os
-                cursos do CAP.
               </span>
               <button
                 type="button"
@@ -287,7 +257,7 @@ export function BarraSemestres({
               </button>
             </div>
             {erro && (
-              <p role="alert" className="pb-4 text-sm text-accent">
+              <p role="alert" className="pb-2 text-sm text-accent">
                 {erro}
               </p>
             )}

@@ -22,7 +22,7 @@ export default async function RedefinirSenhaPage({
       <Topbar
         titulo="FAC - Definir senha"
         subtitulo={
-          <h2 className="font-normal">Ferramentas de Apoio à Coordenação</h2>
+          <h2 className="font-normal max-sm:hidden">Ferramentas de Apoio à Coordenação</h2>
         }
         semMenuUsuario
       />

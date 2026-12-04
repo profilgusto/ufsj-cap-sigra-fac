@@ -144,7 +144,7 @@ export function EditModeToggle() {
         aria-label="Modo edição"
         title={enabled ? "Modo edição ativado" : "Ativar modo edição"}
         onClick={aoClicar}
-        className={`grid h-11 w-11 sm:h-9 sm:w-9 place-items-center rounded-md transition ${
+        className={`grid h-9 w-9 sm:h-8 sm:w-8 place-items-center rounded-md transition ${
           enabled
             ? "bg-ufsj-white text-ufsj-red"
             : "text-ufsj-white/90 hover:bg-ufsj-white/15"

@@ -230,13 +230,13 @@ export async function DisciplinasPagina({
           <Topbar
             titulo="SIGRA - FAC"
             subtitulo={
-              <h2 className="font-normal">
+              <h2 className="font-normal max-sm:hidden">
                 Ferramentas de Apoio à Coordenação
               </h2>
             }
             logoHref="/"
             semMenuUsuario
-            acoes={<LoginPopover nome={usuario?.nome} />}
+            acaoUsuario={<LoginPopover nome={usuario?.nome} />}
           />
         ) : (
           <Topbar

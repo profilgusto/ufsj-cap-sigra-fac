@@ -46,7 +46,7 @@ export function BarraEdicaoInscricoes({
           <Colapsavel aberto={aberto}>
             <div className="mx-auto max-w-6xl px-6">
               <hr className="border-ufsj-gray/30" />
-              <div className="flex items-center gap-3 pt-4 pb-3">
+              <div className="flex items-center gap-3 pt-2 pb-1.5">
                 <h2 className="text-base font-semibold text-ink">
                   Formulário de inscrição
                 </h2>

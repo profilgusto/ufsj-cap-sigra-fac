@@ -102,6 +102,7 @@ export function DisciplinasMapa({
   const cardRefs = useRef(new Map<string, HTMLElement>());
   // Mais colunas à direita? Mostra um degradê de dica de rolagem (só no celular).
   const [maisADireita, setMaisADireita] = useState(false);
+  const [maisAEsquerda, setMaisAEsquerda] = useState(false);
   const [destaqueId, setDestaqueId] = useState<string | null>(null);
   const [setas, setSetas] = useState<Seta[]>([]);
   const [fantasmas, setFantasmas] = useState<Fantasma[]>([]);
@@ -439,11 +440,40 @@ export function DisciplinasMapa({
 
   function atualizarDica() {
     const v = viewRef.current;
-    if (v) setMaisADireita(v.scrollLeft + v.clientWidth < v.scrollWidth - 4);
+    if (!v) return;
+    setMaisADireita(v.scrollLeft + v.clientWidth < v.scrollWidth - 4);
+    setMaisAEsquerda(v.scrollLeft > 4);
+  }
+
+  // Recalcula a dica quando o mapa muda de tamanho (fontes que terminam de
+  // carregar, rotação do aparelho, busca filtrando cards) — o cálculo só na
+  // montagem/rolagem falhava em alguns navegadores móveis.
+  useEffect(() => {
+    const v = viewRef.current;
+    if (!v || typeof ResizeObserver === "undefined") return;
+    const ro = new ResizeObserver(() => atualizarDica());
+    ro.observe(v);
+    if (v.firstElementChild) ro.observe(v.firstElementChild);
+    return () => ro.disconnect();
+  }, []);
+
+  // Setas do celular: avançam/voltam quase uma tela de colunas.
+  function rolar(sentido: 1 | -1) {
+    const v = viewRef.current;
+    if (v) v.scrollBy({ left: sentido * (v.clientWidth - 40), behavior: "smooth" });
   }
 
   return (
     <div className="relative">
+    {maisADireita && !maisAEsquerda && (
+      <p
+        role="note"
+        className="mb-2 flex items-center justify-center gap-1.5 text-xs font-medium text-ufsj-gray sm:hidden"
+      >
+        Deslize para o lado para ver os demais períodos
+        <span aria-hidden className="animate-pulse text-accent">→</span>
+      </p>
+    )}
     <div
       ref={(el) => {
         viewRef.current = el;
@@ -567,11 +597,39 @@ export function DisciplinasMapa({
       </div>
 
     </div>
-      {maisADireita && (
-        <div
-          aria-hidden
-          className="pointer-events-none absolute inset-y-0 right-0 w-10 bg-gradient-to-l from-card to-transparent sm:hidden"
-        />
+      {(maisADireita || maisAEsquerda) && (
+        <>
+          {/* Degradê de dica na borda direita enquanto houver mais colunas. */}
+          {maisADireita && (
+            <div
+              aria-hidden
+              className="pointer-events-none absolute inset-y-0 right-0 w-10 bg-gradient-to-l from-card to-transparent sm:hidden"
+            />
+          )}
+          {/* Setas fixas à meia altura do mapa; esmaecem sem mais períodos. */}
+          <button
+            type="button"
+            onClick={() => rolar(-1)}
+            disabled={!maisAEsquerda}
+            aria-label="Ver os períodos anteriores"
+            className="absolute left-1 top-1/2 z-30 grid size-10 -translate-y-1/2 place-items-center rounded-full bg-ufsj-red/90 text-white shadow-lg transition-opacity disabled:pointer-events-none disabled:opacity-25 sm:hidden"
+          >
+            <svg viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth={2.5} strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+              <path d="M15 6l-6 6 6 6" />
+            </svg>
+          </button>
+          <button
+            type="button"
+            onClick={() => rolar(1)}
+            disabled={!maisADireita}
+            aria-label="Ver os próximos períodos"
+            className="absolute right-1 top-1/2 z-30 grid size-10 -translate-y-1/2 place-items-center rounded-full bg-ufsj-red/90 text-white shadow-lg transition-opacity disabled:pointer-events-none disabled:opacity-25 sm:hidden"
+          >
+            <svg viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth={2.5} strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+              <path d="M9 6l6 6-6 6" />
+            </svg>
+          </button>
+        </>
       )}
     </div>
   );

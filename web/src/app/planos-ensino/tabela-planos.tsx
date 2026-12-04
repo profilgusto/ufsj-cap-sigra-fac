@@ -1083,16 +1083,16 @@ export function TabelaPlanos({
           <table className="w-full text-sm">
             <thead>
               <tr className="text-left text-xs text-ufsj-gray">
-                <th className="w-8 py-1 font-medium" />
-                <th className="py-1 font-medium">Membro</th>
-                <th className="py-1 font-medium">Papel</th>
-                <th className="py-1 text-right font-medium">Análises no semestre</th>
+                <th className="w-8 py-0.5 font-medium" />
+                <th className="py-0.5 font-medium">Membro</th>
+                <th className="py-0.5 font-medium">Papel</th>
+                <th className="py-0.5 text-right font-medium">Análises no semestre</th>
               </tr>
             </thead>
             <tbody>
               {opcoesRevisor.map((p) => (
                 <tr key={p.id} className="border-t border-ufsj-gray/20">
-                  <td className="py-1">
+                  <td className="py-0.5">
                     <input
                       type="checkbox"
                       id={`sorteio-${p.id}`}
@@ -1101,14 +1101,14 @@ export function TabelaPlanos({
                       className="accent-ufsj-red"
                     />
                   </td>
-                  <td className="py-1">
+                  <td className="py-0.5">
                     <label htmlFor={`sorteio-${p.id}`} className="cursor-pointer">
                       {p.nome}
                     </label>
                   </td>
-                  <td className="py-1 text-ufsj-gray">{p.detalhe}</td>
+                  <td className="py-0.5 text-ufsj-gray">{p.detalhe}</td>
                   <td
-                    className="py-1 text-right tabular-nums"
+                    className="py-0.5 text-right tabular-nums"
                     title="Análises atribuídas no semestre (gravadas + rascunho)"
                   >
                     {cargaAtual.get(p.id) ?? 0}
@@ -1117,7 +1117,7 @@ export function TabelaPlanos({
               ))}
             </tbody>
           </table>
-          <div className="mt-3 flex flex-wrap items-center justify-center gap-3">
+          <div className="mt-2 flex flex-wrap items-center justify-center gap-3">
             <Botao
               tom="confirmar-hover"
               onClick={sortearAnalises}
