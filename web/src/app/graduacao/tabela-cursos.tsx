@@ -56,7 +56,7 @@ export function TabelaCursos({
     // Na edição de campos, o overflow é liberado para os botões "Salvar" /
     // "Descartar" não serem cortados.
     <div className={`${editando ? "" : "overflow-x-auto"} rounded-lg border border-ufsj-gray/30 bg-card shadow-sm`}>
-      <table className="w-full text-sm">
+      <table className="tabela-cards w-full text-sm">
         <thead>
           <tr className="border-b border-ufsj-gray/20 text-left text-xs text-ufsj-gray">
             <th className="px-4 py-3 font-semibold">
@@ -77,10 +77,10 @@ export function TabelaCursos({
                 Sigla
               </BotaoOrdenacao>
             </th>
-            <th className="px-4 py-3 font-semibold">PPC</th>
-            <th className="px-4 py-3 font-semibold">Coordenadoria</th>
-            <th className="px-4 py-3 font-semibold">E-mail da coordenação</th>
-            <th className="px-4 py-3 font-semibold">Coordenador(a)</th>
+            <th className="px-4 py-3 font-semibold col-desktop">PPC</th>
+            <th className="px-4 py-3 font-semibold col-desktop">Coordenadoria</th>
+            <th className="px-4 py-3 font-semibold col-desktop">E-mail da coordenação</th>
+            <th className="px-4 py-3 font-semibold col-desktop">Coordenador(a)</th>
           </tr>
         </thead>
         <tbody className="divide-y divide-ufsj-gray/15">
@@ -89,31 +89,31 @@ export function TabelaCursos({
               <td className="px-4 py-3 font-medium">
                 {editando ? <CelulaCurso curso={c} campo="nome" /> : c.nome}
               </td>
-              <td className="px-4 py-3 text-ufsj-gray">
+              <td data-label="Sigla" className="px-4 py-3 text-ufsj-gray">
                 {editando ? <CelulaCurso curso={c} campo="sigla" /> : c.sigla}
               </td>
-              <td className="px-4 py-3">
+              <td data-label="PPC" className="px-4 py-3">
                 {editando ? (
                   <CelulaPpc curso={c} ppcs={c.ppcs} />
                 ) : (
                   <ChipsPpc ppcs={c.ppcs} />
                 )}
               </td>
-              <td className="px-4 py-3 text-ufsj-gray">
+              <td data-label="Coordenadoria" className="px-4 py-3 text-ufsj-gray">
                 {editando ? (
                   <CelulaCurso curso={c} campo="nomeCoordenadoria" />
                 ) : (
                   maiusculasPrimeiro(c.nomeCoordenadoria)
                 )}
               </td>
-              <td className="px-4 py-3 text-ufsj-gray">
+              <td data-label="E-mail" className="px-4 py-3 text-ufsj-gray">
                 {editando ? (
                   <CelulaCurso curso={c} campo="emailCoordenacao" />
                 ) : (
                   (c.emailCoordenacao ?? "—")
                 )}
               </td>
-              <td className="px-4 py-3 text-ufsj-gray">
+              <td data-label="Coordenador(a)" className="px-4 py-3 text-ufsj-gray">
                 {c.nomeCoordenador ? maiusculasPrimeiro(c.nomeCoordenador) : "—"}
               </td>
             </tr>

@@ -148,7 +148,7 @@ export function TabelaSolicitacoes({
   return (
     <>
       <div className="overflow-x-auto rounded-lg border border-ufsj-gray/30 bg-card shadow-sm">
-        <table className="w-full text-sm">
+        <table className="tabela-cards w-full text-sm">
           <thead className="border-b border-ufsj-gray/20 text-left text-ufsj-gray">
             <FiltrosToggle
               titulo="Solicitações recebidas"
@@ -179,7 +179,7 @@ export function TabelaSolicitacoes({
               <FiltrosStatusTipo statusSel={statusSel} tipoSel={tipoSel} />
             </FiltrosToggle>
             <tr>
-              <th className="whitespace-nowrap px-4 py-3 font-medium">
+              <th className="whitespace-nowrap px-4 py-3 font-medium col-desktop">
                 Protocolo
               </th>
               <th className="whitespace-nowrap px-4 py-3 font-medium">
@@ -218,7 +218,7 @@ export function TabelaSolicitacoes({
                   Status
                 </BotaoOrdenacao>
               </th>
-              <th className="px-4 py-3" />
+              <th className="px-4 py-3 col-desktop" />
             </tr>
           </thead>
           <tbody className="divide-y divide-ufsj-gray/15">
@@ -227,7 +227,7 @@ export function TabelaSolicitacoes({
                 key={s.id}
                 className={`align-top ${s.respondidaEm ? "bg-ufsj-gray/10 opacity-60" : ""}`}
               >
-                <td className="whitespace-nowrap px-4 py-3 font-mono text-xs">
+                <td data-label="Protocolo" className="inline-mobile whitespace-nowrap px-4 py-3 font-mono text-xs">
                   <button
                     type="button"
                     onClick={() => setSelecionadoId(s.id)}
@@ -236,7 +236,7 @@ export function TabelaSolicitacoes({
                     {s.protocolo}
                   </button>
                 </td>
-                <td className="whitespace-nowrap px-4 py-3 text-ufsj-gray">
+                <td className="inline-mobile whitespace-nowrap px-4 py-3 text-ufsj-gray">
                   {fmtData.format(s.criadoEm)}
                 </td>
                 <td className="px-4 py-3">
@@ -248,7 +248,7 @@ export function TabelaSolicitacoes({
                     {s.matricula} · {s.email}
                   </span>
                 </td>
-                <td className="px-4 py-3">
+                <td data-label="Tipo" className="px-4 py-3">
                   <span
                     title={tipoLabel(s)}
                     className="line-clamp-2 max-w-xs"
@@ -256,7 +256,7 @@ export function TabelaSolicitacoes({
                     {tipoLabel(s)}
                   </span>
                 </td>
-                <td className="whitespace-nowrap px-4 py-3">
+                <td data-label="Status" className="whitespace-nowrap px-4 py-3">
                   <div className="flex items-center gap-1.5">
                     <span
                       className={`rounded-full px-2.5 py-0.5 text-xs font-medium ${COR_STATUS[s.status]}`}

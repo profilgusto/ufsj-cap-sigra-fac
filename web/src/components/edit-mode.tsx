@@ -92,7 +92,13 @@ export function EditModeToggle() {
     }
     const r = botaoRef.current?.getBoundingClientRect();
     if (!r) return;
-    setPos({ top: r.bottom + 6, right: window.innerWidth - r.right });
+    // `right` limitado para o balão (w-64 = 256px) caber inteiro na tela:
+    // em telas estreitas o botão fica longe da borda direita.
+    const direitaMax = Math.max(8, window.innerWidth - 256 - 8);
+    setPos({
+      top: r.bottom + 6,
+      right: Math.min(window.innerWidth - r.right, direitaMax),
+    });
     setConfirmando(true);
   }
 
@@ -138,7 +144,7 @@ export function EditModeToggle() {
         aria-label="Modo edição"
         title={enabled ? "Modo edição ativado" : "Ativar modo edição"}
         onClick={aoClicar}
-        className={`grid h-9 w-9 place-items-center rounded-md transition ${
+        className={`grid h-11 w-11 sm:h-9 sm:w-9 place-items-center rounded-md transition ${
           enabled
             ? "bg-ufsj-white text-ufsj-red"
             : "text-ufsj-white/90 hover:bg-ufsj-white/15"

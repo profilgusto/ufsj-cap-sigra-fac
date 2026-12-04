@@ -16,6 +16,7 @@ import { chaveNome } from "./mapa-metadados";
 import { trechosRequisito, type Candidata } from "./requisitos";
 import type { ItemEquivalencia } from "./equivalencias";
 import { classesBotao } from "@/components/botao";
+import { BotaoFechar } from "@/components/botao-fechar";
 import { DisciplinaDetalheModal } from "./disciplina-detalhe-modal";
 
 export type Disciplina = {
@@ -215,7 +216,13 @@ export function QuickInfoProvider({
     const aoTeclar = (e: KeyboardEvent) => {
       if (e.key === "Escape") setCaixa(null);
     };
-    const aoRolar = () => setCaixa(null);
+    const aoRolar = (e: Event) => {
+      // Rolar o conteúdo da própria caixa (ou, no celular, onde ela vira uma
+      // folha fixa no rodapé da tela) não deve fechá-la.
+      if (caixaRef.current?.contains(e.target as Node)) return;
+      if (window.innerWidth < 640) return;
+      setCaixa(null);
+    };
     document.addEventListener("pointerdown", aoApontar);
     document.addEventListener("keydown", aoTeclar);
     window.addEventListener("scroll", aoRolar, true);
@@ -345,6 +352,8 @@ export function QuickInfoProvider({
     );
     // Abre para cima quando o clique cai na metade inferior da janela.
     const acima = caixa.y > window.innerHeight * 0.55;
+    // Celular: folha fixa no rodapé, em largura quase total.
+    const estreito = window.innerWidth < 640;
     // Portal para o <body>: um ancestral com `transform` faria o
     // `position: fixed` ancorar nele em vez de na viewport, deslocando a caixa.
     return createPortal(
@@ -354,14 +363,25 @@ export function QuickInfoProvider({
         // Marca a caixa aberta para quem também escuta Esc (ex.: o modal de
         // análise de solicitação) não fechar junto — ver DetalheModal.
         data-quick-info-caixa
-        className="fixed z-50 max-h-[70vh] w-72 overflow-y-auto rounded-lg border border-ufsj-gray/30 bg-card p-3 text-xs text-ink shadow-xl"
-        style={{
-          left,
-          ...(acima
-            ? { bottom: window.innerHeight - caixa.y + 14 }
-            : { top: caixa.y + 14 }),
-        }}
+        className={`fixed z-50 overflow-y-auto rounded-lg border border-ufsj-gray/30 bg-card p-3 text-xs text-ink shadow-xl ${
+          estreito ? "inset-x-2 bottom-2 max-h-[65vh]" : "max-h-[70vh] w-72"
+        }`}
+        style={
+          estreito
+            ? undefined
+            : {
+                left,
+                ...(acima
+                  ? { bottom: window.innerHeight - caixa.y + 14 }
+                  : { top: caixa.y + 14 }),
+              }
+        }
       >
+        {estreito && (
+          <div className="flex justify-end">
+            <BotaoFechar rotulo="Fechar informações" onClick={fechar} />
+          </div>
+        )}
         {caixa.pilha.length > 0 && (
           <button
             type="button"

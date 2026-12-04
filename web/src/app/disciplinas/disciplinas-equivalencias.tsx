@@ -156,12 +156,12 @@ export function DisciplinasEquivalencias({
           linhas.length === 0 ? "hidden" : ""
         }`}
       >
-        <table className="w-full table-fixed text-sm">
+        <table className="tabela-cards w-full table-fixed text-sm">
           <colgroup>
             <col className="w-[50%]" />
             <col className="w-[50%]" />
           </colgroup>
-          <thead>
+          <thead className="col-desktop">
             <tr className="border-b border-ufsj-gray/20 text-left text-xs uppercase tracking-wide text-ufsj-gray">
               <th className="px-4 py-3 font-semibold">Componente Curricular 2010</th>
               <th className="px-4 py-3 font-semibold">Componente Curricular 2023</th>
@@ -170,7 +170,7 @@ export function DisciplinasEquivalencias({
           <tbody className="divide-y divide-ufsj-gray/15">
             {linhas.map((linha, i) => (
               <tr key={i} className="align-top">
-                <td className="px-4 py-3">
+                <td data-label="PPC 2010" className="px-4 py-3">
                   <CelulaItens
                     itens={linha.antigos}
                     opcoesOutroLado={opcoes2023}
@@ -178,7 +178,7 @@ export function DisciplinasEquivalencias({
                     edicao={edicao}
                   />
                 </td>
-                <td className="border-l border-ufsj-gray/15 px-4 py-3">
+                <td data-label="PPC 2023" className="px-4 py-3 md:border-l md:border-ufsj-gray/15">
                   <CelulaItens
                     itens={linha.novos}
                     opcoesOutroLado={opcoes2010}

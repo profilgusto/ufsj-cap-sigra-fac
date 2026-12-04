@@ -100,6 +100,8 @@ export function DisciplinasMapa({
   const viewRef = useRef<HTMLDivElement>(null);
   const gradeRef = useRef<HTMLDivElement>(null);
   const cardRefs = useRef(new Map<string, HTMLElement>());
+  // Mais colunas à direita? Mostra um degradê de dica de rolagem (só no celular).
+  const [maisADireita, setMaisADireita] = useState(false);
   const [destaqueId, setDestaqueId] = useState<string | null>(null);
   const [setas, setSetas] = useState<Seta[]>([]);
   const [fantasmas, setFantasmas] = useState<Fantasma[]>([]);
@@ -435,8 +437,21 @@ export function DisciplinasMapa({
     </div>
   );
 
+  function atualizarDica() {
+    const v = viewRef.current;
+    if (v) setMaisADireita(v.scrollLeft + v.clientWidth < v.scrollWidth - 4);
+  }
+
   return (
-    <div ref={viewRef} className="overflow-x-auto pb-2">
+    <div className="relative">
+    <div
+      ref={(el) => {
+        viewRef.current = el;
+        if (el) queueMicrotask(atualizarDica);
+      }}
+      onScroll={atualizarDica}
+      className="overflow-x-auto pb-2"
+    >
       <div ref={gradeRef} className="relative flex w-max items-start gap-3">
         {colunas.map((c) => {
           const optativas = !/^\d/.test(c.periodo);
@@ -551,6 +566,13 @@ export function DisciplinasMapa({
         ))}
       </div>
 
+    </div>
+      {maisADireita && (
+        <div
+          aria-hidden
+          className="pointer-events-none absolute inset-y-0 right-0 w-10 bg-gradient-to-l from-card to-transparent sm:hidden"
+        />
+      )}
     </div>
   );
 }

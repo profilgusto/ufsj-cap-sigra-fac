@@ -49,7 +49,7 @@ export function ThemeToggle() {
       onClick={alternar}
       aria-label={escuro ? "Ativar tema claro" : "Ativar tema escuro"}
       title={escuro ? "Tema claro" : "Tema escuro"}
-      className="grid h-9 w-9 place-items-center rounded-md text-ufsj-white/90 transition hover:bg-ufsj-white/15"
+      className="grid h-11 w-11 sm:h-9 sm:w-9 place-items-center rounded-md text-ufsj-white/90 transition hover:bg-ufsj-white/15"
     >
       {/* Antes da hidratação `tema` é null: renderiza vazio para não divergir. */}
       {tema === null ? null : escuro ? (

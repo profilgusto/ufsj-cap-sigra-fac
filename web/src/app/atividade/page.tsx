@@ -195,8 +195,8 @@ export default async function AtividadePage({
           </div>
 
           <div className="overflow-x-auto rounded-lg border border-ufsj-gray/30 bg-card shadow-sm">
-            <table className="w-full text-sm">
-              <thead className="border-b border-ufsj-gray/20 text-left text-ufsj-gray">
+            <table className="tabela-cards w-full text-sm">
+              <thead className="col-desktop border-b border-ufsj-gray/20 text-left text-ufsj-gray">
                 <tr>
                   <th className="whitespace-nowrap px-4 py-3 font-medium">
                     Quando
@@ -209,10 +209,10 @@ export default async function AtividadePage({
               <tbody className="divide-y divide-ufsj-gray/15">
                 {eventos.map((e) => (
                   <tr key={e.id} className="align-top">
-                    <td className="whitespace-nowrap px-4 py-3 text-ufsj-gray">
+                    <td className="inline-mobile whitespace-nowrap px-4 py-3 text-ufsj-gray">
                       {fmtData.format(e.criadoEm)}
                     </td>
-                    <td className="whitespace-nowrap px-4 py-3">
+                    <td className="inline-mobile whitespace-nowrap px-4 py-3">
                       <span
                         className={`rounded-full px-2.5 py-0.5 text-xs font-medium ${
                           COR_ENTIDADE[e.entidade] ??
@@ -223,7 +223,7 @@ export default async function AtividadePage({
                       </span>
                     </td>
                     <td className="px-4 py-3">{e.descricao}</td>
-                    <td className="whitespace-nowrap px-4 py-3 text-ufsj-gray">
+                    <td data-label="Por" className="px-4 py-3 text-ufsj-gray">
                       {e.ator ?? "—"}
                     </td>
                   </tr>

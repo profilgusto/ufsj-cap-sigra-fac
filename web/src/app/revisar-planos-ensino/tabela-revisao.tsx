@@ -95,7 +95,7 @@ export function TabelaRevisao({
   return (
     <>
       <div className="overflow-x-auto rounded-lg border border-ufsj-gray/30 bg-card shadow-sm">
-        <table className="w-full text-sm">
+        <table className="tabela-cards w-full text-sm">
           <thead>
             <tr>
               <th
@@ -112,7 +112,7 @@ export function TabelaRevisao({
                     onChange={setBusca}
                     rotulo="Buscar disciplina ou docente"
                     placeholder="Buscar por disciplina ou docente…"
-                    larguraAberta="w-72"
+                    larguraAberta="w-[min(18rem,calc(100vw-4rem))]"
                   />
                   <ChipToggle
                     rotulo="Atribuídos a mim"
@@ -152,7 +152,7 @@ export function TabelaRevisao({
                   Status
                 </BotaoOrdenacao>
               </th>
-              <th className="px-4 py-3 font-semibold">
+              <th className="px-4 py-3 font-semibold col-desktop">
                 <BotaoOrdenacao
                   ativo={campo === "atribuido"}
                   dir={dir}
@@ -198,8 +198,8 @@ export function TabelaRevisao({
                     {o.periodo} período · PPC {o.curriculo}
                   </p>
                 </td>
-                <td className="px-4 py-3">{o.docentes.join(" · ")}</td>
-                <td className="px-4 py-3 text-center">
+                <td data-label="Docente(s)" className="px-4 py-3">{o.docentes.join(" · ")}</td>
+                <td data-label="Status" className="px-4 py-3 text-center">
                   <span
                     className={`inline-flex flex-col items-center rounded-2xl px-3 py-1 text-center text-xs font-medium leading-tight ${o.statusCls}`}
                   >
@@ -211,7 +211,7 @@ export function TabelaRevisao({
                     )}
                   </span>
                 </td>
-                <td className="px-4 py-3">
+                <td data-label="Atribuído a" className="px-4 py-3">
                   {o.revisores.length > 0 ? (
                     o.revisores.map((r) => r.nome).join(" · ")
                   ) : (

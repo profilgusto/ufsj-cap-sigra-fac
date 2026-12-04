@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { MenuNavegacao } from "@/components/menu-navegacao";
 import { FeedbackBotao } from "@/components/feedback-botao";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { UserMenu } from "@/components/user-menu";
@@ -8,11 +9,12 @@ import { count, eq } from "drizzle-orm";
 import { db, tables } from "@/db";
 import { getUsuarioSessao, ROTULO_PAPEL, temPapel } from "@/lib/auth";
 import { comBasePath } from "@/lib/base-path";
+import { gruposNavegacao } from "@/lib/navegacao";
 
 const SUBTITULO_PADRAO = (
   <>
-    <span className="block">Ferramentas de Apoio à Coordenação</span>
-    <span className="block opacity-90">UFSJ · Campus Alto Paraopeba</span>
+    <span className="block max-sm:hidden">Ferramentas de Apoio à Coordenação</span>
+    <span className="block opacity-90 max-sm:hidden">UFSJ · Campus Alto Paraopeba</span>
   </>
 );
 
@@ -65,29 +67,34 @@ export async function Topbar({
 
   return (
     <div className="bg-ufsj-red text-ufsj-white border-b border-white/20">
-      <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-6 gap-y-3 px-6 py-3 min-h-[5.5rem]">
-        <div className="flex min-w-0 items-center gap-4">
+      <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-6 gap-y-1 px-4 py-2 sm:gap-y-3 sm:px-6 sm:py-3 sm:min-h-[5.5rem]">
+        <div className="flex min-w-0 items-center gap-3 sm:gap-4">
           <Link href={logoHref} className="shrink-0 hover:opacity-90" title="FAC — Início">
             <Image
               src={comBasePath("/logo-cap.svg")}
               alt="UFSJ — Campus Alto Paraopeba"
               width={132}
               height={72}
-              className="h-14 w-auto"
+              className="h-10 w-auto sm:h-14"
               priority
             />
           </Link>
           <div className="min-w-0 leading-tight">
             {sobretitulo && (
-              <div className="text-sm opacity-90">{sobretitulo}</div>
+              <div className="topbar-sub text-sm opacity-90">{sobretitulo}</div>
             )}
             <h1 className="truncate text-xl font-bold">{titulo}</h1>
-            {subtitulo && <div className="text-sm opacity-90">{subtitulo}</div>}
+            {subtitulo && (
+              <div className="topbar-sub text-sm opacity-90">{subtitulo}</div>
+            )}
           </div>
         </div>
-        <div className="flex shrink-0 flex-wrap items-center justify-end gap-4">
+        <div className="flex shrink-0 flex-wrap items-center justify-end gap-2 sm:gap-4">
           {acoes}
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-1 sm:gap-3">
+            {usuario && !semMenuUsuario && (
+              <MenuNavegacao grupos={gruposNavegacao(usuario)} />
+            )}
             {usuario && !semMenuUsuario && <FeedbackBotao />}
             <ThemeToggle />
             {usuario && !semMenuUsuario && (

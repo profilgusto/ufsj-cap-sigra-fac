@@ -126,7 +126,7 @@ export function TabelaOfertas({
         className={`${atribuindo ? "" : "overflow-x-auto"} rounded-lg border border-ufsj-gray/30 bg-card shadow-sm`}
       >
         {/* Larguras fixas, para as colunas não mudarem com o conteúdo. */}
-        <table className="w-full table-fixed text-sm">
+        <table className="tabela-cards w-full table-fixed text-sm">
           <colgroup>
             <col className="w-[9%]" />
             <col className="w-[11%]" />
@@ -136,7 +136,7 @@ export function TabelaOfertas({
           </colgroup>
           <thead>
             <tr className="border-b border-ufsj-gray/20 text-left text-xs uppercase tracking-wide text-ufsj-gray">
-              <th className="px-4 py-3 font-semibold">PPC</th>
+              <th className="px-4 py-3 font-semibold col-desktop">PPC</th>
               <th className="px-4 py-3 font-semibold">
                 <BotaoOrdenacao
                   ativo={campo === "periodo"}
@@ -173,7 +173,7 @@ export function TabelaOfertas({
                     onChange={setBusca}
                     rotulo="Buscar oferta"
                     placeholder="Buscar por disciplina ou professor…"
-                    larguraAberta="w-96"
+                    larguraAberta="w-[min(24rem,calc(100vw-4rem))]"
                   />
                 </div>
               </th>
@@ -193,17 +193,17 @@ export function TabelaOfertas({
                       : ""
                   }`}
                 >
-                  <td className="whitespace-nowrap px-4 py-3 text-ufsj-gray">
+                  <td data-label="PPC" className="inline-mobile whitespace-nowrap px-4 py-3 text-ufsj-gray">
                     {l.curriculo}
                   </td>
-                  <td className="whitespace-nowrap px-4 py-3 text-ufsj-gray">
+                  <td data-label="Período" className="inline-mobile whitespace-nowrap px-4 py-3 text-ufsj-gray">
                     {l.periodo}
                   </td>
                   <td className="px-4 py-3 font-medium">
                     {l.componenteCurricular}
                   </td>
                   {/* Ocupa também a coluna da lupa, para ter mais espaço. */}
-                  <td colSpan={2} className="px-4 py-3">
+                  <td colSpan={2} data-label="Professores" className="px-4 py-3">
                     <div className="flex flex-wrap items-center gap-2">
                       {l.docentes.map((doc) =>
                         podeEditar && atribuindo && l.ofertaId ? (

@@ -89,7 +89,7 @@ export function TabelaUsuarios({
     <div
       className={`${editando ? "" : "overflow-x-auto"} rounded-lg border border-ufsj-gray/30 bg-card shadow-sm`}
     >
-      <table className="w-full text-sm">
+      <table className="tabela-cards w-full text-sm">
         <thead>
           <tr className="border-b border-ufsj-gray/20 text-left text-xs uppercase tracking-wide text-ufsj-gray">
             <th className="px-4 py-3 font-semibold">

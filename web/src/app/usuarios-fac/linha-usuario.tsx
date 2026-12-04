@@ -71,15 +71,15 @@ export function LinhaUsuario({
         )}
         {souEu && <span className="ml-2 text-xs text-ufsj-gray">(você)</span>}
       </td>
-      <td className="px-4 py-3 text-ufsj-gray">{usuario.email}</td>
-      <td className="px-4 py-3">
+      <td data-label="E-mail" className="px-4 py-3 text-ufsj-gray">{usuario.email}</td>
+      <td data-label="Papel" className="px-4 py-3">
         {editando && !souEu ? (
           <CelulaEditavel usuario={usuario} campo="papel" cursos={cursos} />
         ) : (
           ROTULO_PAPEL_UI[usuario.papel]
         )}
       </td>
-      <td className="px-4 py-3">
+      <td data-label="Curso" className="px-4 py-3">
         {usuario.papel === "coordenacao" || usuario.papel === "colegiado" ? (
           editando ? (
             <CelulaEditavel usuario={usuario} campo="curso" cursos={cursos} />
@@ -90,7 +90,7 @@ export function LinhaUsuario({
           <span className="text-ufsj-gray">todos</span>
         )}
       </td>
-      <td className="px-4 py-3">
+      <td data-label="Situação" className="px-4 py-3">
         {editando && !souEu ? (
           <CelulaEditavel usuario={usuario} campo="situacao" cursos={cursos} />
         ) : usuario.ativo ? (

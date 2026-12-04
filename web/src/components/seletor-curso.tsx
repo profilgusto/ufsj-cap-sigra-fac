@@ -39,14 +39,14 @@ export function SeletorCurso({
   }
 
   return (
-    <label className="flex items-center gap-2 text-sm text-ufsj-gray">
+    <label className="flex w-full items-center gap-2 text-sm text-ufsj-gray sm:w-auto">
       <span>Curso:</span>
       <select
         id="seletor-curso"
         name="curso"
         value={siglaAtiva}
         onChange={(e) => trocar(e.target.value)}
-        className="rounded border border-ufsj-gray/40 px-3 py-1.5 text-ink"
+        className="min-w-0 flex-1 rounded border border-ufsj-gray/40 px-3 py-1.5 text-ink max-sm:min-h-10 sm:flex-none"
       >
         {cursos.map((c) => (
           <option key={c.sigla} value={c.sigla}>

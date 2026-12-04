@@ -1,17 +1,10 @@
 import Link from "next/link";
 import { BotaoGithub } from "@/components/botao-github";
-import {
-  getUsuarioSessao,
-  podeUsarFerramentas,
-  podeVerAlunos,
-  temPapel,
-  type UsuarioSessao,
-} from "@/lib/auth";
+import { getUsuarioSessao, type UsuarioSessao } from "@/lib/auth";
+import { gruposNavegacao } from "@/lib/navegacao";
 
 const LINK =
-  "underline-offset-2 hover:text-ink hover:underline focus-visible:underline";
-
-type Item = { href: string; rotulo: string };
+  "underline-offset-2 hover:text-ink hover:underline focus-visible:underline max-sm:inline-block max-sm:py-2.5 max-sm:text-sm";
 
 /**
  * Rodapé da área logada (`/inicio`), no mesmo padrão visual do `Rodape` do
@@ -19,56 +12,7 @@ type Item = { href: string; rotulo: string };
  * papel do usuário (mesmas regras do cartão de funcionalidades e do menu).
  */
 export function RodapeFac({ usuario }: { usuario: UsuarioSessao }) {
-  const ferramentas = podeUsarFerramentas(usuario);
-  const admin = temPapel(usuario.papel, "admin");
-  const sigra = temPapel(usuario.papel, "sigra");
-
-  const curriculo: Item[] = [
-    { href: "/disciplinas", rotulo: "Disciplinas" },
-    { href: "/disciplinas?visao=mapa", rotulo: "Mapa curricular" },
-    {
-      href: "/disciplinas?visao=equivalencias",
-      rotulo: "Equivalências entre PPCs",
-    },
-    { href: "/professores", rotulo: "Professores" },
-  ];
-  const semestre: Item[] = [
-    { href: "/ofertas", rotulo: "Ofertas do Semestre" },
-    ...(ferramentas
-      ? [{ href: "/planos-ensino", rotulo: "Planos de Ensino" }]
-      : usuario.papel === "colegiado"
-        ? [
-            {
-              href: "/revisar-planos-ensino",
-              rotulo: "Analisar Planos de Ensino",
-            },
-          ]
-        : []),
-  ];
-  const discentes: Item[] = [
-    ...(podeVerAlunos(usuario)
-      ? [{ href: "/alunos", rotulo: "Alunos" }]
-      : []),
-    ...(ferramentas
-      ? [{ href: "/inscricoes-periodicas", rotulo: "Inscrição Periódica" }]
-      : []),
-  ];
-  const administracao: Item[] = [
-    ...(admin
-      ? [
-          { href: "/atividade", rotulo: "Log de Atividades" },
-          { href: "/usuarios-fac", rotulo: "Usuários do FAC" },
-        ]
-      : []),
-    ...(sigra ? [{ href: "/graduacao", rotulo: "Gerenciar graduação" }] : []),
-  ];
-
-  const colunas: { id: string; titulo: string; itens: Item[] }[] = [
-    { id: "curriculo", titulo: "Currículo", itens: curriculo },
-    { id: "semestre", titulo: "Semestre letivo", itens: semestre },
-    { id: "discentes", titulo: "Discentes", itens: discentes },
-    { id: "administracao", titulo: "Administração", itens: administracao },
-  ].filter((c) => c.itens.length > 0);
+  const colunas = gruposNavegacao(usuario);
 
   return (
     <footer className="mt-12 border-t border-ufsj-gray/20 bg-[color-mix(in_srgb,var(--color-surface)_94%,black)] text-ink/70">

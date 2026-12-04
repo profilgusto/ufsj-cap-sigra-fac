@@ -55,9 +55,9 @@ const BASE =
   "inline-flex items-center justify-center gap-1.5 rounded border font-medium normal-case tracking-normal transition-colors disabled:cursor-not-allowed disabled:opacity-50";
 
 const TAMANHOS: Record<TamanhoBotao, string> = {
-  icone: "h-8 w-8 text-sm",
-  xs: "px-3 py-1 text-xs",
-  sm: "px-3 py-1.5 text-sm",
+  icone: "h-8 w-8 text-sm max-sm:h-10 max-sm:w-10",
+  xs: "px-3 py-1 text-xs max-sm:min-h-9",
+  sm: "px-3 py-1.5 text-sm max-sm:min-h-10",
   md: "px-4 py-2 text-sm",
   lg: "px-5 py-2.5 text-base",
 };

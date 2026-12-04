@@ -82,7 +82,11 @@ export function PainelEdicao({
     }
     const r = botaoRef.current?.getBoundingClientRect();
     if (!r) return;
-    setPos({ top: r.bottom + 6, right: window.innerWidth - r.right });
+    const direitaMax = Math.max(8, window.innerWidth - 256 - 8);
+    setPos({
+      top: r.bottom + 6,
+      right: Math.min(window.innerWidth - r.right, direitaMax),
+    });
     setConfirmando(true);
   }
 
@@ -142,7 +146,7 @@ export function PainelEdicao({
               aria-label={`Modo edição: ${titulo}`}
               title={editando ? "Fechar modo edição" : "Ativar modo edição"}
               onClick={aoClicarLapis}
-              className={`ml-auto grid h-9 w-9 place-items-center rounded-md border transition ${
+              className={`ml-auto grid h-11 w-11 sm:h-9 sm:w-9 place-items-center rounded-md border transition ${
                 editando
                   ? "border-ufsj-red bg-ufsj-red text-ufsj-white"
                   : "border-transparent text-ufsj-gray hover:text-accent"

@@ -2,7 +2,7 @@ import Link from "next/link";
 import { BotaoGithub } from "@/components/botao-github";
 
 const LINK =
-  "underline-offset-2 hover:text-ink hover:underline focus-visible:underline";
+  "underline-offset-2 hover:text-ink hover:underline focus-visible:underline max-sm:inline-block max-sm:py-2.5 max-sm:text-sm";
 
 /** Páginas dos cursos de graduação do CAP, em ordem alfabética pelo nome. */
 const CURSOS = [

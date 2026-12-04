@@ -19,7 +19,7 @@ export function BotaoFechar({
       aria-label={rotulo}
       title={rotulo}
       onClick={onClick}
-      className={`grid size-7 shrink-0 place-items-center rounded text-ufsj-gray transition-colors hover:text-accent ${className}`}
+      className={`grid size-10 shrink-0 sm:size-7 place-items-center rounded text-ufsj-gray transition-colors hover:text-accent ${className}`}
     >
       <svg
         viewBox="0 0 24 24"

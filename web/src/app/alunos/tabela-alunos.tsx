@@ -87,7 +87,7 @@ export function TabelaAlunos({
 
       {/* Na edição, o overflow é liberado para "Salvar"/"Descartar" não serem cortados. */}
       <div className={`${editando ? "" : "overflow-x-auto"} rounded-lg border border-ufsj-gray/30 bg-card shadow-sm`}>
-        <table className="w-full text-sm">
+        <table className="tabela-cards w-full text-sm">
           <thead>
             <tr className="border-b border-ufsj-gray/20 text-left text-xs uppercase tracking-wide text-ufsj-gray">
               <th className="px-4 py-3 font-semibold">
@@ -99,7 +99,7 @@ export function TabelaAlunos({
                   Nome
                 </BotaoOrdenacao>
               </th>
-              <th className="px-4 py-3 font-semibold">Matrícula</th>
+              <th className="px-4 py-3 font-semibold col-desktop">Matrícula</th>
               <th className="px-4 py-3 font-semibold">
                 <BotaoOrdenacao
                   ativo={campo === "ingresso"}
@@ -109,7 +109,7 @@ export function TabelaAlunos({
                   Ingresso
                 </BotaoOrdenacao>
               </th>
-              <th className="px-4 py-3 font-semibold">E-mail</th>
+              <th className="px-4 py-3 font-semibold col-desktop">E-mail</th>
               {/* Lupa à direita; ao expandir cresce para a esquerda, por cima
                   do cabeçalho, sem alterar a largura das colunas. */}
               <th className="relative w-12 px-2">
@@ -119,7 +119,7 @@ export function TabelaAlunos({
                     onChange={setBusca}
                     rotulo="Buscar aluno"
                     placeholder="Buscar por nome, matrícula ou e-mail…"
-                    larguraAberta="w-96"
+                    larguraAberta="w-[min(24rem,calc(100vw-4rem))]"
                   />
                 </div>
               </th>
@@ -150,7 +150,7 @@ export function TabelaAlunos({
                     a.nome
                   )}
                 </td>
-                <td className="px-4 py-3 font-mono text-xs text-ufsj-gray">
+                <td data-label="Matrícula" className="px-4 py-3 font-mono text-xs text-ufsj-gray">
                   {editando ? (
                     <CelulaEditavel aluno={a} campo="matricula">
                       {a.matricula}
@@ -159,7 +159,7 @@ export function TabelaAlunos({
                     a.matricula
                   )}
                 </td>
-                <td className="px-4 py-3 whitespace-nowrap text-ufsj-gray">
+                <td data-label="Ingresso" className="px-4 py-3 whitespace-nowrap text-ufsj-gray">
                   {editando ? (
                     <CelulaEditavel aluno={a} campo="periodoIngresso">
                       {a.periodoIngresso || "—"}
@@ -168,7 +168,7 @@ export function TabelaAlunos({
                     a.periodoIngresso || "—"
                   )}
                 </td>
-                <td className="px-4 py-3">
+                <td data-label="E-mail" className="px-4 py-3">
                   {editando ? (
                     <CelulaEditavel aluno={a} campo="email">
                       {a.email || <span className="text-ufsj-gray/70">—</span>}

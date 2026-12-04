@@ -276,7 +276,7 @@ export function DisciplinasLista({
           </nav>
           <nav
             aria-label="Visão"
-            className="ml-auto flex flex-wrap items-center gap-2"
+            className="ml-auto flex flex-wrap items-center gap-2 max-sm:ml-0 max-sm:w-full"
           >
             {/* Lupa na linha dos chips, à esquerda de "Lista"; ao expandir
                 cresce para a esquerda, sem empurrar os chips. */}
@@ -406,7 +406,7 @@ export function DisciplinasLista({
                 {/^\d/.test(periodo) ? `${periodo} período` : "Optativas"}
               </h2>
               <div className="overflow-x-auto rounded-lg border border-ufsj-gray/30 bg-card shadow-sm">
-                <table className="w-full table-fixed text-sm">
+                <table className="tabela-cards w-full table-fixed text-sm">
                   <colgroup>
                     <col className="w-[26%]" />
                     <col className="w-[6%]" />
@@ -415,7 +415,7 @@ export function DisciplinasLista({
                     <col className="w-[23%]" />
                     {mostrarChips && <col className="w-[12%]" />}
                   </colgroup>
-                  <thead>
+                  <thead className="col-desktop">
                     <tr className="border-b border-ufsj-gray/20 text-left text-xs uppercase tracking-wide text-ufsj-gray">
                       <th className="px-4 py-3 font-semibold">
                         Nome da Disciplina
@@ -446,19 +446,19 @@ export function DisciplinasLista({
                         <td className="px-4 py-3 font-medium">
                           {d.componenteCurricular}
                         </td>
-                        <td className="px-4 py-3 whitespace-nowrap text-ufsj-gray">
+                        <td data-label="CH" className="px-4 py-3 whitespace-nowrap text-ufsj-gray">
                           {d.chTotal}
                         </td>
-                        <td className="px-4 py-3 text-ufsj-gray">
+                        <td data-label="Dep." className="px-4 py-3 text-ufsj-gray">
                           {departamentoDe(d, anoAtivo, departamentoPorId)}
                         </td>
-                        <td className="px-4 py-3">
+                        <td data-label="Pré-requisito" className="px-4 py-3">
                           <Requisito
                             valor={d.preRequisito}
                             candidatas={candidatas}
                           />
                         </td>
-                        <td className="px-4 py-3">
+                        <td data-label="Correquisito" className="px-4 py-3">
                           <Requisito
                             valor={d.correquisito}
                             candidatas={candidatas}

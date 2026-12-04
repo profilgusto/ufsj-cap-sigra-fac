@@ -80,7 +80,7 @@ export function SeletorSemestre({
   }
 
   return (
-    <label className="flex items-center gap-2 text-sm text-ufsj-gray">
+    <label className="flex w-full items-center gap-2 text-sm text-ufsj-gray sm:w-auto">
       <span>{rotulo}:</span>
       <select
         id="seletor-semestre"
@@ -89,7 +89,7 @@ export function SeletorSemestre({
         disabled={desabilitado}
         title={desabilitado ? motivoDesabilitado : undefined}
         onChange={(e) => trocar(e.target.value)}
-        className="rounded border border-ufsj-gray/40 px-3 py-1.5 text-ink"
+        className="min-w-0 flex-1 rounded border border-ufsj-gray/40 px-3 py-1.5 text-ink max-sm:min-h-10 sm:flex-none"
       >
         {semestres.map((s) => (
           <option key={s.valor} value={s.valor}>

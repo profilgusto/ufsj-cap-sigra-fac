@@ -334,7 +334,7 @@ export function VisaoDisciplinas({
             </span>
           </summary>
           <div className="overflow-x-auto border-t border-ufsj-gray/20">
-            <table className="w-full text-sm">
+            <table className="tabela-cards w-full text-sm">
               <thead className="border-b border-ufsj-gray/20 text-left text-ufsj-gray">
                 <tr>
                   <th className="whitespace-nowrap px-4 py-2 font-medium">
@@ -391,7 +391,7 @@ export function VisaoDisciplinas({
                       Status
                     </BotaoOrdenacao>
                   </th>
-                  <th className="px-4 py-2" />
+                  <th className="px-4 py-2 col-desktop" />
                 </tr>
               </thead>
               <tbody className="divide-y divide-ufsj-gray/15">
@@ -401,7 +401,7 @@ export function VisaoDisciplinas({
                       key={s.id}
                       className={`align-top ${s.respondidaEm ? "bg-ufsj-gray/10 opacity-60" : ""}`}
                     >
-                      <td className="whitespace-nowrap px-4 py-3 text-ufsj-gray">
+                      <td data-label="Prioridade" className="inline-mobile whitespace-nowrap px-4 py-3 text-ufsj-gray">
                         {prioridade}º
                       </td>
                       <td className="px-4 py-3">
@@ -410,14 +410,14 @@ export function VisaoDisciplinas({
                           {s.matricula} · {s.email}
                         </span>
                       </td>
-                      <td className="whitespace-nowrap px-4 py-3">
+                      <td data-label="Ingresso" className="whitespace-nowrap px-4 py-3">
                         {periodoIngresso || "—"}
                       </td>
-                      <td className="whitespace-nowrap px-4 py-3 text-ufsj-gray">
+                      <td data-label="Quando" className="whitespace-nowrap px-4 py-3 text-ufsj-gray">
                         {fmtData.format(s.criadoEm)}
                       </td>
-                      <td className="px-4 py-3">{tipoLabel(s)}</td>
-                      <td className="whitespace-nowrap px-4 py-3">
+                      <td data-label="Tipo" className="px-4 py-3">{tipoLabel(s)}</td>
+                      <td data-label="Status" className="whitespace-nowrap px-4 py-3">
                         <div className="flex items-center gap-1.5">
                           <span
                             className={`rounded-full px-2.5 py-0.5 text-xs font-medium ${COR_STATUS[s.status]}`}

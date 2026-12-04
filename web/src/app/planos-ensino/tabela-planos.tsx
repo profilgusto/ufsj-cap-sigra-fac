@@ -650,13 +650,13 @@ export function TabelaPlanos({
     <>
     {/* Na atribuição de revisores o overflow é liberado para a lista de opções não ser cortada. */}
     <div className={`${colunaRevisores ? "" : "overflow-x-auto"} rounded-lg border border-ufsj-gray/30 bg-card shadow-sm`}>
-      <table className="w-full text-sm">
+      <table className="tabela-cards w-full text-sm">
         <thead>
           <FiltrosToggle
             titulo={
               <>
                 Planos de Ensino
-                <span className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 text-2xl font-bold text-ink">
+                <span className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 text-2xl font-bold text-ink max-md:static max-md:translate-x-0 max-md:translate-y-0">
                   {semestreRotulo}
                 </span>
               </>
@@ -671,7 +671,7 @@ export function TabelaPlanos({
                 onChange={setBusca}
                 rotulo="Buscar disciplina ou docente"
                 placeholder="Buscar por disciplina ou docente…"
-                larguraAberta="w-72"
+                larguraAberta="w-[min(18rem,calc(100vw-4rem))]"
               />
             }
           >
@@ -746,22 +746,22 @@ export function TabelaPlanos({
               </BotaoOrdenacao>
             </th>
             {mostrarAnalistas && (
-              <th className="px-4 py-3 font-semibold normal-case">
+              <th className="px-4 py-3 font-semibold normal-case col-desktop">
                 Atribuído a
               </th>
             )}
             {selecaoLink && (
-              <th className="w-px whitespace-nowrap px-4 py-3 text-center font-semibold normal-case">
+              <th className="w-px whitespace-nowrap px-4 py-3 text-center font-semibold normal-case col-desktop">
                 Link
               </th>
             )}
             {colunaBaixar && (
-              <th className="w-px whitespace-nowrap px-4 py-3 text-center font-semibold normal-case">
+              <th className="w-px whitespace-nowrap px-4 py-3 text-center font-semibold normal-case col-desktop">
                 Baixar PDF do Plano
               </th>
             )}
             {colunaAssinatura && (
-              <th className="w-px whitespace-nowrap px-4 py-3 text-center font-semibold normal-case">
+              <th className="w-px whitespace-nowrap px-4 py-3 text-center font-semibold normal-case col-desktop">
                 Subir plano assinado
               </th>
             )}
@@ -893,10 +893,10 @@ export function TabelaPlanos({
                   {o.periodo} período · PPC {o.curriculo}
                 </p>
               </td>
-              <td className="px-4 py-3" title={motivoSemSelecao}>
+              <td data-label="Docente(s)" className="px-4 py-3" title={motivoSemSelecao}>
                 {o.docentes.join(" · ")}
               </td>
-              <td className="px-4 py-3 text-center">
+              <td data-label="Status" className="px-4 py-3 text-center">
                 {/* A análise é aberta pelo nome da disciplina, não daqui. */}
                 <span
                   className={`inline-flex flex-col items-center rounded-2xl px-3 py-1 text-center text-xs font-medium leading-tight ${o.statusCls}`}
@@ -910,7 +910,7 @@ export function TabelaPlanos({
                 </span>
               </td>
               {mostrarAnalistas && (
-                <td className="px-4 py-3">
+                <td data-label="Atribuído a" className="px-4 py-3">
                   <div className="flex flex-wrap items-center gap-2">
                     {revisoresDe(o).map((id) =>
                       !(colunaRevisores && podeAtribuirAnalise(o)) ? (
@@ -971,7 +971,7 @@ export function TabelaPlanos({
                 </td>
               )}
               {selecaoLink && (
-                <td className="px-4 py-3">
+                <td data-label="Link" className="px-4 py-3">
                   <div className="flex flex-col items-center gap-1">
                     {o.docentesLink.map((d) => (
                       <AcoesLinkDocente
@@ -988,7 +988,7 @@ export function TabelaPlanos({
                 </td>
               )}
               {colunaBaixar && (
-                <td className="px-4 py-3 text-center">
+                <td data-label="Baixar PDF" className="px-4 py-3 text-center">
                   {podeEditar && (
                     <CelulaBaixar
                       ofertaId={o.id}
@@ -999,7 +999,7 @@ export function TabelaPlanos({
                 </td>
               )}
               {colunaAssinatura && (
-                <td className="px-4 py-3 text-center">
+                <td data-label="Plano assinado" className="px-4 py-3 text-center">
                   {podeEditar && (
                     <CelulaAssinatura
                       ofertaId={o.id}

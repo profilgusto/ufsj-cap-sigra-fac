@@ -85,7 +85,7 @@ export function TabelaProfessores({
     // Na edição de campos, o overflow é liberado para os botões "Salvar" /
     // "Descartar" e a lista de departamentos não serem cortados.
     <div className={`${editando ? "" : "overflow-x-auto"} rounded-lg border border-ufsj-gray/30 bg-card shadow-sm`}>
-      <table className="w-full text-sm">
+      <table className="tabela-cards w-full text-sm">
         <thead>
           <tr className="border-b border-ufsj-gray/20 text-left text-xs uppercase tracking-wide text-ufsj-gray">
             <th className="px-4 py-3 font-semibold">
@@ -106,7 +106,7 @@ export function TabelaProfessores({
                 Departamento
               </BotaoOrdenacao>
             </th>
-            <th className="px-4 py-3 font-semibold">E-mail</th>
+            <th className="px-4 py-3 font-semibold col-desktop">E-mail</th>
             {/* Lupa à direita; ao expandir cresce para a esquerda, por cima
                 do cabeçalho, sem alterar a largura das colunas. */}
             <th className="relative w-12 px-2">
@@ -116,7 +116,7 @@ export function TabelaProfessores({
                   onChange={setBusca}
                   rotulo="Buscar professor"
                   placeholder="Buscar por nome, departamento ou e-mail…"
-                  larguraAberta="w-96"
+                  larguraAberta="w-[min(24rem,calc(100vw-4rem))]"
                 />
               </div>
             </th>
@@ -142,7 +142,7 @@ export function TabelaProfessores({
                   p.nome
                 )}
               </td>
-              <td className="px-4 py-3 text-ufsj-gray">
+              <td data-label="Departamento" className="px-4 py-3 text-ufsj-gray">
                 {editando ? (
                   <CelulaEditavel
                     professor={p}
@@ -153,7 +153,7 @@ export function TabelaProfessores({
                   p.departamento
                 )}
               </td>
-              <td className="px-4 py-3 text-ufsj-gray">
+              <td data-label="E-mail" className="px-4 py-3 text-ufsj-gray">
                 {editando ? (
                   <CelulaEditavel
                     professor={p}
