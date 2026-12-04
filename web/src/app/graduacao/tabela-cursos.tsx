@@ -17,6 +17,8 @@ export function TabelaCursos({
   cursos: (CursoDados & {
     /** Anos dos PPCs cadastrados do curso, do mais recente ao mais antigo. */
     ppcs: number[];
+    /** Caminho do PDF de cada PPC (ano → arquivo em public/). */
+    ppcArquivos: Record<number, string>;
   })[];
 }) {
   // Campos editáveis só com o botão "Editar" da subbar ligado.
@@ -96,7 +98,7 @@ export function TabelaCursos({
                 {editando ? (
                   <CelulaPpc curso={c} ppcs={c.ppcs} />
                 ) : (
-                  <ChipsPpc ppcs={c.ppcs} />
+                  <ChipsPpc ppcs={c.ppcs} arquivos={c.ppcArquivos} />
                 )}
               </td>
               <td data-label="Coordenadoria" className="px-4 py-3 text-ufsj-gray">

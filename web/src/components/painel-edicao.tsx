@@ -2,15 +2,10 @@
 
 import {
   createContext,
-  useCallback,
   useContext,
-  useEffect,
-  useRef,
   useState,
   type ReactNode,
 } from "react";
-import { createPortal } from "react-dom";
-import { Botao } from "@/components/botao";
 import { BarraModoEdicao } from "@/components/barra-modo-edicao";
 import { EditIcon } from "@/components/edit-mode";
 
@@ -62,65 +57,10 @@ export function PainelEdicao({
   const [editando, setEditando] = useState(false);
   const [modo, setModo] = useState<string | null>(null);
 
-  // Ligar exige confirmação num popover ancorado ao lápis (como o modo edição da
-  // topbar); desligar é imediato.
-  const [confirmando, setConfirmando] = useState(false);
-  const [pos, setPos] = useState<{ top: number; right: number } | null>(null);
-  const botaoRef = useRef<HTMLButtonElement>(null);
-  const popoverRef = useRef<HTMLDivElement>(null);
-  const fecharPopover = useCallback(() => setConfirmando(false), []);
-
   function alternar() {
     setModo(null);
     setEditando((v) => !v);
   }
-
-  function aoClicarLapis() {
-    if (editando) {
-      alternar();
-      return;
-    }
-    const r = botaoRef.current?.getBoundingClientRect();
-    if (!r) return;
-    const direitaMax = Math.max(8, window.innerWidth - 256 - 8);
-    setPos({
-      top: r.bottom + 6,
-      right: Math.min(window.innerWidth - r.right, direitaMax),
-    });
-    setConfirmando(true);
-  }
-
-  function confirmar() {
-    alternar();
-    setConfirmando(false);
-  }
-
-  // Fecha ao clicar fora, teclar Esc ou rolar/redimensionar a janela.
-  useEffect(() => {
-    if (!confirmando) return;
-    function aoClicarFora(e: MouseEvent) {
-      const alvo = e.target as Node;
-      if (
-        !botaoRef.current?.contains(alvo) &&
-        !popoverRef.current?.contains(alvo)
-      ) {
-        fecharPopover();
-      }
-    }
-    function aoTeclar(e: KeyboardEvent) {
-      if (e.key === "Escape") fecharPopover();
-    }
-    document.addEventListener("mousedown", aoClicarFora);
-    document.addEventListener("keydown", aoTeclar);
-    window.addEventListener("scroll", fecharPopover, true);
-    window.addEventListener("resize", fecharPopover);
-    return () => {
-      document.removeEventListener("mousedown", aoClicarFora);
-      document.removeEventListener("keydown", aoTeclar);
-      window.removeEventListener("scroll", fecharPopover, true);
-      window.removeEventListener("resize", fecharPopover);
-    };
-  }, [confirmando, fecharPopover]);
 
   return (
     <PainelContext.Provider
@@ -139,13 +79,12 @@ export function PainelEdicao({
           <h2 className="text-lg font-semibold">{titulo}</h2>
           {podeEditar && (
             <button
-              ref={botaoRef}
               type="button"
               role="switch"
               aria-checked={editando}
               aria-label={`Modo edição: ${titulo}`}
               title={editando ? "Fechar modo edição" : "Ativar modo edição"}
-              onClick={aoClicarLapis}
+              onClick={alternar}
               className={`ml-auto grid h-9 w-9 place-items-center rounded-md border transition ${
                 editando
                   ? "border-ufsj-red bg-ufsj-red text-ufsj-white"
@@ -156,29 +95,6 @@ export function PainelEdicao({
             </button>
           )}
         </div>
-        {confirmando &&
-          pos &&
-          createPortal(
-            <div
-              ref={popoverRef}
-              style={{ position: "fixed", top: pos.top, right: pos.right }}
-              className="z-50 w-64 rounded-lg border border-ufsj-gray/30 bg-card p-3 text-left text-sm text-ink shadow-lg"
-            >
-              <p>
-                Ativar o modo edição de “{titulo}”? Ele revela as ações de
-                escrita e remoção.
-              </p>
-              <div className="mt-3 flex justify-end gap-2">
-                <Botao onClick={fecharPopover} tamanho="xs">
-                  Cancelar
-                </Botao>
-                <Botao onClick={confirmar} tom="critico" tamanho="xs">
-                  Ativar
-                </Botao>
-              </div>
-            </div>,
-            document.body,
-          )}
         {podeEditar && (
           // A subbar fechada tem altura zero: sem margem nela, o vazio entre o
           // título e o conteúdo não dobra.

@@ -1,0 +1,5 @@
+[
+ {"curso":"quimica","ano":2017,"disciplina":"Mecânica dos Fluidos para Engenharia Química","op":"definir","campo":"codigo_sigaa","valor":"EQ020","motivo":"pág. 55 do PDF: ficha traz 'Código CONTA EQ020' (rótulo sem o 'C' final); o extrator não leu o código."},
+ {"curso":"quimica","ano":2017,"disciplina":"Química Geral","op":"definir","campo":"ch_teorica","valor":54,"motivo":"pág. 29 do PDF: ficha com 'Total: 54ha / 49,5h  Prática: -' (rótulo 'Teórica' trocado por 'Total'); matriz (Quadro 7) dá 54 teórica, sem prática."},
+ {"curso":"quimica","ano":2017,"disciplina":"Química Geral","op":"definir","campo":"ch_pratica","valor":0,"motivo":"pág. 29 do PDF: Prática '-'; matriz (Quadro 7, pág. 22) mostra Química Geral 54 teórica e sem prática."}
+]

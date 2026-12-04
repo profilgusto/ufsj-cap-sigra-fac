@@ -82,6 +82,13 @@ export function LinhaFeedback({ f }: { f: FeedbackLinha }) {
             {f.curso ? ` · ${f.curso}` : ""}
           </p>
         </td>
+        <td className="min-w-64 max-w-xl px-4 py-3 text-ufsj-gray">
+          <p className="whitespace-pre-line break-words">
+            {f.mensagem.length > 300
+              ? `${f.mensagem.slice(0, 300).trimEnd()}…`
+              : f.mensagem}
+          </p>
+        </td>
         <td className="whitespace-nowrap px-4 py-3">
           <SeloStatus status={f.status} />
         </td>

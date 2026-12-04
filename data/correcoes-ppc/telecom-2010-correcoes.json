@@ -1,0 +1,71 @@
+[
+ {
+  "curso": "telecom",
+  "ano": 2010,
+  "disciplina": "Equações diferenciais B",
+  "op": "substituir_texto",
+  "campo": "ementa",
+  "de": "S ries de Fourier. Integrais de Fourier. éEquações",
+  "para": "Séries de Fourier. Integrais de Fourier. Equações",
+  "motivo": "pág. 68 do PDF: \"Séries de Fourier. Integrais de Fourier. Equações diferenciais parciais.\"; o banco tem o \"é\" deslocado"
+ },
+ {
+  "curso": "telecom",
+  "ano": 2010,
+  "disciplina": "Equações diferenciais B",
+  "op": "substituir_texto",
+  "campo": "bibliografia_complementar",
+  "de": "Disponível em:",
+  "para": "Disponível em: www.mat.ufmg.br/~rodney/notas_de_aula/iedp.pdf (Acesso em 14/08/2009)",
+  "motivo": "pág. 68 do PDF: referência 5 continua com a URL e a data de acesso"
+ },
+ {
+  "curso": "telecom",
+  "ano": 2010,
+  "disciplina": "Cálculo diferencial e integral II",
+  "op": "definir",
+  "campo": "bibliografia_complementar",
+  "valor": [
+   "SIMMONS, George F. Cálculo com Geometria Analítica. Volumes 1 e 2. Editora Pearson. ISBN 9780074504116.",
+   "ANTON, Howard. Cálculo: um novo horizonte. Volumes 1 e 2. 6.a ed. Editora Bookman.",
+   "LEITHOLD, Louis. Cálculo com Geometria Analítica. Volumes 1 e 2. 3a ed. Editora Harbra.",
+   "FLEMMING, Diva M; GONÇALVES, Miriam B. Cálculo B. 6a ed. Editora Pearson. ISBN 9788576051152.",
+   "SWOKOWSKI, Earl W. Cálculo com Geometria Analítica. Volumes 1 e 2. 2a ed. Editora Makron Books."
+  ],
+  "motivo": "pág. 54 do PDF: o item 1 foi partido em \"Volumes 1 e\" / \"Editora Pearson...\"; o PDF tem 5 referências"
+ },
+ {
+  "curso": "telecom",
+  "ano": 2010,
+  "disciplina": "Redes de comunicações de dados",
+  "op": "definir",
+  "campo": "bibliografia_complementar",
+  "valor": [
+   "SOARES, Luiz Fernando Gomes; LEMOS, Guido; COLCHER, Sergio. Redes de computadores: das LANs, MANs e WANs às redes ATM. 2 ed. Rio de Janeiro: Campus, 1995. 705 p",
+   "COMER, Douglas E. Redes de computadores e internet. 4.ed. Porto Alegre: Bookman, 2007. 632 p.",
+   "PETERSON & DAVIE - Computer Networks, A systems Approach - 3a. edição, Morgan Kaufmann, 2003.",
+   "BERNAL, Paulo Sérgio Milano; FALBRIARD, Claude. Redes banda larga. 7.ed. São Paulo: Érica, 2004. 291 p.",
+   "ALMEIDA, M. G. Internet, Intranet e Redes Corporativas. São Paulo: Brasport, 2000."
+  ],
+  "motivo": "pág. 87 do PDF: COMER e PETERSON & DAVIE aparecem como referências separadas (ambas numeradas \"3)\" no PDF); o banco as fundiu"
+ },
+ {
+  "curso": "telecom",
+  "ano": 2010,
+  "disciplina": "Sistemas digitais",
+  "op": "substituir_texto",
+  "campo": "ementa",
+  "de": "mestreescravo",
+  "para": "mestre-escravo",
+  "motivo": "pág. 63 do PDF: \"mestre-\" no fim de linha, \"escravo.\" na seguinte; a palavra é \"mestre-escravo\""
+ },
+ {
+  "curso": "telecom",
+  "ano": 2010,
+  "disciplina": "Análise de sinais e sistemas",
+  "op": "definir",
+  "campo": "pre_requisito",
+  "valor": "Cálculo diferencial e integral III",
+  "motivo": "pág. 73 do PDF: a ficha traz o typo \"BTC 103\"; o código real é BCT103 e o quadro de pré-requisitos do PPC diz Cálculo diferencial e integral III"
+ }
+]

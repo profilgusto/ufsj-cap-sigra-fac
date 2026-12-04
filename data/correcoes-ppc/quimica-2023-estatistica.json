@@ -1,0 +1,11 @@
+[
+ {
+  "curso": "quimica",
+  "ano": 2023,
+  "disciplina": "Estatística e Probabilidade",
+  "op": "definir",
+  "campo": "ementa",
+  "valor": "Amostragem e Distribuição Amostral, Teorema Central do Limite. Estatística Descritiva (dados discretos e contínuos, Histograma), Métodos de estimação Pontual e por intervalo (Intervalo de confiança para a média de uma população, da variância populacional, da proporção). Conceitos e aplicação de Teste de Hipótese (da média com e sem o desvio padrão populacional, da variância populacional, para 2 populações) Análise de variância: fator único. Construção da Regressão Linear Simples. Probabilidades e distribuições de probabilidades. Definições gerais. Coleta, organização de dados. Medidas de posição. Medidas de dispersão. Probabilidades. Distribuições de probabilidade. Amostragem. Teoria da estimação. Teoria da decisão. Correlação e regressão linear simples.",
+  "motivo": "ficha do PPC (p. 61) traz os dois parágrafos de ementa; coordenação decidiu manter ambos"
+ }
+]

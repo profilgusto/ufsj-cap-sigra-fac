@@ -4,6 +4,7 @@ import { and, asc, eq, gt, ne } from "drizzle-orm";
 import { revalidatePath } from "next/cache";
 import { db, tables } from "@/db";
 import type { StatusOferta } from "@/db/schema";
+import { cursoUsaCompetencias } from "@/lib/competencias";
 import { planoFinalizado } from "@/lib/plano-status";
 import { sanitizarHtmlEditor } from "@/lib/sanitize";
 import { verificarTokenEdicao } from "@/lib/token";
@@ -104,8 +105,27 @@ export type EditarFormState =
   | { ok: false; erro: string }
   | undefined;
 
-function extrairCampos(formData: FormData) {
+/** O curso da oferta usa "Competências e Habilidades"? Decidido no servidor. */
+async function ofertaUsaCompetencias(ofertaId: string): Promise<boolean> {
+  const [row] = await db
+    .select({ sigla: tables.curso.sigla })
+    .from(tables.oferta)
+    .innerJoin(tables.semestre, eq(tables.oferta.semestreId, tables.semestre.id))
+    .innerJoin(tables.curso, eq(tables.semestre.cursoId, tables.curso.id))
+    .where(eq(tables.oferta.id, ofertaId));
+  return row ? cursoUsaCompetencias(row.sigla) : false;
+}
+
+function extrairCampos(formData: FormData, usaCompetencias: boolean) {
   return {
+    // Fora dos cursos que usam o campo, ele nunca entra (nem se o cliente mandar).
+    ...(usaCompetencias
+      ? {
+          competenciasHabilidades: sanitizarHtmlEditor(
+            String(formData.get("competenciasHabilidades") ?? ""),
+          ),
+        }
+      : {}),
     conteudoProgramatico: sanitizarHtmlEditor(
       String(formData.get("conteudoProgramatico") ?? ""),
     ),
@@ -171,7 +191,7 @@ export async function salvarRascunho(
   // Salvar rascunho avança para "em_preenchimento", exceto durante uma revisão
   // devolvida (`em_revisao`): aí o plano segue no ciclo de correção até o
   // docente reenviar, então mantemos o status e só atualizamos o carimbo.
-  const campos = extrairCampos(formData);
+  const campos = extrairCampos(formData, await ofertaUsaCompetencias(ofertaId));
   const erroTam = erroTamanhoCampos(campos);
   if (erroTam) return { ok: false, erro: erroTam };
 
@@ -214,10 +234,15 @@ export async function enviarPlano(
   if (planoBloqueado(await statusOferta(ofertaId)))
     return { ok: false, erro: ERRO_BLOQUEADO };
 
-  const campos = extrairCampos(formData);
+  const campos = extrairCampos(formData, await ofertaUsaCompetencias(ofertaId));
   const erroTam = erroTamanhoCampos(campos);
   if (erroTam) return { ok: false, erro: erroTam };
 
+  if (
+    campos.competenciasHabilidades !== undefined &&
+    !temConteudo(campos.competenciasHabilidades)
+  )
+    return { ok: false, erro: "Preencha as Competências e Habilidades." };
   if (!temConteudo(campos.conteudoProgramatico))
     return { ok: false, erro: "Preencha o Conteúdo Programático." };
   if (!temConteudo(campos.metodologiaEnsino))

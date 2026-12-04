@@ -1,0 +1,1 @@
+ALTER TABLE "oferta" ADD COLUMN "competencias_habilidades" text;

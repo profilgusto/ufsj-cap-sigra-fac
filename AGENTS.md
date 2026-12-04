@@ -111,6 +111,23 @@ docker run --rm --network planos-de-ensino_planos-net \
   -e DATABASE_URL="postgres://planos:${POSTGRES_PASSWORD}@db:5432/planos" \
   fac-tools npx drizzle-kit migrate
 
+# 4b. ofertas dos semestres já cadastrados ("ofertada" agora = existir a linha em
+#     `oferta`; sem isto, /ofertas e os planos de ensino ficam quase vazios).
+#     Obrigatórias da grade de cada semestre + optativas herdando do anterior;
+#     idempotente, só acrescenta. Rode primeiro com --dry e confira os números.
+OFERTAR="docker run --rm --network planos-de-ensino_planos-net -e DATABASE_URL=postgres://planos:${POSTGRES_PASSWORD}@db:5432/planos fac-tools node scripts/ofertar-semestres-existentes.ts"
+$OFERTAR --dry      # simulação
+$OFERTAR            # grava
+
+# 4c. PPCs com PDF (migration 0042 já liga os PDFs de web/public/ppcs-cursos-cap/).
+#     Bioprocessos 2018 entra pelo import; depois as correções da auditoria e as
+#     equivalências (todos idempotentes; --dry simula). Rode com o mesmo DATABASE_URL
+#     do container (ou numa imagem fac-tools com o repo montado):
+#       node scripts/import-ppc.ts --curso bioprocessos --arquivo "ppcs-cursos-cap/bioprocessos/bio 2018.pdf" ../data/ppc-bioprocessos-2018.json
+#       node scripts/corrigir-extracoes-ppc.ts --dry && node scripts/corrigir-extracoes-ppc.ts
+#       node scripts/gravar-equivalencias-ppc.ts
+#     (a imagem fac-tools precisa de data/ montado em /data → ajuste o caminho ../../data)
+
 # 5. subir tudo
 $COMPOSE up -d pdf-worker web
 $COMPOSE logs -f --tail=100 web

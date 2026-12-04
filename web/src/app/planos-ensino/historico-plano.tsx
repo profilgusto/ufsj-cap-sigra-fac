@@ -230,6 +230,12 @@ function DetalheEvento({ evento }: { evento: EventoHistorico }) {
             Plano submetido pelo docente
           </h4>
           <div className="space-y-4 border-l-4 border-ufsj-red bg-card px-4 py-3">
+            {evento.submissao.competenciasHabilidades !== undefined && (
+              <Secao
+                titulo="Competências e Habilidades"
+                html={evento.submissao.competenciasHabilidades}
+              />
+            )}
             <Secao
               titulo="Conteúdo Programático"
               html={evento.submissao.conteudoProgramatico}

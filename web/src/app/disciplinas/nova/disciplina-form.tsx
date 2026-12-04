@@ -8,6 +8,7 @@ import { ChipSelect } from "./chip-select";
 import { BibliografiaEditor } from "./bibliografia-editor";
 import { classesBotao } from "@/components/botao";
 import { PreviaPlano } from "./previa-plano";
+import { ConfirmarSaida } from "@/components/confirmar-saida";
 
 type PpcOption = { id: string; ano: number; rotulo: string };
 
@@ -134,6 +135,7 @@ export function DisciplinaForm({
 }) {
   const [state, action, pending] = useActionState(onSubmit, undefined);
   const formRef = useRef<HTMLFormElement>(null);
+  const voltarRef = useRef<HTMLInputElement>(null);
   // Valores do formulário capturados ao pedir a prévia do plano de ensino.
   const [previa, setPrevia] = useState<FormData | null>(null);
   const [natureza, setNatureza] = useState(defaults?.natureza ?? "Optativa");
@@ -394,6 +396,7 @@ export function DisciplinaForm({
           <button
             type="button"
             onClick={onCancel}
+            data-descartar
             className={classesBotao({ tamanho: "lg" })}
           >
             Cancelar
@@ -421,6 +424,22 @@ export function DisciplinaForm({
           {pending ? savingLabel : submitLabel}
         </button>
       </div>
+
+      <ConfirmarSaida
+        formRef={formRef}
+        ativo={!!defaults}
+        desativado={pending}
+        aoDescartar={onCancel}
+        salvar={
+          onCancel
+            ? (voltar) => {
+                if (voltarRef.current) voltarRef.current.value = voltar ?? "";
+                formRef.current?.requestSubmit();
+              }
+            : undefined
+        }
+      />
+      <input type="hidden" name="_voltar" ref={voltarRef} defaultValue="" />
 
       {previa && (
         <PreviaPlano

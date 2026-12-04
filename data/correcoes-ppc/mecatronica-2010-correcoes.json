@@ -1,0 +1,66 @@
+[
+ {
+  "curso": "mecatronica",
+  "ano": 2010,
+  "disciplina": "Cálculo Numérico",
+  "op": "definir",
+  "campo": "ch_total",
+  "valor": 72,
+  "motivo": "pág. 56 do PDF: ficha traz '54 0 18' (coluna Total errada); matriz curricular (Tab. 4) e Tab. 6 dão 72 h. Teórica 54 e prática 18 são os dois valores presentes na ficha, somando 72."
+ },
+ {
+  "curso": "mecatronica",
+  "ano": 2010,
+  "disciplina": "Cálculo Numérico",
+  "op": "definir",
+  "campo": "ch_teorica",
+  "valor": 54,
+  "motivo": "pág. 56 do PDF: ficha traz '54 0 18' (coluna Total errada); matriz curricular (Tab. 4) e Tab. 6 dão 72 h. Teórica 54 e prática 18 são os dois valores presentes na ficha, somando 72."
+ },
+ {
+  "curso": "mecatronica",
+  "ano": 2010,
+  "disciplina": "Cálculo Numérico",
+  "op": "definir",
+  "campo": "ch_pratica",
+  "valor": 18,
+  "motivo": "pág. 56 do PDF: ficha traz '54 0 18' (coluna Total errada); matriz curricular (Tab. 4) e Tab. 6 dão 72 h. Teórica 54 e prática 18 são os dois valores presentes na ficha, somando 72."
+ },
+ {
+  "curso": "mecatronica",
+  "ano": 2010,
+  "disciplina": "Fenômenos Eletromagnéticos",
+  "op": "definir",
+  "campo": "ch_total",
+  "valor": 72,
+  "motivo": "pág. 55 do PDF: ficha traz '54 0 18' (coluna Total errada); matriz curricular (Tab. 4) e Tab. 6 dão 72 h. Teórica 54 e prática 18 são os dois valores presentes na ficha, somando 72."
+ },
+ {
+  "curso": "mecatronica",
+  "ano": 2010,
+  "disciplina": "Fenômenos Eletromagnéticos",
+  "op": "definir",
+  "campo": "ch_teorica",
+  "valor": 54,
+  "motivo": "pág. 55 do PDF: ficha traz '54 0 18' (coluna Total errada); matriz curricular (Tab. 4) e Tab. 6 dão 72 h. Teórica 54 e prática 18 são os dois valores presentes na ficha, somando 72."
+ },
+ {
+  "curso": "mecatronica",
+  "ano": 2010,
+  "disciplina": "Fenômenos Eletromagnéticos",
+  "op": "definir",
+  "campo": "ch_pratica",
+  "valor": 18,
+  "motivo": "pág. 55 do PDF: ficha traz '54 0 18' (coluna Total errada); matriz curricular (Tab. 4) e Tab. 6 dão 72 h. Teórica 54 e prática 18 são os dois valores presentes na ficha, somando 72."
+ },
+ {
+  "curso": "mecatronica",
+  "ano": 2010,
+  "disciplina": "Língua Brasileira de Sinais – LIBRAS",
+  "op": "substituir_texto",
+  "campo": "bibliografia_complementar",
+  "de": "Língua de Sinais Brasileiras",
+  "para": "Língua Brasileira de Sinais",
+  "motivo": "pág. 107 do PDF: item 12 diz 'Vocabulário Básico de LIBRAS – Língua Brasileira de Sinais'."
+ }
+]

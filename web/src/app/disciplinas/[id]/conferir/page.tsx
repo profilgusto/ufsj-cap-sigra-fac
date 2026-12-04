@@ -16,9 +16,9 @@ export const metadata = { title: "Conferir disciplina" };
 
 export const dynamic = "force-dynamic";
 
-/** Arquivo do PPC servido de web/public/ppc/. */
-function arquivoPpc(ano: number): string {
-  return ano === 2010 ? "/ppc/ppc_2010.pdf" : "/ppc/ppc_2023.pdf";
+/** URL do PDF do PPC (servido de web/public/); null se não houver arquivo. */
+function urlPpc(arquivo: string | null): string | null {
+  return arquivo ? "/" + arquivo.split("/").map(encodeURIComponent).join("/") : null;
 }
 
 export default async function ConferirPage({
@@ -119,7 +119,6 @@ export default async function ConferirPage({
             </div>
           </div>
           <div className="ml-auto flex flex-wrap items-center gap-3">
-            <EditarBotao />
             {anterior && (
               <Link
                 href={`/disciplinas/${anterior.id}/conferir`}
@@ -129,6 +128,7 @@ export default async function ConferirPage({
                 ← anterior
               </Link>
             )}
+            <EditarBotao />
             <form action={marcarRevisado}>
               <button
                 type="submit"
@@ -156,7 +156,7 @@ export default async function ConferirPage({
       <div className="grid min-h-0 flex-1 grid-cols-2">
         {/* Esquerda: página original do PPC */}
         <LeitorPpc
-          url={comBasePath(arquivoPpc(ppc.ano))}
+          url={comBasePath(urlPpc(ppc.arquivoPdf) ?? "")}
           pagina={d.paginaPpc ?? 1}
           titulo={`PPC ${ppc.ano} - página ${d.paginaPpc ?? ""}`}
         />

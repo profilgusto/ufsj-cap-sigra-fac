@@ -1,0 +1,192 @@
+[
+ {
+  "curso": "bioprocessos",
+  "ano": 2023,
+  "disciplina": "Operações Unitárias I",
+  "op": "definir",
+  "campo": "componente_curricular",
+  "valor": "Tópicos em Operações Unitárias I",
+  "motivo": "auditoria Bio 2023: o PDF vale"
+ },
+ {
+  "curso": "bioprocessos",
+  "ano": 2023,
+  "disciplina": "Operações Unitárias II",
+  "op": "definir",
+  "campo": "componente_curricular",
+  "valor": "Tópicos em Operações Unitárias II",
+  "motivo": "auditoria Bio 2023: o PDF vale"
+ },
+ {
+  "curso": "bioprocessos",
+  "ano": 2023,
+  "disciplina": "Introdução à Computação Científica",
+  "op": "remover",
+  "campo": "componente_curricular",
+  "motivo": "disciplina ausente do PDF (nenhuma ficha nem menção) (decisão da coordenação: o PDF vale)"
+ },
+ {
+  "curso": "bioprocessos",
+  "ano": 2023,
+  "disciplina": "Princípios de Processos Químicos",
+  "op": "definir",
+  "campo": "pre_requisito",
+  "valor": "Não há",
+  "motivo": "auditoria Bio 2023: o PDF vale"
+ },
+ {
+  "curso": "bioprocessos",
+  "ano": 2023,
+  "disciplina": "Instalações Industriais",
+  "op": "definir",
+  "campo": "pre_requisito",
+  "valor": "Tópicos em Operações Unitárias I",
+  "motivo": "auditoria Bio 2023: o PDF vale"
+ },
+ {
+  "curso": "bioprocessos",
+  "ano": 2023,
+  "disciplina": "Operações Unitárias II",
+  "op": "definir",
+  "campo": "pre_requisito",
+  "valor": "Tópicos em Operações Unitárias I",
+  "motivo": "auditoria Bio 2023: o PDF vale"
+ },
+ {
+  "curso": "bioprocessos",
+  "ano": 2023,
+  "disciplina": "Projeto de Indústria Biotecnológica",
+  "op": "definir",
+  "campo": "pre_requisito",
+  "valor": "Tópicos em Operações Unitárias II",
+  "motivo": "auditoria Bio 2023: o PDF vale"
+ },
+ {
+  "curso": "bioprocessos",
+  "ano": 2023,
+  "disciplina": "Laboratório de Engenharia de Bioprocessos II",
+  "op": "definir",
+  "campo": "pre_requisito",
+  "valor": "Tópicos em Operações Unitárias II, Projeto de Biorreatores",
+  "motivo": "auditoria Bio 2023: o PDF vale"
+ },
+ {
+  "curso": "bioprocessos",
+  "ano": 2023,
+  "disciplina": "Separação e Purificação de Produtos Biotecnológicos",
+  "op": "definir",
+  "campo": "pre_requisito",
+  "valor": "Bioquímica Básica, Tópicos em Operações Unitárias I e Termodinâmica II",
+  "motivo": "auditoria Bio 2023: o PDF vale"
+ },
+ {
+  "curso": "bioprocessos",
+  "ano": 2023,
+  "disciplina": "Filosofia da Ciência",
+  "op": "definir",
+  "campo": "bibliografia_complementar",
+  "valor": [
+   "ABRANTES, Paulo C. Método e ciência: uma abordagem filosófica. Belo Horizonte: Fino Traço, 2013.",
+   "BARBEROUSSE, A.; KISTLER, M.; LUDWIG, P. A filosofia das ciências do século XX. Tradução: Alexandre Emílio. Lisboa: Instituto Piaget, 2001.",
+   "CHALMERS, Alan F. O que é a ciência, afinal? Tradução: Raul Fiker. São Paulo: Brasiliense, 1983.",
+   "FRENCH, Steven. Ciência: conceitos-chave em filosofia. Tradução: André Klaudat. Porto Alegre: Artmed, 2009.",
+   "HEMPEL, Carl. G. Filosofia da ciência natural. 2. ed. Tradução: Plínio S. Rocha. Rio de Janeiro: Zahar, 1974.",
+   "KNELLER, George F. A ciência como atividade humana. Tradução: Antonio José de Souza. Rio de Janeiro: Zahar; InfraSão Paulo: Editora da Universidade de São Paulo, 1980."
+  ],
+  "motivo": "auditoria Bio 2023: o PDF vale"
+ },
+ {
+  "curso": "bioprocessos",
+  "ano": 2023,
+  "disciplina": "Microbiologia Industrial Experimental",
+  "op": "definir",
+  "campo": "bibliografia_basica",
+  "valor": [
+   "BORZANI, Walter (coord.) Et Al. Biotecnologia industrial. São Paulo: Edgard Blücher, 2001 254 p., v.1.",
+   "CRUEGER, W. Biotecnologia: Manual de Microbiologia Industrial. Zaragoza: Acribia, 1993.",
+   "WAITES, M. J.; MORGAN, N. L.; ROCKEY, J. S.; HINGTON, G. Industrial Microbiology. An introduction. Oxford: Blackwell Science, 2001"
+  ],
+  "motivo": "auditoria Bio 2023: o PDF vale"
+ },
+ {
+  "curso": "bioprocessos",
+  "ano": 2023,
+  "disciplina": "Microbiologia Industrial Experimental",
+  "op": "definir",
+  "campo": "bibliografia_complementar",
+  "valor": [
+   "GLAZER, A.N.; NIKAIDO, H. Microbial Biotechnology: Fundamentals of Applied Microbiology. 2. ed. W.H. Cambridge: Cambridge University Press, 2007.",
+   "MADIGAN, M. T.; MARTINKO, J. M.; PARKER, J. Brock Biology of Microorganisms. 10. ed. New York: Prentice-Hall, 2005.",
+   "LEVEAU, J.Y.; BOUIX, M. Microbiologia Industrial: los micro-organismos de interes industrial. Zaragoza: Acribia; 1993."
+  ],
+  "motivo": "auditoria Bio 2023: o PDF vale"
+ },
+ {
+  "curso": "bioprocessos",
+  "ano": 2023,
+  "disciplina": "Planejamento de Experimentos",
+  "op": "definir",
+  "campo": "bibliografia_complementar",
+  "valor": [
+   "COSTA NETO, Pedro Luiz de Oliveira. Estatística. 2.ed.rev.atual. São Paulo: Edgard Blücher, 266 p. 2002.",
+   "WU, C. F. Jeff; HAMADA, Michael S. Experiments: planning, analysis, and optimization. 2.ed. Hoboken, N.J: John Wiley & Sons, 2009.",
+   "CALEGARE, Álvaro José de Almeida. Introdução ao delineamento de experimentos. 2.ed. São Paulo: Edgard Blücher, 131 p, 2009."
+  ],
+  "motivo": "auditoria Bio 2023: o PDF vale"
+ },
+ {
+  "curso": "bioprocessos",
+  "ano": 2023,
+  "disciplina": "Redes Neurais Artificiais",
+  "op": "definir",
+  "campo": "bibliografia_complementar",
+  "valor": [
+   "RESENDE, S.O. Sistemas inteligentes: fundamentos e aplicações, Barueri, SP, Ed. Monole, 2005.",
+   "HIMMELBLAU, David Mautner; RIGGS, James B. Engenharia química: princípios e cálculos. 7.ed. Rio de Janeiro: LTC, 2006."
+  ],
+  "motivo": "auditoria Bio 2023: o PDF vale"
+ },
+ {
+  "curso": "bioprocessos",
+  "ano": 2023,
+  "disciplina": "Sistemas Inteligentes Aplicados em Bioprocessos",
+  "op": "definir",
+  "campo": "bibliografia_complementar",
+  "valor": [
+   "HIMMELBLAU, David Mautner; RIGGS, James B. Engenharia química: princípios e cálculos. 7.ed. Rio de Janeiro: LTC, 2006.",
+   "JANG, Jyh-shing Roger; SUN, Chuen-tsai; MIZUTANI, Eiji. Neuro-fuzzy and soft computing: a computational approach to learning and machine intelligence. Upper Saddle River: Prentice-Hall, 2015."
+  ],
+  "motivo": "auditoria Bio 2023: o PDF vale"
+ },
+ {
+  "curso": "bioprocessos",
+  "ano": 2023,
+  "disciplina": "Sistemas Inteligentes Aplicados em Bioprocessos",
+  "op": "definir",
+  "campo": "bibliografia_basica",
+  "valor": [
+   "RESENDE, S.O. Sistemas inteligentes: fundamentos e aplicações, Barueri, SP, Ed. Monole, 2005.",
+   "SIMÕES, Marcelo Godoy; SHAW, Ian S. Controle e modelagem fuzzy. 2.ed.rev.ampl. São Paulo: Blucher, 2011.",
+   "HAYKIN, S. Redes Neurais: principios e prática. Porto Alegre: Bookman, ed.2, 2001."
+  ],
+  "motivo": "auditoria Bio 2023: o PDF vale"
+ },
+ {
+  "curso": "bioprocessos",
+  "ano": 2018,
+  "disciplina": "Estágio Curricular Obrigatório",
+  "op": "definir",
+  "campo": "periodo",
+  "valor": "–",
+  "motivo": "matriz do PPC: período '-' (decisão da coordenação)"
+ },
+ {
+  "curso": "bioprocessos",
+  "ano": 2023,
+  "disciplina": "Estágio Curricular Obrigatório",
+  "op": "definir",
+  "campo": "periodo",
+  "valor": "–",
+  "motivo": "matriz do PPC: período '-' (decisão da coordenação)"
+ }
+]

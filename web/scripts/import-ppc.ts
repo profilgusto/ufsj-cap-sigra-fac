@@ -3,6 +3,7 @@
  *
  * Uso (na raiz de web/, com o Postgres do compose no ar):
  *   npm run import:ppc -- --curso mecatronica ../data/ppc-2023.json
+ *   (opcional) --arquivo "ppcs-cursos-cap/<curso>/<arquivo>.pdf"  → PDF do PPC, relativo a public/
  *
  * - Valida o JSON com Zod antes de tocar no banco.
  * - Upsert do PPC por (curso_id, ano) e das disciplinas por
@@ -21,7 +22,7 @@ import { ppcJsonSchema } from "../src/lib/ppc-schema.ts";
 
 const { values, positionals } = parseArgs({
   args: process.argv.slice(2),
-  options: { curso: { type: "string" } },
+  options: { curso: { type: "string" }, arquivo: { type: "string" } },
   allowPositionals: true,
 });
 
@@ -56,10 +57,22 @@ if (!cursoRow) {
 
 const [ppcRow] = await db
   .insert(ppc)
-  .values({ cursoId: cursoRow.id, ano: data.ppc.ano, rotulo: data.ppc.rotulo })
+  .values({
+    cursoId: cursoRow.id,
+    ano: data.ppc.ano,
+    rotulo: data.ppc.rotulo,
+    arquivoPdf: values.arquivo ?? null,
+    // PPC novo nasce sem períodos (99); a coordenação atribui em Graduação → PPC por período
+    vigenteDe: 99,
+    vigenteAte: 99,
+  })
   .onConflictDoUpdate({
     target: [ppc.cursoId, ppc.ano],
-    set: { rotulo: data.ppc.rotulo },
+    set: {
+      rotulo: data.ppc.rotulo,
+      // só troca o PDF se --arquivo foi informado
+      ...(values.arquivo ? { arquivoPdf: values.arquivo } : {}),
+    },
   })
   .returning();
 

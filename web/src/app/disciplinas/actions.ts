@@ -548,6 +548,9 @@ export async function atualizarDisciplina(
   revalidatePath("/disciplinas");
   revalidatePath(`/disciplinas/${disciplinaId}`);
   revalidatePath(`/disciplinas/${disciplinaId}/conferir`);
+  // "Salvar" do aviso de saída: segue para o destino pedido (só caminho local).
+  const voltar = formData.get("_voltar");
+  if (typeof voltar === "string" && /^\/(?![/\\])/.test(voltar)) redirect(voltar);
   redirect(redirectTo);
 }
 

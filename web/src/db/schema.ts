@@ -143,6 +143,12 @@ export const ppc = pgTable(
      */
     vigenteDe: integer("vigente_de"),
     vigenteAte: integer("vigente_ate"),
+    /**
+     * PDF do PPC, caminho relativo a `web/public/` (ex.:
+     * "ppcs-cursos-cap/civil/civil 2023.pdf"). O ano que vale é o do nome do
+     * arquivo, não as datas de assinatura dentro do documento.
+     */
+    arquivoPdf: text("arquivo_pdf"),
   },
   (t) => [unique().on(t.cursoId, t.ano)],
 );
@@ -338,6 +344,8 @@ export const oferta = pgTable(
     semestreId: uuid("semestre_id")
       .notNull()
       .references(() => semestre.id),
+    /** Só cursos que usam o campo (hoje, Engenharia Civil): ver `lib/competencias.ts`. */
+    competenciasHabilidades: text("competencias_habilidades"), // HTML
     conteudoProgramatico: text("conteudo_programatico"), // HTML
     metodologiaEnsino: text("metodologia_ensino"), // HTML
     controleFreqAvaliacao: text("controle_freq_avaliacao"), // HTML
@@ -703,6 +711,7 @@ export type AcaoLog =
   | "semestre.ativado"
   | "semestre.removido"
   | "oferta.criada"
+  | "oferta.removida"
   | "oferta.professor_atribuido"
   | "oferta.professor_removido"
   | "oferta.revisor_atribuido"

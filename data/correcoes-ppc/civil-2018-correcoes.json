@@ -1,0 +1,115 @@
+[
+ {
+  "curso": "civil",
+  "ano": 2018,
+  "disciplina": "Estruturas Estruturais de Aço I",
+  "campo": "componente_curricular",
+  "op": "substituir_texto",
+  "de": "Estruturas Estruturais",
+  "para": "Elementos Estruturais",
+  "motivo": "pág. 108 do PDF: título da ficha com erro de digitação; matriz (p. 38-39), fluxograma e tabela de equivalência usam \"Elementos Estruturais de Aço I\""
+ },
+ {
+  "curso": "civil",
+  "ano": 2018,
+  "disciplina": "Estruturas Estruturais de Aço II",
+  "campo": "componente_curricular",
+  "op": "substituir_texto",
+  "de": "Estruturas Estruturais",
+  "para": "Elementos Estruturais",
+  "motivo": "pág. 113 do PDF: título da ficha com erro de digitação; matriz e tabela de equivalência usam \"Elementos Estruturais de Aço II\""
+ },
+ {
+  "curso": "civil",
+  "ano": 2018,
+  "disciplina": "Estruturas Estruturais de Aço II",
+  "campo": "pre_requisito",
+  "op": "substituir_texto",
+  "de": "Estruturas Estruturais",
+  "para": "Elementos Estruturais",
+  "motivo": "pág. 113 do PDF: pré-requisito citado com o nome errado; a matriz indica \"Elementos Estruturais de Aço I\""
+ },
+ {
+  "curso": "civil",
+  "ano": 2018,
+  "disciplina": "Pontes em Estruturas de Concreto, Aço e Mistas de Aço e Concreto",
+  "campo": "correquisito",
+  "op": "substituir_texto",
+  "de": "Estruturais Mistos",
+  "para": "Elementos Estruturais Mistos",
+  "motivo": "pág. 122 do PDF: nome truncado na ficha; matriz (p. 39) traz \"Elementos Estruturais Mistos de Aço e Concreto*\""
+ },
+ {
+  "curso": "civil",
+  "ano": 2018,
+  "disciplina": "Pontes em Estruturas de Concreto, Aço e Mistas de Aço e Concreto",
+  "campo": "bibliografia_complementar",
+  "op": "substituir_texto",
+  "de": " MACHADO, C. C. Compactação dos solos: fundamentos teóricos e práticos. 1ª edição. Editora UFV, 2008. 95p.",
+  "para": "",
+  "motivo": "pág. 122 do PDF: referência MACHADO (Compactação dos solos) é lixo de outra disciplina colada ao item 7"
+ },
+ {
+  "curso": "civil",
+  "ano": 2018,
+  "disciplina": "Pontes em Estruturas de Concreto, Aço e Mistas de Aço e Concreto",
+  "campo": "componente_curricular",
+  "op": "substituir_texto",
+  "de": "Pontes em Estruturas",
+  "para": "Pontes com Estruturas",
+  "motivo": "pág. 122 do PDF: título da ficha usa \"em\"; matriz e tabela de equivalência (p. 39, 65) usam \"Pontes com Estruturas...\""
+ },
+ {
+  "curso": "civil",
+  "ano": 2018,
+  "disciplina": "Edifícios Industriais em Estruturas de Aço",
+  "campo": "bibliografia_complementar",
+  "op": "substituir_texto",
+  "de": ".VARGAS, M. Introdução à Mecânica dos Solos. Editora McGraw Hill, 1978.",
+  "para": ".",
+  "motivo": "pág. 117 do PDF: referência VARGAS (Mecânica dos Solos) é lixo de outra disciplina colada ao item 3"
+ },
+ {
+  "curso": "civil",
+  "ano": 2018,
+  "disciplina": "Aplicação de Geossintéticos à Engenharia Civil",
+  "campo": "bibliografia_complementar",
+  "op": "definir",
+  "valor": [
+   "Artigos de congressos nacionais e internacionais de geossintéticos",
+   "Relatórios de casos de obras",
+   "Teses de mestrado e doutorado da EESC-USP",
+   "Teses de mestrado e doutorado da UnB.",
+   "LOPES, M. L.; LOPES, M. P. A durabilidade dos geossintéticos. FEUP Edições, 2010. 294p.",
+   "Folhetos eletrônicos sobre “Aplicações de geossintéticos”. http://www.igsbrasil.org.br/."
+  ],
+  "motivo": "pág. 142 do PDF: dois itens numerados \"4.\" foram fundidos; separados em 2 referências"
+ },
+ {
+  "curso": "civil",
+  "ano": 2018,
+  "disciplina": "Cálculo Diferencial e Integral II",
+  "campo": "bibliografia_complementar",
+  "op": "definir",
+  "valor": [
+   "SIMMONS, George F. Cálculo com Geometria Analítica. Volumes 1 e 2. Editora Pearson. 1987",
+   "ANTON, Howard. Cálculo: um novo horizonte. Volumes 1 e 2. 6a ed. Editora Bookman. 2000",
+   "LEITHOLD, Louis. Cálculo com Geometria Analítica. Volumes 1 e 2. 3a ed. Editora Harbra. 1994",
+   "FLEMMING, Diva M; GONÇALVES, Miriam B. Cálculo B. 6a ed. Editora Pearson. 2007",
+   "SWOKOWSKI, Earl W. Cálculo com Geometria Analítica. Volumes 1 e 2. 2a ed. Editora Makron Books. 1994"
+  ],
+  "motivo": "pág. 78 do PDF: \"Volumes 1 e 2\" partiu a referência SIMMONS em dois itens"
+ },
+ {
+  "curso": "civil",
+  "ano": 2018,
+  "disciplina": "Eletrotécnica",
+  "campo": "bibliografia_basica",
+  "op": "definir",
+  "valor": [
+   "NILSSON W. J. ; RIEDEL A S. Circuitos elétricos. 8.ed. Rio de Janeiro: LTC, 2008. 539 p.",
+   "JOHNSON, D. E., HILBURN, J. L., E JOHNSON, J. R. Fundamentos de Análise de Circuitos Elétricos, 4ª Edição, Editora LTC, 1994."
+  ],
+  "motivo": "pág. 98 do PDF: a continuação \"Elétricos, 4ª Edição...\" foi numerada como item 3; é parte do item 2"
+ }
+]

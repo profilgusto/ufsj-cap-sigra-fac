@@ -1,0 +1,479 @@
+{
+ "curso": "quimica",
+ "anoAntigo": 2017,
+ "anoNovo": 2023,
+ "pares": [
+  {
+   "antigos": [
+    "Cálculo Diferencial e Integral I"
+   ],
+   "novos": [
+    "Cálculo Diferencial e Integral I"
+   ]
+  },
+  {
+   "antigos": [
+    "Metodologia Científica"
+   ],
+   "novos": [
+    "Metodologias e Redação Científicas"
+   ]
+  },
+  {
+   "antigos": [
+    "Química Geral"
+   ],
+   "novos": [
+    "Química Geral"
+   ]
+  },
+  {
+   "antigos": [
+    "Química Geral Experimental"
+   ],
+   "novos": [
+    "Química Geral Experimental"
+   ]
+  },
+  {
+   "antigos": [
+    "Geometria Analítica e Álgebra Linear"
+   ],
+   "novos": [
+    "Geometria Analítica e Álgebra Linear"
+   ]
+  },
+  {
+   "antigos": [
+    "Algoritmos e Estrutura de Dados I"
+   ],
+   "novos": [
+    "Algoritmo e Estrutura de Dados I"
+   ]
+  },
+  {
+   "antigos": [
+    "Introdução a Engenharia Química"
+   ],
+   "novos": [
+    "Introdução a Engenharia Química"
+   ]
+  },
+  {
+   "antigos": [
+    "Projeto e Computação Gráfica I"
+   ],
+   "novos": [
+    "Projeto e Computação Gráfica"
+   ]
+  },
+  {
+   "antigos": [
+    "Cálculo Diferencial e Integral II"
+   ],
+   "novos": [
+    "Cálculo Diferencial e Integral II"
+   ]
+  },
+  {
+   "antigos": [
+    "Fenômenos Mecânicos"
+   ],
+   "novos": [
+    "Fenômenos Mecânicos"
+   ]
+  },
+  {
+   "antigos": [
+    "Indivíduos, Grupos e Sociedade Global"
+   ],
+   "novos": [
+    "Filosofia da Ciência"
+   ]
+  },
+  {
+   "antigos": [
+    "Fundamentos de Química Inorgânica"
+   ],
+   "novos": [
+    "Fundamentos de Química Inorgânica"
+   ]
+  },
+  {
+   "antigos": [
+    "Meio Ambiente e Gestão para a Sustentabilidade"
+   ],
+   "novos": [
+    "Meio Ambiente e Gestão para a Sustentabilidade"
+   ]
+  },
+  {
+   "antigos": [
+    "Cálculo Diferencial e Integral III"
+   ],
+   "novos": [
+    "Cálculo Diferencial e Integral III"
+   ]
+  },
+  {
+   "antigos": [
+    "Química Orgânica I"
+   ],
+   "novos": [
+    "Química Orgânica I"
+   ]
+  },
+  {
+   "antigos": [
+    "Química Orgânica II"
+   ],
+   "novos": [
+    "Química Orgânica II"
+   ]
+  },
+  {
+   "antigos": [
+    "Química Orgânica Experimental"
+   ],
+   "novos": [
+    "Química Orgânica Experimental"
+   ]
+  },
+  {
+   "antigos": [
+    "Estatística e Probabilidade"
+   ],
+   "novos": [
+    "Estatística e Probabilidade"
+   ]
+  },
+  {
+   "antigos": [
+    "Fenômenos Térmicos e Fluidos"
+   ],
+   "novos": [
+    "Fenômenos Térmicos e Fluidos"
+   ]
+  },
+  {
+   "antigos": [
+    "Física Experimental"
+   ],
+   "novos": [
+    "Física Experimental"
+   ]
+  },
+  {
+   "antigos": [
+    "Equações Diferenciais A"
+   ],
+   "novos": [
+    "Equações Diferenciais A"
+   ]
+  },
+  {
+   "antigos": [
+    "Físico-Química"
+   ],
+   "novos": [
+    "Físico-Química"
+   ]
+  },
+  {
+   "antigos": [
+    "Fundamentos de Química Analítica"
+   ],
+   "novos": [
+    "Fundamentos de Química Analítica"
+   ]
+  },
+  {
+   "antigos": [
+    "Química Analítica Experimental"
+   ],
+   "novos": [
+    "Química Analítica Experimental"
+   ]
+  },
+  {
+   "antigos": [
+    "Físico-Química Experimental"
+   ],
+   "novos": [
+    "Físico-Química Experimental"
+   ]
+  },
+  {
+   "antigos": [
+    "Ciência, Tecnologia e Sociedade"
+   ],
+   "novos": [
+    "Ciência, Tecnologia e Sociedade"
+   ]
+  },
+  {
+   "antigos": [
+    "Fenômenos Eletromagnéticos"
+   ],
+   "novos": [
+    "Fenômenos Eletromagnéticos"
+   ]
+  },
+  {
+   "antigos": [
+    "Cálculo Numérico"
+   ],
+   "novos": [
+    "Cálculo Numérico"
+   ]
+  },
+  {
+   "antigos": [
+    "Princípios de Processos Químicos"
+   ],
+   "novos": [
+    "Princípio de Processos Químicos"
+   ]
+  },
+  {
+   "antigos": [
+    "Mecânica dos Fluidos para Engenharia Química"
+   ],
+   "novos": [
+    "Mecânica dos Fluidos"
+   ]
+  },
+  {
+   "antigos": [
+    "Termodinâmica I"
+   ],
+   "novos": [
+    "Termodinâmica I"
+   ]
+  },
+  {
+   "antigos": [
+    "Economia e Administração para Engenheiros"
+   ],
+   "novos": [
+    "Empreendedorismo, Administração e Economia para Engenheiros"
+   ]
+  },
+  {
+   "antigos": [
+    "Eletrotécnica"
+   ],
+   "novos": [
+    "Eletrotécnica"
+   ]
+  },
+  {
+   "antigos": [
+    "Materiais para a Indústria Química"
+   ],
+   "novos": [
+    "Materiais para Indústria Química"
+   ]
+  },
+  {
+   "antigos": [
+    "Mecânica dos Sólidos para Engenharia Química"
+   ],
+   "novos": [
+    "Mecânica dos sólidos"
+   ]
+  },
+  {
+   "antigos": [
+    "Análise Instrumental"
+   ],
+   "novos": [
+    "Análise Instrumental"
+   ]
+  },
+  {
+   "antigos": [
+    "Laboratório de Análise Instrumental"
+   ],
+   "novos": [
+    "Análise Instrumental Experimental"
+   ]
+  },
+  {
+   "antigos": [
+    "Processos Químicos Industriais"
+   ],
+   "novos": [
+    "Processos Químicos Industriais"
+   ]
+  },
+  {
+   "antigos": [
+    "Transferência de Calor"
+   ],
+   "novos": [
+    "Transferência de Calor"
+   ]
+  },
+  {
+   "antigos": [
+    "Termodinâmica II"
+   ],
+   "novos": [
+    "Termodinâmica II"
+   ]
+  },
+  {
+   "antigos": [
+    "Operações Unitárias I"
+   ],
+   "novos": [
+    "Operações Unitárias I"
+   ]
+  },
+  {
+   "antigos": [
+    "Operações Unitárias II"
+   ],
+   "novos": [
+    "Operações Unitárias II"
+   ]
+  },
+  {
+   "antigos": [
+    "Operações Unitárias III"
+   ],
+   "novos": [
+    "Operações Unitárias III"
+   ]
+  },
+  {
+   "antigos": [
+    "Transferência de Massa"
+   ],
+   "novos": [
+    "Transferência de Massa"
+   ]
+  },
+  {
+   "antigos": [
+    "Instrumentação Industrial"
+   ],
+   "novos": [
+    "Instrumentação Industrial"
+   ]
+  },
+  {
+   "antigos": [
+    "Modelagem e Simulação de Processos Químicos"
+   ],
+   "novos": [
+    "Modelagem e Simulação de Processos Químicos"
+   ]
+  },
+  {
+   "antigos": [
+    "Cinética e Cálculo de Reatores Químicos"
+   ],
+   "novos": [
+    "Cinética e Cálculo de Reatores Químicos"
+   ]
+  },
+  {
+   "antigos": [
+    "Laboratório de Engenharia Química I"
+   ],
+   "novos": [
+    "Laboratório de Engenharia Química I"
+   ]
+  },
+  {
+   "antigos": [
+    "Laboratório de Engenharia Química II"
+   ],
+   "novos": [
+    "Laboratório de Engenharia Química II"
+   ]
+  },
+  {
+   "antigos": [
+    "Laboratório de Engenharia Química III"
+   ],
+   "novos": [
+    "Laboratório de Engenharia Química III"
+   ]
+  },
+  {
+   "antigos": [
+    "Engenharia Econômica"
+   ],
+   "novos": [
+    "Engenharia Econômica"
+   ]
+  },
+  {
+   "antigos": [
+    "Projeto de Reatores"
+   ],
+   "novos": [
+    "Projeto de Reatores Químicos"
+   ]
+  },
+  {
+   "antigos": [
+    "Controle de Processos Químicos"
+   ],
+   "novos": [
+    "Controle de Processos Químicos"
+   ]
+  },
+  {
+   "antigos": [
+    "Engenharia Bioquímica"
+   ],
+   "novos": [
+    "Engenharia Bioquímica"
+   ]
+  },
+  {
+   "antigos": [
+    "Controle Ambiental na Indústria"
+   ],
+   "novos": [
+    "Controle Ambiental na Indústria"
+   ]
+  },
+  {
+   "antigos": [
+    "Análise e Otimização de Processos Químicos"
+   ],
+   "novos": [
+    "Análise e Otimização de Processos Químicos"
+   ]
+  },
+  {
+   "antigos": [
+    "Projetos e Instalações na Indústria Química"
+   ],
+   "novos": [
+    "Projetos e Instalações Industriais"
+   ]
+  },
+  {
+   "antigos": [
+    "Desenvolvimento de Processos Químicos I"
+   ],
+   "novos": [
+    "Desenvolvimento de Processos Químicos I"
+   ]
+  },
+  {
+   "antigos": [
+    "Desenvolvimento de Processos Químicos II"
+   ],
+   "novos": [
+    "Desenvolvimento de Processos Químicos II"
+   ]
+  }
+ ]
+}

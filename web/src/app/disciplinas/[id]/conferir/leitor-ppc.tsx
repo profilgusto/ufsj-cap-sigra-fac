@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import type { PDFDocumentProxy, RenderTask } from "pdfjs-dist";
+import type { PDFDocumentProxy, RenderTask, TextLayer } from "pdfjs-dist";
+import "pdfjs-dist/web/pdf_viewer.css";
 import { classesBotao } from "@/components/botao";
 
 type Ajuste = "largura" | "pagina";
@@ -46,6 +47,8 @@ export function LeitorPpc({
 }) {
   const areaRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const camadaRef = useRef<HTMLDivElement>(null);
+  const envoltRef = useRef<HTMLDivElement>(null);
   const [ajuste, setAjuste] = useState<Ajuste>("largura");
   const [tamanhoArea, setTamanhoArea] = useState<{ w: number; h: number } | null>(
     null,
@@ -73,6 +76,7 @@ export function LeitorPpc({
     if (!tamanhoArea || tamanhoArea.w < 10) return;
     let cancelado = false;
     let tarefa: RenderTask | null = null;
+    let camadaTexto: TextLayer | null = null;
 
     (async () => {
       try {
@@ -100,9 +104,30 @@ export function LeitorPpc({
         canvas.style.width = `${Math.floor(viewport.width / dpr)}px`;
         canvas.style.height = `${Math.floor(viewport.height / dpr)}px`;
 
+        const camada = camadaRef.current;
+        const envolt = envoltRef.current;
+        if (camada && envolt) {
+          camada.replaceChildren();
+          envolt.style.setProperty("--scale-factor", String(escala));
+          envolt.style.setProperty("--total-scale-factor", String(escala));
+        }
+
         tarefa = pag.render({ canvas, viewport });
         await tarefa.promise;
-        if (!cancelado) setErro(null);
+        if (cancelado) return;
+        setErro(null);
+
+        // Camada de texto transparente sobre o canvas: permite selecionar/copiar.
+        if (camada) {
+          const pdfjs = await import("pdfjs-dist");
+          if (cancelado) return;
+          camadaTexto = new pdfjs.TextLayer({
+            textContentSource: pag.streamTextContent(),
+            container: camada,
+            viewport: pag.getViewport({ scale: escala }),
+          });
+          await camadaTexto.render();
+        }
       } catch (e) {
         // RenderingCancelledException: troca de página/tamanho no meio do render
         if (cancelado || (e as Error)?.name === "RenderingCancelledException") return;
@@ -113,13 +138,17 @@ export function LeitorPpc({
     return () => {
       cancelado = true;
       tarefa?.cancel();
+      camadaTexto?.cancel();
     };
   }, [url, pagina, ajuste, tamanhoArea]);
 
   return (
     <div className="relative min-h-0 border-r border-ufsj-gray/40 bg-ufsj-gray/10">
       <div ref={areaRef} className="h-full overflow-auto" aria-label={titulo}>
-        <canvas ref={canvasRef} role="img" aria-label={titulo} className="block bg-white" />
+        <div ref={envoltRef} className="relative w-fit">
+          <canvas ref={canvasRef} role="img" aria-label={titulo} className="block bg-white" />
+          <div ref={camadaRef} className="textLayer" />
+        </div>
       </div>
       {erro && (
         <p className="absolute inset-0 flex items-center justify-center p-6 text-center text-sm text-accent">

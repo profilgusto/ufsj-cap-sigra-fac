@@ -1,0 +1,249 @@
+[
+ {
+  "curso": "civil",
+  "ano": 2023,
+  "disciplina": "Desenho arquitetônico e de engenharia",
+  "op": "substituir_texto",
+  "campo": "bibliografia_complementar",
+  "de": "modelagem e 87 visualização",
+  "para": "modelagem e visualização",
+  "motivo": "número de página/cabeçalho do PDF vazou para dentro da referência (pág. 88 do PDF = início da ficha); o texto correto não o contém"
+ },
+ {
+  "curso": "civil",
+  "ano": 2023,
+  "disciplina": "Fenômenos Eletromagnéticos",
+  "op": "substituir_texto",
+  "campo": "bibliografia_complementar",
+  "de": "2008. v. 1. 94",
+  "para": "2008. v. 1.",
+  "motivo": "número de página/cabeçalho do PDF vazou para dentro da referência (pág. 95 do PDF = início da ficha); o texto correto não o contém"
+ },
+ {
+  "curso": "civil",
+  "ano": 2023,
+  "disciplina": "Fenômenos Térmicos e Fluidos",
+  "op": "substituir_texto",
+  "campo": "bibliografia_complementar",
+  "de": "LTC, 96 c2009",
+  "para": "LTC, c2009",
+  "motivo": "número de página/cabeçalho do PDF vazou para dentro da referência (pág. 97 do PDF = início da ficha); o texto correto não o contém"
+ },
+ {
+  "curso": "civil",
+  "ano": 2023,
+  "disciplina": "Física Experimental",
+  "op": "substituir_texto",
+  "campo": "bibliografia_complementar",
+  "de": "Porto 97 Alegre",
+  "para": "Porto Alegre",
+  "motivo": "número de página/cabeçalho do PDF vazou para dentro da referência (pág. 98 do PDF = início da ficha); o texto correto não o contém"
+ },
+ {
+  "curso": "civil",
+  "ano": 2023,
+  "disciplina": "Mecânica Vetorial",
+  "op": "substituir_texto",
+  "campo": "bibliografia_complementar",
+  "de": "2016. v. 1. 105",
+  "para": "2016. v. 1.",
+  "motivo": "número de página/cabeçalho do PDF vazou para dentro da referência (pág. 106 do PDF = início da ficha); o texto correto não o contém"
+ },
+ {
+  "curso": "civil",
+  "ano": 2023,
+  "disciplina": "Materiais de Construção Civil I",
+  "op": "substituir_texto",
+  "campo": "bibliografia_basica",
+  "de": "agregados: 116 determinação",
+  "para": "agregados: determinação",
+  "motivo": "número de página/cabeçalho do PDF vazou para dentro da referência (pág. 117 do PDF = início da ficha); o texto correto não o contém"
+ },
+ {
+  "curso": "civil",
+  "ano": 2023,
+  "disciplina": "Concreto Armado I",
+  "op": "substituir_texto",
+  "campo": "bibliografia_complementar",
+  "de": "376 p., v. 1. 121",
+  "para": "376 p., v. 1.",
+  "motivo": "número de página/cabeçalho do PDF vazou para dentro da referência (pág. 122 do PDF = início da ficha); o texto correto não o contém"
+ },
+ {
+  "curso": "civil",
+  "ano": 2023,
+  "disciplina": "Sistemas de Abastecimento de Água",
+  "op": "substituir_texto",
+  "campo": "bibliografia_complementar",
+  "de": "ABNT, 2017. 126",
+  "para": "ABNT, 2017.",
+  "motivo": "número de página/cabeçalho do PDF vazou para dentro da referência (pág. 127 do PDF = início da ficha); o texto correto não o contém"
+ },
+ {
+  "curso": "civil",
+  "ano": 2023,
+  "disciplina": "Concreto Armado II",
+  "op": "substituir_texto",
+  "campo": "bibliografia_complementar",
+  "de": "376 p., v. 1. 129",
+  "para": "376 p., v. 1.",
+  "motivo": "número de página/cabeçalho do PDF vazou para dentro da referência (pág. 130 do PDF = início da ficha); o texto correto não o contém"
+ },
+ {
+  "curso": "civil",
+  "ano": 2023,
+  "disciplina": "Empreendedorismo, Administração e Economia para Engenheiros",
+  "op": "substituir_texto",
+  "campo": "bibliografia_complementar",
+  "de": "Rio de 136 Janeiro",
+  "para": "Rio de Janeiro",
+  "motivo": "número de página/cabeçalho do PDF vazou para dentro da referência (pág. 137 do PDF = início da ficha); o texto correto não o contém"
+ },
+ {
+  "curso": "civil",
+  "ano": 2023,
+  "disciplina": "Concreto Armado III",
+  "op": "substituir_texto",
+  "campo": "bibliografia_complementar",
+  "de": "376 p., v. 1. 148",
+  "para": "376 p., v. 1.",
+  "motivo": "número de página/cabeçalho do PDF vazou para dentro da referência (pág. 149 do PDF = início da ficha); o texto correto não o contém"
+ },
+ {
+  "curso": "civil",
+  "ano": 2023,
+  "disciplina": "Fundamentos de Física Moderna",
+  "op": "substituir_texto",
+  "campo": "bibliografia_complementar",
+  "de": "Porto 155 Alegre",
+  "para": "Porto Alegre",
+  "motivo": "número de página/cabeçalho do PDF vazou para dentro da referência (pág. 156 do PDF = início da ficha); o texto correto não o contém"
+ },
+ {
+  "curso": "civil",
+  "ano": 2023,
+  "disciplina": "Materiais de Construção Alternativos",
+  "op": "substituir_texto",
+  "campo": "bibliografia_complementar",
+  "de": "UNESP/Botucatu. 2002. 158",
+  "para": "UNESP/Botucatu. 2002.",
+  "motivo": "número de página/cabeçalho do PDF vazou para dentro da referência (pág. 159 do PDF = início da ficha); o texto correto não o contém"
+ },
+ {
+  "curso": "civil",
+  "ano": 2023,
+  "disciplina": "Segurança das Estruturas em Situação de Incêndio",
+  "op": "substituir_texto",
+  "campo": "bibliografia_complementar",
+  "de": "Rio de 163 Janeiro",
+  "para": "Rio de Janeiro",
+  "motivo": "número de página/cabeçalho do PDF vazou para dentro da referência (pág. 164 do PDF = início da ficha); o texto correto não o contém"
+ },
+ {
+  "curso": "civil",
+  "ano": 2023,
+  "disciplina": "Tópicos Avançados em Geotecnia",
+  "op": "substituir_texto",
+  "campo": "bibliografia_basica",
+  "de": "216p. 164",
+  "para": "216p.",
+  "motivo": "número de página/cabeçalho do PDF vazou para dentro da referência (pág. 165 do PDF = início da ficha); o texto correto não o contém"
+ },
+ {
+  "curso": "civil",
+  "ano": 2023,
+  "disciplina": "Pontes",
+  "op": "substituir_texto",
+  "campo": "bibliografia_complementar",
+  "de": "433 p. Optativas",
+  "para": "433 p.",
+  "motivo": "número de página/cabeçalho do PDF vazou para dentro da referência (pág. 145 do PDF = início da ficha); o texto correto não o contém"
+ },
+ {
+  "curso": "civil",
+  "ano": 2023,
+  "disciplina": "Equações Diferenciais B",
+  "op": "substituir_texto",
+  "campo": "bibliografia_basica",
+  "de": "LTC, 2009. v.",
+  "para": "LTC, 2009. v. 2.",
+  "motivo": "pág. 152 do PDF: \"v.\" na linha final e o número \"2.\" na linha seguinte foi perdido"
+ },
+ {
+  "curso": "civil",
+  "ano": 2023,
+  "disciplina": "Fundamentos de Física Moderna",
+  "op": "substituir_texto",
+  "campo": "bibliografia_basica",
+  "de": "Pearson, 2009. v.",
+  "para": "Pearson, 2009. v. 3.",
+  "motivo": "pág. 156 do PDF: \"v.\" na linha final e o número \"3.\" na linha seguinte foi perdido"
+ },
+ {
+  "curso": "civil",
+  "ano": 2023,
+  "disciplina": "Materiais de Construção Civil II",
+  "op": "substituir_texto",
+  "campo": "pre_requisito",
+  "de": "Materiais de Construção I",
+  "para": "Materiais de Construção Civil I",
+  "motivo": "Tabela 1 do PPC (pág. 37) lista PR: Materiais de Construção Civil I; a ficha abrevia o nome, que não existe como disciplina"
+ },
+ {
+  "curso": "civil",
+  "ano": 2023,
+  "disciplina": "Pavimentação",
+  "op": "substituir_texto",
+  "campo": "pre_requisito",
+  "de": "Materiais de Construção I",
+  "para": "Materiais de Construção Civil I",
+  "motivo": "Tabela 1 do PPC (pág. 38) lista PR: Materiais de Construção Civil I; a ficha abrevia o nome, que não existe como disciplina"
+ },
+ {
+  "curso": "civil",
+  "ano": 2023,
+  "disciplina": "Química Geral",
+  "op": "definir",
+  "campo": "bibliografia_complementar",
+  "valor": [
+   "SPENCER, James N; BODNER, George M; RICHARD, Lyman H. Química: estrutura e dinâmica. 3. ed. Rio de Janeiro: LTC, 2007. v. 1.",
+   "SPENCER, James N; BODNER, George M; RICHARD, Lyman H. Química: estrutura e dinâmica. 3. ed. Rio de Janeiro: LTC, 2007. v. 2.",
+   "BRADY, James E.; HUMISTON, Gerard E. Química geral. 2. ed. Rio de Janeiro: LTC, 2007. v. 1.",
+   "BRADY, James E.; HUMISTON, Gerard E. Química geral. 2. ed. Rio de Janeiro: LTC, 2007. v. 2.",
+   "RUSSELL, John B. Quimica geral. 2. ed. São Paulo: Makron Books, 1994. v. 1.",
+   "RUSSELL, John B. Quimica geral. 2. ed. São Paulo: Makron Books, 1994. v. 2.",
+   "MAHAN, Bruce M; MYERS, Rollie J. Química: um curso universitário. São Paulo: Edgard Blücher, 1995. 582 p.",
+   "KOTZ, John C. et al. Química geral e reações químicas. 3. ed. São Paulo: Cengage Learning, 2016. v. 1.",
+   "KOTZ, John C. et al. Química geral e reações químicas. 3. ed. São Paulo: Cengage Learning, 2016. v. 2.",
+   "TOMA, Henrique E. Estrutura atômica, ligações e estequiometria. 2. ed. São Paulo: Blucher, 2013. E-book."
+  ],
+  "motivo": "pág. 82-83 do PDF: itens 2 e 3 estavam partidos/fundidos (linha \"3. ed.\" tomada como novo número); a lista do PDF tem 10 referências; também remove o nº de página \"82\" do item 10"
+ },
+ {
+  "curso": "civil",
+  "ano": 2023,
+  "disciplina": "Estruturas Hiperestáticas",
+  "op": "definir",
+  "campo": "bibliografia_complementar",
+  "valor": [
+   "GERE, James M.; WEAVER, William. Análise de estruturas reticuladas. Rio de Janeiro: Guanabara, 1981.",
+   "LEET, Kenneth M; UANG, Chia-ming; GILBERT, Anne M. Fundamentos da análise estrutural. 3. ed. São Paulo: McGraw-Hill, 2009.",
+   "VASCONCELLOS FILHO, Alcebíades de. Teoria das estruturas. Belo Horizonte: Escola de Engenharia da UFMG, 1986.",
+   "KASSIMALI, Aslam. Análise estrutural. São Paulo: Cengage Learning, 2016. E-book.",
+   "MARTHA, Luiz Fernando. Análise matricial de estruturas com orientação a objetos. Rio de Janeiro: GEN LTC, 2018. E-book."
+  ],
+  "motivo": "pág. 114 do PDF: item 2 (LEET…) estava cortado em \"análise estrutural.\" e o item 3 continha \"ed. São Paulo: McGraw-Hill, 2009. 3. VASCONCELLOS…\"; correto são 5 referências"
+ },
+ {
+  "curso": "civil",
+  "ano": 2023,
+  "disciplina": "Patologias e durabilidade das Construções",
+  "op": "definir",
+  "campo": "bibliografia_complementar",
+  "valor": [
+   "Carvalho Júnior, Roberto de. Patologias em sistemas prediais hidráulico-sanitário. São Paulo: Blucher, 2013.",
+   "ASSOCIAÇÃO BRASILEIRA DE NORMAS TÉCNICAS. ABNT NBR 6118: projeto de estruturas de concreto: procedimento. Rio de Janeiro: ABNT, 2023."
+  ],
+  "motivo": "pág. 161 do PDF: duas referências (a numeração do PDF é \"1.\" e \"2. 1.\") foram fundidas em uma só"
+ }
+]

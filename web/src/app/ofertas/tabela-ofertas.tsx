@@ -7,7 +7,14 @@ import { umDentre, useEstadoPersistido } from "@/components/estado-persistido";
 import { BotaoOrdenacao, DIRECOES, type Dir } from "@/components/ordenacao";
 import { removerAtribuicao } from "./actions";
 import { AtribuirProfessor } from "./atribuir-professor";
-import { useAtribuirProfessores } from "./ofertas-acoes";
+import { useAlterarOferta, useAtribuirProfessores } from "./ofertas-acoes";
+import { ChipOferta } from "./chip-oferta";
+import {
+  GatilhoDisciplina,
+  QuickInfoProvider,
+  type ConjuntoDisciplinas,
+} from "../disciplinas/disciplinas-quick-info";
+import type { ItemEquivalencia } from "../disciplinas/equivalencias";
 
 export type LinhaOferta = {
   disciplinaId: string;
@@ -15,6 +22,8 @@ export type LinhaOferta = {
   periodo: string;
   curriculo: string;
   ofertaId: string | null;
+  /** Existe oferta desta disciplina no semestre exibido. */
+  ofertada: boolean;
   docentes: { professorId: string; nome: string }[];
 };
 
@@ -40,7 +49,13 @@ export function TabelaOfertas({
   podeEditar,
   seletorCurso,
   semestreId,
+  semestreRotulo,
+  conjuntosInfo,
+  equivalentesPorId,
 }: {
+  /** Disciplinas de cada PPC do curso, para a caixa de informações rápidas. */
+  conjuntosInfo: ConjuntoDisciplinas[];
+  equivalentesPorId: Record<string, ItemEquivalencia[]>;
   linhas: LinhaOferta[];
   professores: ProfessorOpcao[];
   podeEditar: boolean;
@@ -48,6 +63,8 @@ export function TabelaOfertas({
   seletorCurso?: ReactNode;
   /** Semestre exibido: as atribuições feitas na tela valem para ele. */
   semestreId: string;
+  /** Semestre exibido, "2027/1", para o cabeçalho da coluna de oferta. */
+  semestreRotulo: string;
 }) {
   // Ordenação guardada por página (ver estado-persistido).
   const [campo, setCampo] = useEstadoPersistido<Campo>(
@@ -71,8 +88,10 @@ export function TabelaOfertas({
     }
   }
   const atribuindo = useAtribuirProfessores();
+  const alterando = useAlterarOferta();
   const [busca, setBusca] = useBuscaUrl();
   // As linhas já vêm do servidor conforme a grade "PPC por período" do semestre.
+  // As não ofertadas aparecem sempre (a coluna de oferta as distingue).
   const filtradas = useMemo(() => {
     const termo = normalizar(busca.trim());
     if (!termo) return linhas;
@@ -130,9 +149,10 @@ export function TabelaOfertas({
           <colgroup>
             <col className="w-[9%]" />
             <col className="w-[11%]" />
-            <col className="w-[38%]" />
-            <col className="w-[34%]" />
+            <col className="w-[30%]" />
+            <col className="w-[26%]" />
             <col className="w-[8%]" />
+            <col className="w-[16%]" />
           </colgroup>
           <thead>
             <tr className="border-b border-ufsj-gray/20 text-left text-xs uppercase tracking-wide text-ufsj-gray">
@@ -177,6 +197,9 @@ export function TabelaOfertas({
                   />
                 </div>
               </th>
+              <th className="px-4 py-3 text-center font-semibold normal-case tracking-normal">
+                Ofertada em {semestreRotulo}
+              </th>
             </tr>
           </thead>
           <tbody className="divide-y divide-ufsj-gray/15">
@@ -187,20 +210,32 @@ export function TabelaOfertas({
               return (
                 <tr
                   key={l.disciplinaId}
+                  // Não ofertada: textos esmaecidos, menos a coluna do chip.
                   className={`align-top ${
                     campo === "periodo" && faixa % 2 === 1
                       ? "bg-ufsj-gray/10"
                       : ""
+                  } ${
+                    l.ofertada
+                      ? ""
+                      : podeEditar && atribuindo
+                        ? "[&>td:not(:last-child):not([data-label=Professores])]:opacity-50"
+                        : "[&>td:not(:last-child)]:opacity-50"
                   }`}
                 >
-                  <td data-label="PPC" className="inline-mobile whitespace-nowrap px-4 py-3 text-ufsj-gray">
+                  <td data-label="PPC" className="inline-mobile whitespace-nowrap px-4 py-3 text-ink">
                     {l.curriculo}
                   </td>
-                  <td data-label="Período" className="inline-mobile whitespace-nowrap px-4 py-3 text-ufsj-gray">
+                  <td data-label="Período" className="inline-mobile whitespace-nowrap px-4 py-3 text-ink">
                     {l.periodo}
                   </td>
                   <td className="px-4 py-3 font-medium">
-                    {l.componenteCurricular}
+                    <GatilhoDisciplina
+                      id={l.disciplinaId}
+                      className="text-ink hover:!text-accent"
+                    >
+                      {l.componenteCurricular}
+                    </GatilhoDisciplina>
                   </td>
                   {/* Ocupa também a coluna da lupa, para ter mais espaço. */}
                   <td colSpan={2} data-label="Professores" className="px-4 py-3">
@@ -253,13 +288,24 @@ export function TabelaOfertas({
                       )}
                     </div>
                   </td>
+                  <td
+                    data-label={`Ofertada em ${semestreRotulo}`}
+                    className="px-4 py-3 text-center"
+                  >
+                    <ChipOferta
+                      disciplinaId={l.disciplinaId}
+                      semestreId={semestreId}
+                      ofertada={l.ofertada}
+                      editavel={podeEditar && alterando}
+                    />
+                  </td>
                 </tr>
               );
             })}
             {itens.length === 0 && (
               <tr>
                 <td
-                  colSpan={colunas}
+                  colSpan={colunas + 1}
                   className="px-4 py-6 text-center text-ufsj-gray"
                 >
                   {busca.trim()
@@ -275,12 +321,16 @@ export function TabelaOfertas({
   }
 
   return (
-    <>
+    <QuickInfoProvider
+      conjuntos={conjuntosInfo}
+      equivalentesPorId={equivalentesPorId}
+      detalheSobreposto
+    >
       <div className="flex flex-wrap items-center gap-x-4 gap-y-3">
         {seletorCurso}
       </div>
 
       {renderTabela(ordenadas)}
-    </>
+    </QuickInfoProvider>
   );
 }

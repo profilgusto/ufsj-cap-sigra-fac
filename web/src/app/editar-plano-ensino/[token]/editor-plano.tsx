@@ -598,11 +598,14 @@ export function EditorPlano({
   ofertaAtual,
   docentes,
   mostrarTutorial,
+  bibliografia,
   children,
 }: {
   token: string;
   previewHref: string;
   inicial: {
+    /** Presente só nos cursos que usam a seção (ex.: Engenharia Civil). */
+    competenciasHabilidades?: string;
     conteudoProgramatico: string;
     metodologiaEnsino: string;
     controleFreqAvaliacao: string;
@@ -619,7 +622,9 @@ export function EditorPlano({
   ofertaAtual: string;
   docentes: string[];
   mostrarTutorial: boolean;
-  /** Ementa da disciplina, renderizada no servidor e exibida abaixo da barra. */
+  /** Bibliografias, renderizadas no servidor e exibidas após os campos (ordem do PDF). */
+  bibliografia: React.ReactNode;
+  /** Ementa e objetivos da disciplina, renderizados no servidor abaixo da barra. */
   children: React.ReactNode;
 }) {
   const [valores, setValores] = useState(inicial);
@@ -664,6 +669,9 @@ export function EditorPlano({
   // Só libera o envio quando os três campos editáveis têm algum texto — antes
   // disso o plano estaria incompleto para a coordenação.
   const camposFaltantes = [
+    valores.competenciasHabilidades !== undefined &&
+      !temTexto(valores.competenciasHabilidades) &&
+      "Competências e Habilidades",
     !temTexto(valores.conteudoProgramatico) && "Conteúdo Programático",
     !temTexto(valores.metodologiaEnsino) && "Metodologia de Ensino",
     !temTexto(valores.controleFreqAvaliacao) &&
@@ -788,6 +796,9 @@ export function EditorPlano({
           {/* items-stretch: a linha do carimbo cresce o botão de rascunho e os
               demais acompanham a altura, mantendo a barra alinhada. */}
           <form className="flex flex-wrap items-stretch justify-center gap-3">
+            {valores.competenciasHabilidades !== undefined && (
+              <input type="hidden" name="competenciasHabilidades" value={valores.competenciasHabilidades} />
+            )}
             <input type="hidden" name="conteudoProgramatico" value={valores.conteudoProgramatico} />
             <input type="hidden" name="metodologiaEnsino" value={valores.metodologiaEnsino} />
             <input type="hidden" name="controleFreqAvaliacao" value={valores.controleFreqAvaliacao} />
@@ -868,6 +879,12 @@ export function EditorPlano({
             <h2 className="font-bold uppercase">Plano de ensino submetido</h2>
             <section className="mt-2 rounded-lg border border-ufsj-gray/30 bg-card shadow-sm">
               <div className="space-y-8 px-5 py-5 text-sm">
+                {inicial.competenciasHabilidades !== undefined && (
+                  <SecaoSubmetida
+                    titulo="Competências e Habilidades"
+                    html={inicial.competenciasHabilidades}
+                  />
+                )}
                 <SecaoSubmetida
                   titulo="Conteúdo Programático"
                   html={inicial.conteudoProgramatico}
@@ -887,6 +904,15 @@ export function EditorPlano({
 
         {!bloqueado && (
           <div className="space-y-8">
+            {inicial.competenciasHabilidades !== undefined && (
+              <CampoRico
+                rotulo="Competências e Habilidades"
+                dica="Descreva as competências e habilidades que o aluno deverá desenvolver ao longo desta disciplina. Ex.: aplicar os princípios da mecânica dos sólidos no dimensionamento de elementos estruturais; interpretar projetos e especificações técnicas; trabalhar em equipe na resolução de problemas de engenharia."
+                name="competenciasHabilidades"
+                inicial={inicial.competenciasHabilidades}
+                onChange={onChange}
+              />
+            )}
             <CampoRico
               rotulo="Conteúdo Programático"
               dica="Liste os tópicos e assuntos que serão abordados ao longo da disciplina, na ordem em que serão trabalhados. Ex.: Unidade I — Introdução (conceitos básicos, histórico); Unidade II — Fundamentos (definições, teoremas); Unidade III — Aplicações (estudos de caso)."
@@ -911,6 +937,8 @@ export function EditorPlano({
             />
           </div>
         )}
+
+        {bibliografia}
       </div>
 
       {faseEnvio && (
@@ -958,6 +986,9 @@ export function EditorPlano({
                       para que a action de envio receba o conteúdo atual do
                       editor. */}
                   <form action={enviarAction}>
+                    {valores.competenciasHabilidades !== undefined && (
+                      <input type="hidden" name="competenciasHabilidades" value={valores.competenciasHabilidades} />
+                    )}
                     <input type="hidden" name="conteudoProgramatico" value={valores.conteudoProgramatico} />
                     <input type="hidden" name="metodologiaEnsino" value={valores.metodologiaEnsino} />
                     <input type="hidden" name="controleFreqAvaliacao" value={valores.controleFreqAvaliacao} />

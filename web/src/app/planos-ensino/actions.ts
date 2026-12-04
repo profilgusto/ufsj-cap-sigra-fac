@@ -19,6 +19,7 @@ import {
 } from "@/lib/mailer";
 import { registrarEvento } from "@/lib/log";
 import { exigirEdicaoCurso, exigirRevisaoCurso, temPapel } from "@/lib/auth";
+import { cursoUsaCompetencias } from "@/lib/competencias";
 import { cursoDaOferta, cursoPorId } from "@/lib/cursos";
 import {
   coletarDadosPlano,
@@ -220,6 +221,7 @@ async function zerarOferta(ofertaId: string) {
   await db
     .update(tables.oferta)
     .set({
+      competenciasHabilidades: null,
       conteudoProgramatico: null,
       metodologiaEnsino: null,
       controleFreqAvaliacao: null,
@@ -1025,6 +1027,8 @@ export async function enviarPlanoAssinado(
 
 /** Conteúdo de uma submissão, como o docente a enviou. */
 export type SubmissaoHistorico = {
+  /** Só nos cursos que usam a seção e em submissões feitas depois dela existir. */
+  competenciasHabilidades?: string;
   conteudoProgramatico: string;
   metodologiaEnsino: string;
   controleFreqAvaliacao: string;
@@ -1093,6 +1097,8 @@ export async function carregarHistoricoPlano(
 
   const [o] = await db
     .select({
+      competenciasHabilidades: tables.oferta.competenciasHabilidades,
+      sigla: tables.curso.sigla,
       conteudoProgramatico: tables.oferta.conteudoProgramatico,
       metodologiaEnsino: tables.oferta.metodologiaEnsino,
       controleFreqAvaliacao: tables.oferta.controleFreqAvaliacao,
@@ -1102,8 +1108,11 @@ export async function carregarHistoricoPlano(
       reinicializadoEm: tables.oferta.reinicializadoEm,
     })
     .from(tables.oferta)
+    .innerJoin(tables.semestre, eq(tables.oferta.semestreId, tables.semestre.id))
+    .innerJoin(tables.curso, eq(tables.semestre.cursoId, tables.curso.id))
     .where(eq(tables.oferta.id, ofertaId));
   if (!o) return [];
+  const usaCompetencias = cursoUsaCompetencias(o.sigla);
 
   const corte = o.reinicializadoEm;
   const linhas = await db
@@ -1134,12 +1143,16 @@ export async function carregarHistoricoPlano(
         : ETAPA_POR_ACAO[l.acao];
     if (!etapa) continue;
 
+    const competenciasHabilidades = usaCompetencias
+      ? textoDeDados(l.dados, "competenciasHabilidades")
+      : null;
     const conteudoProgramatico = textoDeDados(l.dados, "conteudoProgramatico");
     const metodologiaEnsino = textoDeDados(l.dados, "metodologiaEnsino");
     const controleFreqAvaliacao = textoDeDados(l.dados, "controleFreqAvaliacao");
     const temSubmissao =
       l.acao === "plano.enviado" &&
-      (conteudoProgramatico !== null ||
+      (competenciasHabilidades !== null ||
+        conteudoProgramatico !== null ||
         metodologiaEnsino !== null ||
         controleFreqAvaliacao !== null);
 
@@ -1150,6 +1163,7 @@ export async function carregarHistoricoPlano(
       ator: l.ator,
       submissao: temSubmissao
         ? {
+            ...(competenciasHabilidades !== null ? { competenciasHabilidades } : {}),
             conteudoProgramatico: conteudoProgramatico ?? "",
             metodologiaEnsino: metodologiaEnsino ?? "",
             controleFreqAvaliacao: controleFreqAvaliacao ?? "",
@@ -1178,6 +1192,9 @@ export async function carregarHistoricoPlano(
       o.rascunhoSalvoEm.getTime() <= new Date(ultimaSubmissao.quando).getTime())
   )
     ultimaSubmissao.submissao = {
+      ...(usaCompetencias
+        ? { competenciasHabilidades: o.competenciasHabilidades ?? "" }
+        : {}),
       conteudoProgramatico: o.conteudoProgramatico ?? "",
       metodologiaEnsino: o.metodologiaEnsino ?? "",
       controleFreqAvaliacao: o.controleFreqAvaliacao ?? "",
@@ -1214,6 +1231,8 @@ export type EmentaRevisao = {
 
 /** Conteúdo submetido + parecer de uma oferta, para o modal de revisão. */
 export type PlanoRevisao = {
+  /** Só nos cursos que usam a seção (ex.: Engenharia Civil). */
+  competenciasHabilidades?: string;
   conteudoProgramatico: string;
   metodologiaEnsino: string;
   controleFreqAvaliacao: string;
@@ -1232,6 +1251,8 @@ export async function carregarPlanoRevisao(
 
   const [o] = await db
     .select({
+      competenciasHabilidades: tables.oferta.competenciasHabilidades,
+      sigla: tables.curso.sigla,
       conteudoProgramatico: tables.oferta.conteudoProgramatico,
       metodologiaEnsino: tables.oferta.metodologiaEnsino,
       controleFreqAvaliacao: tables.oferta.controleFreqAvaliacao,
@@ -1243,10 +1264,15 @@ export async function carregarPlanoRevisao(
       tables.disciplina,
       eq(tables.oferta.disciplinaId, tables.disciplina.id),
     )
+    .innerJoin(tables.semestre, eq(tables.oferta.semestreId, tables.semestre.id))
+    .innerJoin(tables.curso, eq(tables.semestre.cursoId, tables.curso.id))
     .where(eq(tables.oferta.id, ofertaId));
   if (!o) return null;
   const d = o.disciplina;
   return {
+    ...(cursoUsaCompetencias(o.sigla)
+      ? { competenciasHabilidades: o.competenciasHabilidades ?? "" }
+      : {}),
     conteudoProgramatico: o.conteudoProgramatico ?? "",
     metodologiaEnsino: o.metodologiaEnsino ?? "",
     controleFreqAvaliacao: o.controleFreqAvaliacao ?? "",

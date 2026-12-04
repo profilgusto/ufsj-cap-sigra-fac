@@ -1,0 +1,543 @@
+{
+ "curso": "bioprocessos",
+ "anoAntigo": 2018,
+ "anoNovo": 2023,
+ "pares": [
+  {
+   "antigos": [
+    "Cálculo Diferencial e Integral I"
+   ],
+   "novos": [
+    "Cálculo Diferencial e Integral I"
+   ]
+  },
+  {
+   "antigos": [
+    "Metodologia Científica"
+   ],
+   "novos": [
+    "Metodologia Científica"
+   ]
+  },
+  {
+   "antigos": [
+    "Química Geral"
+   ],
+   "novos": [
+    "Química Geral"
+   ]
+  },
+  {
+   "antigos": [
+    "Química Geral Experimental"
+   ],
+   "novos": [
+    "Química Geral Experimental"
+   ]
+  },
+  {
+   "antigos": [
+    "Geometria Analítica e Álgebra Linear"
+   ],
+   "novos": [
+    "Geometria Analítica e Álgebra Linear"
+   ]
+  },
+  {
+   "antigos": [
+    "Algoritmos e Estrutura de Dados I"
+   ],
+   "novos": [
+    "Algoritmos e Estrutura de Dados I"
+   ]
+  },
+  {
+   "antigos": [
+    "Introdução à Engenharia de Bioprocessos"
+   ],
+   "novos": [
+    "Introdução à Engenharia de Bioprocessos"
+   ]
+  },
+  {
+   "antigos": [
+    "Cálculo Diferencial e Integral II"
+   ],
+   "novos": [
+    "Cálculo Diferencial e Integral II"
+   ]
+  },
+  {
+   "antigos": [
+    "Fenômenos Mecânicos"
+   ],
+   "novos": [
+    "Fenômenos Mecânicos"
+   ]
+  },
+  {
+   "antigos": [
+    "Biologia Geral"
+   ],
+   "novos": [
+    "Biologia Geral"
+   ]
+  },
+  {
+   "antigos": [
+    "Estatística e Probabilidade"
+   ],
+   "novos": [
+    "Estatística e Probabilidade"
+   ]
+  },
+  {
+   "antigos": [
+    "Cálculo Diferencial e Integral III"
+   ],
+   "novos": [
+    "Cálculo Diferencial e Integral III"
+   ]
+  },
+  {
+   "antigos": [
+    "Fenômenos Térmicos e Fluidos"
+   ],
+   "novos": [
+    "Fenômenos Térmicos e Fluidos"
+   ]
+  },
+  {
+   "antigos": [
+    "Física Experimental"
+   ],
+   "novos": [
+    "Física Experimental"
+   ]
+  },
+  {
+   "antigos": [
+    "Fundamentos de Físico-Química"
+   ],
+   "novos": [
+    "Fundamentos de Físico-Química"
+   ]
+  },
+  {
+   "antigos": [
+    "Fundamentos de Físico-Química Experimental"
+   ],
+   "novos": [
+    "Fundamentos de Físico-Química Experimental"
+   ]
+  },
+  {
+   "antigos": [
+    "Química Analítica Aplicada a Bioprocessos"
+   ],
+   "novos": [
+    "Química Analítica Aplicada a Bioprocessos"
+   ]
+  },
+  {
+   "antigos": [
+    "Química Analítica Aplicada a Bioprocessos Experimental"
+   ],
+   "novos": [
+    "Química Analítica Aplicada a Bioprocessos Experimental"
+   ]
+  },
+  {
+   "antigos": [
+    "Bioquímica Básica"
+   ],
+   "novos": [
+    "Bioquímica Básica"
+   ]
+  },
+  {
+   "antigos": [
+    "Bioquímica Básica Experimental"
+   ],
+   "novos": [
+    "Bioquímica Básica Experimental"
+   ]
+  },
+  {
+   "antigos": [
+    "Equações Diferenciais A"
+   ],
+   "novos": [
+    "Equações Diferenciais A"
+   ]
+  },
+  {
+   "antigos": [
+    "Bioquímica Metabólica"
+   ],
+   "novos": [
+    "Bioquímica Metabólica"
+   ]
+  },
+  {
+   "antigos": [
+    "Fenômenos Eletromagnéticos"
+   ],
+   "novos": [
+    "Fenômenos Eletromagnéticos"
+   ]
+  },
+  {
+   "antigos": [
+    "Análise Instrumental Aplicada a Bioprocessos"
+   ],
+   "novos": [
+    "Análise Instrumental Aplicada a Bioprocessos"
+   ]
+  },
+  {
+   "antigos": [
+    "Análise Instrumental Aplicada a Bioprocessos Experimental"
+   ],
+   "novos": [
+    "Análise Instrumental Aplicada a Bioprocessos Experimental"
+   ]
+  },
+  {
+   "antigos": [
+    "Ciência, Tecnologia e Sociedade"
+   ],
+   "novos": [
+    "Ciência, Tecnologia e Sociedade"
+   ]
+  },
+  {
+   "antigos": [
+    "Microbiologia Geral"
+   ],
+   "novos": [
+    "Microbiologia Geral"
+   ]
+  },
+  {
+   "antigos": [
+    "Microbiologia Geral Experimental"
+   ],
+   "novos": [
+    "Microbiologia Geral Experimental"
+   ]
+  },
+  {
+   "antigos": [
+    "Projeto e Computação Gráfica I"
+   ],
+   "novos": [
+    "Projeto e Computação Gráfica I"
+   ]
+  },
+  {
+   "antigos": [
+    "Cálculo Numérico"
+   ],
+   "novos": [
+    "Cálculo Numérico"
+   ]
+  },
+  {
+   "antigos": [
+    "Biologia Celular"
+   ],
+   "novos": [
+    "Biologia Celular"
+   ]
+  },
+  {
+   "antigos": [
+    "Cultura de Células"
+   ],
+   "novos": [
+    "Cultura de Células"
+   ]
+  },
+  {
+   "antigos": [
+    "Termodinâmica I"
+   ],
+   "novos": [
+    "Termodinâmica I"
+   ]
+  },
+  {
+   "antigos": [
+    "Termodinâmica II"
+   ],
+   "novos": [
+    "Termodinâmica II"
+   ]
+  },
+  {
+   "antigos": [
+    "Princípios de Processos Químicos"
+   ],
+   "novos": [
+    "Princípios de Processos Químicos"
+   ]
+  },
+  {
+   "antigos": [
+    "Cinética e Cálculo de Biorreatores"
+   ],
+   "novos": [
+    "Cinética e Cálculo de Biorreatores"
+   ]
+  },
+  {
+   "antigos": [
+    "Mecânica dos Fluidos"
+   ],
+   "novos": [
+    "Mecânica dos Fluidos"
+   ]
+  },
+  {
+   "antigos": [
+    "Separação e Purificação de Produtos Biotecnológicos"
+   ],
+   "novos": [
+    "Separação e Purificação de Produtos Biotecnológicos"
+   ]
+  },
+  {
+   "antigos": [
+    "Separação e Purificação de Produtos Biotecnológicos Experimental"
+   ],
+   "novos": [
+    "Separação e Purificação de Produtos Biotecnológicos Experimental"
+   ]
+  },
+  {
+   "antigos": [
+    "Imunologia Aplicada a Bioprocessos"
+   ],
+   "novos": [
+    "Imunologia Aplicada a Bioprocessos"
+   ]
+  },
+  {
+   "antigos": [
+    "Imunologia Aplicada a Bioprocessos Experimental"
+   ],
+   "novos": [
+    "Imunologia Aplicada a Bioprocessos Experimental"
+   ]
+  },
+  {
+   "antigos": [
+    "Modelagem e Dinâmica de Bioprocessos"
+   ],
+   "novos": [
+    "Modelagem e Dinâmica de Bioprocessos"
+   ]
+  },
+  {
+   "antigos": [
+    "Transferência de Calor"
+   ],
+   "novos": [
+    "Transferência de Calor"
+   ]
+  },
+  {
+   "antigos": [
+    "Biologia Molecular"
+   ],
+   "novos": [
+    "Biologia Molecular"
+   ]
+  },
+  {
+   "antigos": [
+    "Biologia Molecular Experimental"
+   ],
+   "novos": [
+    "Biologia Molecular Experimental"
+   ]
+  },
+  {
+   "antigos": [
+    "Enzimologia Industrial"
+   ],
+   "novos": [
+    "Enzimologia Industrial"
+   ]
+  },
+  {
+   "antigos": [
+    "Enzimologia Industrial Experimental"
+   ],
+   "novos": [
+    "Enzimologia Industrial Experimental"
+   ]
+  },
+  {
+   "antigos": [
+    "Materiais para a Indústria de Bioprocessos"
+   ],
+   "novos": [
+    "Materiais para a Indústria de Bioprocessos"
+   ]
+  },
+  {
+   "antigos": [
+    "Tópicos em Operações Unitárias I"
+   ],
+   "novos": [
+    "Tópicos em Operações Unitárias I"
+   ]
+  },
+  {
+   "antigos": [
+    "Transferência de Massa"
+   ],
+   "novos": [
+    "Transferência de Massa"
+   ]
+  },
+  {
+   "antigos": [
+    "Microbiologia Industrial"
+   ],
+   "novos": [
+    "Microbiologia Industrial"
+   ]
+  },
+  {
+   "antigos": [
+    "Microbiologia Industrial Experimental"
+   ],
+   "novos": [
+    "Microbiologia Industrial Experimental"
+   ]
+  },
+  {
+   "antigos": [
+    "Biotecnologia Ambiental"
+   ],
+   "novos": [
+    "Biotecnologia Ambiental"
+   ]
+  },
+  {
+   "antigos": [
+    "Tópicos em Operações Unitárias II"
+   ],
+   "novos": [
+    "Tópicos em Operações Unitárias II"
+   ]
+  },
+  {
+   "antigos": [
+    "Projeto de Indústria Biotecnológica"
+   ],
+   "novos": [
+    "Projeto de Indústria Biotecnológica"
+   ]
+  },
+  {
+   "antigos": [
+    "Instrumentação e Controle de Bioprocessos"
+   ],
+   "novos": [
+    "Instrumentação e Controle de Bioprocessos"
+   ]
+  },
+  {
+   "antigos": [
+    "Projeto de Biorreatores"
+   ],
+   "novos": [
+    "Projeto de Biorreatores"
+   ]
+  },
+  {
+   "antigos": [
+    "Instalações Industriais"
+   ],
+   "novos": [
+    "Instalações Industriais"
+   ]
+  },
+  {
+   "antigos": [
+    "Laboratório de Engenharia de Bioprocessos I"
+   ],
+   "novos": [
+    "Laboratório de Engenharia de Bioprocessos I"
+   ]
+  },
+  {
+   "antigos": [
+    "Eletrotécnica"
+   ],
+   "novos": [
+    "Eletrotécnica"
+   ]
+  },
+  {
+   "antigos": [
+    "Laboratório de Engenharia de Bioprocessos II"
+   ],
+   "novos": [
+    "Laboratório de Engenharia de Bioprocessos II"
+   ]
+  },
+  {
+   "antigos": [
+    "Laboratório Biotecnológico"
+   ],
+   "novos": [
+    "Laboratório Biotecnológico"
+   ]
+  },
+  {
+   "antigos": [
+    "Estágio Curricular Obrigatório"
+   ],
+   "novos": [
+    "Estágio Curricular Obrigatório"
+   ]
+  },
+  {
+   "antigos": [
+    "Trabalho de Conclusão de Curso I"
+   ],
+   "novos": [
+    "Trabalho de Conclusão de Curso I"
+   ]
+  },
+  {
+   "antigos": [
+    "Trabalho de Conclusão de Curso II"
+   ],
+   "novos": [
+    "Trabalho de Conclusão de Curso II"
+   ]
+  },
+  {
+   "antigos": [
+    "Princípios de Química Orgânica Experimental"
+   ],
+   "novos": [
+    "Fundamentos de Química Orgânica Experimental"
+   ]
+  },
+  {
+   "antigos": [
+    "Economia e Administração para Engenheiros"
+   ],
+   "novos": [
+    "Empreendedorismo, Economia e Administração para Engenheiros"
+   ]
+  }
+ ]
+}

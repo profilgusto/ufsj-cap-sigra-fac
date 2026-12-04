@@ -1,0 +1,1727 @@
+[
+ {
+  "curso": "quimica",
+  "ano": 2023,
+  "disciplina": "Análise e Otimização de Processos Químicos",
+  "op": "definir",
+  "campo": "objetivos",
+  "valor": "Ao final da disciplina, os discentes devem ser capazes de: Compreender os princípios de funcionamento dos principais algoritmos de otimização. Aplicar os algoritmos de otimização: problemas sem restrições. Desenvolver modelos matemáticos de otimização utilizando de pacotes computacionais. Projetar processos químicos através da modelagem matemática, determinar suas variáveis e dimensionamento de equipamentos. Configurar sistematicamente a seleção de configurações de um processo químico. Determinar o planejamento de produção, distribuição, inventário, etc. Ajustar modelos minimizando o desvio entre dados experimentais e valores determinados pelo modelo matemático através de ajustes de parâmetros.",
+  "motivo": "auditoria Química 2023 (erro)"
+ },
+ {
+  "curso": "quimica",
+  "ano": 2023,
+  "disciplina": "Análise e Otimização de Processos Químicos",
+  "op": "definir",
+  "campo": "pagina_ppc",
+  "valor": 101,
+  "motivo": "auditoria Química 2023 (erro)"
+ },
+ {
+  "curso": "quimica",
+  "ano": 2023,
+  "disciplina": "Controle Ambiental na Indústria",
+  "op": "definir",
+  "campo": "objetivos",
+  "valor": "Ao final da disciplina, os discentes devem ser capazes de: Compreender e reconhecer os problemas ambientais atuais, suas fontes e formas de prevenção; Compreender e reconhecer os passivos que podem ser gerados pela atividade industrial. Reconhecer as características e natureza dos contaminantes. Identificar e sugerir a aplicação de diferentes tecnologias e/ou Operações Unitárias da Engenharia para controle e mitigação dos impactos ambientais nos âmbitos de emissões atmosféricas, efluentes hídricos e resíduos sólidos. Identificar os tipos de resíduos sólidos de acordo com a sua classificação. Identificar as formas de caracterização, monitoramento e tratamento dos efluentes hídricos e atmosféricos.",
+  "motivo": "auditoria Química 2023 (erro)"
+ },
+ {
+  "curso": "quimica",
+  "ano": 2023,
+  "disciplina": "Controle Ambiental na Indústria",
+  "op": "definir",
+  "campo": "pagina_ppc",
+  "valor": 102,
+  "motivo": "auditoria Química 2023 (erro)"
+ },
+ {
+  "curso": "quimica",
+  "ano": 2023,
+  "disciplina": "Desenvolvimento de Processos Químicos II",
+  "op": "definir",
+  "campo": "objetivos",
+  "valor": "Ao final da disciplina, os discentes devem ser capazes de: Compreender detalhadamente os projetos de processos químicos selecionados na disciplina Desenvolvimento de Processos Químicos I; Desenvolver um projeto de processos químicos ou operação unitária de forma prática e viável considerando as restrições laboratoriais considerando a sensibilidade dos resultados obtidos; Analisar de forma crítica os parâmetros que controlam o processo a ser desenvolvido; Identificar e explicar possíveis erros que possam aparecer nos resultados do desenvolvimento do processo; Aplicar os conhecimentos teórico-práticos aprendidos durante o curso e aplicá-lo de forma prática no desenvolvimento de um processo químico ou operação unitária.",
+  "motivo": "auditoria Química 2023 (erro)"
+ },
+ {
+  "curso": "quimica",
+  "ano": 2023,
+  "disciplina": "Desenvolvimento de Processos Químicos II",
+  "op": "definir",
+  "campo": "pagina_ppc",
+  "valor": 104,
+  "motivo": "auditoria Química 2023 (erro)"
+ },
+ {
+  "curso": "quimica",
+  "ano": 2023,
+  "disciplina": "Projetos e Instalações Industriais",
+  "op": "definir",
+  "campo": "objetivos",
+  "valor": "Ao final da disciplina, os discentes devem ser capazes de: Elaborar um projeto de uma indústria de processos considerando o conhecimento obtido ao longo do curso; Projetar o arranjo técnico/organizacional de uma unidade produtiva considerando as interações entre homens, materiais e equipamentos; Interpretar e projetar gráficos representativos do processo químico estudado; Desenvolver e aplicar a viabilidade econômica de processos químicos; Elaborar relatórios, projeto de unidades de processo e apresentá-los em forma de seminários.",
+  "motivo": "auditoria Química 2023 (erro)"
+ },
+ {
+  "curso": "quimica",
+  "ano": 2023,
+  "disciplina": "Projetos e Instalações Industriais",
+  "op": "definir",
+  "campo": "pagina_ppc",
+  "valor": 105,
+  "motivo": "auditoria Química 2023 (erro)"
+ },
+ {
+  "curso": "quimica",
+  "ano": 2023,
+  "disciplina": "Algoritmo e Estrutura de Dados I",
+  "op": "definir",
+  "campo": "objetivos",
+  "valor": "Ao final da disciplina, os discentes devem ser capazes de: Compreender os princípios de programação computacional; Elaborar algoritmos básicos e modificá-los em linguagem computacional; Resolver problemas básicos de engenharia usando programação computacional.",
+  "motivo": "auditoria Química 2023 (erro)"
+ },
+ {
+  "curso": "quimica",
+  "ano": 2023,
+  "disciplina": "Algoritmo e Estrutura de Dados I",
+  "op": "definir",
+  "campo": "pagina_ppc",
+  "valor": 45,
+  "motivo": "auditoria Química 2023 (erro)"
+ },
+ {
+  "curso": "quimica",
+  "ano": 2023,
+  "disciplina": "Cálculo Diferencial e Integral I",
+  "op": "definir",
+  "campo": "objetivos",
+  "valor": "Ao final da disciplina, os discentes devem ser capazes de: Identificar o caráter científico da matemática e avaliar o rigor e objetividade da matéria. Reconhecer os teoremas fundamentais das matemáticas e aplicá-las em situações reais e especificas. Compreender o conceito de limite de uma função tanto como o conceito de continuidade aplicados a diferentes problemas. Compreender os conceitos da derivada como ferramenta básica no estudo das matemáticas e suas aplicações em engenharia. Modelar otimização de problemas e resolvê-los para encontrar a solução ótima, analisar suas características e propriedades. Utilizar ferramentas computacionais (calculadoras online e software livres) indicadas pelo docente que podem ser utilizadas para solução de problemas. Desenvolver funções de variável real analisando seus comportamentos em diferentes faixas.",
+  "motivo": "auditoria Química 2023 (erro)"
+ },
+ {
+  "curso": "quimica",
+  "ano": 2023,
+  "disciplina": "Cálculo Diferencial e Integral I",
+  "op": "definir",
+  "campo": "pagina_ppc",
+  "valor": 46,
+  "motivo": "auditoria Química 2023 (erro)"
+ },
+ {
+  "curso": "quimica",
+  "ano": 2023,
+  "disciplina": "Geometria Analítica e Álgebra Linear",
+  "op": "definir",
+  "campo": "objetivos",
+  "valor": "Ao final da disciplina, os discentes devem ser capazes de: Analisam as propriedades das matrizes e operações com matrizes incluindo determinantes e inversa. Construir modelos matemáticos matriciais e sistemas de equações lineares para a solução prática de problemas de engenharia. Entender e aplicar geometria analítica em duas e três dimensões. Analisar e resolver problemas de linhas em duas e três dimensões. Analisar e resolver problemas em três dimensões. Analisar e aplicar transformações de coordenadas (translação e rotação) Desenvolver sua implementação e aplicação em problemas de engenharia indicando aos discentes as ferramentas computacionais (calculadoras online e software livres) que podem ser utilizados nessa implementação.",
+  "motivo": "auditoria Química 2023 (erro)"
+ },
+ {
+  "curso": "quimica",
+  "ano": 2023,
+  "disciplina": "Geometria Analítica e Álgebra Linear",
+  "op": "definir",
+  "campo": "pagina_ppc",
+  "valor": 47,
+  "motivo": "auditoria Química 2023 (erro)"
+ },
+ {
+  "curso": "quimica",
+  "ano": 2023,
+  "disciplina": "Introdução a Engenharia Química",
+  "op": "definir",
+  "campo": "objetivos",
+  "valor": "Ao final da disciplina, os discentes devem ser capazes de: Identificar os principais aspectos da formação e atuação do engenheiro químico. Compreender o curso de engenharia química da UFSJ e suas particularidades como infraestrutura e organização curricular. Conhecer os fundamentos de processos industriais.",
+  "motivo": "auditoria Química 2023 (erro)"
+ },
+ {
+  "curso": "quimica",
+  "ano": 2023,
+  "disciplina": "Introdução a Engenharia Química",
+  "op": "definir",
+  "campo": "pagina_ppc",
+  "valor": 48,
+  "motivo": "auditoria Química 2023 (erro)"
+ },
+ {
+  "curso": "quimica",
+  "ano": 2023,
+  "disciplina": "Metodologias e Redação Científicas",
+  "op": "definir",
+  "campo": "objetivos",
+  "valor": "Ao final da disciplina, os discentes devem ser capazes de: Conhecer elementos básicos de uma investigação científica; Levantar bibliografia confiável para desenvolvimento de trabalhos acadêmicos; Desenvolver um texto científico seguindo os aspectos gerais da escrita científica; Distinguir os tipos de pesquisa científica com seus métodos e procedimentos de coletas de dados; Discernir técnicas de análise de dados; Formatar corretamente textos acadêmicos; Compreender e problematizar perspectivas e princípios implicados no processo de investigação científica; Compreender conceitos e conflitos éticos na pesquisa científica.",
+  "motivo": "auditoria Química 2023 (erro)"
+ },
+ {
+  "curso": "quimica",
+  "ano": 2023,
+  "disciplina": "Metodologias e Redação Científicas",
+  "op": "definir",
+  "campo": "pagina_ppc",
+  "valor": 49,
+  "motivo": "auditoria Química 2023 (erro)"
+ },
+ {
+  "curso": "quimica",
+  "ano": 2023,
+  "disciplina": "Química Geral",
+  "op": "definir",
+  "campo": "objetivos",
+  "valor": "Ao final da disciplina, os discentes devem ser capazes de: Compreender os conceitos relacionados às propriedades químicas dos elementos e moléculas, reações químicas e processos químicos.",
+  "motivo": "auditoria Química 2023 (erro)"
+ },
+ {
+  "curso": "quimica",
+  "ano": 2023,
+  "disciplina": "Química Geral",
+  "op": "definir",
+  "campo": "pagina_ppc",
+  "valor": 50,
+  "motivo": "auditoria Química 2023 (erro)"
+ },
+ {
+  "curso": "quimica",
+  "ano": 2023,
+  "disciplina": "Química Geral Experimental",
+  "op": "definir",
+  "campo": "objetivos",
+  "valor": "Ao final da disciplina, os discentes devem ser capazes de: Preparar e realizar práticas de: reações químicas, soluções, equilíbrio químico e eletroquímica; Manipular reagentes e equipamentos básicos em laboratório de química; Tratar os dados experimentais; Elaborar relatórios a partir dos dados obtidos e tratados.",
+  "motivo": "auditoria Química 2023 (erro)"
+ },
+ {
+  "curso": "quimica",
+  "ano": 2023,
+  "disciplina": "Química Geral Experimental",
+  "op": "definir",
+  "campo": "pagina_ppc",
+  "valor": 51,
+  "motivo": "auditoria Química 2023 (erro)"
+ },
+ {
+  "curso": "quimica",
+  "ano": 2023,
+  "disciplina": "Cálculo Diferencial e Integral II",
+  "op": "definir",
+  "campo": "objetivos",
+  "valor": "Ao final da matéria , os discentes devem ser capazes de: Identificar o caráter científico das matemáticas e avaliar o rigor e objetividade da matéria. Reconhecer os teoremas fundamentais das matemáticas e aplicá-las em problemas reais específicos Interpretar o conceito de integrais definidas e indefinidas aplicado ao cálculo de áreas e volumes. Aplicar o método de integração apropriado para o cálculo da integral de uma função. Aplicar conceitos de integral dentro da física: trabalho/ momento inercial/centro de massa/ centro de gravidade. Utilizar ferramentas computacionais (calculadoras online e software livres) indicadas pelo docente que podem ser utilizadas para solução de problemas.",
+  "motivo": "auditoria Química 2023 (erro)"
+ },
+ {
+  "curso": "quimica",
+  "ano": 2023,
+  "disciplina": "Cálculo Diferencial e Integral II",
+  "op": "definir",
+  "campo": "pagina_ppc",
+  "valor": 52,
+  "motivo": "auditoria Química 2023 (erro)"
+ },
+ {
+  "curso": "quimica",
+  "ano": 2023,
+  "disciplina": "Fenômenos Mecânicos",
+  "op": "definir",
+  "campo": "objetivos",
+  "valor": "Ao final da disciplina, os discentes devem ser capazes de: Projetar o equilíbrio estático e aplicá-lo a casos específicos. Especificar as equações de movimento para casos específicos de partículas usando cálculo diferencial e integral. Modelar o movimento de partículas relacionadas às leis da dinâmica. Analisar os conceitos de trabalho – energia e conservação de energia para casos específicos. Selecionar os conceitos de cinemática e dinâmica aplicados a um sistema de partículas relacionando à conservação do momento linear e energia cinética. Especificar as leis de Newton e as leis de conservação aplicadas à rotação e translação de corpos rígidos.",
+  "motivo": "auditoria Química 2023 (erro)"
+ },
+ {
+  "curso": "quimica",
+  "ano": 2023,
+  "disciplina": "Fenômenos Mecânicos",
+  "op": "definir",
+  "campo": "pagina_ppc",
+  "valor": 53,
+  "motivo": "auditoria Química 2023 (erro)"
+ },
+ {
+  "curso": "quimica",
+  "ano": 2023,
+  "disciplina": "Filosofia da Ciência",
+  "op": "definir",
+  "campo": "objetivos",
+  "valor": "Ao final da disciplina, os discentes devem ser capazes de: Compreender os princípios, processos e métodos imbricados no fazer científico Problematizar a relação entre teoria e observação. Conhecer fundamentos teóricos da psicologia social; Questionar a noção de progresso científico sob a ótica da epistemologia e da história da ciência. Refletir sobre os objetivos, o alcance e as limitações da ciência.",
+  "motivo": "auditoria Química 2023 (erro)"
+ },
+ {
+  "curso": "quimica",
+  "ano": 2023,
+  "disciplina": "Filosofia da Ciência",
+  "op": "definir",
+  "campo": "pagina_ppc",
+  "valor": 54,
+  "motivo": "auditoria Química 2023 (erro)"
+ },
+ {
+  "curso": "quimica",
+  "ano": 2023,
+  "disciplina": "Fundamentos de Química Inorgânica",
+  "op": "definir",
+  "campo": "objetivos",
+  "valor": "Ao final da disciplina, os discentes devem ser capazes de: Distinguir os elementos presentes na tabela periódica estabelecendo reatividade e propriedades físicas e químicas. Compreender a ocorrência, propriedades, métodos de obtenção e de aplicação de compostos pertencentes aos grupos dos metais alcalinos e alcalino-terrosos, elementos de transição, halogênios e gases nobres. Compreender os complexos e compostos de coordenação, relacionando-os à reatividade e estrutura em função das mais modernas teorias de ligação.",
+  "motivo": "auditoria Química 2023 (erro)"
+ },
+ {
+  "curso": "quimica",
+  "ano": 2023,
+  "disciplina": "Fundamentos de Química Inorgânica",
+  "op": "definir",
+  "campo": "pagina_ppc",
+  "valor": 55,
+  "motivo": "auditoria Química 2023 (erro)"
+ },
+ {
+  "curso": "quimica",
+  "ano": 2023,
+  "disciplina": "Meio Ambiente e Gestão para a Sustentabilidade",
+  "op": "definir",
+  "campo": "objetivos",
+  "valor": "Ao final da disciplina, os discentes devem ser capazes de: Compreender o histórico de desenvolvimento dos conceitos de meio ambiente e desenvolvimento sustentável. Compreender os processos e estudos ambientais para desenvolvimento da Avaliação de Impacto Ambiental. Desenvolver postura ética e atitude crítica frente aos processos produtivos, em busca da sustentabilidade. Compreender princípios de negociação, legislação e direito ambiental. Fomentar o desenvolvimento e a aplicação de tecnologias para o desenvolvimento sustentável, com ênfase em ciclo de vida de produtos, produção limpa e eficiência energética. Conhecer a aplicação de tecnologias para mitigação de impactos ambientais.",
+  "motivo": "auditoria Química 2023 (erro)"
+ },
+ {
+  "curso": "quimica",
+  "ano": 2023,
+  "disciplina": "Meio Ambiente e Gestão para a Sustentabilidade",
+  "op": "definir",
+  "campo": "pagina_ppc",
+  "valor": 56,
+  "motivo": "auditoria Química 2023 (erro)"
+ },
+ {
+  "curso": "quimica",
+  "ano": 2023,
+  "disciplina": "Projeto e Computação Gráfica",
+  "op": "definir",
+  "campo": "objetivos",
+  "valor": "Ao final da disciplina, os discentes devem ser capazes de: Conhecer as normas estabelecidas para elaboração de projetos gráficos em engenharia; Interpretar desenhos técnicos; Interpretar plantas industriais; Elaborar projetos gráficos na área de engenharia de processos químicos.",
+  "motivo": "auditoria Química 2023 (erro)"
+ },
+ {
+  "curso": "quimica",
+  "ano": 2023,
+  "disciplina": "Projeto e Computação Gráfica",
+  "op": "definir",
+  "campo": "pagina_ppc",
+  "valor": 57,
+  "motivo": "auditoria Química 2023 (erro)"
+ },
+ {
+  "curso": "quimica",
+  "ano": 2023,
+  "disciplina": "Química Orgânica I",
+  "op": "definir",
+  "campo": "objetivos",
+  "valor": "Ao final da disciplina, os discentes devem ser capazes de: Compreender a estrutura e propriedades dos principais compostos orgânicos; Compreender as leis da química orgânica contextualizada na indústria química e suas relações de sínteses- aplicações – toxicidade -meio ambiente; Relacionar os aspectos estruturais dos compostos orgânicos com suas propriedades físico-químicas; Compreender as propriedades e estruturas de álcoois e éteres, suas fontes, métodos de preparação e reações; Identificar os reagentes e ou condições necessárias, bem como os mecanismos para realizar o planejamento da síntese de compostos orgânicos.",
+  "motivo": "auditoria Química 2023 (erro)"
+ },
+ {
+  "curso": "quimica",
+  "ano": 2023,
+  "disciplina": "Química Orgânica I",
+  "op": "definir",
+  "campo": "pagina_ppc",
+  "valor": 58,
+  "motivo": "auditoria Química 2023 (erro)"
+ },
+ {
+  "curso": "quimica",
+  "ano": 2023,
+  "disciplina": "Cálculo Diferencial e Integral III",
+  "op": "definir",
+  "campo": "objetivos",
+  "valor": "Ao final da disciplina , os discentes devem ser capazes de: Interpretar o conceito de função vetorial e aplicá-lo para calcular limites, derivadas e integrais e avaliar sua importância na solução de problemas de engenharia. Entender o conceito de funções reais ou várias variáveis e aplicá-lo para calcular limites, derivadas parciais e integrais duplas e triplas. Definir e calcular a integral rotacional e aplicar o Teorema de Green. Definir e analisar Teorema de Stokes. Teorema de Gauss (teorema da divergência). Desenvolver sua implementação e aplicação em problemas de engenharia indicando aos discentes as ferramentas computacionais (calculadoras online e software livres) que podem ser utilizados nessa implementação.",
+  "motivo": "auditoria Química 2023 (erro)"
+ },
+ {
+  "curso": "quimica",
+  "ano": 2023,
+  "disciplina": "Cálculo Diferencial e Integral III",
+  "op": "definir",
+  "campo": "pagina_ppc",
+  "valor": 59,
+  "motivo": "auditoria Química 2023 (erro)"
+ },
+ {
+  "curso": "quimica",
+  "ano": 2023,
+  "disciplina": "Empreendedorismo, Administração e Economia para Engenheiros",
+  "op": "definir",
+  "campo": "objetivos",
+  "valor": "Ao final da disciplina, os discentes devem ser capazes de: Fornecer os conceitos essenciais de Economia e Administração para serem aplicados na formulação e avaliação de projetos de engenharia; Entender a importância das habilidades comportamentais para o engenheiro; Compreender criticamente o papel do empreendedorismo.",
+  "motivo": "auditoria Química 2023 (erro)"
+ },
+ {
+  "curso": "quimica",
+  "ano": 2023,
+  "disciplina": "Empreendedorismo, Administração e Economia para Engenheiros",
+  "op": "definir",
+  "campo": "pagina_ppc",
+  "valor": 60,
+  "motivo": "auditoria Química 2023 (erro)"
+ },
+ {
+  "curso": "quimica",
+  "ano": 2023,
+  "disciplina": "Equações Diferenciais A",
+  "op": "definir",
+  "campo": "objetivos",
+  "valor": "Ao final da matéria , os discentes devem ser capazes de: Analisar, interpretar, avaliar e adaptar com estratégias os teoremas fundamentais da matéria aplicando- os adequadamente na solução a problemas específicos inerentes à carreira de engenheiro com o rigor necessário. Operar corretamente com números complexos, sucessões, série de potências, equações diferenciais ordinárias e encontrar criativamente a transformação de Laplace de funções reais. Entender conceitos de série de potências e aplicá-las para calcular derivadas e integrais e a análise de convergência e avaliar sua importância na solução de problemas de engenharia. Definir equações diferenciais de primeira ordem e classificá-las em variáveis exatas homogeneamente separadas. Definir a transformada de Laplace e a transformada de Laplace inversa, propriedades, derivadas e integrais de funções reais, variáveis reais com criatividade e capacidade de análise indicando aos discentes as ferramentas computacionais (calculadoras online e software livres) que podem ser utilizados nessa implementação.",
+  "motivo": "auditoria Química 2023 (erro)"
+ },
+ {
+  "curso": "quimica",
+  "ano": 2023,
+  "disciplina": "Equações Diferenciais A",
+  "op": "definir",
+  "campo": "pagina_ppc",
+  "valor": 62,
+  "motivo": "auditoria Química 2023 (erro)"
+ },
+ {
+  "curso": "quimica",
+  "ano": 2023,
+  "disciplina": "Estatística e Probabilidade",
+  "op": "definir",
+  "campo": "objetivos",
+  "valor": "Ao final da disciplina, os discentes devem ser capazes de: Organizar dados para análise e interpretação adequada e calcular e interpretar suas propriedades estatísticas fundamentais (valor médio e variação); Interpretar o conceito de distribuição de amostragem; Ler e interpretar histogramas e demais gráficos estatísticos (distribuição amostral, intervalo de confiança, etc.); Construir modelos de regressão linear para representar o relacionamento entre parâmetros representativos de um conjunto de dados; Aplicar testes chi-quadrado para verificar a função de densidade de probabilidade de um conjunto de dados, bem como a dependência ou independência de duas variáveis; Capacitar o discente para a análise e tratamento de dados. Desenvolver sua implementação e aplicação em problemas de engenharia indicando aos discentes as ferramentas computacionais (calculadoras online e software livres) que podem ser utilizados nessa implementação.",
+  "motivo": "auditoria Química 2023 (erro)"
+ },
+ {
+  "curso": "quimica",
+  "ano": 2023,
+  "disciplina": "Estatística e Probabilidade",
+  "op": "definir",
+  "campo": "pagina_ppc",
+  "valor": 61,
+  "motivo": "auditoria Química 2023 (erro)"
+ },
+ {
+  "curso": "quimica",
+  "ano": 2023,
+  "disciplina": "Fenômenos Térmicos e Fluidos",
+  "op": "definir",
+  "campo": "objetivos",
+  "valor": "Ao final da disciplina, os discentes devem ser capazes de: Compreender propriedades físicas e térmicas. Introduzir conceitos para a modelagem de sistemas físicos que envolvam fenômenos de natureza termodinâmica e sistemas com fluidos.",
+  "motivo": "auditoria Química 2023 (erro)"
+ },
+ {
+  "curso": "quimica",
+  "ano": 2023,
+  "disciplina": "Fenômenos Térmicos e Fluidos",
+  "op": "definir",
+  "campo": "pagina_ppc",
+  "valor": 64,
+  "motivo": "auditoria Química 2023 (erro)"
+ },
+ {
+  "curso": "quimica",
+  "ano": 2023,
+  "disciplina": "Química Orgânica II",
+  "op": "definir",
+  "campo": "objetivos",
+  "valor": "Ao final da disciplina, os discentes devem ser capazes de: Relacionar os aspectos estruturais dos compostos orgânicos com suas propriedades físico-químicas. Compreender as propriedades e estruturas de compostos aromáticos, aldeídos, cetonas e ácidos carboxílicos suas fontes, métodos de preparação e reações. Compreender e desenvolver Síntese e Reações de benzeno substituído; substituição nucleofílica acílica; adição nucleofílica acílica; eliminação nucleofílica; substâncias carboniladas alfa, beta – insaturadas; no carbono alfa; oxidação e redução. Ter conhecimento sobre substâncias aminas/ substâncias heterocíclicas.",
+  "motivo": "auditoria Química 2023 (erro)"
+ },
+ {
+  "curso": "quimica",
+  "ano": 2023,
+  "disciplina": "Química Orgânica II",
+  "op": "definir",
+  "campo": "pagina_ppc",
+  "valor": 65,
+  "motivo": "auditoria Química 2023 (erro)"
+ },
+ {
+  "curso": "quimica",
+  "ano": 2023,
+  "disciplina": "Fenômenos Eletromagnéticos",
+  "op": "definir",
+  "campo": "objetivos",
+  "valor": "Ao final da disciplina, os discentes devem ser capazes de: Aplicar os princípios fundamentais da eletrostática, eletricidade e magnetismo. Identificar os parâmetros relacionados à eletrostática, eletricidade e magnetismo. Entender a manifestação estática e a dinâmica das cargas elétricas. Entender os efeitos magnéticos sob as cargas elétricas e condução em fios. Entender as transformações mecânicas-elétricas na mudança de campos eletromagnéticos. Analisar e resolver circuitos de corrente direta com diversas configurações. Analisar e resolver circuitos de corrente alternados, respostas transitórias, representação fasorial e fator de potência.",
+  "motivo": "auditoria Química 2023 (erro)"
+ },
+ {
+  "curso": "quimica",
+  "ano": 2023,
+  "disciplina": "Fenômenos Eletromagnéticos",
+  "op": "definir",
+  "campo": "pagina_ppc",
+  "valor": 66,
+  "motivo": "auditoria Química 2023 (erro)"
+ },
+ {
+  "curso": "quimica",
+  "ano": 2023,
+  "disciplina": "Fundamentos de Química Analítica",
+  "op": "definir",
+  "campo": "objetivos",
+  "valor": "Ao final da disciplina, os discentes devem ser capazes de: Compreender métodos analíticos utilizados para determinação quantitativa na análise de compostos químicos; Interpretar os princípios básicos do equilíbrio químico aplicado ao equilíbrio ácido-base, precipitação, complexação e oxirredução; Avaliar e utilizar métodos analíticos em processos químicos; Desenvolver o trabalho em equipe para a tomada de decisões sobre a escolha da metodologia analítica utilizada.",
+  "motivo": "auditoria Química 2023 (erro)"
+ },
+ {
+  "curso": "quimica",
+  "ano": 2023,
+  "disciplina": "Fundamentos de Química Analítica",
+  "op": "definir",
+  "campo": "pagina_ppc",
+  "valor": 70,
+  "motivo": "auditoria Química 2023 (erro)"
+ },
+ {
+  "curso": "quimica",
+  "ano": 2023,
+  "disciplina": "Física Experimental",
+  "op": "definir",
+  "campo": "objetivos",
+  "valor": "Ao final da disciplina, os discentes devem ser capazes de: Realizar experimentos relacionados a física com autonomia. Calcular os parâmetros necessários em cada experimento. Discutir os resultados embasados em conhecimentos prévios. Elencar uma bibliografia compatível com o experimento realizado para embasamento científico. Elaborar relatório científico com os dados experimentais obtidos.",
+  "motivo": "auditoria Química 2023 (erro)"
+ },
+ {
+  "curso": "quimica",
+  "ano": 2023,
+  "disciplina": "Física Experimental",
+  "op": "definir",
+  "campo": "pagina_ppc",
+  "valor": 67,
+  "motivo": "auditoria Química 2023 (erro)"
+ },
+ {
+  "curso": "quimica",
+  "ano": 2023,
+  "disciplina": "Físico-Química",
+  "op": "definir",
+  "campo": "objetivos",
+  "valor": "Ao final da disciplina, os discentes devem ser capazes de: Compreender as propriedades e fundamentos matemáticos envolvendo gases. Interpretar diagramas termodinâmicos de componentes puros (diagramas de fase). Conhecer os conceitos termodinâmicos de energia interna, entalpia, entropia, energia livre de gibs, calor específico. Determinar a espontaneidade e equilíbrio de um processo químico. Conhecer os conceitos de potencial químico e suas implicações. Compreender sobre eletroquímica. Compreender os princípios de cinética química e suas implicações. Compreender os fenômenos de superfície e suas implicações.",
+  "motivo": "auditoria Química 2023 (erro)"
+ },
+ {
+  "curso": "quimica",
+  "ano": 2023,
+  "disciplina": "Físico-Química",
+  "op": "definir",
+  "campo": "pagina_ppc",
+  "valor": 68,
+  "motivo": "auditoria Química 2023 (erro)"
+ },
+ {
+  "curso": "quimica",
+  "ano": 2023,
+  "disciplina": "Físico-Química Experimental",
+  "op": "definir",
+  "campo": "objetivos",
+  "valor": "Ao final da disciplina, os discentes devem ser capazes de: Desenvolver no discente habilidades de laboratório e manuseio de reagentes químicos e equipamentos. Planejar experimentos. Compreender as medidas experimentais realizadas e extrair dados úteis das mesmas. Elaborar relatórios técnicos baseados nos experimentos realizados.",
+  "motivo": "auditoria Química 2023 (erro)"
+ },
+ {
+  "curso": "quimica",
+  "ano": 2023,
+  "disciplina": "Físico-Química Experimental",
+  "op": "definir",
+  "campo": "pagina_ppc",
+  "valor": 69,
+  "motivo": "auditoria Química 2023 (erro)"
+ },
+ {
+  "curso": "quimica",
+  "ano": 2023,
+  "disciplina": "Princípio de Processos Químicos",
+  "op": "definir",
+  "campo": "objetivos",
+  "valor": "Ao final da disciplina, os discentes devem ser capazes de: Compreender e aplicar conceitos termoquímicos e determinar as propriedades termodinâmicas de mistura de gases e líquidos. Analisar e resolver balanços de massa em sistemas abertos e fechados em regimes estacionário e transiente. Analisar e resolver balanços de massa em sistemas não reacionais em estado de equilíbrio, assim como em sistemas com reações simples e múltiplas. Analisar e resolver balanços de energia em sistemas não reacionais, incluindo sistemas fechados e a volume constante, aplicando a equação geral de balanço de energia, assim como em sistemas com reações simples e múltiplas.",
+  "motivo": "auditoria Química 2023 (erro)"
+ },
+ {
+  "curso": "quimica",
+  "ano": 2023,
+  "disciplina": "Princípio de Processos Químicos",
+  "op": "definir",
+  "campo": "pagina_ppc",
+  "valor": 71,
+  "motivo": "auditoria Química 2023 (erro)"
+ },
+ {
+  "curso": "quimica",
+  "ano": 2023,
+  "disciplina": "Química Analítica Experimental",
+  "op": "definir",
+  "campo": "objetivos",
+  "valor": "Ao final da disciplina, os discentes devem ser capazes de: Preparar e realizar práticas de: equilíbrio químico, titulação ácido-base, equilíbrio de precipitação, titulação complexométrica e titulação de óxido-redução; Tratar os dados experimentais. Elaborar relatórios a partir dos dados obtidos e tratados.",
+  "motivo": "auditoria Química 2023 (erro)"
+ },
+ {
+  "curso": "quimica",
+  "ano": 2023,
+  "disciplina": "Química Analítica Experimental",
+  "op": "definir",
+  "campo": "pagina_ppc",
+  "valor": 72,
+  "motivo": "auditoria Química 2023 (erro)"
+ },
+ {
+  "curso": "quimica",
+  "ano": 2023,
+  "disciplina": "Química Orgânica Experimental",
+  "op": "definir",
+  "campo": "objetivos",
+  "valor": "Ao final da disciplina, os discentes devem ser capazes de: Desenvolver no discente habilidades de laboratório e manuseio com segurança de reagentes químicos e equipamentos. Utilizar instrumentos, aparelhos e equipamentos próprios da prática experimental da engenharia química. Fazer e interpretar observações experimentais, utilizando o método científico Escrever relatórios laboratoriais claros e objetivos descrevendo os experimentos realizados, analisando resultados e apresentando conclusões. Habilitar o discente na prática de isolamento, purificação e análise de substâncias orgânicas e familiarização com as técnicas.",
+  "motivo": "auditoria Química 2023 (erro)"
+ },
+ {
+  "curso": "quimica",
+  "ano": 2023,
+  "disciplina": "Química Orgânica Experimental",
+  "op": "definir",
+  "campo": "pagina_ppc",
+  "valor": 73,
+  "motivo": "auditoria Química 2023 (erro)"
+ },
+ {
+  "curso": "quimica",
+  "ano": 2023,
+  "disciplina": "Análise Instrumental",
+  "op": "definir",
+  "campo": "objetivos",
+  "valor": "Ao final da disciplina, os discentes devem ser capazes de: Compreender os conhecimentos teóricos dos métodos analíticos mais usados na atualidade. Compreender e estabelecer diferenças e semelhanças entre os métodos de análise. Escolher corretamente sequências analíticas para determinados compostos. Conhecer todas as etapas de uma análise química.",
+  "motivo": "auditoria Química 2023 (erro)"
+ },
+ {
+  "curso": "quimica",
+  "ano": 2023,
+  "disciplina": "Análise Instrumental",
+  "op": "definir",
+  "campo": "pagina_ppc",
+  "valor": 74,
+  "motivo": "auditoria Química 2023 (erro)"
+ },
+ {
+  "curso": "quimica",
+  "ano": 2023,
+  "disciplina": "Análise Instrumental Experimental",
+  "op": "definir",
+  "campo": "objetivos",
+  "valor": "Ao final da disciplina, os discentes devem ser capazes de: Realizar análises químicas quantitativas em técnicas especificadas na ementa; Elaborar curvas analíticas em métodos instrumentais; Obter dados e interpretá-los criticamente; Elaborar relatórios técnicos da análise química.",
+  "motivo": "auditoria Química 2023 (erro)"
+ },
+ {
+  "curso": "quimica",
+  "ano": 2023,
+  "disciplina": "Análise Instrumental Experimental",
+  "op": "definir",
+  "campo": "pagina_ppc",
+  "valor": 75,
+  "motivo": "auditoria Química 2023 (erro)"
+ },
+ {
+  "curso": "quimica",
+  "ano": 2023,
+  "disciplina": "Cálculo Numérico",
+  "op": "definir",
+  "campo": "objetivos",
+  "valor": "Ao final da disciplina, os discentes devem ser capazes de: Analisar métodos numéricos para determinar suas propriedades de convergência. Compreender, analisar e aplicar métodos numéricos para resolver sistemas de equações lineais, interpolação e aproximações de funções e solução a equações diferenciais. Representar métodos numéricos através de códigos computacionais ou pseudocódigos. Interpretar os resultados obtidos, verificar sua precisão e validade.",
+  "motivo": "auditoria Química 2023 (erro)"
+ },
+ {
+  "curso": "quimica",
+  "ano": 2023,
+  "disciplina": "Cálculo Numérico",
+  "op": "definir",
+  "campo": "pagina_ppc",
+  "valor": 76,
+  "motivo": "auditoria Química 2023 (erro)"
+ },
+ {
+  "curso": "quimica",
+  "ano": 2023,
+  "disciplina": "Mecânica dos Fluidos",
+  "op": "definir",
+  "campo": "objetivos",
+  "valor": "Ao final da disciplina, os discentes devem ser capazes de: Compreender os fundamentos de transporte de quantidade de movimento. Compreender e aplicar as equações de escoamento em tubulações para fluidos líquidos e gasosos. Compreender os fenômenos que ocorrem no escoamento de fluidos.",
+  "motivo": "auditoria Química 2023 (erro)"
+ },
+ {
+  "curso": "quimica",
+  "ano": 2023,
+  "disciplina": "Mecânica dos Fluidos",
+  "op": "definir",
+  "campo": "pagina_ppc",
+  "valor": 77,
+  "motivo": "auditoria Química 2023 (erro)"
+ },
+ {
+  "curso": "quimica",
+  "ano": 2023,
+  "disciplina": "Processos Químicos Industriais",
+  "op": "definir",
+  "campo": "objetivos",
+  "valor": "Ao final da disciplina, os discentes devem ser capazes de: Aplicar os fundamentos da química e engenharia química aos processos químicos industriais; Elaborar e compreender fluxogramas aplicados aos processos químicos industriais; Compreender e analisar as etapas das principais indústrias de processos químicos nacionais: Gases Industriais. Refino do petróleo. Fabricação de ferro e aço. Fabricação de cimento. Indústria de celulose e papel. Indústria de açúcar e álcool. Indústria de biodiesel, biogás e derivados; Identificar os componentes da indústria de processos químicos e analisar os fatores que afetam seu desempenho.",
+  "motivo": "auditoria Química 2023 (erro)"
+ },
+ {
+  "curso": "quimica",
+  "ano": 2023,
+  "disciplina": "Processos Químicos Industriais",
+  "op": "definir",
+  "campo": "pagina_ppc",
+  "valor": 78,
+  "motivo": "auditoria Química 2023 (erro)"
+ },
+ {
+  "curso": "quimica",
+  "ano": 2023,
+  "disciplina": "Termodinâmica I",
+  "op": "definir",
+  "campo": "objetivos",
+  "valor": "Ao final da disciplina, os discentes devem ser capazes de: Identificar e compreender as leis da termodinâmica e suas aplicações na indústria de processos químicos. Utilizar conceitos de bombas, compressores, trocadores de calor, turbinas, refervedores e suas aplicações na indústria de processos. Compreender conceitos de potência, vapor e ciclos de gases, e recomendar diferentes soluções para a solução de problemas industriais. Compreender princípios de máquinas térmicas, refrigeradores, bombas de calor, e suas aplicações na indústria, transferência de calor, ar condicionado, etc. Calcular com coerência os diferentes parâmetros que envolvem conceitos termodinâmicos aplicados na indústria com auxílio de ferramentas computacionais com softwares adequados.",
+  "motivo": "auditoria Química 2023 (erro)"
+ },
+ {
+  "curso": "quimica",
+  "ano": 2023,
+  "disciplina": "Termodinâmica I",
+  "op": "definir",
+  "campo": "pagina_ppc",
+  "valor": 79,
+  "motivo": "auditoria Química 2023 (erro)"
+ },
+ {
+  "curso": "quimica",
+  "ano": 2023,
+  "disciplina": "Ciência, Tecnologia e Sociedade",
+  "op": "definir",
+  "campo": "objetivos",
+  "valor": "Ao final da disciplina, os discentes devem ser capazes de: Refletir sobre as correlações entre ciência, tecnologia, sociedade e ambiente; Compreender como movimentos históricos conduziram à formação do pensamento científico moderno; Problematizar as noções de objetividade e neutralidade e método científico; Despertar uma atitude crítica e uma postura ética em relação ao papel social dos profissionais das áreas tecnológicas.",
+  "motivo": "auditoria Química 2023 (erro)"
+ },
+ {
+  "curso": "quimica",
+  "ano": 2023,
+  "disciplina": "Ciência, Tecnologia e Sociedade",
+  "op": "definir",
+  "campo": "pagina_ppc",
+  "valor": 80,
+  "motivo": "auditoria Química 2023 (erro)"
+ },
+ {
+  "curso": "quimica",
+  "ano": 2023,
+  "disciplina": "Eletrotécnica",
+  "op": "definir",
+  "campo": "objetivos",
+  "valor": "Ao final da disciplina, os discentes devem ser capazes de: Compreender os fundamentos de eletrotécnica necessários para sua atuação profissional; Analisar e calcular circuitos de correntes elétricas, queda de tensão, potências elétricas e consumo elétrico em elementos em corrente contínua ou alternada; Compreender o sistema de energia elétrica brasileiro; Compreender os princípios de funcionamento das principais máquinas elétricas de aplicação industrial em sua área de atuação; Compreender o conceito do triângulo de potências e a influência do fator de potência.",
+  "motivo": "auditoria Química 2023 (erro)"
+ },
+ {
+  "curso": "quimica",
+  "ano": 2023,
+  "disciplina": "Eletrotécnica",
+  "op": "definir",
+  "campo": "pagina_ppc",
+  "valor": 81,
+  "motivo": "auditoria Química 2023 (erro)"
+ },
+ {
+  "curso": "quimica",
+  "ano": 2023,
+  "disciplina": "Materiais para Indústria Química",
+  "op": "definir",
+  "campo": "objetivos",
+  "valor": "Ao final da disciplina, os discentes devem ser capazes de: Compreender as características principais do conjunto dos materiais de engenharia: metais, polímeros e cerâmicos; Conhecer os princípios básicos de estrutura e propriedades aplicados na seleção de materiais da indústria Química; Compreender os fenômenos de corrosão metálica e métodos de proteção anticorrosiva nos materiais usados na indústria química; Aplicar critérios de seleção de materiais de construção de equipamentos da indústria química; Recomendar, reconhecer e participar na implementação de diferentes técnicas de conformação em materiais de engenharia.",
+  "motivo": "auditoria Química 2023 (erro)"
+ },
+ {
+  "curso": "quimica",
+  "ano": 2023,
+  "disciplina": "Materiais para Indústria Química",
+  "op": "definir",
+  "campo": "pagina_ppc",
+  "valor": 82,
+  "motivo": "auditoria Química 2023 (erro)"
+ },
+ {
+  "curso": "quimica",
+  "ano": 2023,
+  "disciplina": "Operações Unitárias I",
+  "op": "definir",
+  "campo": "objetivos",
+  "valor": "Ao final da disciplina, os discentes devem ser capazes de: Compreender e aplicar conhecimentos básicos necessários para a perfeita compreensão das principais operações das indústrias químicas para o transporte de fluidos; Compreender os fundamentos de sistemas particulados aplicados a operações unitárias e as variáveis que determinam seu desempenho; Entender operações granulométricas e de peneiração e analisar as variáveis mais importantes e parâmetros que afetam seu desempenho; Entender as operações de moagem, suas variáveis mais relevantes e tamanho; Entender e analisar os sistemas de transporte de líquidos-sólidos, analisando requisitos das tubulações, bem como queda de pressão e comportamento do fluxo; Compreender os conceitos de agitação e mistura aplicados a equipamentos de processos químicos.",
+  "motivo": "auditoria Química 2023 (erro)"
+ },
+ {
+  "curso": "quimica",
+  "ano": 2023,
+  "disciplina": "Operações Unitárias I",
+  "op": "definir",
+  "campo": "pagina_ppc",
+  "valor": 83,
+  "motivo": "auditoria Química 2023 (erro)"
+ },
+ {
+  "curso": "quimica",
+  "ano": 2023,
+  "disciplina": "Termodinâmica II",
+  "op": "definir",
+  "campo": "objetivos",
+  "valor": "Ao final da disciplina, os discentes devem ser capazes de: Identificar, compreender e analisar variáveis termodinâmicas em soluções e equilíbrio de fases; Calcular variáveis de equilíbrio de fases em equipamentos de processos químicos; Compreender os modelos matemáticos inerentes à teoria termodinâmica de soluções para obter curvas de equilíbrio em equilíbrio de fases e equilíbrio em reações; Compreender e aplicar a equação fundamental de Gibbs para a análise de equilíbrio de fases em sistemas multicomponentes.",
+  "motivo": "auditoria Química 2023 (erro)"
+ },
+ {
+  "curso": "quimica",
+  "ano": 2023,
+  "disciplina": "Termodinâmica II",
+  "op": "definir",
+  "campo": "pagina_ppc",
+  "valor": 84,
+  "motivo": "auditoria Química 2023 (erro)"
+ },
+ {
+  "curso": "quimica",
+  "ano": 2023,
+  "disciplina": "Transferência de Calor",
+  "op": "definir",
+  "campo": "objetivos",
+  "valor": "Ao final da disciplina, os discentes devem ser capazes de: Compreender as formas de transferência de calor e representá-las por expressões matemáticas. Resolver problemas específicos relacionados à transferência de calor e desenvolver seus cálculos numericamente; Explicar os processos de transferência de calor por convecção, condução e radiação e calcular suas variáveis para determinadas condições.",
+  "motivo": "auditoria Química 2023 (erro)"
+ },
+ {
+  "curso": "quimica",
+  "ano": 2023,
+  "disciplina": "Transferência de Calor",
+  "op": "definir",
+  "campo": "pagina_ppc",
+  "valor": 85,
+  "motivo": "auditoria Química 2023 (erro)"
+ },
+ {
+  "curso": "quimica",
+  "ano": 2023,
+  "disciplina": "Cinética e Cálculo de Reatores Químicos",
+  "op": "definir",
+  "campo": "objetivos",
+  "valor": "Ao final da disciplina, os discentes devem ser capazes de: Compreender os fundamentos de taxa de velocidade de reação; Identificar e aplicar os modelos cinéticos no dimensionamento de reatores; Analisar resultados experimentais envolvendo sistemas com reação química; Especificar, dimensionar e avaliar o desempenho de reatores para uso em laboratório e na indústria química; Compreender e avaliar o uso de catalisadores envolvendo a cinética das reações químicas.",
+  "motivo": "auditoria Química 2023 (erro)"
+ },
+ {
+  "curso": "quimica",
+  "ano": 2023,
+  "disciplina": "Cinética e Cálculo de Reatores Químicos",
+  "op": "definir",
+  "campo": "pagina_ppc",
+  "valor": 86,
+  "motivo": "auditoria Química 2023 (erro)"
+ },
+ {
+  "curso": "quimica",
+  "ano": 2023,
+  "disciplina": "Instrumentação Industrial",
+  "op": "definir",
+  "campo": "objetivos",
+  "valor": "Ao final da disciplina, os discentes devem ser capazes de: Compreender os princípios da instrumentação na indústria; Conhecer os tipos de instrumentos de medida e controle de vazão, pressão; temperatura; Conhecer os tipos de controladores básicos.",
+  "motivo": "auditoria Química 2023 (erro)"
+ },
+ {
+  "curso": "quimica",
+  "ano": 2023,
+  "disciplina": "Instrumentação Industrial",
+  "op": "definir",
+  "campo": "pagina_ppc",
+  "valor": 87,
+  "motivo": "auditoria Química 2023 (erro)"
+ },
+ {
+  "curso": "quimica",
+  "ano": 2023,
+  "disciplina": "Laboratório de Engenharia Química I",
+  "op": "definir",
+  "campo": "objetivos",
+  "valor": "Ao final da disciplina, os discentes devem ser capazes de: Aplicar os princípios teóricos no funcionamento dos equipamentos de bombeamento; escoamento interno de fluidos; Determinar experimentalmente propriedades de fluidos; Aplicar os princípios teóricos na classificação granulométrica de partículas; Elaborar relatórios baseados em dados experimentais.",
+  "motivo": "auditoria Química 2023 (erro)"
+ },
+ {
+  "curso": "quimica",
+  "ano": 2023,
+  "disciplina": "Laboratório de Engenharia Química I",
+  "op": "definir",
+  "campo": "pagina_ppc",
+  "valor": 88,
+  "motivo": "auditoria Química 2023 (erro)"
+ },
+ {
+  "curso": "quimica",
+  "ano": 2023,
+  "disciplina": "Mecânica dos sólidos",
+  "op": "definir",
+  "campo": "objetivos",
+  "valor": "Ao final da disciplina, os discentes devem ser capazes de: Compreender os fundamentos teóricos do comportamento mecânico dos sólidos deformáveis. Reconhecer as limitações das hipóteses de cálculo adotadas. Estruturar de maneira lógica e racional as ideias e os conceitos envolvidos nos cálculos. Estabelecer analogias de procedimentos de cálculo e conceitos em diferentes situações de peças submetidas a esforços. Resolver problemas relativos a tensões e deformações em tubulações.",
+  "motivo": "auditoria Química 2023 (erro)"
+ },
+ {
+  "curso": "quimica",
+  "ano": 2023,
+  "disciplina": "Mecânica dos sólidos",
+  "op": "definir",
+  "campo": "pagina_ppc",
+  "valor": 89,
+  "motivo": "auditoria Química 2023 (erro)"
+ },
+ {
+  "curso": "quimica",
+  "ano": 2023,
+  "disciplina": "Operações Unitárias II",
+  "op": "definir",
+  "campo": "objetivos",
+  "valor": "Ao final da disciplina, os discentes devem ser capazes de: Compreender e reconhecer os fundamentos que envolvem as operações unitárias estudadas; Realizar os cálculos pertinentes para dimensionar trocadores de calor, evaporadores, cristalizadores, sistema de refrigeração, torres de resfriamento e secadores; Selecionar o tipo de equipamento mais adequado a sua aplicação na indústria; Elaborar projetos básicos de processos que envolvem os equipamentos estudados;",
+  "motivo": "auditoria Química 2023 (erro)"
+ },
+ {
+  "curso": "quimica",
+  "ano": 2023,
+  "disciplina": "Operações Unitárias II",
+  "op": "definir",
+  "campo": "pagina_ppc",
+  "valor": 90,
+  "motivo": "auditoria Química 2023 (erro)"
+ },
+ {
+  "curso": "quimica",
+  "ano": 2023,
+  "disciplina": "Transferência de Massa",
+  "op": "definir",
+  "campo": "objetivos",
+  "valor": "Ao final da disciplina, os discentes devem ser capazes de: Compreender e reconhecer os fundamentos de transferência de massa; Aplicar a lei de Fick e as equações fundamentais de transferência de massa em problemas; Compreender os fundamentos da transferência de massa em regime permanente e transiente; Compreender os fundamentos da convecção na transferência de massa e suas correlações; Identificar os tipos de problemas que envolvem transferência de massa. Equacionar os problemas de transferência de massa entre fases.",
+  "motivo": "auditoria Química 2023 (erro)"
+ },
+ {
+  "curso": "quimica",
+  "ano": 2023,
+  "disciplina": "Transferência de Massa",
+  "op": "definir",
+  "campo": "pagina_ppc",
+  "valor": 91,
+  "motivo": "auditoria Química 2023 (erro)"
+ },
+ {
+  "curso": "quimica",
+  "ano": 2023,
+  "disciplina": "Engenharia Econômica",
+  "op": "definir",
+  "campo": "objetivos",
+  "valor": "Ao final da disciplina, os discentes devem ser capazes de: Compreender e resolver problemas de matemática financeira; Aplicar métodos de projeção para análise de tamanho de mercado em função da oferta e demanda; Compreender os conceitos de depreciação e sua influência na análise financeira, Estimar custos variáveis e fixos em projetos de investimento; Analisar a viabilidade econômica e financeira de projetos de investimento em processos químicos.",
+  "motivo": "auditoria Química 2023 (erro)"
+ },
+ {
+  "curso": "quimica",
+  "ano": 2023,
+  "disciplina": "Engenharia Econômica",
+  "op": "definir",
+  "campo": "pagina_ppc",
+  "valor": 92,
+  "motivo": "auditoria Química 2023 (erro)"
+ },
+ {
+  "curso": "quimica",
+  "ano": 2023,
+  "disciplina": "Laboratório de Engenharia Química II",
+  "op": "definir",
+  "campo": "objetivos",
+  "valor": "Ao final da disciplina, os discentes devem ser capazes de: Conhecer os princípios de combate a Incêndio e segurança em laboratório; Aplicar os princípios teóricos no funcionamento dos equipamentos troca térmica; Aplicar os princípios teóricos no funcionamento dos equipamentos concentração de solução por evaporação do solvente; Aplicar os princípios teóricos na separação de partículas sólidas por meio de um fluido e calcular a potência requerida para o processo; Aplicar os princípios teóricos na filtração de suspensão; Aplicar os princípios teóricos no cálculo de perda de carga em leito fluidizado; Elaborar relatórios baseados em dados experimentais.",
+  "motivo": "auditoria Química 2023 (erro)"
+ },
+ {
+  "curso": "quimica",
+  "ano": 2023,
+  "disciplina": "Laboratório de Engenharia Química II",
+  "op": "definir",
+  "campo": "pagina_ppc",
+  "valor": 93,
+  "motivo": "auditoria Química 2023 (erro)"
+ },
+ {
+  "curso": "quimica",
+  "ano": 2023,
+  "disciplina": "Modelagem e Simulação de Processos Químicos",
+  "op": "definir",
+  "campo": "objetivos",
+  "valor": "Ao final da disciplina, os discentes devem ser capazes de: Compreender os modelos matemáticos e suas classificações para análise de processos; Aplicar os conhecimentos e desenvolver modelos para problemas específicos; Simular problemas usando softwares.",
+  "motivo": "auditoria Química 2023 (erro)"
+ },
+ {
+  "curso": "quimica",
+  "ano": 2023,
+  "disciplina": "Modelagem e Simulação de Processos Químicos",
+  "op": "definir",
+  "campo": "pagina_ppc",
+  "valor": 94,
+  "motivo": "auditoria Química 2023 (erro)"
+ },
+ {
+  "curso": "quimica",
+  "ano": 2023,
+  "disciplina": "Operações Unitárias III",
+  "op": "definir",
+  "campo": "objetivos",
+  "valor": "Ao final da disciplina, os discentes devem ser capazes de: Compreender os princípios teóricos dos processos de destilação; Dimensionar equipamentos de destilação contínua, destilação flash (pratos e vertedouros, condensadores e trocadores de calor, equipamentos que compõem uma coluna de destilação); Compreender os princípios teóricos dos processos de Absorção, Dessorção e Adsorção; Dimensionar equipamentos de Absorção, Dessorção e Adsorção , aplicando os conceitos teóricos nos equipamentos relativos a estas operações unitárias; Especificar, dimensionar e avaliar o desempenho de equipamentos de Extração Líquido-Líquido.",
+  "motivo": "auditoria Química 2023 (erro)"
+ },
+ {
+  "curso": "quimica",
+  "ano": 2023,
+  "disciplina": "Operações Unitárias III",
+  "op": "definir",
+  "campo": "pagina_ppc",
+  "valor": 95,
+  "motivo": "auditoria Química 2023 (erro)"
+ },
+ {
+  "curso": "quimica",
+  "ano": 2023,
+  "disciplina": "Projeto de Reatores Químicos",
+  "op": "definir",
+  "campo": "objetivos",
+  "valor": "Ao final da disciplina, os discentes devem ser capazes de: Compreender os princípios matemáticos sobre o modelamento dos diferentes reatores utilizados na indústria química; Selecionar os reatores mais adequados para as diferentes reações que ocorrem nos processos; Especificar, dimensionar e avaliar o desempenho de reatores para uso em laboratório e na indústria química; Projetar, analisar e otimizar reatores catalíticos heterogêneos.",
+  "motivo": "auditoria Química 2023 (erro)"
+ },
+ {
+  "curso": "quimica",
+  "ano": 2023,
+  "disciplina": "Projeto de Reatores Químicos",
+  "op": "definir",
+  "campo": "pagina_ppc",
+  "valor": 96,
+  "motivo": "auditoria Química 2023 (erro)"
+ },
+ {
+  "curso": "quimica",
+  "ano": 2023,
+  "disciplina": "Controle de Processos Químicos",
+  "op": "definir",
+  "campo": "objetivos",
+  "valor": "Ao final da disciplina, os discentes devem ser capazes de: Compreender os conceitos matemáticos do controle de processos químicos; Compreender e aplicar os conceitos dinâmicos em sistemas de controle de processos químicos; Desenvolver e compreender estratégias de controle, sua estabilidade e domínio de frequência.",
+  "motivo": "auditoria Química 2023 (erro)"
+ },
+ {
+  "curso": "quimica",
+  "ano": 2023,
+  "disciplina": "Controle de Processos Químicos",
+  "op": "definir",
+  "campo": "pagina_ppc",
+  "valor": 97,
+  "motivo": "auditoria Química 2023 (erro)"
+ },
+ {
+  "curso": "quimica",
+  "ano": 2023,
+  "disciplina": "Desenvolvimento de Processos Químicos I",
+  "op": "definir",
+  "campo": "objetivos",
+  "valor": "Ao final da disciplina, os discentes devem ser capazes de: Descrever adequadamente os princípios de um processo químico aplicado à indústria. Dimensionar e compreender os equipamentos e operações unitárias que compõem um processo químico. Compreender os princípios teóricos dos processos que ocorrem um processo químico. Compreender e desenvolver a metodologia de operação de um processo químico. Desenvolver balanços globais de massa e energia nos processos químicos selecionados a serem estudados. Projetar um processo considerando sua viabilidade a ser desenvolvida em nível laboratorial ou piloto, identificando gargalos e limitações para sua montagem.",
+  "motivo": "auditoria Química 2023 (erro)"
+ },
+ {
+  "curso": "quimica",
+  "ano": 2023,
+  "disciplina": "Desenvolvimento de Processos Químicos I",
+  "op": "definir",
+  "campo": "pagina_ppc",
+  "valor": 98,
+  "motivo": "auditoria Química 2023 (erro)"
+ },
+ {
+  "curso": "quimica",
+  "ano": 2023,
+  "disciplina": "Engenharia Bioquímica",
+  "op": "definir",
+  "campo": "objetivos",
+  "valor": "Ao final da disciplina, os discentes devem ser capazes de: Introduzir conceitos fundamentais de bioquímica e microbiologia. Desenvolver e entender os principais modelos cinéticos que descrevem os processos enzimáticos e fermentativos. Desenvolver bioprocessos em grande escala eficientes e econômicos, Desenvolver uma visão integrada das etapas de biotransformação no biorreator e de separação e purificação subsequentes.",
+  "motivo": "auditoria Química 2023 (erro)"
+ },
+ {
+  "curso": "quimica",
+  "ano": 2023,
+  "disciplina": "Engenharia Bioquímica",
+  "op": "definir",
+  "campo": "pagina_ppc",
+  "valor": 99,
+  "motivo": "auditoria Química 2023 (erro)"
+ },
+ {
+  "curso": "quimica",
+  "ano": 2023,
+  "disciplina": "Laboratório de Engenharia Química III",
+  "op": "definir",
+  "campo": "objetivos",
+  "valor": "Ao final da disciplina, os discentes devem ser capazes de: Aplicar os princípios teóricos na obtenção de dados de difusão mássica; Aplicar os princípios teóricos no funcionamento dos equipamentos de dessorção e adsorção; Aplicar os princípios teóricos no funcionamento de coluna de destilação; Aplicar os princípios teóricos no cálculo de reatores químicos de PFR e CSTR; Aplicar os princípios teóricos no cálculo de secadores; Elaborar relatórios baseados em dados experimentais.",
+  "motivo": "auditoria Química 2023 (erro)"
+ },
+ {
+  "curso": "quimica",
+  "ano": 2023,
+  "disciplina": "Laboratório de Engenharia Química III",
+  "op": "definir",
+  "campo": "pagina_ppc",
+  "valor": 100,
+  "motivo": "auditoria Química 2023 (erro)"
+ },
+ {
+  "curso": "quimica",
+  "ano": 2023,
+  "disciplina": "Avanços em Engenharia Química",
+  "op": "definir",
+  "campo": "objetivos",
+  "valor": "Ao final da disciplina, os discentes devem ser capazes de: Analisar as áreas de aplicação mais modernas que envolvem a Engenharia Química; Compreender e interpretar os avanços realizados na área da Engenharia Química focado nas últimas publicações de revistas especializadas na área.",
+  "motivo": "auditoria Química 2023 (erro)"
+ },
+ {
+  "curso": "quimica",
+  "ano": 2023,
+  "disciplina": "Avanços em Engenharia Química",
+  "op": "definir",
+  "campo": "pagina_ppc",
+  "valor": 107,
+  "motivo": "auditoria Química 2023 (erro)"
+ },
+ {
+  "curso": "quimica",
+  "ano": 2023,
+  "disciplina": "Bioenergia",
+  "op": "definir",
+  "campo": "objetivos",
+  "valor": "Ao final da disciplina, o discente será capaz de: Compreender os princípios da utilização de energias renováveis e do estudo de processos biotecnológicos para seu desenvolvimento; Aplicar as tecnologias atualmente em uso e identificar os desafios e oportunidades de sua utilização em larga escala.",
+  "motivo": "auditoria Química 2023 (erro)"
+ },
+ {
+  "curso": "quimica",
+  "ano": 2023,
+  "disciplina": "Bioenergia",
+  "op": "definir",
+  "campo": "pagina_ppc",
+  "valor": 108,
+  "motivo": "auditoria Química 2023 (erro)"
+ },
+ {
+  "curso": "quimica",
+  "ano": 2023,
+  "disciplina": "Caracterização de Materiais Poliméricos",
+  "op": "definir",
+  "campo": "objetivos",
+  "valor": "Ao final da disciplina, o discente será capaz de: Compreender as técnicas de caracterização dos diferentes polímeros e blendas poliméricas; Interpretar os resultados das técnicas de caracterização aplicadas a polímeros utilizados na indústria; Escolher com critério as técnicas de caracterização polimérica apropriadas para a compreensão da natureza físico-química dos polímeros estudados.",
+  "motivo": "auditoria Química 2023 (erro)"
+ },
+ {
+  "curso": "quimica",
+  "ano": 2023,
+  "disciplina": "Caracterização de Materiais Poliméricos",
+  "op": "definir",
+  "campo": "pagina_ppc",
+  "valor": 109,
+  "motivo": "auditoria Química 2023 (erro)"
+ },
+ {
+  "curso": "quimica",
+  "ano": 2023,
+  "disciplina": "Combustão e motores",
+  "op": "definir",
+  "campo": "objetivos",
+  "valor": "Ao final da disciplina, o discente será capaz de: Compreender os fundamentos teóricos sobre combustão: Termodinâmica do escoamento compressível, mecânica dos fluidos do escoamento compressível, tipos de chamas, cinética química da combustão (Formação de NOx, cinética de Zeldovich), estequiometria da combustão, emissões, fornos industriais, estudo básico sobre motores à combustão; Compreender as noções básicas de mecânica orbital, cálculo velocidade de escape, cálculo da órbita geoestacionária, variação da força gravitacional com altitude, cálculo de manobras espaciais e manobra espacial de Hohmann; Aplicar a Equação de Tsiolkovsky, equações de conservação de massa, momento e energia em regime transiente aplicada aos foguetes, equação do empuxo em foguetes, cálculo dos principais parâmetros de foguetes em estágios; Calcular o consumo de combustível em viagens espaciais; Identificar os tipos de propulsão: química, nuclear, elétrica e eletromagnética.",
+  "motivo": "auditoria Química 2023 (erro)"
+ },
+ {
+  "curso": "quimica",
+  "ano": 2023,
+  "disciplina": "Combustão e motores",
+  "op": "definir",
+  "campo": "pagina_ppc",
+  "valor": 110,
+  "motivo": "auditoria Química 2023 (erro)"
+ },
+ {
+  "curso": "quimica",
+  "ano": 2023,
+  "disciplina": "Controle de Qualidade na Indústria Química",
+  "op": "definir",
+  "campo": "objetivos",
+  "valor": "Ao final da disciplina, o discente será capaz de: Estabelecer projetos e programas de controle de qualidade de processamento na indústria; Identificar os pontos fracos e fortes na gestão da qualidade industrial; Aplicar controle estatístico de processos.",
+  "motivo": "auditoria Química 2023 (erro)"
+ },
+ {
+  "curso": "quimica",
+  "ano": 2023,
+  "disciplina": "Controle de Qualidade na Indústria Química",
+  "op": "definir",
+  "campo": "pagina_ppc",
+  "valor": 111,
+  "motivo": "auditoria Química 2023 (erro)"
+ },
+ {
+  "curso": "quimica",
+  "ano": 2023,
+  "disciplina": "Eletroquímica industrial",
+  "op": "definir",
+  "campo": "objetivos",
+  "valor": "Ao final da disciplina, o discente será capaz de: Compreender os conceitos básicos dos processos eletroquímicos na indústria; Reconhecer e calcular os parâmetros que influenciam os processos eletroquímicos; Aplicar as inovações para tratamento de efluentes em eletroquímica industrial.",
+  "motivo": "auditoria Química 2023 (erro)"
+ },
+ {
+  "curso": "quimica",
+  "ano": 2023,
+  "disciplina": "Eletroquímica industrial",
+  "op": "definir",
+  "campo": "pagina_ppc",
+  "valor": 112,
+  "motivo": "auditoria Química 2023 (erro)"
+ },
+ {
+  "curso": "quimica",
+  "ano": 2023,
+  "disciplina": "Estatística Computacional",
+  "op": "definir",
+  "campo": "objetivos",
+  "valor": "Ao final da disciplina, o discente será capaz de: Compreender os conceitos básicos de estatística por meio de programas estatísticos; Utilizar e compreender técnicas estatísticas como análise de Regressão Linear, Análise de variância; Utilizar procedimentos de comparações múltiplas por meio de programas computacionais; Aplicar noções de simulação e otimização aplicadas a problemas estatísticos.",
+  "motivo": "auditoria Química 2023 (erro)"
+ },
+ {
+  "curso": "quimica",
+  "ano": 2023,
+  "disciplina": "Estatística Computacional",
+  "op": "definir",
+  "campo": "pagina_ppc",
+  "valor": 113,
+  "motivo": "auditoria Química 2023 (erro)"
+ },
+ {
+  "curso": "quimica",
+  "ano": 2023,
+  "disciplina": "Estatística Experimental",
+  "op": "definir",
+  "campo": "objetivos",
+  "valor": "Ao final da disciplina, o discente será capaz de: Compreender os conceitos básicos da Estatística Experimental; Aplicar delineamentos experimentais e de tratamentos; Aplicar softwares estatísticos para o auxílio das análises.",
+  "motivo": "auditoria Química 2023 (erro)"
+ },
+ {
+  "curso": "quimica",
+  "ano": 2023,
+  "disciplina": "Estatística Experimental",
+  "op": "definir",
+  "campo": "pagina_ppc",
+  "valor": 114,
+  "motivo": "auditoria Química 2023 (erro)"
+ },
+ {
+  "curso": "quimica",
+  "ano": 2023,
+  "disciplina": "Fundamentos de Engenharia de Petróleo",
+  "op": "definir",
+  "campo": "objetivos",
+  "valor": "Ao final da disciplina, o discente será capaz de: Compreender os fundamentos de engenharia do petróleo; Compreender as etapas do tratamento do petróleo desde a prospecção do poço até o refino primário do petróleo; Aplicar os fundamentos da Engenharia Química no processo de tratamento do petróleo, dando ênfase às operações unitárias envolvidas no sistema de controle de sólidos.",
+  "motivo": "auditoria Química 2023 (erro)"
+ },
+ {
+  "curso": "quimica",
+  "ano": 2023,
+  "disciplina": "Fundamentos de Engenharia de Petróleo",
+  "op": "definir",
+  "campo": "pagina_ppc",
+  "valor": 115,
+  "motivo": "auditoria Química 2023 (erro)"
+ },
+ {
+  "curso": "quimica",
+  "ano": 2023,
+  "disciplina": "Gestão Ambiental na Indústria",
+  "op": "definir",
+  "campo": "objetivos",
+  "valor": "Ao final da disciplina, o discente será capaz de: Compreender os principais problemas resultantes das transformações no meio ambiente causadas pela ação humana; Compreender acerca da temática ambiental aplicada a indústrias/empreendimentos; Identificar as principais ferramentas de gestão ambiental na indústria e como elas são usadas na prática.",
+  "motivo": "auditoria Química 2023 (erro)"
+ },
+ {
+  "curso": "quimica",
+  "ano": 2023,
+  "disciplina": "Gestão Ambiental na Indústria",
+  "op": "definir",
+  "campo": "pagina_ppc",
+  "valor": 116,
+  "motivo": "auditoria Química 2023 (erro)"
+ },
+ {
+  "curso": "quimica",
+  "ano": 2023,
+  "disciplina": "Inteligência Artificial aplicada à engenharia",
+  "op": "definir",
+  "campo": "objetivos",
+  "valor": "Ao final da disciplina, o discente será capaz de: Compreender os paradigmas, as características, as aplicações, as limitações e os impactos sociais da Inteligência Artificial.",
+  "motivo": "auditoria Química 2023 (erro)"
+ },
+ {
+  "curso": "quimica",
+  "ano": 2023,
+  "disciplina": "Inteligência Artificial aplicada à engenharia",
+  "op": "definir",
+  "campo": "pagina_ppc",
+  "valor": 117,
+  "motivo": "auditoria Química 2023 (erro)"
+ },
+ {
+  "curso": "quimica",
+  "ano": 2023,
+  "disciplina": "Introdução ao Cálculo Estocástico",
+  "op": "definir",
+  "campo": "objetivos",
+  "valor": "Ao final da disciplina, o discente será capaz de: Identificar variáveis aleatórias e suas propriedades; Compreender a definição matemática de processos estocásticos e utilizar na descrição de fenômenos que possuam uma certa aleatoriedade; Avaliar integrais estocásticas em seus diferentes sentidos; Calcular derivadas estocásticas usando a fórmula de Itô; Resolver equações diferenciais estocásticas (EDEs) associadas à modelagem de certos fenômenos; Implementar a solução numérica de EDEs usando ferramentas computacionais (Python, Matlab, etc.).",
+  "motivo": "auditoria Química 2023 (erro)"
+ },
+ {
+  "curso": "quimica",
+  "ano": 2023,
+  "disciplina": "Introdução ao Cálculo Estocástico",
+  "op": "definir",
+  "campo": "pagina_ppc",
+  "valor": 119,
+  "motivo": "auditoria Química 2023 (erro)"
+ },
+ {
+  "curso": "quimica",
+  "ano": 2023,
+  "disciplina": "Introdução à Adsorção",
+  "op": "definir",
+  "campo": "objetivos",
+  "valor": "Ao final da disciplina, o discente será capaz de: Identificar os principais conceitos e fundamentos relacionados à operação unitária de adsorção e como ela é usada na prática; Identificar e compreender a diferença dos aspectos do equilíbrio, da cinética e da dinâmica de adsorção; Identificar e utilizar os principais parâmetros e modelos de adsorção para auxiliar a descrever o sistema; Calcular a dosagem de adsorvente para sistemas em batelada; Escalonar e dimensionar o sistema para aplicação em coluna.",
+  "motivo": "auditoria Química 2023 (erro)"
+ },
+ {
+  "curso": "quimica",
+  "ano": 2023,
+  "disciplina": "Introdução à Adsorção",
+  "op": "definir",
+  "campo": "pagina_ppc",
+  "valor": 118,
+  "motivo": "auditoria Química 2023 (erro)"
+ },
+ {
+  "curso": "quimica",
+  "ano": 2023,
+  "disciplina": "Língua Brasileira de Sinais (LIBRAS)",
+  "op": "definir",
+  "campo": "objetivos",
+  "valor": "Ao final da disciplina, o discente será capaz de: Desconstruir os mitos estabelecidos socialmente com relação às Línguas de sinais e a Comunidade Surda; Fornecer conhecimento teórico e prático sobre a comunidade Surda e sua Língua; Incentivar na ampliação da visão de mundo no que se refere aos temas Educação dos Surdos, Surdez, Cultura Surda, Identidade Surda, informações interessantes dos surdos e filmes dos surdos.",
+  "motivo": "auditoria Química 2023 (erro)"
+ },
+ {
+  "curso": "quimica",
+  "ano": 2023,
+  "disciplina": "Língua Brasileira de Sinais (LIBRAS)",
+  "op": "definir",
+  "campo": "pagina_ppc",
+  "valor": 120,
+  "motivo": "auditoria Química 2023 (erro)"
+ },
+ {
+  "curso": "quimica",
+  "ano": 2023,
+  "disciplina": "Materiais Poliméricos",
+  "op": "definir",
+  "campo": "objetivos",
+  "valor": "Ao final da disciplina, o discente será capaz de: Compreender a relevância dos materiais poliméricos na indústria e sociedade. Reconhecer as diferentes classificações dos polímeros, de acordo com a sua estrutura e propriedades. Compreender as diferentes sínteses de polímeros Identificar as diferentes aplicações de materiais poliméricos na indústria.",
+  "motivo": "auditoria Química 2023 (erro)"
+ },
+ {
+  "curso": "quimica",
+  "ano": 2023,
+  "disciplina": "Materiais Poliméricos",
+  "op": "definir",
+  "campo": "pagina_ppc",
+  "valor": 121,
+  "motivo": "auditoria Química 2023 (erro)"
+ },
+ {
+  "curso": "quimica",
+  "ano": 2023,
+  "disciplina": "Mineração e Siderurgia",
+  "op": "definir",
+  "campo": "objetivos",
+  "valor": "Ao final da disciplina, o discente será capaz de: Compreender os Princípios de geologia. Mineralogia, Classificação das rochas e principais tipos de depósitos minerais associados. Importância econômica dos minerais e dos recursos minerais; Aplicar conceitos de Tecnologia mineral. Separação por tamanho, Fragmentação, Desmonte de rochas, moagem e britagem, concentração, separação sólido-líquido. Beneficiamento de minérios de ferro; Compreender a operação de Flotação aplicada à minérios; Desenvolver metodologias para o planejamento e projeto de minas; Compreender o Impacto ambiental e técnicas para a minimização dos impactos ambientais na mineração; Conhecer e compreender as diferentes matérias primas siderúrgicas. Redução no alto-forno. Processos especiais de redução. Fabricação de ferro-ligas. Fabricação do aço.",
+  "motivo": "auditoria Química 2023 (erro)"
+ },
+ {
+  "curso": "quimica",
+  "ano": 2023,
+  "disciplina": "Mineração e Siderurgia",
+  "op": "definir",
+  "campo": "pagina_ppc",
+  "valor": 122,
+  "motivo": "auditoria Química 2023 (erro)"
+ },
+ {
+  "curso": "quimica",
+  "ano": 2023,
+  "disciplina": "Nanotecnologia em Bioprocessos",
+  "op": "definir",
+  "campo": "objetivos",
+  "valor": "Ao final da disciplina, o discente será capaz de: Compreender, em relação à Nanociência e à Nanotecnologia, as definições, as sínteses, as caracterizações, as aplicações atuais em Bioprocessos; Identificar as perspectivas como meio produtivo e as implicações da nanotecnologia na sociedade e meio ambiente; Informar, discutir e desenvolver o senso crítico e científico na área.",
+  "motivo": "auditoria Química 2023 (erro)"
+ },
+ {
+  "curso": "quimica",
+  "ano": 2023,
+  "disciplina": "Nanotecnologia em Bioprocessos",
+  "op": "definir",
+  "campo": "pagina_ppc",
+  "valor": 123,
+  "motivo": "auditoria Química 2023 (erro)"
+ },
+ {
+  "curso": "quimica",
+  "ano": 2023,
+  "disciplina": "Operações de separação sólido-gás",
+  "op": "definir",
+  "campo": "objetivos",
+  "valor": "Ao final da disciplina, o discente será capaz de: Compreender os princípios dos processos de separação, especificamente em operações de separação de misturas sólido-gás. Aplicar técnicas de caracterização física e dinâmica de partículas sólidas. Reconhecer em detalhe os equipamentos utilizados na indústria (ciclones, filtros de manga, lavadores de gases, entre outros). Aplicar estes conhecimentos para a modelagem matemática dessas operações e projeto de equipamentos.",
+  "motivo": "auditoria Química 2023 (erro)"
+ },
+ {
+  "curso": "quimica",
+  "ano": 2023,
+  "disciplina": "Operações de separação sólido-gás",
+  "op": "definir",
+  "campo": "pagina_ppc",
+  "valor": 124,
+  "motivo": "auditoria Química 2023 (erro)"
+ },
+ {
+  "curso": "quimica",
+  "ano": 2023,
+  "disciplina": "Processos de Produção de Biocombustíveis",
+  "op": "definir",
+  "campo": "objetivos",
+  "valor": "Ao final da disciplina, o discente será capaz de: Compreender os processos de produção de biocombustíveis: biodiesel, biogás, etanol convencional, etanol lignocelulósico; Compreender os processos de produção de combustíveis líquidos obtidos pela rota BTL (biomass- to-liquid), biodiesel de algas e das células microbianas; Desenvolver tratamentos de resíduos da produção de biocombustíveis (vinhaça e glicerina), cogeração a partir de coprodutos; Compreender e interpretar as futuras tendências das biorrefinarias no contexto industrial e seus avanços científicos.",
+  "motivo": "auditoria Química 2023 (erro)"
+ },
+ {
+  "curso": "quimica",
+  "ano": 2023,
+  "disciplina": "Processos de Produção de Biocombustíveis",
+  "op": "definir",
+  "campo": "pagina_ppc",
+  "valor": 125,
+  "motivo": "auditoria Química 2023 (erro)"
+ },
+ {
+  "curso": "quimica",
+  "ano": 2023,
+  "disciplina": "Processos de produção de carvão vegetal e suas aplicações",
+  "op": "definir",
+  "campo": "objetivos",
+  "valor": "Ao final da disciplina, o discente será capaz de: Compreender o processo produtivo do carvão vegetal; Saber quais as principais características dos carvões de acordo com o tipo de vegetal e temperatura de carvoejamento; Conhecer processos industriais nos quais o carvão vegetal é aplicado; Conhecer as principais características químicas e físico-químicas dos carvões vegetais.",
+  "motivo": "auditoria Química 2023 (erro)"
+ },
+ {
+  "curso": "quimica",
+  "ano": 2023,
+  "disciplina": "Processos de produção de carvão vegetal e suas aplicações",
+  "op": "definir",
+  "campo": "pagina_ppc",
+  "valor": 126,
+  "motivo": "auditoria Química 2023 (erro)"
+ },
+ {
+  "curso": "quimica",
+  "ano": 2023,
+  "disciplina": "Redes Neurais em Engenharia",
+  "op": "definir",
+  "campo": "objetivos",
+  "valor": "Ao final da disciplina, o discente será capaz de: Compreender os conceitos básicos de Redes Neurais Artificiais e os principais modelos existentes. Analisar o comportamento destes modelos, suas capacidades fundamentais e limitações, possibilitando a utilização destas técnicas na resolução de problemas práticos.",
+  "motivo": "auditoria Química 2023 (erro)"
+ },
+ {
+  "curso": "quimica",
+  "ano": 2023,
+  "disciplina": "Redes Neurais em Engenharia",
+  "op": "definir",
+  "campo": "pagina_ppc",
+  "valor": 127,
+  "motivo": "auditoria Química 2023 (erro)"
+ },
+ {
+  "curso": "quimica",
+  "ano": 2023,
+  "disciplina": "Refino de Petróleo",
+  "op": "definir",
+  "campo": "objetivos",
+  "valor": "Ao final da disciplina, os discentes devem ser capazes de: Identificar e compreender os conhecimentos fundamentais dos principais processos utilizados no refino do petróleo direcionados à produção de combustíveis e produtos especiais. Compreender a importância da indústria do petróleo como componente do subministro energético para a vida econômica do Brasil e da sociedade mundial. Utilizar métodos que sirvam para compreender as técnicas utilizadas na indústria para a avaliação da matéria prima, produtos, insumos, etc.",
+  "motivo": "auditoria Química 2023 (erro)"
+ },
+ {
+  "curso": "quimica",
+  "ano": 2023,
+  "disciplina": "Refino de Petróleo",
+  "op": "definir",
+  "campo": "pagina_ppc",
+  "valor": 128,
+  "motivo": "auditoria Química 2023 (erro)"
+ },
+ {
+  "curso": "quimica",
+  "ano": 2023,
+  "disciplina": "Segurança de Processos Químicos",
+  "op": "definir",
+  "campo": "objetivos",
+  "valor": "Ao final da disciplina, os discentes devem ser capazes de: Apresentar os fundamentos técnicos da segurança de processos químicos; Auxiliar o discente no entendimento dos conceitos de Prevenção de Perdas; Conhecimento de boas práticas de segurança industrial; Aplicação de técnicas de identificação e Avaliação de Risco.",
+  "motivo": "auditoria Química 2023 (erro)"
+ },
+ {
+  "curso": "quimica",
+  "ano": 2023,
+  "disciplina": "Segurança de Processos Químicos",
+  "op": "definir",
+  "campo": "pagina_ppc",
+  "valor": 129,
+  "motivo": "auditoria Química 2023 (erro)"
+ },
+ {
+  "curso": "quimica",
+  "ano": 2023,
+  "disciplina": "Tecnologia de bebidas fermentadas e destiladas",
+  "op": "definir",
+  "campo": "objetivos",
+  "valor": "Ao final da disciplina, os discentes devem ser capazes de: Compreender os fundamentos na produção de bebidas fermentadas e destiladas; Utilizar subsídios técnico-científicos para o desenvolvimento de projetos agroindustriais de bebidas fermentadas e destiladas.",
+  "motivo": "auditoria Química 2023 (erro)"
+ },
+ {
+  "curso": "quimica",
+  "ano": 2023,
+  "disciplina": "Tecnologia de bebidas fermentadas e destiladas",
+  "op": "definir",
+  "campo": "pagina_ppc",
+  "valor": 130,
+  "motivo": "auditoria Química 2023 (erro)"
+ },
+ {
+  "curso": "quimica",
+  "ano": 2023,
+  "disciplina": "Tratamento de efluentes gasosos",
+  "op": "definir",
+  "campo": "objetivos",
+  "valor": "Ao final da disciplina, os discentes devem ser capazes de: Compreender as técnicas e tecnologias disponíveis para o controle de poluição do ar; Identificar os efeitos da poluição do ar no meio ambiente e no ser humano; Compreender, monitorar, caracterizar e aplicar soluções de controle da poluição do ar; Aplicar soluções para atender a legislação ambiental.",
+  "motivo": "auditoria Química 2023 (erro)"
+ },
+ {
+  "curso": "quimica",
+  "ano": 2023,
+  "disciplina": "Tratamento de efluentes gasosos",
+  "op": "definir",
+  "campo": "pagina_ppc",
+  "valor": 137,
+  "motivo": "auditoria Química 2023 (erro)"
+ },
+ {
+  "curso": "quimica",
+  "ano": 2023,
+  "disciplina": "Tratamento de águas para processos industriais",
+  "op": "definir",
+  "campo": "objetivos",
+  "valor": "Ao final da disciplina, os discentes devem ser capazes de: Aplicar conhecimentos relacionados ao tratamento de águas residuárias da indústria com fins de uso, reuso e descarte; Reconhecer os principais métodos e processos de tratamento de água industrial; Compreender os princípios dos métodos de tratamento para as necessidades atuais e futuras de desenvolvimento e tecnologia de baixo custo econômico e ecológico, no tratamento de efluentes.",
+  "motivo": "auditoria Química 2023 (erro)"
+ },
+ {
+  "curso": "quimica",
+  "ano": 2023,
+  "disciplina": "Tratamento de águas para processos industriais",
+  "op": "definir",
+  "campo": "pagina_ppc",
+  "valor": 136,
+  "motivo": "auditoria Química 2023 (erro)"
+ },
+ {
+  "curso": "quimica",
+  "ano": 2023,
+  "disciplina": "Tópicos Especiais em Engenharia Ambiental",
+  "op": "definir",
+  "campo": "pagina_ppc",
+  "valor": 133,
+  "motivo": "auditoria Química 2023 (erro)"
+ },
+ {
+  "curso": "quimica",
+  "ano": 2023,
+  "disciplina": "Tópicos Especiais em Engenharia Computacional",
+  "op": "definir",
+  "campo": "pagina_ppc",
+  "valor": 134,
+  "motivo": "auditoria Química 2023 (erro)"
+ },
+ {
+  "curso": "quimica",
+  "ano": 2023,
+  "disciplina": "Tópicos Especiais em Engenharia de Processos",
+  "op": "definir",
+  "campo": "pagina_ppc",
+  "valor": 132,
+  "motivo": "auditoria Química 2023 (erro)"
+ },
+ {
+  "curso": "quimica",
+  "ano": 2023,
+  "disciplina": "Tópicos Especiais em Internacionalização",
+  "op": "definir",
+  "campo": "pagina_ppc",
+  "valor": 135,
+  "motivo": "auditoria Química 2023 (erro)"
+ },
+ {
+  "curso": "quimica",
+  "ano": 2023,
+  "disciplina": "Tópicos em Ciência de Biotecnologia de Alimentos",
+  "op": "definir",
+  "campo": "objetivos",
+  "valor": "Ao final da disciplina, os discentes devem ser capazes de: Compreender os fundamentos de Ciência e Biotecnologia de Alimentos com aplicações na Indústria; Aplicar os fenômenos envolvidos com o processamento de alimentos.",
+  "motivo": "auditoria Química 2023 (erro)"
+ },
+ {
+  "curso": "quimica",
+  "ano": 2023,
+  "disciplina": "Tópicos em Ciência de Biotecnologia de Alimentos",
+  "op": "definir",
+  "campo": "pagina_ppc",
+  "valor": 131,
+  "motivo": "auditoria Química 2023 (erro)"
+ },
+ {
+  "curso": "quimica",
+  "ano": 2023,
+  "disciplina": "Refino de Petróleo",
+  "op": "definir",
+  "campo": "natureza",
+  "valor": "Optativa",
+  "motivo": "auditoria Química 2023 (erro)"
+ },
+ {
+  "curso": "quimica",
+  "ano": 2023,
+  "disciplina": "Química Analítica Experimental",
+  "op": "definir",
+  "campo": "ch_teorica",
+  "valor": 0,
+  "motivo": "auditoria Química 2023 (erro)"
+ },
+ {
+  "curso": "quimica",
+  "ano": 2023,
+  "disciplina": "Química Analítica Experimental",
+  "op": "definir",
+  "campo": "ch_pratica",
+  "valor": 15,
+  "motivo": "auditoria Química 2023 (erro)"
+ },
+ {
+  "curso": "quimica",
+  "ano": 2023,
+  "disciplina": "Operações Unitárias II",
+  "op": "definir",
+  "campo": "pre_requisito",
+  "valor": "Termodinâmica I + Transferência de Calor",
+  "motivo": "auditoria Química 2023 (erro)"
+ },
+ {
+  "curso": "quimica",
+  "ano": 2023,
+  "disciplina": "Análise Instrumental Experimental",
+  "op": "definir",
+  "campo": "correquisito",
+  "valor": "Análise Instrumental",
+  "motivo": "auditoria Química 2023 (erro)"
+ },
+ {
+  "curso": "quimica",
+  "ano": 2023,
+  "disciplina": "Fenômenos Eletromagnéticos",
+  "op": "definir",
+  "campo": "pre_requisito",
+  "valor": "Cálculo Diferencial e Integral I + Fenômenos Mecânicos",
+  "motivo": "auditoria Química 2023 (erro)"
+ },
+ {
+  "curso": "quimica",
+  "ano": 2023,
+  "disciplina": "Avanços em Engenharia Química",
+  "op": "definir",
+  "campo": "bibliografia_basica",
+  "valor": [
+   "CHEMICAL ENGINEERING JOURNAL. Lausanne, Suíça, CH: Elsevier Science, 1996- Disponível em: https://www.sciencedirect.com/journal/chemical-engineering-journal. Acesso em: 04 set. 2023.",
+   "JOURNAL OF HAZARDOUS MATERIALS. Amsterdam, NL: Elsevier Scientific, 1975- Disponível em: https://www.journals.elsevier.com/journal-of-hazardous-materials. Acesso em: 04 set. 2023.",
+   "JOURNAL OF CO2 UTILIZATION. [S.l.]: Elsevier, 2013-. Disponível em: https://www.sciencedirect.com/journal/journal-of-co2-utilization. Acesso em: 04 set 2023.",
+   "JOURNAL OF WATER PROCESS ENGINEERING. [S.l.]: Elsevier, 2014- . Disponível em: https://www.sciencedirect.com/journal/journal-of-water-process-engineering. Acesso em: 04 set. 2023.",
+   "JOURNAL OF INDUSTRIAL AND ENGINEERING CHEMISTRY. [S.l.]: The Korean Society of Industrial and Engineering Chemistry, 2008-. Disponível em: https://www.journals.elsevier.com/journal-of-industrial-and-engineering-chemistry. Acesso em: 04 set. 2023."
+  ],
+  "motivo": "auditoria Química 2023 (erro)"
+ },
+ {
+  "curso": "quimica",
+  "ano": 2023,
+  "disciplina": "Análise e Otimização de Processos Químicos",
+  "op": "definir",
+  "campo": "pre_requisito",
+  "valor": "Modelagem e Simulação de Processos Químicos + Engenharia Econômica",
+  "motivo": "auditoria Química 2023 (normalizacao)"
+ },
+ {
+  "curso": "quimica",
+  "ano": 2023,
+  "disciplina": "Cálculo Numérico",
+  "op": "definir",
+  "campo": "pre_requisito",
+  "valor": "Cálculo Diferencial e Integral I + Algoritmo e Estrutura de Dados I",
+  "motivo": "auditoria Química 2023 (normalizacao)"
+ },
+ {
+  "curso": "quimica",
+  "ano": 2023,
+  "disciplina": "Transferência de Calor",
+  "op": "definir",
+  "campo": "pre_requisito",
+  "valor": "Mecânica dos Fluidos",
+  "motivo": "auditoria Química 2023 (erro)"
+ },
+ {
+  "curso": "quimica",
+  "ano": 2023,
+  "disciplina": "Engenharia Econômica",
+  "op": "definir",
+  "campo": "pre_requisito",
+  "valor": "Princípio de Processos Químicos + Empreendedorismo, Administração e Economia para Engenheiros",
+  "motivo": "auditoria Química 2023 (normalizacao)"
+ },
+ {
+  "curso": "quimica",
+  "ano": 2023,
+  "disciplina": "Modelagem e Simulação de Processos Químicos",
+  "op": "definir",
+  "campo": "pre_requisito",
+  "valor": "Cálculo Numérico + Princípio de Processos Químicos",
+  "motivo": "auditoria Química 2023 (normalizacao)"
+ },
+ {
+  "curso": "quimica",
+  "ano": 2023,
+  "disciplina": "Controle de Processos Químicos",
+  "op": "definir",
+  "campo": "pre_requisito",
+  "valor": "Equações Diferenciais A + Modelagem e Simulação de Processos Químicos",
+  "motivo": "auditoria Química 2023 (normalizacao)"
+ },
+ {
+  "curso": "quimica",
+  "ano": 2023,
+  "disciplina": "Estatística Computacional",
+  "op": "definir",
+  "campo": "pre_requisito",
+  "valor": "Estatística e Probabilidade",
+  "motivo": "auditoria Química 2023 (normalizacao)"
+ },
+ {
+  "curso": "quimica",
+  "ano": 2023,
+  "disciplina": "Mineração e Siderurgia",
+  "op": "definir",
+  "campo": "pre_requisito",
+  "valor": "Operações Unitárias I",
+  "motivo": "auditoria Química 2023 (normalizacao)"
+ }
+]

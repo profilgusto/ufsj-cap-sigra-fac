@@ -12,6 +12,7 @@
     "normalizar:alunos": "node scripts/normalizar-nomes-alunos.ts",
     "seed:equivalencias": "node scripts/seed-equivalencias.ts",
     "criar:admin": "node scripts/criar-admin.ts",
+    "ofertar:semestres-existentes": "node scripts/ofertar-semestres-existentes.ts",
     "db:migrate": "drizzle-kit migrate",
     "db:generate": "drizzle-kit generate"
   },

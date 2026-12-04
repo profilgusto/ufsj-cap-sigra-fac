@@ -1,0 +1,6 @@
+[
+  {"curso":"mecatronica","ano":2024,"disciplina":"Microprocessadores","op":"definir","campo":"ch_total","valor":60,
+   "motivo":"pág. 80 do PDF: a ficha traz 'TEÓRICA: 30h PRÁTICA: 30h TOTAL: 30h' (typo do PPC); Tabela 5 (pág. 37 do PDF) e Tabela 2 de equivalências dão 60h (30 T + 30 P), e a soma das obrigatórias (2790 h, Tabela 3) só fecha com 60."},
+  {"curso":"mecatronica","ano":2024,"disciplina":"Eletrônica I","op":"definir","campo":"correquisito","valor":"não há",
+   "motivo":"pág. 85 do PDF: ficha com 'CORREQUISITO:' em branco; a Tabela 6 (pág. 40 do PDF) lista apenas 'PR: Circuitos Elétricos I' para Eletrônica I, sem CR (correquisitos só existem nas disciplinas de laboratório). Padrão do banco para ausência de requisito é 'não há'."}
+]

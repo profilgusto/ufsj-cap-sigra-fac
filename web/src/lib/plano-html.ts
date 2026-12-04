@@ -26,6 +26,11 @@ export type DadosPlano = {
   bibliografiaBasica: ReferenciaBibliografica[];
   bibliografiaComplementar: ReferenciaBibliografica[];
   // variáveis (professor — HTML já sanitizado)
+  /**
+   * Só para cursos que usam a seção (ver `lib/competencias.ts`); ausente nos
+   * demais, o que também mantém inalterados os snapshots de PDFs já gerados.
+   */
+  competenciasHabilidades?: string;
   conteudoProgramatico: string;
   metodologiaEnsino: string;
   controleFreqAvaliacao: string;
@@ -272,6 +277,12 @@ ${faixaPreliminar}
   <tr><td class="conteudo" colspan="6">${esc(d.ementa)}</td></tr>
   <tr class="secao-linha"><td class="secao" colspan="6">OBJETIVOS</td></tr>
   <tr><td class="conteudo" colspan="6">${esc(d.objetivos)}</td></tr>
+  ${
+    d.competenciasHabilidades === undefined
+      ? ""
+      : `<tr class="secao-linha"><td class="secao" colspan="6">COMPETÊNCIAS E HABILIDADES</td></tr>
+  <tr><td class="conteudo" colspan="6">${d.competenciasHabilidades}</td></tr>`
+  }
   <tr class="secao-linha"><td class="secao" colspan="6">CONTEÚDO PROGRAMÁTICO</td></tr>
   <tr><td class="conteudo" colspan="6">${d.conteudoProgramatico}</td></tr>
   <tr class="secao-linha"><td class="secao" colspan="6">METODOLOGIA DE ENSINO</td></tr>

@@ -451,6 +451,12 @@ export function RevisaoModal({
                 <PainelEmenta ementa={dados.ementa} />
               </div>
 
+              {dados.competenciasHabilidades !== undefined && (
+                <Secao
+                  titulo="Competências e Habilidades"
+                  html={dados.competenciasHabilidades}
+                />
+              )}
               <Secao titulo="Conteúdo Programático" html={dados.conteudoProgramatico} />
               <Secao titulo="Metodologia de Ensino" html={dados.metodologiaEnsino} />
               <Secao

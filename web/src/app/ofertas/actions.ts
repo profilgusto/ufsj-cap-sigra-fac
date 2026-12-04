@@ -7,6 +7,7 @@ import { registrarEvento } from "@/lib/log";
 import { exigirEdicaoCurso } from "@/lib/auth";
 import { cursoDaDisciplina, cursoDaOferta } from "@/lib/cursos";
 import { rotuloOferta } from "@/lib/oferta";
+import { ehUuid } from "@/lib/uuid";
 import { semestreDoCurso } from "@/lib/semestre";
 import { gradeEfetiva } from "@/lib/ppc-grade-db";
 import { disciplinaNaGrade } from "@/lib/ppc-grade";
@@ -60,6 +61,69 @@ async function garantirOferta(
   return nova.id;
 }
 
+/**
+ * Marca a disciplina como ofertada (cria a oferta do semestre) ou não ofertada
+ * (apaga a oferta, com as atribuições de docentes). Recusa desfazer uma oferta
+ * cujo plano de ensino já andou (link enviado, rascunho, PDF…), para não
+ * perder esse trâmite.
+ */
+export async function definirOferta(
+  disciplinaId: string,
+  semestreId: string,
+  ofertada: boolean,
+): Promise<{ error?: string }> {
+  if (!ehUuid(disciplinaId) || !ehUuid(semestreId)) {
+    return { error: "Dados inválidos." };
+  }
+  const cursoId = await cursoDaDisciplina(disciplinaId);
+  const usuario = await exigirEdicaoCurso(cursoId);
+
+  if (ofertada) {
+    const id = await garantirOferta(disciplinaId, cursoId, semestreId);
+    if (!id) return { error: "Disciplina fora da grade deste semestre." };
+    revalidatePath("/ofertas");
+    return {};
+  }
+
+  const ativo = await semestreDoCurso(cursoId, semestreId);
+  if (!ativo) return { error: "Semestre inválido." };
+  const [existente] = await db
+    .select({ id: tables.oferta.id, status: tables.oferta.status })
+    .from(tables.oferta)
+    .where(
+      and(
+        eq(tables.oferta.disciplinaId, disciplinaId),
+        eq(tables.oferta.semestreId, ativo.id),
+      ),
+    );
+  if (!existente) return {};
+  if (existente.status !== "aguardando_link") {
+    return {
+      error:
+        "O plano de ensino desta oferta já foi iniciado; não é possível marcá-la como não ofertada.",
+    };
+  }
+  const rotulo = await rotuloOferta(existente.id);
+  try {
+    await db.delete(tables.oferta).where(eq(tables.oferta.id, existente.id));
+  } catch {
+    return {
+      error: "Esta oferta tem registros vinculados e não pôde ser removida.",
+    };
+  }
+  await registrarEvento({
+    acao: "oferta.removida",
+    entidade: "oferta",
+    entidadeId: existente.id,
+    cursoId,
+    ator: usuario.nome,
+    descricao: `Oferta removida: ${rotulo}`,
+    dados: { disciplinaId, semestreId: ativo.id },
+  });
+  revalidatePath("/ofertas");
+  return {};
+}
+
 export async function atribuirProfessor(formData: FormData) {
   const disciplinaId = String(formData.get("disciplinaId") ?? "");
   const professorId = String(formData.get("professorId") ?? "");
@@ -68,6 +132,8 @@ export async function atribuirProfessor(formData: FormData) {
 
   const cursoId = await cursoDaDisciplina(disciplinaId);
   const usuario = await exigirEdicaoCurso(cursoId);
+  // Atribuir docente a disciplina ainda não ofertada a torna ofertada: a oferta
+  // é criada na hora (respeitando a grade do semestre).
   const ofertaId = await garantirOferta(disciplinaId, cursoId, semestreId);
   if (!ofertaId) return;
 

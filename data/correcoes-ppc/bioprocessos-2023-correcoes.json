@@ -1,0 +1,995 @@
+[
+ {
+  "curso": "bioprocessos",
+  "ano": 2023,
+  "disciplina": "Estágio Curricular Obrigatório",
+  "op": "definir",
+  "campo": "bibliografia_complementar",
+  "valor": [
+   "Não se aplica"
+  ],
+  "motivo": "auditoria Bioprocessos 2023 (bio 2023.pdf, 216 págs)"
+ },
+ {
+  "curso": "bioprocessos",
+  "ano": 2023,
+  "disciplina": "Bioquímica Básica Experimental",
+  "op": "definir",
+  "campo": "bibliografia_complementar",
+  "valor": [
+   "CANTAROW, Abraham; SCHEPARTZ, Bernard. Bioquímica. Rio de Janeiro: Atheneu, 1969.",
+   "CAMPBELL, M. K; FARREL, S. O. Bioquímica (Combo). Tradução da 5. ed. São Paulo: Thomson Learningd, 2007.",
+   "BERG, Jeremy M; TYMOCZKO, John L.; STRYER, Lubert. Biochemistry. 5.ed. New York: W.H.Freeman, 2002."
+  ],
+  "motivo": "auditoria Bioprocessos 2023 (bio 2023.pdf, 216 págs)"
+ },
+ {
+  "curso": "bioprocessos",
+  "ano": 2023,
+  "disciplina": "Fenômenos Térmicos e Fluidos",
+  "op": "definir",
+  "campo": "bibliografia_complementar",
+  "valor": [
+   "NUSSENZVEIG, H. Moysés. Curso de física básica. 4.ed. São Paulo: Edgard Blücher, 2002. 2 v.",
+   "SERWAY, Raymond A; JEWETT JR.,john W. Princípios de física: movimento ondulatório e termodinâmica. São Paulo: Thomson, 2006. v.2",
+   "FEYNMAN, Richard Philips; LEIGHTON, Robert B; SANDS, Matthew. Feynman: lições de física. Porto Alegre: Bookman, 2008. 3 v."
+  ],
+  "motivo": "auditoria Bioprocessos 2023 (bio 2023.pdf, 216 págs)"
+ },
+ {
+  "curso": "bioprocessos",
+  "ano": 2023,
+  "disciplina": "Biologia Molecular Experimental",
+  "op": "definir",
+  "campo": "bibliografia_complementar",
+  "valor": [
+   "SAMBROOK, Joseph; GREEN, Michael R. Molecular cloning: a laboratory manual. 4th ed. Cold Spring Harbor: Cold Spring Harbor Laboratory Press, 2012. 3 v.",
+   "EÇA, Lilian Pinero. Biologia molecular: guia prático e didático. Rio de Janeiro: Revinter 2004.",
+   "LEWIN, Benjamin. Genes IX. 9. ed. Porto Alegre: Artmed, 2009.",
+   "MALACINSKI, George M. Fundamentos de biologia molecular. 4.ed. Rio de Janeiro: Guanabara Koogan, 2005.",
+   "ZAHA, Arnaldo. Biologia molecular básica. 5. Porto Alegre ArtMed, 2014."
+  ],
+  "motivo": "auditoria Bioprocessos 2023 (bio 2023.pdf, 216 págs)"
+ },
+ {
+  "curso": "bioprocessos",
+  "ano": 2023,
+  "disciplina": "Geometria Analítica e Álgebra Linear",
+  "op": "definir",
+  "campo": "bibliografia_basica",
+  "valor": [
+   "ANTON, Howard; RORRES, Chris. Álgebra linear com aplicações. 10.ed. Porto Alegre: Bookman, 2012.",
+   "ANTON, Howard; RORRES, Chris. Álgebra linear com aplicações. 10.ed. Porto Alegre: Bookman, 2012.",
+   "SANTOS, Nathan Moreira dos. Vetores e matrizes uma introdução à álgebra linear. 4. São Paulo Cengage Learning, 2012.",
+   "SANTOS, R. J. Um curso de Geometría Analítica e Álgebra Linear. Belo Horizonte: Imprensa Universitária da UFMG, 2012."
+  ],
+  "motivo": "auditoria Bioprocessos 2023 (bio 2023.pdf, 216 págs)"
+ },
+ {
+  "curso": "bioprocessos",
+  "ano": 2023,
+  "disciplina": "Cálculo Diferencial e Integral I",
+  "op": "definir",
+  "campo": "bibliografia_basica",
+  "valor": [
+   "STEWART, James. Cálculo. 8a ed. São Paulo: Cengage Learning, 2017. V1.",
+   "ANTON, Howard; BIVENS, Irl; DAVIS, Stephen. Cálculo. 10a ed. Porto Alegre: Bookman, 2014.",
+   "THOMAS, George Brinton. Cálculo. 11a ed. São Paulo: Pearson Addison-Wesley, 2009. V2."
+  ],
+  "motivo": "auditoria Bioprocessos 2023 (bio 2023.pdf, 216 págs)"
+ },
+ {
+  "curso": "bioprocessos",
+  "ano": 2023,
+  "disciplina": "Eletrotécnica",
+  "op": "definir",
+  "campo": "bibliografia_basica",
+  "valor": [
+   "DORF, R. C. Introdução aos Circuitos Elétricos, 7ª Ed. Rio de Janeiro, LTC, 2008.",
+   "FITZGERALD, A. E.; KINGSLEY Jr., C.; STEPHEN, D., Máquinas elétricas. Porto Alegre: Bookman, 2008.",
+   "PETRUZELLA, Frank D. Eletrotécnica I. 1. Porto Alegre Bookman 2013.",
+   "PETRUZELLA, Frank D. Eletrotécnica II. 1. Porto Alegre Bookman 2013."
+  ],
+  "motivo": "auditoria Bioprocessos 2023 (bio 2023.pdf, 216 págs)"
+ },
+ {
+  "curso": "bioprocessos",
+  "ano": 2023,
+  "disciplina": "Trabalho de Conclusão de Curso I",
+  "op": "definir",
+  "campo": "ch_teorica",
+  "valor": 30,
+  "motivo": "auditoria Bioprocessos 2023 (bio 2023.pdf, 216 págs)"
+ },
+ {
+  "curso": "bioprocessos",
+  "ano": 2023,
+  "disciplina": "Trabalho de Conclusão de Curso I",
+  "op": "definir",
+  "campo": "ch_pratica",
+  "valor": 0,
+  "motivo": "auditoria Bioprocessos 2023 (bio 2023.pdf, 216 págs)"
+ },
+ {
+  "curso": "bioprocessos",
+  "ano": 2023,
+  "disciplina": "Trabalho de Conclusão de Curso II",
+  "op": "definir",
+  "campo": "ch_teorica",
+  "valor": 30,
+  "motivo": "auditoria Bioprocessos 2023 (bio 2023.pdf, 216 págs)"
+ },
+ {
+  "curso": "bioprocessos",
+  "ano": 2023,
+  "disciplina": "Trabalho de Conclusão de Curso II",
+  "op": "definir",
+  "campo": "ch_pratica",
+  "valor": 0,
+  "motivo": "auditoria Bioprocessos 2023 (bio 2023.pdf, 216 págs)"
+ },
+ {
+  "curso": "bioprocessos",
+  "ano": 2023,
+  "disciplina": "Tópicos em Ciência de Biotecnologia de Alimentos",
+  "op": "definir",
+  "campo": "pre_requisito",
+  "valor": "Microbiologia Geral",
+  "motivo": "auditoria Bioprocessos 2023 (bio 2023.pdf, 216 págs)"
+ },
+ {
+  "curso": "bioprocessos",
+  "ano": 2023,
+  "disciplina": "Termodinâmica I",
+  "op": "definir",
+  "campo": "pre_requisito",
+  "valor": "Fundamentos de Físico-química, Princípios de Processos Químicos",
+  "motivo": "auditoria Bioprocessos 2023 (bio 2023.pdf, 216 págs)"
+ },
+ {
+  "curso": "bioprocessos",
+  "ano": 2023,
+  "disciplina": "Química Inorgânica Experimental",
+  "op": "definir",
+  "campo": "pre_requisito",
+  "valor": "Química Geral, Química Geral Experimental, Fundamentos de Química Orgânica, Fundamentos de Química Orgânica Experimental, Fundamentos de Físico-Química Experimental, Química Analítica Aplicada a Bioprocessos, Química Analítica Aplicada a Bioprocessos Experimental, Análise Instrumental Aplicada a Bioprocessos Experimental",
+  "motivo": "auditoria Bioprocessos 2023 (bio 2023.pdf, 216 págs)"
+ },
+ {
+  "curso": "bioprocessos",
+  "ano": 2023,
+  "disciplina": "Cálculo Diferencial e Integral I",
+  "op": "definir",
+  "campo": "pagina_ppc",
+  "valor": 48,
+  "motivo": "auditoria Bioprocessos 2023 (bio 2023.pdf, 216 págs)"
+ },
+ {
+  "curso": "bioprocessos",
+  "ano": 2023,
+  "disciplina": "Ciência, Tecnologia e Sociedade",
+  "op": "definir",
+  "campo": "pagina_ppc",
+  "valor": 49,
+  "motivo": "auditoria Bioprocessos 2023 (bio 2023.pdf, 216 págs)"
+ },
+ {
+  "curso": "bioprocessos",
+  "ano": 2023,
+  "disciplina": "Filosofia da Ciência",
+  "op": "definir",
+  "campo": "pagina_ppc",
+  "valor": 51,
+  "motivo": "auditoria Bioprocessos 2023 (bio 2023.pdf, 216 págs)"
+ },
+ {
+  "curso": "bioprocessos",
+  "ano": 2023,
+  "disciplina": "Geometria Analítica e Álgebra Linear",
+  "op": "definir",
+  "campo": "pagina_ppc",
+  "valor": 53,
+  "motivo": "auditoria Bioprocessos 2023 (bio 2023.pdf, 216 págs)"
+ },
+ {
+  "curso": "bioprocessos",
+  "ano": 2023,
+  "disciplina": "Introdução à Engenharia de Bioprocessos",
+  "op": "definir",
+  "campo": "pagina_ppc",
+  "valor": 55,
+  "motivo": "auditoria Bioprocessos 2023 (bio 2023.pdf, 216 págs)"
+ },
+ {
+  "curso": "bioprocessos",
+  "ano": 2023,
+  "disciplina": "Projeto e Computação Gráfica I",
+  "op": "definir",
+  "campo": "pagina_ppc",
+  "valor": 57,
+  "motivo": "auditoria Bioprocessos 2023 (bio 2023.pdf, 216 págs)"
+ },
+ {
+  "curso": "bioprocessos",
+  "ano": 2023,
+  "disciplina": "Química Geral",
+  "op": "definir",
+  "campo": "pagina_ppc",
+  "valor": 59,
+  "motivo": "auditoria Bioprocessos 2023 (bio 2023.pdf, 216 págs)"
+ },
+ {
+  "curso": "bioprocessos",
+  "ano": 2023,
+  "disciplina": "Química Geral Experimental",
+  "op": "definir",
+  "campo": "pagina_ppc",
+  "valor": 61,
+  "motivo": "auditoria Bioprocessos 2023 (bio 2023.pdf, 216 págs)"
+ },
+ {
+  "curso": "bioprocessos",
+  "ano": 2023,
+  "disciplina": "Biologia Geral",
+  "op": "definir",
+  "campo": "pagina_ppc",
+  "valor": 64,
+  "motivo": "auditoria Bioprocessos 2023 (bio 2023.pdf, 216 págs)"
+ },
+ {
+  "curso": "bioprocessos",
+  "ano": 2023,
+  "disciplina": "Cálculo Diferencial e Integral II",
+  "op": "definir",
+  "campo": "pagina_ppc",
+  "valor": 66,
+  "motivo": "auditoria Bioprocessos 2023 (bio 2023.pdf, 216 págs)"
+ },
+ {
+  "curso": "bioprocessos",
+  "ano": 2023,
+  "disciplina": "Estatística e Probabilidade",
+  "op": "definir",
+  "campo": "pagina_ppc",
+  "valor": 68,
+  "motivo": "auditoria Bioprocessos 2023 (bio 2023.pdf, 216 págs)"
+ },
+ {
+  "curso": "bioprocessos",
+  "ano": 2023,
+  "disciplina": "Fenômenos Mecânicos",
+  "op": "definir",
+  "campo": "pagina_ppc",
+  "valor": 69,
+  "motivo": "auditoria Bioprocessos 2023 (bio 2023.pdf, 216 págs)"
+ },
+ {
+  "curso": "bioprocessos",
+  "ano": 2023,
+  "disciplina": "Fundamentos de Química Orgânica",
+  "op": "definir",
+  "campo": "pagina_ppc",
+  "valor": 71,
+  "motivo": "auditoria Bioprocessos 2023 (bio 2023.pdf, 216 págs)"
+ },
+ {
+  "curso": "bioprocessos",
+  "ano": 2023,
+  "disciplina": "Fundamentos de Química Orgânica Experimental",
+  "op": "definir",
+  "campo": "pagina_ppc",
+  "valor": 73,
+  "motivo": "auditoria Bioprocessos 2023 (bio 2023.pdf, 216 págs)"
+ },
+ {
+  "curso": "bioprocessos",
+  "ano": 2023,
+  "disciplina": "Algoritmos e Estrutura de Dados I",
+  "op": "definir",
+  "campo": "pagina_ppc",
+  "valor": 76,
+  "motivo": "auditoria Bioprocessos 2023 (bio 2023.pdf, 216 págs)"
+ },
+ {
+  "curso": "bioprocessos",
+  "ano": 2023,
+  "disciplina": "Bioquímica Básica",
+  "op": "definir",
+  "campo": "pagina_ppc",
+  "valor": 77,
+  "motivo": "auditoria Bioprocessos 2023 (bio 2023.pdf, 216 págs)"
+ },
+ {
+  "curso": "bioprocessos",
+  "ano": 2023,
+  "disciplina": "Bioquímica Básica Experimental",
+  "op": "definir",
+  "campo": "pagina_ppc",
+  "valor": 79,
+  "motivo": "auditoria Bioprocessos 2023 (bio 2023.pdf, 216 págs)"
+ },
+ {
+  "curso": "bioprocessos",
+  "ano": 2023,
+  "disciplina": "Cálculo Diferencial e Integral III",
+  "op": "definir",
+  "campo": "pagina_ppc",
+  "valor": 81,
+  "motivo": "auditoria Bioprocessos 2023 (bio 2023.pdf, 216 págs)"
+ },
+ {
+  "curso": "bioprocessos",
+  "ano": 2023,
+  "disciplina": "Fenômenos Térmicos e Fluidos",
+  "op": "definir",
+  "campo": "pagina_ppc",
+  "valor": 82,
+  "motivo": "auditoria Bioprocessos 2023 (bio 2023.pdf, 216 págs)"
+ },
+ {
+  "curso": "bioprocessos",
+  "ano": 2023,
+  "disciplina": "Fundamentos de Físico-química",
+  "op": "definir",
+  "campo": "pagina_ppc",
+  "valor": 84,
+  "motivo": "auditoria Bioprocessos 2023 (bio 2023.pdf, 216 págs)"
+ },
+ {
+  "curso": "bioprocessos",
+  "ano": 2023,
+  "disciplina": "Fundamentos de Físico-Química Experimental",
+  "op": "definir",
+  "campo": "pagina_ppc",
+  "valor": 86,
+  "motivo": "auditoria Bioprocessos 2023 (bio 2023.pdf, 216 págs)"
+ },
+ {
+  "curso": "bioprocessos",
+  "ano": 2023,
+  "disciplina": "Metodologia Científica",
+  "op": "definir",
+  "campo": "pagina_ppc",
+  "valor": 88,
+  "motivo": "auditoria Bioprocessos 2023 (bio 2023.pdf, 216 págs)"
+ },
+ {
+  "curso": "bioprocessos",
+  "ano": 2023,
+  "disciplina": "Bioquímica Metabólica",
+  "op": "definir",
+  "campo": "pagina_ppc",
+  "valor": 91,
+  "motivo": "auditoria Bioprocessos 2023 (bio 2023.pdf, 216 págs)"
+ },
+ {
+  "curso": "bioprocessos",
+  "ano": 2023,
+  "disciplina": "Equações Diferenciais A",
+  "op": "definir",
+  "campo": "pagina_ppc",
+  "valor": 92,
+  "motivo": "auditoria Bioprocessos 2023 (bio 2023.pdf, 216 págs)"
+ },
+ {
+  "curso": "bioprocessos",
+  "ano": 2023,
+  "disciplina": "Fenômenos Eletromagnéticos",
+  "op": "definir",
+  "campo": "pagina_ppc",
+  "valor": 94,
+  "motivo": "auditoria Bioprocessos 2023 (bio 2023.pdf, 216 págs)"
+ },
+ {
+  "curso": "bioprocessos",
+  "ano": 2023,
+  "disciplina": "Física Experimental",
+  "op": "definir",
+  "campo": "pagina_ppc",
+  "valor": 96,
+  "motivo": "auditoria Bioprocessos 2023 (bio 2023.pdf, 216 págs)"
+ },
+ {
+  "curso": "bioprocessos",
+  "ano": 2023,
+  "disciplina": "Microbiologia Geral",
+  "op": "definir",
+  "campo": "pagina_ppc",
+  "valor": 98,
+  "motivo": "auditoria Bioprocessos 2023 (bio 2023.pdf, 216 págs)"
+ },
+ {
+  "curso": "bioprocessos",
+  "ano": 2023,
+  "disciplina": "Microbiologia Geral Experimental",
+  "op": "definir",
+  "campo": "pagina_ppc",
+  "valor": 100,
+  "motivo": "auditoria Bioprocessos 2023 (bio 2023.pdf, 216 págs)"
+ },
+ {
+  "curso": "bioprocessos",
+  "ano": 2023,
+  "disciplina": "Química Analítica Aplicada a Bioprocessos",
+  "op": "definir",
+  "campo": "pagina_ppc",
+  "valor": 102,
+  "motivo": "auditoria Bioprocessos 2023 (bio 2023.pdf, 216 págs)"
+ },
+ {
+  "curso": "bioprocessos",
+  "ano": 2023,
+  "disciplina": "Química Analítica Aplicada a Bioprocessos Experimental",
+  "op": "definir",
+  "campo": "pagina_ppc",
+  "valor": 104,
+  "motivo": "auditoria Bioprocessos 2023 (bio 2023.pdf, 216 págs)"
+ },
+ {
+  "curso": "bioprocessos",
+  "ano": 2023,
+  "disciplina": "Biologia Celular",
+  "op": "definir",
+  "campo": "pagina_ppc",
+  "valor": 107,
+  "motivo": "auditoria Bioprocessos 2023 (bio 2023.pdf, 216 págs)"
+ },
+ {
+  "curso": "bioprocessos",
+  "ano": 2023,
+  "disciplina": "Cálculo Numérico",
+  "op": "definir",
+  "campo": "pagina_ppc",
+  "valor": 108,
+  "motivo": "auditoria Bioprocessos 2023 (bio 2023.pdf, 216 págs)"
+ },
+ {
+  "curso": "bioprocessos",
+  "ano": 2023,
+  "disciplina": "Diversidade Metabólica Aplicada a Bioprocessos",
+  "op": "definir",
+  "campo": "pagina_ppc",
+  "valor": 110,
+  "motivo": "auditoria Bioprocessos 2023 (bio 2023.pdf, 216 págs)"
+ },
+ {
+  "curso": "bioprocessos",
+  "ano": 2023,
+  "disciplina": "Mecânica dos Fluidos",
+  "op": "definir",
+  "campo": "pagina_ppc",
+  "valor": 111,
+  "motivo": "auditoria Bioprocessos 2023 (bio 2023.pdf, 216 págs)"
+ },
+ {
+  "curso": "bioprocessos",
+  "ano": 2023,
+  "disciplina": "Princípios de Processos Químicos",
+  "op": "definir",
+  "campo": "pagina_ppc",
+  "valor": 113,
+  "motivo": "auditoria Bioprocessos 2023 (bio 2023.pdf, 216 págs)"
+ },
+ {
+  "curso": "bioprocessos",
+  "ano": 2023,
+  "disciplina": "Análise Instrumental Aplicada a Bioprocessos",
+  "op": "definir",
+  "campo": "pagina_ppc",
+  "valor": 116,
+  "motivo": "auditoria Bioprocessos 2023 (bio 2023.pdf, 216 págs)"
+ },
+ {
+  "curso": "bioprocessos",
+  "ano": 2023,
+  "disciplina": "Cinética e Cálculo de Biorreatores",
+  "op": "definir",
+  "campo": "pagina_ppc",
+  "valor": 118,
+  "motivo": "auditoria Bioprocessos 2023 (bio 2023.pdf, 216 págs)"
+ },
+ {
+  "curso": "bioprocessos",
+  "ano": 2023,
+  "disciplina": "Cultura de Células",
+  "op": "definir",
+  "campo": "pagina_ppc",
+  "valor": 120,
+  "motivo": "auditoria Bioprocessos 2023 (bio 2023.pdf, 216 págs)"
+ },
+ {
+  "curso": "bioprocessos",
+  "ano": 2023,
+  "disciplina": "Laboratório de Engenharia de Bioprocessos I",
+  "op": "definir",
+  "campo": "pagina_ppc",
+  "valor": 122,
+  "motivo": "auditoria Bioprocessos 2023 (bio 2023.pdf, 216 págs)"
+ },
+ {
+  "curso": "bioprocessos",
+  "ano": 2023,
+  "disciplina": "Termodinâmica I",
+  "op": "definir",
+  "campo": "pagina_ppc",
+  "valor": 123,
+  "motivo": "auditoria Bioprocessos 2023 (bio 2023.pdf, 216 págs)"
+ },
+ {
+  "curso": "bioprocessos",
+  "ano": 2023,
+  "disciplina": "Transferência de Calor",
+  "op": "definir",
+  "campo": "pagina_ppc",
+  "valor": 125,
+  "motivo": "auditoria Bioprocessos 2023 (bio 2023.pdf, 216 págs)"
+ },
+ {
+  "curso": "bioprocessos",
+  "ano": 2023,
+  "disciplina": "Análise Instrumental Aplicada a Bioprocessos Experimental",
+  "op": "definir",
+  "campo": "pagina_ppc",
+  "valor": 128,
+  "motivo": "auditoria Bioprocessos 2023 (bio 2023.pdf, 216 págs)"
+ },
+ {
+  "curso": "bioprocessos",
+  "ano": 2023,
+  "disciplina": "Imunologia Aplicada a Bioprocessos",
+  "op": "definir",
+  "campo": "pagina_ppc",
+  "valor": 130,
+  "motivo": "auditoria Bioprocessos 2023 (bio 2023.pdf, 216 págs)"
+ },
+ {
+  "curso": "bioprocessos",
+  "ano": 2023,
+  "disciplina": "Imunologia Aplicada a Bioprocessos Experimental",
+  "op": "definir",
+  "campo": "pagina_ppc",
+  "valor": 132,
+  "motivo": "auditoria Bioprocessos 2023 (bio 2023.pdf, 216 págs)"
+ },
+ {
+  "curso": "bioprocessos",
+  "ano": 2023,
+  "disciplina": "Modelagem e Dinâmica de Bioprocessos",
+  "op": "definir",
+  "campo": "pagina_ppc",
+  "valor": 134,
+  "motivo": "auditoria Bioprocessos 2023 (bio 2023.pdf, 216 págs)"
+ },
+ {
+  "curso": "bioprocessos",
+  "ano": 2023,
+  "disciplina": "Termodinâmica II",
+  "op": "definir",
+  "campo": "pagina_ppc",
+  "valor": 136,
+  "motivo": "auditoria Bioprocessos 2023 (bio 2023.pdf, 216 págs)"
+ },
+ {
+  "curso": "bioprocessos",
+  "ano": 2023,
+  "disciplina": "Operações Unitárias I",
+  "op": "definir",
+  "campo": "pagina_ppc",
+  "valor": 138,
+  "motivo": "auditoria Bioprocessos 2023 (bio 2023.pdf, 216 págs)"
+ },
+ {
+  "curso": "bioprocessos",
+  "ano": 2023,
+  "disciplina": "Transferência de Massa",
+  "op": "definir",
+  "campo": "pagina_ppc",
+  "valor": 140,
+  "motivo": "auditoria Bioprocessos 2023 (bio 2023.pdf, 216 págs)"
+ },
+ {
+  "curso": "bioprocessos",
+  "ano": 2023,
+  "disciplina": "Biologia Molecular",
+  "op": "definir",
+  "campo": "pagina_ppc",
+  "valor": 143,
+  "motivo": "auditoria Bioprocessos 2023 (bio 2023.pdf, 216 págs)"
+ },
+ {
+  "curso": "bioprocessos",
+  "ano": 2023,
+  "disciplina": "Biologia Molecular Experimental",
+  "op": "definir",
+  "campo": "pagina_ppc",
+  "valor": 145,
+  "motivo": "auditoria Bioprocessos 2023 (bio 2023.pdf, 216 págs)"
+ },
+ {
+  "curso": "bioprocessos",
+  "ano": 2023,
+  "disciplina": "Biotecnologia Ambiental",
+  "op": "definir",
+  "campo": "pagina_ppc",
+  "valor": 147,
+  "motivo": "auditoria Bioprocessos 2023 (bio 2023.pdf, 216 págs)"
+ },
+ {
+  "curso": "bioprocessos",
+  "ano": 2023,
+  "disciplina": "Empreendedorismo, Economia e Administração para Engenheiros",
+  "op": "definir",
+  "campo": "pagina_ppc",
+  "valor": 149,
+  "motivo": "auditoria Bioprocessos 2023 (bio 2023.pdf, 216 págs)"
+ },
+ {
+  "curso": "bioprocessos",
+  "ano": 2023,
+  "disciplina": "Instalações Industriais",
+  "op": "definir",
+  "campo": "pagina_ppc",
+  "valor": 151,
+  "motivo": "auditoria Bioprocessos 2023 (bio 2023.pdf, 216 págs)"
+ },
+ {
+  "curso": "bioprocessos",
+  "ano": 2023,
+  "disciplina": "Separação e Purificação de Produtos Biotecnológicos",
+  "op": "definir",
+  "campo": "pagina_ppc",
+  "valor": 152,
+  "motivo": "auditoria Bioprocessos 2023 (bio 2023.pdf, 216 págs)"
+ },
+ {
+  "curso": "bioprocessos",
+  "ano": 2023,
+  "disciplina": "Separação e Purificação de Produtos Biotecnológicos Experimental",
+  "op": "definir",
+  "campo": "pagina_ppc",
+  "valor": 153,
+  "motivo": "auditoria Bioprocessos 2023 (bio 2023.pdf, 216 págs)"
+ },
+ {
+  "curso": "bioprocessos",
+  "ano": 2023,
+  "disciplina": "Operações Unitárias II",
+  "op": "definir",
+  "campo": "pagina_ppc",
+  "valor": 154,
+  "motivo": "auditoria Bioprocessos 2023 (bio 2023.pdf, 216 págs)"
+ },
+ {
+  "curso": "bioprocessos",
+  "ano": 2023,
+  "disciplina": "Bioinformática",
+  "op": "definir",
+  "campo": "pagina_ppc",
+  "valor": 157,
+  "motivo": "auditoria Bioprocessos 2023 (bio 2023.pdf, 216 págs)"
+ },
+ {
+  "curso": "bioprocessos",
+  "ano": 2023,
+  "disciplina": "Eletrotécnica",
+  "op": "definir",
+  "campo": "pagina_ppc",
+  "valor": 158,
+  "motivo": "auditoria Bioprocessos 2023 (bio 2023.pdf, 216 págs)"
+ },
+ {
+  "curso": "bioprocessos",
+  "ano": 2023,
+  "disciplina": "Enzimologia Industrial",
+  "op": "definir",
+  "campo": "pagina_ppc",
+  "valor": 160,
+  "motivo": "auditoria Bioprocessos 2023 (bio 2023.pdf, 216 págs)"
+ },
+ {
+  "curso": "bioprocessos",
+  "ano": 2023,
+  "disciplina": "Enzimologia Industrial Experimental",
+  "op": "definir",
+  "campo": "pagina_ppc",
+  "valor": 162,
+  "motivo": "auditoria Bioprocessos 2023 (bio 2023.pdf, 216 págs)"
+ },
+ {
+  "curso": "bioprocessos",
+  "ano": 2023,
+  "disciplina": "Materiais para a Indústria de Bioprocessos",
+  "op": "definir",
+  "campo": "pagina_ppc",
+  "valor": 163,
+  "motivo": "auditoria Bioprocessos 2023 (bio 2023.pdf, 216 págs)"
+ },
+ {
+  "curso": "bioprocessos",
+  "ano": 2023,
+  "disciplina": "Microbiologia Industrial",
+  "op": "definir",
+  "campo": "pagina_ppc",
+  "valor": 165,
+  "motivo": "auditoria Bioprocessos 2023 (bio 2023.pdf, 216 págs)"
+ },
+ {
+  "curso": "bioprocessos",
+  "ano": 2023,
+  "disciplina": "Microbiologia Industrial Experimental",
+  "op": "definir",
+  "campo": "pagina_ppc",
+  "valor": 167,
+  "motivo": "auditoria Bioprocessos 2023 (bio 2023.pdf, 216 págs)"
+ },
+ {
+  "curso": "bioprocessos",
+  "ano": 2023,
+  "disciplina": "Projeto de Biorreatores",
+  "op": "definir",
+  "campo": "pagina_ppc",
+  "valor": 169,
+  "motivo": "auditoria Bioprocessos 2023 (bio 2023.pdf, 216 págs)"
+ },
+ {
+  "curso": "bioprocessos",
+  "ano": 2023,
+  "disciplina": "Trabalho de Conclusão de Curso I",
+  "op": "definir",
+  "campo": "pagina_ppc",
+  "valor": 170,
+  "motivo": "auditoria Bioprocessos 2023 (bio 2023.pdf, 216 págs)"
+ },
+ {
+  "curso": "bioprocessos",
+  "ano": 2023,
+  "disciplina": "Instrumentação e Controle de Bioprocessos",
+  "op": "definir",
+  "campo": "pagina_ppc",
+  "valor": 172,
+  "motivo": "auditoria Bioprocessos 2023 (bio 2023.pdf, 216 págs)"
+ },
+ {
+  "curso": "bioprocessos",
+  "ano": 2023,
+  "disciplina": "Laboratório Biotecnológico",
+  "op": "definir",
+  "campo": "pagina_ppc",
+  "valor": 174,
+  "motivo": "auditoria Bioprocessos 2023 (bio 2023.pdf, 216 págs)"
+ },
+ {
+  "curso": "bioprocessos",
+  "ano": 2023,
+  "disciplina": "Laboratório de Engenharia de Bioprocessos II",
+  "op": "definir",
+  "campo": "pagina_ppc",
+  "valor": 176,
+  "motivo": "auditoria Bioprocessos 2023 (bio 2023.pdf, 216 págs)"
+ },
+ {
+  "curso": "bioprocessos",
+  "ano": 2023,
+  "disciplina": "Projeto de Indústria Biotecnológica",
+  "op": "definir",
+  "campo": "pagina_ppc",
+  "valor": 178,
+  "motivo": "auditoria Bioprocessos 2023 (bio 2023.pdf, 216 págs)"
+ },
+ {
+  "curso": "bioprocessos",
+  "ano": 2023,
+  "disciplina": "Trabalho de Conclusão de Curso II",
+  "op": "definir",
+  "campo": "pagina_ppc",
+  "valor": 179,
+  "motivo": "auditoria Bioprocessos 2023 (bio 2023.pdf, 216 págs)"
+ },
+ {
+  "curso": "bioprocessos",
+  "ano": 2023,
+  "disciplina": "Estágio Curricular Obrigatório",
+  "op": "definir",
+  "campo": "pagina_ppc",
+  "valor": 180,
+  "motivo": "auditoria Bioprocessos 2023 (bio 2023.pdf, 216 págs)"
+ },
+ {
+  "curso": "bioprocessos",
+  "ano": 2023,
+  "disciplina": "Análise e Otimização de Processos",
+  "op": "definir",
+  "campo": "pagina_ppc",
+  "valor": 182,
+  "motivo": "auditoria Bioprocessos 2023 (bio 2023.pdf, 216 págs)"
+ },
+ {
+  "curso": "bioprocessos",
+  "ano": 2023,
+  "disciplina": "Bioenergia",
+  "op": "definir",
+  "campo": "pagina_ppc",
+  "valor": 184,
+  "motivo": "auditoria Bioprocessos 2023 (bio 2023.pdf, 216 págs)"
+ },
+ {
+  "curso": "bioprocessos",
+  "ano": 2023,
+  "disciplina": "Biotecnologia Farmacêutica",
+  "op": "definir",
+  "campo": "pagina_ppc",
+  "valor": 186,
+  "motivo": "auditoria Bioprocessos 2023 (bio 2023.pdf, 216 págs)"
+ },
+ {
+  "curso": "bioprocessos",
+  "ano": 2023,
+  "disciplina": "Controle Estatístico de Processo (CEP) Aplicado a Bioprocessos",
+  "op": "definir",
+  "campo": "pagina_ppc",
+  "valor": 187,
+  "motivo": "auditoria Bioprocessos 2023 (bio 2023.pdf, 216 págs)"
+ },
+ {
+  "curso": "bioprocessos",
+  "ano": 2023,
+  "disciplina": "Engenharia de tecidos",
+  "op": "definir",
+  "campo": "pagina_ppc",
+  "valor": 188,
+  "motivo": "auditoria Bioprocessos 2023 (bio 2023.pdf, 216 págs)"
+ },
+ {
+  "curso": "bioprocessos",
+  "ano": 2023,
+  "disciplina": "Escalonamento de tecnologia",
+  "op": "definir",
+  "campo": "pagina_ppc",
+  "valor": 189,
+  "motivo": "auditoria Bioprocessos 2023 (bio 2023.pdf, 216 págs)"
+ },
+ {
+  "curso": "bioprocessos",
+  "ano": 2023,
+  "disciplina": "Introdução a Sistemas Coloidais",
+  "op": "definir",
+  "campo": "pagina_ppc",
+  "valor": 190,
+  "motivo": "auditoria Bioprocessos 2023 (bio 2023.pdf, 216 págs)"
+ },
+ {
+  "curso": "bioprocessos",
+  "ano": 2023,
+  "disciplina": "Línguas Brasileiras de Sinais – LIBRAS – na formação de professores",
+  "op": "definir",
+  "campo": "pagina_ppc",
+  "valor": 191,
+  "motivo": "auditoria Bioprocessos 2023 (bio 2023.pdf, 216 págs)"
+ },
+ {
+  "curso": "bioprocessos",
+  "ano": 2023,
+  "disciplina": "Microbiologia Aplicada ao Tratamento de Efluentes",
+  "op": "definir",
+  "campo": "pagina_ppc",
+  "valor": 193,
+  "motivo": "auditoria Bioprocessos 2023 (bio 2023.pdf, 216 págs)"
+ },
+ {
+  "curso": "bioprocessos",
+  "ano": 2023,
+  "disciplina": "Nanotecnologia em Bioprocessos",
+  "op": "definir",
+  "campo": "pagina_ppc",
+  "valor": 195,
+  "motivo": "auditoria Bioprocessos 2023 (bio 2023.pdf, 216 págs)"
+ },
+ {
+  "curso": "bioprocessos",
+  "ano": 2023,
+  "disciplina": "Planejamento de Experimentos",
+  "op": "definir",
+  "campo": "pagina_ppc",
+  "valor": 197,
+  "motivo": "auditoria Bioprocessos 2023 (bio 2023.pdf, 216 págs)"
+ },
+ {
+  "curso": "bioprocessos",
+  "ano": 2023,
+  "disciplina": "Química Ambiental",
+  "op": "definir",
+  "campo": "pagina_ppc",
+  "valor": 199,
+  "motivo": "auditoria Bioprocessos 2023 (bio 2023.pdf, 216 págs)"
+ },
+ {
+  "curso": "bioprocessos",
+  "ano": 2023,
+  "disciplina": "Química Inorgânica Experimental",
+  "op": "definir",
+  "campo": "pagina_ppc",
+  "valor": 201,
+  "motivo": "auditoria Bioprocessos 2023 (bio 2023.pdf, 216 págs)"
+ },
+ {
+  "curso": "bioprocessos",
+  "ano": 2023,
+  "disciplina": "Redes Neurais Artificiais",
+  "op": "definir",
+  "campo": "pagina_ppc",
+  "valor": 203,
+  "motivo": "auditoria Bioprocessos 2023 (bio 2023.pdf, 216 págs)"
+ },
+ {
+  "curso": "bioprocessos",
+  "ano": 2023,
+  "disciplina": "Sistemas Inteligentes Aplicados em Bioprocessos",
+  "op": "definir",
+  "campo": "pagina_ppc",
+  "valor": 205,
+  "motivo": "auditoria Bioprocessos 2023 (bio 2023.pdf, 216 págs)"
+ },
+ {
+  "curso": "bioprocessos",
+  "ano": 2023,
+  "disciplina": "Tecnologia de bebidas fermentadas e destiladas",
+  "op": "definir",
+  "campo": "pagina_ppc",
+  "valor": 206,
+  "motivo": "auditoria Bioprocessos 2023 (bio 2023.pdf, 216 págs)"
+ },
+ {
+  "curso": "bioprocessos",
+  "ano": 2023,
+  "disciplina": "Termodinâmica no software",
+  "op": "definir",
+  "campo": "pagina_ppc",
+  "valor": 208,
+  "motivo": "auditoria Bioprocessos 2023 (bio 2023.pdf, 216 págs)"
+ },
+ {
+  "curso": "bioprocessos",
+  "ano": 2023,
+  "disciplina": "Tópicos em Biotecnologia",
+  "op": "definir",
+  "campo": "pagina_ppc",
+  "valor": 210,
+  "motivo": "auditoria Bioprocessos 2023 (bio 2023.pdf, 216 págs)"
+ },
+ {
+  "curso": "bioprocessos",
+  "ano": 2023,
+  "disciplina": "Tópicos em Ciência de Biotecnologia de Alimentos",
+  "op": "definir",
+  "campo": "pagina_ppc",
+  "valor": 211,
+  "motivo": "auditoria Bioprocessos 2023 (bio 2023.pdf, 216 págs)"
+ },
+ {
+  "curso": "bioprocessos",
+  "ano": 2023,
+  "disciplina": "Tópicos em Engenharia de Bioprocessos",
+  "op": "definir",
+  "campo": "pagina_ppc",
+  "valor": 212,
+  "motivo": "auditoria Bioprocessos 2023 (bio 2023.pdf, 216 págs)"
+ },
+ {
+  "curso": "bioprocessos",
+  "ano": 2023,
+  "disciplina": "Tópicos em Internacionalização",
+  "op": "definir",
+  "campo": "pagina_ppc",
+  "valor": 213,
+  "motivo": "auditoria Bioprocessos 2023 (bio 2023.pdf, 216 págs)"
+ },
+ {
+  "curso": "bioprocessos",
+  "ano": 2023,
+  "disciplina": "Tratamento Químico de Efluentes",
+  "op": "definir",
+  "campo": "pagina_ppc",
+  "valor": 214,
+  "motivo": "auditoria Bioprocessos 2023 (bio 2023.pdf, 216 págs)"
+ }
+]

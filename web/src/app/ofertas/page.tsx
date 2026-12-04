@@ -24,6 +24,8 @@ import {
   ModoOfertasProvider,
 } from "./ofertas-acoes";
 import { TabelaOfertas } from "./tabela-ofertas";
+import type { ConjuntoDisciplinas } from "../disciplinas/disciplinas-quick-info";
+import type { ItemEquivalencia } from "../disciplinas/equivalencias";
 
 
 export const metadata = { title: "Ofertas do semestre" };
@@ -96,6 +98,50 @@ export default async function OfertasPage({
       asc(tables.disciplina.componenteCurricular),
     );
 
+  // Caixa de informações rápidas (a mesma de /disciplinas): disciplinas de
+  // cada PPC do curso + equivalentes entre currículos.
+  const conjuntosPorAno = new Map<number, ConjuntoDisciplinas>();
+  for (const r of disciplinasDoCurso) {
+    const d = r.disciplina;
+    let conjunto = conjuntosPorAno.get(r.ppcAno);
+    if (!conjunto) {
+      conjunto = { disciplinas: [], anoPpc: r.ppcAno };
+      conjuntosPorAno.set(r.ppcAno, conjunto);
+    }
+    conjunto.disciplinas.push({
+      id: d.id,
+      componenteCurricular: d.componenteCurricular,
+      periodo: d.periodo,
+      chTotal: d.chTotal,
+      chTeorica: d.chTeorica,
+      chPratica: d.chPratica,
+      unidadeAcademica: d.unidadeAcademica,
+      natureza: d.natureza,
+      preRequisito: d.preRequisito,
+      correquisito: d.correquisito,
+    });
+  }
+  const conjuntosInfo = [...conjuntosPorAno.values()];
+  const infoPorId = new Map(
+    disciplinasDoCurso.map((r) => [r.disciplina.id, r.disciplina]),
+  );
+  const equivalentesPorId: Record<string, ItemEquivalencia[]> = {};
+  const ligar = (de: string, para: string) => {
+    const alvo = infoPorId.get(para);
+    if (!alvo) return;
+    (equivalentesPorId[de] ??= []).push({
+      id: alvo.id,
+      nome: alvo.componenteCurricular,
+      ch: alvo.chTotal,
+    });
+  };
+  for (const p of await db.select().from(tables.disciplinaEquivalencia)) {
+    if (!infoPorId.has(p.disciplinaAId) || !infoPorId.has(p.disciplinaBId))
+      continue;
+    ligar(p.disciplinaAId, p.disciplinaBId);
+    ligar(p.disciplinaBId, p.disciplinaAId);
+  }
+
   const ofertas = await db
     .select()
     .from(tables.oferta)
@@ -167,6 +213,9 @@ export default async function OfertasPage({
             podeEditar={podeEditar}
             seletorCurso={seletor}
             semestreId={ativo.id}
+            semestreRotulo={`${ativo.ano}/${ativo.numero}`}
+            conjuntosInfo={conjuntosInfo}
+            equivalentesPorId={equivalentesPorId}
             professores={professores.map((p) => ({ id: p.id, nome: p.nome }))}
             linhas={disciplinas.map((d) => {
               const oferta = ofertaPorDisciplina.get(d.id);
@@ -176,6 +225,7 @@ export default async function OfertasPage({
                 periodo: d.periodo,
                 curriculo: d.curriculo,
                 ofertaId: oferta?.id ?? null,
+                ofertada: oferta !== undefined,
                 docentes: oferta
                   ? atribuicoes
                       .filter((a) => a.ofertaId === oferta.id)

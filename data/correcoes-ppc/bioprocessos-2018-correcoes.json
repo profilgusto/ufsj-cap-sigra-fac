@@ -1,0 +1,499 @@
+[
+ {
+  "curso": "bioprocessos",
+  "ano": 2018,
+  "disciplina": "Bioquímica Básica Experimental",
+  "campo": "ch_teorica",
+  "op": "definir",
+  "valor": 0,
+  "motivo": "pág. 62 do PDF (ficha): \"Teórica: 16,5h/18ha, Prática: 0\" é inconsistente com a matriz (Tabela 1, pág. 25 do PPC): Teórica 0, Prática 18/16,5 (CR de Bioquímica Básica; UC experimental). Total 18 mantido."
+ },
+ {
+  "curso": "bioprocessos",
+  "ano": 2018,
+  "disciplina": "Bioquímica Básica Experimental",
+  "campo": "ch_pratica",
+  "op": "definir",
+  "valor": 18,
+  "motivo": "idem: matriz Tabela 1 lista prática 18/16,5."
+ },
+ {
+  "curso": "bioprocessos",
+  "ano": 2018,
+  "disciplina": "Física Experimental",
+  "campo": "ch_teorica",
+  "op": "definir",
+  "valor": 0,
+  "motivo": "pág. 70 do PDF (ficha): \"Teórica 33h/36ha, Prática 0\" contradiz a matriz (Tabela 1, pág. 26 do PPC): Teórica 0, Prática 36/33 (experimentos de mecânica, ondas, termodinâmica, eletromagnetismo). Total 36 mantido."
+ },
+ {
+  "curso": "bioprocessos",
+  "ano": 2018,
+  "disciplina": "Física Experimental",
+  "campo": "ch_pratica",
+  "op": "definir",
+  "valor": 36,
+  "motivo": "idem: matriz Tabela 1 lista prática 36/33."
+ },
+ {
+  "curso": "bioprocessos",
+  "ano": 2018,
+  "disciplina": "Economia e Administração para Engenheiros",
+  "campo": "unidade_academica",
+  "op": "definir",
+  "valor": "DTECH",
+  "motivo": "Matriz (Tabela 1, pág. 27 do PPC; repetida no anexo): unidade responsável DTECH (não DQBIO); a ficha (pág. 84) não preenche a unidade."
+ },
+ {
+  "curso": "bioprocessos",
+  "ano": 2018,
+  "disciplina": "Laboratório de Engenharia de Bioprocessos II",
+  "campo": "pre_requisito",
+  "op": "definir",
+  "valor": "Cinética e Cálculo de Biorreatores, Mecânica dos Fluidos, Transferência de Calor, Tópicos em Operações Unitárias II, Projeto de Biorreatores",
+  "motivo": "pág. 110 do PDF: o pré-requisito é uma lista única (o rótulo \"Correquisito:\" é vazio e ao lado do texto); matriz (Tabela 1, pág. 29): \"Cinética e Cálculo de Biorreatores, Mecânica dos Fluidos, Transferência de calor, Tópicos em Operações Unitárias II, Projeto de Biorreatores\", sem correquisito. O banco embaralhou as colunas e manteve \"Projetos de\" / \"Biorreatores\" separados."
+ },
+ {
+  "curso": "bioprocessos",
+  "ano": 2018,
+  "disciplina": "Fundamentos de Físico-Química Experimental",
+  "campo": "correquisito",
+  "op": "definir",
+  "valor": "Fundamentos de Físico-química",
+  "motivo": "Normalização do nome do correquisito para o nome real da UC (grafia/caixa)."
+ },
+ {
+  "curso": "bioprocessos",
+  "ano": 2018,
+  "disciplina": "Fundamentos de Físico-química",
+  "campo": "correquisito",
+  "op": "definir",
+  "valor": "Fundamentos de Físico-Química Experimental",
+  "motivo": "Matriz (Tabela 1) e ficha: correquisito = Fundamentos de Físico-Química Experimental; o banco tem \";\" / grafia errada (colunas do PDF quebradas em duas linhas)."
+ },
+ {
+  "curso": "bioprocessos",
+  "ano": 2018,
+  "disciplina": "Bioquímica Metabólica",
+  "campo": "pre_requisito",
+  "op": "definir",
+  "valor": "Bioquímica Básica",
+  "motivo": "Normalização do nome do requisito para o nome real da UC no PPC (matriz, Tabela 1, e ficha): grafia/caixa/separadores."
+ },
+ {
+  "curso": "bioprocessos",
+  "ano": 2018,
+  "disciplina": "Química Analítica Aplicada a Bioprocessos",
+  "campo": "correquisito",
+  "op": "definir",
+  "valor": "Química Analítica Aplicada a Bioprocessos Experimental",
+  "motivo": "Matriz (Tabela 1) e ficha: correquisito = Química Analítica Aplicada a Bioprocessos Experimental; o banco tem \";\" / grafia errada (colunas do PDF quebradas em duas linhas)."
+ },
+ {
+  "curso": "bioprocessos",
+  "ano": 2018,
+  "disciplina": "Análise Instrumental Aplicada a Bioprocessos",
+  "campo": "pre_requisito",
+  "op": "definir",
+  "valor": "Química Geral, Química Analítica Aplicada a Bioprocessos",
+  "motivo": "Normalização do nome do requisito para o nome real da UC no PPC (matriz, Tabela 1, e ficha): grafia/caixa/separadores."
+ },
+ {
+  "curso": "bioprocessos",
+  "ano": 2018,
+  "disciplina": "Análise Instrumental Aplicada a Bioprocessos",
+  "campo": "correquisito",
+  "op": "definir",
+  "valor": "Análise Instrumental Aplicada a Bioprocessos Experimental",
+  "motivo": "Matriz (Tabela 1) e ficha: correquisito = Análise Instrumental Aplicada a Bioprocessos Experimental; o banco tem \";\" / grafia errada (colunas do PDF quebradas em duas linhas)."
+ },
+ {
+  "curso": "bioprocessos",
+  "ano": 2018,
+  "disciplina": "Fisiologia Microbiana",
+  "campo": "pre_requisito",
+  "op": "definir",
+  "valor": "Bioquímica Metabólica, Microbiologia Geral",
+  "motivo": "Normalização do nome do requisito para o nome real da UC no PPC (matriz, Tabela 1, e ficha): grafia/caixa/separadores."
+ },
+ {
+  "curso": "bioprocessos",
+  "ano": 2018,
+  "disciplina": "Termodinâmica I",
+  "campo": "pre_requisito",
+  "op": "definir",
+  "valor": "Fenômenos Térmicos e Fluidos, Fundamentos de Físico-química",
+  "motivo": "Normalização do nome do requisito para o nome real da UC no PPC (matriz, Tabela 1, e ficha): grafia/caixa/separadores."
+ },
+ {
+  "curso": "bioprocessos",
+  "ano": 2018,
+  "disciplina": "Instalações Industriais",
+  "campo": "pre_requisito",
+  "op": "definir",
+  "valor": "Mínimo de 2400 h de curso cursada",
+  "motivo": "Normalização do nome do requisito para o nome real da UC no PPC (matriz, Tabela 1, e ficha): grafia/caixa/separadores."
+ },
+ {
+  "curso": "bioprocessos",
+  "ano": 2018,
+  "disciplina": "Modelagem e Dinâmica de Bioprocessos",
+  "campo": "pre_requisito",
+  "op": "definir",
+  "valor": "Cálculo Numérico, Cálculo Diferencial e Integral II, Cinética e Cálculo de Biorreatores",
+  "motivo": "Normalização do nome do requisito para o nome real da UC no PPC (matriz, Tabela 1, e ficha): grafia/caixa/separadores."
+ },
+ {
+  "curso": "bioprocessos",
+  "ano": 2018,
+  "disciplina": "Separação e Purificação de Produtos Biotecnológicos",
+  "campo": "pre_requisito",
+  "op": "definir",
+  "valor": "Bioquímica Básica, Tópicos em Operações Unitárias I, Termodinâmica II",
+  "motivo": "Normalização do nome do requisito para o nome real da UC no PPC (matriz, Tabela 1, e ficha): grafia/caixa/separadores."
+ },
+ {
+  "curso": "bioprocessos",
+  "ano": 2018,
+  "disciplina": "Separação e Purificação de Produtos Biotecnológicos Experimental",
+  "campo": "pre_requisito",
+  "op": "definir",
+  "valor": "Bioquímica Básica, Tópicos em Operações Unitárias I, Termodinâmica II",
+  "motivo": "Normalização do nome do requisito para o nome real da UC no PPC (matriz, Tabela 1, e ficha): grafia/caixa/separadores."
+ },
+ {
+  "curso": "bioprocessos",
+  "ano": 2018,
+  "disciplina": "Transferência de Massa",
+  "campo": "pre_requisito",
+  "op": "definir",
+  "valor": "Mecânica dos Fluidos, Transferência de Calor",
+  "motivo": "Normalização do nome do requisito para o nome real da UC no PPC (matriz, Tabela 1, e ficha): grafia/caixa/separadores."
+ },
+ {
+  "curso": "bioprocessos",
+  "ano": 2018,
+  "disciplina": "Biotecnologia Ambiental",
+  "campo": "pre_requisito",
+  "op": "definir",
+  "valor": "Fisiologia Microbiana, Meio Ambiente e Gestão para a Sustentabilidade",
+  "motivo": "Normalização do nome do requisito para o nome real da UC no PPC (matriz, Tabela 1, e ficha): grafia/caixa/separadores."
+ },
+ {
+  "curso": "bioprocessos",
+  "ano": 2018,
+  "disciplina": "Enzimologia Industrial",
+  "campo": "pre_requisito",
+  "op": "definir",
+  "valor": "Bioquímica Metabólica, Microbiologia Industrial, Separação e Purificação de Produtos Biotecnológicos Experimental",
+  "motivo": "Normalização do nome do requisito para o nome real da UC no PPC (matriz, Tabela 1, e ficha): grafia/caixa/separadores."
+ },
+ {
+  "curso": "bioprocessos",
+  "ano": 2018,
+  "disciplina": "Enzimologia Industrial Experimental",
+  "campo": "pre_requisito",
+  "op": "definir",
+  "valor": "Bioquímica Metabólica, Microbiologia Industrial, Separação e Purificação de Produtos Biotecnológicos Experimental",
+  "motivo": "Normalização do nome do requisito para o nome real da UC no PPC (matriz, Tabela 1, e ficha): grafia/caixa/separadores."
+ },
+ {
+  "curso": "bioprocessos",
+  "ano": 2018,
+  "disciplina": "Laboratório de Engenharia de Bioprocessos I",
+  "campo": "pre_requisito",
+  "op": "definir",
+  "valor": "Cinética e Cálculo de Biorreatores, Mecânica dos Fluidos, Transferência de Calor, Transferência de Massa",
+  "motivo": "Normalização do nome do requisito para o nome real da UC no PPC (matriz, Tabela 1, e ficha): grafia/caixa/separadores."
+ },
+ {
+  "curso": "bioprocessos",
+  "ano": 2018,
+  "disciplina": "Projeto de Biorreatores",
+  "campo": "pre_requisito",
+  "op": "definir",
+  "valor": "Transferência de Massa, Cinética e Cálculo de Biorreatores",
+  "motivo": "Normalização do nome do requisito para o nome real da UC no PPC (matriz, Tabela 1, e ficha): grafia/caixa/separadores."
+ },
+ {
+  "curso": "bioprocessos",
+  "ano": 2018,
+  "disciplina": "Química Ambiental",
+  "campo": "pre_requisito",
+  "op": "substituir_texto",
+  "de": "Princípios de Química Orgânica e Química Analítica",
+  "para": "Princípios de Química Orgânica, Química Analítica",
+  "motivo": "Ficha: duas UCs distintas unidas por \"e\"; normalizado para lista separada por vírgula (nomes reais das UCs)."
+ },
+ {
+  "curso": "bioprocessos",
+  "ano": 2018,
+  "disciplina": "Introdução a Sistemas Coloidais",
+  "campo": "pre_requisito",
+  "op": "substituir_texto",
+  "de": "Termodinâmica I e II",
+  "para": "Termodinâmica I, Termodinâmica II",
+  "motivo": "Ficha: duas UCs distintas unidas por \"e\"; normalizado para lista separada por vírgula (nomes reais das UCs)."
+ },
+ {
+  "curso": "bioprocessos",
+  "ano": 2018,
+  "disciplina": "Termodinâmica no software Engineering Equation Solver (EES)",
+  "campo": "pre_requisito",
+  "op": "substituir_texto",
+  "de": "Termodinâmica I e II",
+  "para": "Termodinâmica I, Termodinâmica II",
+  "motivo": "Ficha: duas UCs distintas unidas por \"e\"; normalizado para lista separada por vírgula (nomes reais das UCs)."
+ },
+ {
+  "curso": "bioprocessos",
+  "ano": 2018,
+  "disciplina": "Biologia Molecular",
+  "campo": "ementa",
+  "op": "substituir_texto",
+  "de": "PCR- DGGE",
+  "para": "PCR-DGGE",
+  "motivo": "pág. 93 do PDF: \"PCR-DGGE\" (quebra de linha em hífen virou \"PCR- DGGE\")."
+ },
+ {
+  "curso": "bioprocessos",
+  "ano": 2018,
+  "disciplina": "Princípios de Química Orgânica Experimental",
+  "campo": "bibliografia_complementar",
+  "op": "substituir_texto",
+  "de": "McGraw- Hill",
+  "para": "McGraw-Hill",
+  "motivo": "pág. 53 do PDF: \"McGraw-Hill\" partido pela quebra de linha."
+ },
+ {
+  "curso": "bioprocessos",
+  "ano": 2018,
+  "disciplina": "Tópicos em Ciência de Biotecnologia de Alimentos",
+  "campo": "bibliografia_complementar",
+  "op": "substituir_texto",
+  "de": "Wiley- Blackwell",
+  "para": "Wiley-Blackwell",
+  "motivo": "pág. 119 do PDF: \"Wiley-Blackwell\" partido pela quebra de linha."
+ },
+ {
+  "curso": "bioprocessos",
+  "ano": 2018,
+  "disciplina": "Indivíduos, Grupos e Sociedade Global",
+  "campo": "bibliografia_complementar",
+  "op": "substituir_texto",
+  "de": " TERCEIRO PERÍODO",
+  "para": "",
+  "motivo": "pág. 55 do PDF: o cabeçalho de seção \"TERCEIRO PERÍODO\" (início do próximo período na matriz do ementário) ficou colado ao fim da última referência."
+ },
+ {
+  "curso": "bioprocessos",
+  "ano": 2018,
+  "disciplina": "Ciência, Tecnologia e Sociedade",
+  "campo": "bibliografia_complementar",
+  "op": "substituir_texto",
+  "de": " QUARTO PERÍODO",
+  "para": "",
+  "motivo": "pág. 65 do PDF: o cabeçalho de seção \"QUARTO PERÍODO\" (início do próximo período na matriz do ementário) ficou colado ao fim da última referência."
+ },
+ {
+  "curso": "bioprocessos",
+  "ano": 2018,
+  "disciplina": "Microbiologia Geral Experimental",
+  "campo": "bibliografia_complementar",
+  "op": "substituir_texto",
+  "de": " QUINTO PERÍODO",
+  "para": "",
+  "motivo": "pág. 73 do PDF: o cabeçalho de seção \"QUINTO PERÍODO\" (início do próximo período na matriz do ementário) ficou colado ao fim da última referência."
+ },
+ {
+  "curso": "bioprocessos",
+  "ano": 2018,
+  "disciplina": "Princípios de Processos Químicos",
+  "campo": "bibliografia_complementar",
+  "op": "substituir_texto",
+  "de": " SEXTO PERÍODO",
+  "para": "",
+  "motivo": "pág. 80 do PDF: o cabeçalho de seção \"SEXTO PERÍODO\" (início do próximo período na matriz do ementário) ficou colado ao fim da última referência."
+ },
+ {
+  "curso": "bioprocessos",
+  "ano": 2018,
+  "disciplina": "Genética Microbiana",
+  "campo": "bibliografia_complementar",
+  "op": "substituir_texto",
+  "de": " SÉTIMO PERÍODO",
+  "para": "",
+  "motivo": "pág. 87 do PDF: o cabeçalho de seção \"SÉTIMO PERÍODO\" (início do próximo período na matriz do ementário) ficou colado ao fim da última referência."
+ },
+ {
+  "curso": "bioprocessos",
+  "ano": 2018,
+  "disciplina": "Biologia Molecular Experimental",
+  "campo": "bibliografia_complementar",
+  "op": "substituir_texto",
+  "de": " OITAVO PERÍODO",
+  "para": "",
+  "motivo": "pág. 94 do PDF: o cabeçalho de seção \"OITAVO PERÍODO\" (início do próximo período na matriz do ementário) ficou colado ao fim da última referência."
+ },
+ {
+  "curso": "bioprocessos",
+  "ano": 2018,
+  "disciplina": "Separação e Purificação de Produtos Biotecnológicos Experimental",
+  "campo": "bibliografia_complementar",
+  "op": "substituir_texto",
+  "de": " NONO PERÍODO",
+  "para": "",
+  "motivo": "pág. 101 do PDF: o cabeçalho de seção \"NONO PERÍODO\" (início do próximo período na matriz do ementário) ficou colado ao fim da última referência."
+ },
+ {
+  "curso": "bioprocessos",
+  "ano": 2018,
+  "disciplina": "Metodologia Científica",
+  "campo": "bibliografia_complementar",
+  "op": "definir",
+  "valor": [
+   "ALFONSO-GOLDFARB, Ana Maria. O que é História da Ciência. São Paulo: Editora Brasiliense, 1994.",
+   "ANDERY, M. A. et al. Para compreender a ciência: uma perspectiva histórica. 12ª ed. São Paulo: EDUC, 2003.",
+   "CHALMERS, A. O que é ciência afinal? São Paulo: Ed. Brasiliense, 1993.",
+   "CREASE, R. P. Os Dez Mais Belos Experimentos Científicos. Rio de Janeiro: Jorge Zahar, 2006.",
+   "DAWKINS, R. Desvendando o Arco-Íris: ciência, ilusão e encantamento. São Paulo: Ed. Companhia das letras, 2000.",
+   "DESCARTES, René. Discurso Sobre o Método. São Paulo: Hemus Editora, 1968",
+   "GUERRA, Andréia; BRAGA, Marco; REIS, José Cláudio. Uma Breve História da Ciência Moderna. Rio de Janeiro: Jorge Zahar Editores, 2003.",
+   "MEDEIROS, J.B. Redação Científica: a prática de fichamentos, resumos, resenhas. São Paulo: Ed. Atlas, 2008.",
+   "POPPER, K. A Lógica da Pesquisa Científica. São Paulo: Ed. Cultrix,2008",
+   "SOUZA, S. A Goleada de Darwin:sobre o debate criacionismo/darwinismo.. Rio de Janeiro: Ed. Record, 2009"
+  ],
+  "motivo": "pág. 46 do PDF: a referência 1 (ALFONSO-GOLDFARB … Editora Brasiliense, 1994) quebra de linha e o banco a partiu em 2 itens (\"Brasiliense, 1994.\" sozinho); além disso o cabeçalho \"SEGUNDO PERÍODO\" estava colado ao fim da última referência."
+ },
+ {
+  "curso": "bioprocessos",
+  "ano": 2018,
+  "disciplina": "Estágio Curricular Obrigatório",
+  "campo": "bibliografia_complementar",
+  "op": "definir",
+  "valor": [
+   "Não se aplica"
+  ],
+  "motivo": "pág. 115 do PDF: \"Não se aplica\"; \"OPTATIVAS\" é o título da seção seguinte (pág. 116) colado ao texto."
+ },
+ {
+  "curso": "bioprocessos",
+  "ano": 2018,
+  "disciplina": "Eletrotécnica",
+  "campo": "bibliografia_complementar",
+  "op": "definir",
+  "valor": [
+   "ALBUQUERQUE, R. A. Análise de circuitos em corrente alternada. 2ª ed.São Paulo: Érica, 2007.",
+   "IRWIN, J. D. Análise de circuitos em engenharia. 4ª ed. São Paulo Makron Books, 2005.",
+   "JOHNSON, D. E.; HILBURN, J. L. e JOHNSON, J. R. Fundamentos de Análise de Circuitos Elétricos, 4ª ed. Rio de Janeiro: LTC, 1994.",
+   "NILSSON, J. & RIEDEL, S. Circuitos Elétricos 6ª ed.Rio de Janeiro: LTC, 2003.",
+   "VAN VALKENBURG, M. E. Network Analysis. 3ª ed. New Jersey: Prentice Hall, 1992.",
+   "CHUA, L., DESOER, C. & KUH, E. Linear and Nonlinear Circuits. New York: McGraw-Hill, 1987.",
+   "SEN, P. C. Principles of Electric Machines and Power Electronics. New York: Wiley, 1997.",
+   "TORO, V. D., Fundamentos de Máquinas Elétricas. Rio de Janeiro: LTC, 1999.",
+   "MARTIGNONI, A., Máquinas Elétricas de Corrente Alternada. Rio de Janeiro: Globo, 1995.",
+   "CARVALHO, G., Máquinas Elétricas - Teorias e Ensaios. São Paulo: Érica, 2006."
+  ],
+  "motivo": "pág. 79 do PDF: IRWIN e JOHNSON/HILBURN são duas referências distintas (a ficha numera as duas como \"2.\"); o banco as fundiu num só item."
+ },
+ {
+  "curso": "bioprocessos",
+  "ano": 2018,
+  "disciplina": "Instalações Industriais",
+  "campo": "bibliografia_complementar",
+  "op": "definir",
+  "valor": [
+   "STANGA, M. Sanitation: Cleaning and Disinfection in the Food Industry. 1ª ed., Weinheim: Wiley-VCH, 2010.",
+   "GOMIDE, R., Operações Unitárias. São Paulo: Reynaldo Gomide, 1997, vol. II.",
+   "SILVA TELLES, P. C. Materiais para Equipamentos de Processos, 6ª ed. Rio de Janeiro: Interciência, 2003.",
+   "SILVA TELLES, P. C. Tubulações Industriais, 10ª ed. Rio de Janeiro: LTC, 2001.",
+   "SILVA TELLES, P. C. Vasos de Pressão, 2ª ed. Rio de Janeiro: LTC, 1996.",
+   "SILVA TELLES, P. C. Tabelas e Gráficos para Projetos de Tubulações, 6ª ed. Rio de Janeiro: Interciência, 1998.",
+   "TOMPKINS, J. A. WHITE, J. A. Facilities Planning. 1ª ed. New York. John Willey & Sons, 1984."
+  ],
+  "motivo": "pág. 95 do PDF: \"SILVA TELLES … Tubulações Industriais\" e \"SILVA TELLES … Vasos de Pressão\" são referências distintas (3 e 4); o banco as fundiu (6 itens em vez de 7)."
+ },
+ {
+  "curso": "bioprocessos",
+  "ano": 2018,
+  "disciplina": "Biotecnologia em Cosmetologia",
+  "campo": "bibliografia_basica",
+  "op": "definir",
+  "valor": [
+   "Biotechnology in Cosmetics: Concepts, Tools and Techniques. Allured Publishing Corporation; 1ª Ed, 2007. ISBN-13:1932633245",
+   "KUMAR, N.; GHIRNIKAR, R. Proteins and Peptides in Personal Care. CRC Pres, 1ª ed, ISBN 9780824725341,2006",
+   "RHEIN, L. D.; SCHLOSSMAN, M.; OLENICK, A.; SOMASUNDARAN, P. Surfactants in Personal Care Products and decorative Cosmetics. CRC PRESS, 3ª ed, ISBN- 13:978-8123921426.",
+   "De POLO, K. F. A Short Textbook of Cosmetology: A Short Guide to the Development, Manufacture and sale of Modern Skin Care and Skin Protection Cosmetics with an Aside on the history and Prehistoty of cosmetics. Verlag fur chemiscle Industrie, ISBN-13:978-3878461937.",
+   "LENICK, A. O. Microorganisms and Cosmetics. Allured books, la ed, ISBN- 13:1932633566,2009."
+  ],
+  "motivo": "pág. 128 do PDF: a bibliografia básica tem 5 referências (RHEIN e De POLO são distintas); o banco fundiu as referências 3 e 4."
+ },
+ {
+  "curso": "bioprocessos",
+  "ano": 2018,
+  "disciplina": "Nanotecnologia em Bioprocessos",
+  "campo": "bibliografia_basica",
+  "op": "substituir_texto",
+  "de": " Physics, Chemistry, Biology, and Tecnology Meet, New York, 1999.",
+  "para": "",
+  "motivo": "pág. 130 do PDF: resto de referência de outra ficha (\"…The Colloidal Domain: Where Physics, Chemistry, Biology…\" de Sistemas Coloidais) que aparece solto no PDF após GOODSELL; fragmento órfão colado à referência de Goodsell no banco (erro do PDF; correto = só a referência de GOODSELL)."
+ },
+ {
+  "curso": "bioprocessos",
+  "ano": 2018,
+  "disciplina": "Nanotecnologia em Bioprocessos",
+  "campo": "bibliografia_complementar",
+  "op": "definir",
+  "valor": [
+   "BLOOR, D. M. and WYN-JONES. The Structure, Dynamics and Equilibrium Properties of Colloidal Systems, E.(editors), Kluwer Academic Publishers, London, 1990.",
+   "ADAMSON, A. W., JOHN WILEY & SONS. Physical Chemistry of Surfaces, New York, 5nd, 1990.",
+   "MORARUet al., Nanotechnology: A New Frontier in Food Science.Food Technology, vol. 57, nº 12, p. 25, 2003",
+   "NIEMEYER, C. M., MIRKIN, C. A. Nanobiotechnology: concepts, applicationsand perspectives. Ed. Wiley-VCH, 2004.",
+   "RAMSDEN, J. Essentials ofnanotechnology. Ed. BookBoon, 2009.",
+   "WORLD HEALTH ORGANIZATION. FAO/WHO Expert Meeting on the Application of Nanotechnologies in the Food and Agriculture Sectors: Potential Food Safety Implications: Meeting Report, 2010."
+  ],
+  "motivo": "pág. 130 do PDF: ADAMSON e MORARU et al. são referências distintas (6 no total); o banco fundiu as duas."
+ },
+ {
+  "curso": "bioprocessos",
+  "ano": 2018,
+  "disciplina": "Termodinâmica no software Engineering Equation Solver (EES)",
+  "campo": "bibliografia_basica",
+  "op": "definir",
+  "valor": [
+   "ÇENGEL,YUNUS A.; BOLES,MICHAEL A., Termodinâmica, 7ª Ed. Mc Graw Hill, 2013.",
+   "DASH, SUKANTA K. Engineering Equation Solver: Application to Engineering and Thermal Engineering Problems. Alpha Science, 202014"
+  ],
+  "motivo": "pág. 133 do PDF: duas referências básicas (\"1 - ÇENGEL…\" e \"2 – DASH…\"); o banco fundiu as duas num item com o numeral \"2 –\" no meio do texto."
+ },
+ {
+  "curso": "bioprocessos",
+  "ano": 2018,
+  "disciplina": "Química Inorgânica Experimental",
+  "campo": "bibliografia_basica",
+  "op": "definir",
+  "valor": [
+   "LEE, J.D. Química Inorgânica não tão concisa. 5a ed. São Paulo: Edgard Blücher, 2000.",
+   "SHRIVER, D.F.; ATKINS, P.W. Química Inorgânica. 4a ed. Porto Alegre: Bookman, 2008.",
+   "ATKINS, P.W.; JONES, L. Princípios de Química. 3a ed. Porto Alegre: Bookman, 2007.",
+   "HUHEEY, J.E.; KEITER, E.A.; KEITER, R.L. Inorganic Chemistry: Principles of structure and reactivity. 4a ed. Harper Collins Publisher, 1993.",
+   "COTTON, A.F. Basic Inorganic Chemistry. 3a ed. New York: John Wiley Publisher, 1995.",
+   "COTTON, A.F. Advanced Inorganic Chemistry. 6a ed. New York: Jonh Wiley Publisher, 1999.",
+   "BASOLO, F.; JOHNSON, R.C. Química de los compuestos de coordenação. Reverté,1978.",
+   "Apostila de aulas práticas"
+  ],
+  "motivo": "pág. 134 do PDF: a básica tem 8 referências (3 a 8 fundidas num só item no banco; \"4 HUHEEY\" tem numeral sem ponto no PDF)."
+ },
+ {
+  "curso": "bioprocessos",
+  "ano": 2018,
+  "disciplina": "Química Inorgânica Experimental",
+  "campo": "bibliografia_complementar",
+  "op": "definir",
+  "valor": [
+   "Cotton, F. A., Wilkinson, G. Química Inorgânica, Livros Técnicos e Científicos, 1978.",
+   "Barros, H. L. C., Química Inorgânica: uma introdução, Ed. UFMG, Belo Horizonte, 1992"
+  ],
+  "motivo": "pág. 134 do PDF: a complementar tem 2 referências; o banco anexou à 2ª todo o texto da seção \"10. TRABALHO DE CONCLUSÃO DE CURSO\" (≈23 mil caracteres) que vem logo depois no PDF."
+ }
+]

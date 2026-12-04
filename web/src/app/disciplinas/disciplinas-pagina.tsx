@@ -143,7 +143,7 @@ export async function DisciplinasPagina({
       .filter(
         (d) =>
           anoPorPpcId.get(d.ppcId) === 2010 ||
-          anoPorPpcId.get(d.ppcId) === 2023,
+          (anoPorPpcId.get(d.ppcId) ?? 0) >= 2023,
       )
       .map((d) => ({
         id: d.id,
@@ -174,7 +174,7 @@ export async function DisciplinasPagina({
   for (const d of todas) {
     const ano = anoPorPpcId.get(d.ppcId);
     if (ano === 2010) disciplinasEquiv2010.push(paraInfo(d));
-    else if (ano === 2023) disciplinasEquiv2023.push(paraInfo(d));
+    else if (ano !== undefined && ano >= 2023) disciplinasEquiv2023.push(paraInfo(d));
   }
 
   const seletor = verSeletor ? (

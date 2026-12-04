@@ -288,6 +288,20 @@
       "when": 1796339371607,
       "tag": "0040_token_edicao_sem_jwt",
       "breakpoints": true
+    },
+    {
+      "idx": 41,
+      "version": "7",
+      "when": 1796397674041,
+      "tag": "0041_competencias_habilidades",
+      "breakpoints": true
+    },
+    {
+      "idx": 42,
+      "version": "7",
+      "when": 1796402995845,
+      "tag": "0042_ppc_arquivo_pdf",
+      "breakpoints": true
     }
   ]
 }

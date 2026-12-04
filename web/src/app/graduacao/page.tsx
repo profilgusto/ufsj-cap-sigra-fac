@@ -38,12 +38,17 @@ export default async function GraduacaoPage({
   await sincronizarSemestres();
   const todosCursos = await listarTodosCursos();
   const anosPpc = await db
-    .select({ cursoId: tables.ppc.cursoId, ano: tables.ppc.ano })
+    .select({ cursoId: tables.ppc.cursoId, ano: tables.ppc.ano, arquivoPdf: tables.ppc.arquivoPdf })
     .from(tables.ppc)
     .orderBy(desc(tables.ppc.ano));
   const cursosComPpc = todosCursos.map((c) => ({
     ...c,
     ppcs: anosPpc.filter((p) => p.cursoId === c.id).map((p) => p.ano),
+    ppcArquivos: Object.fromEntries(
+      anosPpc
+        .filter((p) => p.cursoId === c.id && p.arquivoPdf)
+        .map((p) => [p.ano, p.arquivoPdf as string]),
+    ),
   }));
   const ppcsPorCurso = await db
     .select()

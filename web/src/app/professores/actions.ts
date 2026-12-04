@@ -166,14 +166,14 @@ async function rotulosAtribuicao(
 }
 
 /**
- * Garante a oferta (disciplina × semestre) e retorna seu id. Lança se a
- * disciplina e o semestre forem de cursos diferentes — os dois únicos
- * criadores de oferta (este e o de /ofertas) mantêm o invariante.
+ * Id da oferta (disciplina × semestre), ou null se a disciplina não é
+ * ofertada no semestre. Não cria ofertas: isso é feito em "Alterar Oferta"
+ * (/ofertas). Lança se a disciplina e o semestre forem de cursos diferentes.
  */
-async function garantirOferta(
+async function buscarOferta(
   disciplinaId: string,
   semestreId: string,
-): Promise<string> {
+): Promise<string | null> {
   const [sem] = await db
     .select({ cursoId: tables.semestre.cursoId })
     .from(tables.semestre)
@@ -191,27 +191,7 @@ async function garantirOferta(
         eq(tables.oferta.semestreId, semestreId),
       ),
     );
-  if (existente) return existente.id;
-
-  const [nova] = await db
-    .insert(tables.oferta)
-    .values({ disciplinaId, semestreId })
-    .returning({ id: tables.oferta.id });
-
-  const { disciplina, semestre } = await rotulosAtribuicao(
-    "",
-    disciplinaId,
-    semestreId,
-  );
-  await registrarEvento({
-    acao: "oferta.criada",
-    entidade: "oferta",
-    entidadeId: nova.id,
-    cursoId: sem.cursoId,
-    descricao: `Oferta criada: "${disciplina}" em ${semestre}`,
-    dados: { disciplinaId, semestreId },
-  });
-  return nova.id;
+  return existente?.id ?? null;
 }
 
 /** Atribui uma disciplina lecionada ao professor no semestre informado. */
@@ -222,7 +202,12 @@ export async function adicionarDisciplinaLecionada(
 ) {
   const cursoId = await cursoDaDisciplina(disciplinaId);
   const usuario = await exigirEdicaoCurso(cursoId);
-  const ofertaId = await garantirOferta(disciplinaId, semestreId);
+  // Só se atribui a disciplina ofertada no semestre (ver "Alterar Oferta" em
+  // /ofertas); este fluxo não cria ofertas.
+  const ofertaId = await buscarOferta(disciplinaId, semestreId);
+  if (!ofertaId) {
+    throw new Error("Disciplina não ofertada neste semestre.");
+  }
   const [inserida] = await db
     .insert(tables.ofertaProfessor)
     .values({ ofertaId, professorId })

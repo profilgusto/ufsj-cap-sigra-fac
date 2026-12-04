@@ -1,6 +1,7 @@
 import { and, desc, eq, isNotNull, lte } from "drizzle-orm";
 import { db, tables } from "@/db";
 import { registrarEvento } from "@/lib/log";
+import { ofertarObrigatorias } from "@/lib/ppc-grade-db";
 
 type Semestre = typeof tables.semestre.$inferSelect;
 
@@ -189,7 +190,12 @@ export async function sincronizarSemestres(): Promise<void> {
     }
   }
   if (faltando.length > 0) {
-    await db.insert(tables.semestre).values(faltando).onConflictDoNothing();
+    const criados = await db
+      .insert(tables.semestre)
+      .values(faltando)
+      .onConflictDoNothing()
+      .returning({ id: tables.semestre.id, cursoId: tables.semestre.cursoId });
+    for (const c of criados) await ofertarObrigatorias(c.cursoId, c.id);
   }
 
   const vigente = chaveVigente(existentes);

@@ -1,6 +1,11 @@
 import { and, eq, inArray } from "drizzle-orm";
 import { db, tables } from "@/db";
-import { faixasPorPpc, gradeDaVigencia, PPC_SEM_PERIODOS } from "@/lib/ppc-grade";
+import {
+  disciplinaNaGrade,
+  faixasPorPpc,
+  gradeDaVigencia,
+  PPC_SEM_PERIODOS,
+} from "@/lib/ppc-grade";
 
 export type GradeEfetiva = {
   /** Ano do PPC que rege cada período (índice 0 = 1º período). */
@@ -106,4 +111,76 @@ export async function gravarGrade(
       })),
     );
   });
+}
+
+/**
+ * Oferta, por padrão, as disciplinas do curso no semestre recém-criado:
+ * - obrigatórias: as do PPC que a grade "PPC por período" define para o período
+ *   de cada uma (a mesma regra de `disciplinaNaGrade`);
+ * - optativas: herdam o status do semestre anterior do curso (ofertada lá,
+ *   ofertada aqui; sem semestre anterior, nenhuma).
+ * Idempotente: não duplica nem altera ofertas existentes. Devolve quantas
+ * ofertas criou.
+ */
+export async function ofertarObrigatorias(
+  cursoId: string,
+  semestreId: string,
+): Promise<number> {
+  const grade = await gradeEfetiva(cursoId, semestreId);
+  const candidatas = await db
+    .select({
+      id: tables.disciplina.id,
+      periodo: tables.disciplina.periodo,
+      natureza: tables.disciplina.natureza,
+      ppcAno: tables.ppc.ano,
+    })
+    .from(tables.disciplina)
+    .innerJoin(tables.ppc, eq(tables.disciplina.ppcId, tables.ppc.id))
+    .where(eq(tables.ppc.cursoId, cursoId));
+  const ehObrigatoria = (natureza: string) => /^obrigat/i.test(natureza);
+  const ids = new Set(
+    candidatas
+      .filter(
+        (d) =>
+          ehObrigatoria(d.natureza) &&
+          disciplinaNaGrade(d.periodo, d.ppcAno, grade.anos),
+      )
+      .map((d) => d.id),
+  );
+
+  // Optativas: o que estava ofertado no semestre imediatamente anterior.
+  const semestres = await db
+    .select()
+    .from(tables.semestre)
+    .where(eq(tables.semestre.cursoId, cursoId));
+  const atual = semestres.find((s) => s.id === semestreId);
+  const anterior = atual
+    ? semestres
+        .filter(
+          (s) =>
+            s.ano < atual.ano ||
+            (s.ano === atual.ano && s.numero < atual.numero),
+        )
+        .sort((a, b) => b.ano - a.ano || b.numero - a.numero)[0]
+    : undefined;
+  if (anterior) {
+    const optativas = new Set(
+      candidatas.filter((d) => !ehObrigatoria(d.natureza)).map((d) => d.id),
+    );
+    const ofertadas = await db
+      .select({ disciplinaId: tables.oferta.disciplinaId })
+      .from(tables.oferta)
+      .where(eq(tables.oferta.semestreId, anterior.id));
+    for (const o of ofertadas) {
+      if (optativas.has(o.disciplinaId)) ids.add(o.disciplinaId);
+    }
+  }
+
+  if (ids.size === 0) return 0;
+  const criadas = await db
+    .insert(tables.oferta)
+    .values([...ids].map((disciplinaId) => ({ disciplinaId, semestreId })))
+    .onConflictDoNothing()
+    .returning({ id: tables.oferta.id });
+  return criadas.length;
 }

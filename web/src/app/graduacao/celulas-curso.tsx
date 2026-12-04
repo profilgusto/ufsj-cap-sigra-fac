@@ -1,5 +1,6 @@
 "use client";
 
+import { comBasePath } from "@/lib/base-path";
 import { useState, useTransition } from "react";
 import { Botao } from "@/components/botao";
 import { BotoesEdicaoFlutuantes } from "@/components/botoes-edicao-flutuantes";
@@ -132,15 +133,36 @@ const CHIP_PPC =
   "inline-flex items-center gap-1 rounded-full border border-ufsj-gray/40 px-2.5 py-0.5 text-xs text-ufsj-gray";
 
 /** Chips de PPC de um curso (somente leitura). */
-export function ChipsPpc({ ppcs }: { ppcs: number[] }) {
+export function ChipsPpc({
+  ppcs,
+  arquivos = {},
+}: {
+  ppcs: number[];
+  arquivos?: Record<number, string>;
+}) {
   if (ppcs.length === 0) return <span className="text-ufsj-gray/70">—</span>;
   return (
     <div className="flex flex-wrap gap-1.5">
-      {ppcs.map((ano) => (
-        <span key={ano} className={CHIP_PPC}>
-          PPC{ano}
-        </span>
-      ))}
+      {ppcs.map((ano) =>
+        arquivos[ano] ? (
+          <a
+            key={ano}
+            href={comBasePath(
+              "/" + arquivos[ano].split("/").map(encodeURIComponent).join("/"),
+            )}
+            target="_blank"
+            rel="noopener noreferrer"
+            title={`Abrir o PDF do PPC${ano}`}
+            className={`${CHIP_PPC} hover:border-ufsj-gray hover:underline`}
+          >
+            PPC{ano} ↗
+          </a>
+        ) : (
+          <span key={ano} className={CHIP_PPC}>
+            PPC{ano}
+          </span>
+        ),
+      )}
     </div>
   );
 }

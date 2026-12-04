@@ -2,6 +2,7 @@ import { PutObjectCommand } from "@aws-sdk/client-s3";
 import { and, asc, desc, eq, gt, inArray, isNull } from "drizzle-orm";
 import { db, tables } from "@/db";
 import type { StatusOferta } from "@/db/schema";
+import { cursoUsaCompetencias } from "@/lib/competencias";
 import { s3, S3_BUCKET } from "@/lib/s3";
 import { formatarNomeProprio } from "@/lib/nome";
 import {
@@ -77,6 +78,9 @@ export async function coletarDadosPlano(
     objetivos: d.objetivos,
     bibliografiaBasica: d.bibliografiaBasica,
     bibliografiaComplementar: d.bibliografiaComplementar,
+    ...(cursoUsaCompetencias(c.sigla)
+      ? { competenciasHabilidades: o.competenciasHabilidades ?? "" }
+      : {}),
     conteudoProgramatico: o.conteudoProgramatico ?? "",
     metodologiaEnsino: o.metodologiaEnsino ?? "",
     controleFreqAvaliacao: o.controleFreqAvaliacao ?? "",

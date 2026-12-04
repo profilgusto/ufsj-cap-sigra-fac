@@ -1,0 +1,632 @@
+[
+ {
+  "curso": "computacao",
+  "ano": 2025,
+  "disciplina": "Algoritmos I",
+  "op": "definir",
+  "campo": "pagina_ppc",
+  "valor": 80,
+  "motivo": "página do cabeçalho 'COMPONENTE CURRICULAR' no PDF atual"
+ },
+ {
+  "curso": "computacao",
+  "ano": 2025,
+  "disciplina": "Cálculo Diferencial e Integral I",
+  "op": "definir",
+  "campo": "pagina_ppc",
+  "valor": 81,
+  "motivo": "página do cabeçalho 'COMPONENTE CURRICULAR' no PDF atual"
+ },
+ {
+  "curso": "computacao",
+  "ano": 2025,
+  "disciplina": "Introdução à Engenharia de Computação",
+  "op": "definir",
+  "campo": "pagina_ppc",
+  "valor": 83,
+  "motivo": "página do cabeçalho 'COMPONENTE CURRICULAR' no PDF atual"
+ },
+ {
+  "curso": "computacao",
+  "ano": 2025,
+  "disciplina": "Meio Ambiente e Materiais Sustentáveis",
+  "op": "definir",
+  "campo": "pagina_ppc",
+  "valor": 84,
+  "motivo": "página do cabeçalho 'COMPONENTE CURRICULAR' no PDF atual"
+ },
+ {
+  "curso": "computacao",
+  "ano": 2025,
+  "disciplina": "Projeto de Circuitos Lógicos",
+  "op": "definir",
+  "campo": "pagina_ppc",
+  "valor": 86,
+  "motivo": "página do cabeçalho 'COMPONENTE CURRICULAR' no PDF atual"
+ },
+ {
+  "curso": "computacao",
+  "ano": 2025,
+  "disciplina": "Álgebra Linear e Computação",
+  "op": "definir",
+  "campo": "pagina_ppc",
+  "valor": 79,
+  "motivo": "página do cabeçalho 'COMPONENTE CURRICULAR' no PDF atual"
+ },
+ {
+  "curso": "computacao",
+  "ano": 2025,
+  "disciplina": "Algoritmos II",
+  "op": "definir",
+  "campo": "pagina_ppc",
+  "valor": 88,
+  "motivo": "página do cabeçalho 'COMPONENTE CURRICULAR' no PDF atual"
+ },
+ {
+  "curso": "computacao",
+  "ano": 2025,
+  "disciplina": "Cálculo Diferencial e Integral II",
+  "op": "definir",
+  "campo": "pagina_ppc",
+  "valor": 89,
+  "motivo": "página do cabeçalho 'COMPONENTE CURRICULAR' no PDF atual"
+ },
+ {
+  "curso": "computacao",
+  "ano": 2025,
+  "disciplina": "Expressão Gráfica",
+  "op": "definir",
+  "campo": "pagina_ppc",
+  "valor": 91,
+  "motivo": "página do cabeçalho 'COMPONENTE CURRICULAR' no PDF atual"
+ },
+ {
+  "curso": "computacao",
+  "ano": 2025,
+  "disciplina": "Lógica",
+  "op": "definir",
+  "campo": "pagina_ppc",
+  "valor": 93,
+  "motivo": "página do cabeçalho 'COMPONENTE CURRICULAR' no PDF atual"
+ },
+ {
+  "curso": "computacao",
+  "ano": 2025,
+  "disciplina": "Matemática Discreta",
+  "op": "definir",
+  "campo": "pagina_ppc",
+  "valor": 94,
+  "motivo": "página do cabeçalho 'COMPONENTE CURRICULAR' no PDF atual"
+ },
+ {
+  "curso": "computacao",
+  "ano": 2025,
+  "disciplina": "Organização e Projeto de Computadores",
+  "op": "definir",
+  "campo": "pagina_ppc",
+  "valor": 95,
+  "motivo": "página do cabeçalho 'COMPONENTE CURRICULAR' no PDF atual"
+ },
+ {
+  "curso": "computacao",
+  "ano": 2025,
+  "disciplina": "Algoritmos III",
+  "op": "definir",
+  "campo": "pagina_ppc",
+  "valor": 97,
+  "motivo": "página do cabeçalho 'COMPONENTE CURRICULAR' no PDF atual"
+ },
+ {
+  "curso": "computacao",
+  "ano": 2025,
+  "disciplina": "Cálculo Numérico",
+  "op": "definir",
+  "campo": "pagina_ppc",
+  "valor": 98,
+  "motivo": "página do cabeçalho 'COMPONENTE CURRICULAR' no PDF atual"
+ },
+ {
+  "curso": "computacao",
+  "ano": 2025,
+  "disciplina": "Equação Diferencial Ordinária",
+  "op": "definir",
+  "campo": "pagina_ppc",
+  "valor": 99,
+  "motivo": "página do cabeçalho 'COMPONENTE CURRICULAR' no PDF atual"
+ },
+ {
+  "curso": "computacao",
+  "ano": 2025,
+  "disciplina": "Física Geral",
+  "op": "definir",
+  "campo": "pagina_ppc",
+  "valor": 100,
+  "motivo": "página do cabeçalho 'COMPONENTE CURRICULAR' no PDF atual"
+ },
+ {
+  "curso": "computacao",
+  "ano": 2025,
+  "disciplina": "Introdução à Inteligência Artificial",
+  "op": "definir",
+  "campo": "pagina_ppc",
+  "valor": 102,
+  "motivo": "página do cabeçalho 'COMPONENTE CURRICULAR' no PDF atual"
+ },
+ {
+  "curso": "computacao",
+  "ano": 2025,
+  "disciplina": "Química Geral",
+  "op": "definir",
+  "campo": "pagina_ppc",
+  "valor": 103,
+  "motivo": "página do cabeçalho 'COMPONENTE CURRICULAR' no PDF atual"
+ },
+ {
+  "curso": "computacao",
+  "ano": 2025,
+  "disciplina": "Aprendizado de Máquina",
+  "op": "definir",
+  "campo": "pagina_ppc",
+  "valor": 105,
+  "motivo": "página do cabeçalho 'COMPONENTE CURRICULAR' no PDF atual"
+ },
+ {
+  "curso": "computacao",
+  "ano": 2025,
+  "disciplina": "Banco de Dados",
+  "op": "definir",
+  "campo": "pagina_ppc",
+  "valor": 107,
+  "motivo": "página do cabeçalho 'COMPONENTE CURRICULAR' no PDF atual"
+ },
+ {
+  "curso": "computacao",
+  "ano": 2025,
+  "disciplina": "Estatística e Probabilidade",
+  "op": "definir",
+  "campo": "pagina_ppc",
+  "valor": 109,
+  "motivo": "página do cabeçalho 'COMPONENTE CURRICULAR' no PDF atual"
+ },
+ {
+  "curso": "computacao",
+  "ano": 2025,
+  "disciplina": "Metodologia Científica para Engenharia",
+  "op": "definir",
+  "campo": "pagina_ppc",
+  "valor": 110,
+  "motivo": "página do cabeçalho 'COMPONENTE CURRICULAR' no PDF atual"
+ },
+ {
+  "curso": "computacao",
+  "ano": 2025,
+  "disciplina": "Programação Orientada a Objetos",
+  "op": "definir",
+  "campo": "pagina_ppc",
+  "valor": 112,
+  "motivo": "página do cabeçalho 'COMPONENTE CURRICULAR' no PDF atual"
+ },
+ {
+  "curso": "computacao",
+  "ano": 2025,
+  "disciplina": "Sinais e Sistemas",
+  "op": "definir",
+  "campo": "pagina_ppc",
+  "valor": 113,
+  "motivo": "página do cabeçalho 'COMPONENTE CURRICULAR' no PDF atual"
+ },
+ {
+  "curso": "computacao",
+  "ano": 2025,
+  "disciplina": "Engenharia de Software",
+  "op": "definir",
+  "campo": "pagina_ppc",
+  "valor": 115,
+  "motivo": "página do cabeçalho 'COMPONENTE CURRICULAR' no PDF atual"
+ },
+ {
+  "curso": "computacao",
+  "ano": 2025,
+  "disciplina": "Fundamentos de Circuitos e Eletrônica",
+  "op": "definir",
+  "campo": "pagina_ppc",
+  "valor": 116,
+  "motivo": "página do cabeçalho 'COMPONENTE CURRICULAR' no PDF atual"
+ },
+ {
+  "curso": "computacao",
+  "ano": 2025,
+  "disciplina": "Pesquisa Operacional",
+  "op": "definir",
+  "campo": "pagina_ppc",
+  "valor": 118,
+  "motivo": "página do cabeçalho 'COMPONENTE CURRICULAR' no PDF atual"
+ },
+ {
+  "curso": "computacao",
+  "ano": 2025,
+  "disciplina": "Projeto de Ciência de Dados",
+  "op": "definir",
+  "campo": "pagina_ppc",
+  "valor": 120,
+  "motivo": "página do cabeçalho 'COMPONENTE CURRICULAR' no PDF atual"
+ },
+ {
+  "curso": "computacao",
+  "ano": 2025,
+  "disciplina": "Redes de Computadores",
+  "op": "definir",
+  "campo": "pagina_ppc",
+  "valor": 121,
+  "motivo": "página do cabeçalho 'COMPONENTE CURRICULAR' no PDF atual"
+ },
+ {
+  "curso": "computacao",
+  "ano": 2025,
+  "disciplina": "Aprendizado Profundo",
+  "op": "definir",
+  "campo": "pagina_ppc",
+  "valor": 124,
+  "motivo": "página do cabeçalho 'COMPONENTE CURRICULAR' no PDF atual"
+ },
+ {
+  "curso": "computacao",
+  "ano": 2025,
+  "disciplina": "Laboratório de Software Seguro",
+  "op": "definir",
+  "campo": "pagina_ppc",
+  "valor": 125,
+  "motivo": "página do cabeçalho 'COMPONENTE CURRICULAR' no PDF atual"
+ },
+ {
+  "curso": "computacao",
+  "ano": 2025,
+  "disciplina": "Projeto de Sistemas Ciberfísicos",
+  "op": "definir",
+  "campo": "pagina_ppc",
+  "valor": 127,
+  "motivo": "página do cabeçalho 'COMPONENTE CURRICULAR' no PDF atual"
+ },
+ {
+  "curso": "computacao",
+  "ano": 2025,
+  "disciplina": "Seminários",
+  "op": "definir",
+  "campo": "pagina_ppc",
+  "valor": 129,
+  "motivo": "página do cabeçalho 'COMPONENTE CURRICULAR' no PDF atual"
+ },
+ {
+  "curso": "computacao",
+  "ano": 2025,
+  "disciplina": "Sistemas Operacionais",
+  "op": "definir",
+  "campo": "pagina_ppc",
+  "valor": 130,
+  "motivo": "página do cabeçalho 'COMPONENTE CURRICULAR' no PDF atual"
+ },
+ {
+  "curso": "computacao",
+  "ano": 2025,
+  "disciplina": "Fundamentos de Inteligência Artificial Generativa",
+  "op": "definir",
+  "campo": "pagina_ppc",
+  "valor": 136,
+  "motivo": "página do cabeçalho 'COMPONENTE CURRICULAR' no PDF atual"
+ },
+ {
+  "curso": "computacao",
+  "ano": 2025,
+  "disciplina": "Indústria 5.0",
+  "op": "definir",
+  "campo": "pagina_ppc",
+  "valor": 134,
+  "motivo": "página do cabeçalho 'COMPONENTE CURRICULAR' no PDF atual"
+ },
+ {
+  "curso": "computacao",
+  "ano": 2025,
+  "disciplina": "Robótica",
+  "op": "definir",
+  "campo": "pagina_ppc",
+  "valor": 132,
+  "motivo": "página do cabeçalho 'COMPONENTE CURRICULAR' no PDF atual"
+ },
+ {
+  "curso": "computacao",
+  "ano": 2025,
+  "disciplina": "Sistemas Embarcados e Internet das Coisas",
+  "op": "definir",
+  "campo": "pagina_ppc",
+  "valor": 138,
+  "motivo": "página do cabeçalho 'COMPONENTE CURRICULAR' no PDF atual"
+ },
+ {
+  "curso": "computacao",
+  "ano": 2025,
+  "disciplina": "Aplicações Jurídicas para Engenharia",
+  "op": "definir",
+  "campo": "pagina_ppc",
+  "valor": 141,
+  "motivo": "página do cabeçalho 'COMPONENTE CURRICULAR' no PDF atual"
+ },
+ {
+  "curso": "computacao",
+  "ano": 2025,
+  "disciplina": "Empreendedorismo, Economia e Administração para Engenheiros",
+  "op": "definir",
+  "campo": "pagina_ppc",
+  "valor": 143,
+  "motivo": "página do cabeçalho 'COMPONENTE CURRICULAR' no PDF atual"
+ },
+ {
+  "curso": "computacao",
+  "ano": 2025,
+  "disciplina": "Tópicos Especiais em IA",
+  "op": "definir",
+  "campo": "pagina_ppc",
+  "valor": 145,
+  "motivo": "página do cabeçalho 'COMPONENTE CURRICULAR' no PDF atual"
+ },
+ {
+  "curso": "computacao",
+  "ano": 2025,
+  "disciplina": "Algoritmos Bio-Inspirados para Otimização",
+  "op": "definir",
+  "campo": "pagina_ppc",
+  "valor": 147,
+  "motivo": "página do cabeçalho 'COMPONENTE CURRICULAR' no PDF atual"
+ },
+ {
+  "curso": "computacao",
+  "ano": 2025,
+  "disciplina": "Compiladores",
+  "op": "definir",
+  "campo": "pagina_ppc",
+  "valor": 151,
+  "motivo": "página do cabeçalho 'COMPONENTE CURRICULAR' no PDF atual"
+ },
+ {
+  "curso": "computacao",
+  "ano": 2025,
+  "disciplina": "Conformidade, Segurança e Sustentabilidade em Engenharia",
+  "op": "definir",
+  "campo": "pagina_ppc",
+  "valor": 152,
+  "motivo": "página do cabeçalho 'COMPONENTE CURRICULAR' no PDF atual"
+ },
+ {
+  "curso": "computacao",
+  "ano": 2025,
+  "disciplina": "Criptografia e Criptomoedas",
+  "op": "definir",
+  "campo": "pagina_ppc",
+  "valor": 153,
+  "motivo": "página do cabeçalho 'COMPONENTE CURRICULAR' no PDF atual"
+ },
+ {
+  "curso": "computacao",
+  "ano": 2025,
+  "disciplina": "Design de Documento Digital",
+  "op": "definir",
+  "campo": "pagina_ppc",
+  "valor": 154,
+  "motivo": "página do cabeçalho 'COMPONENTE CURRICULAR' no PDF atual"
+ },
+ {
+  "curso": "computacao",
+  "ano": 2025,
+  "disciplina": "Fundamentos de Processamento Multimídia",
+  "op": "definir",
+  "campo": "pagina_ppc",
+  "valor": 155,
+  "motivo": "página do cabeçalho 'COMPONENTE CURRICULAR' no PDF atual"
+ },
+ {
+  "curso": "computacao",
+  "ano": 2025,
+  "disciplina": "Geometria Analítica",
+  "op": "definir",
+  "campo": "pagina_ppc",
+  "valor": 156,
+  "motivo": "página do cabeçalho 'COMPONENTE CURRICULAR' no PDF atual"
+ },
+ {
+  "curso": "computacao",
+  "ano": 2025,
+  "disciplina": "Grafos",
+  "op": "definir",
+  "campo": "pagina_ppc",
+  "valor": 157,
+  "motivo": "página do cabeçalho 'COMPONENTE CURRICULAR' no PDF atual"
+ },
+ {
+  "curso": "computacao",
+  "ano": 2025,
+  "disciplina": "Heurísticas e Metaheurísticas",
+  "op": "definir",
+  "campo": "pagina_ppc",
+  "valor": 158,
+  "motivo": "página do cabeçalho 'COMPONENTE CURRICULAR' no PDF atual"
+ },
+ {
+  "curso": "computacao",
+  "ano": 2025,
+  "disciplina": "Internet das Coisas II",
+  "op": "definir",
+  "campo": "pagina_ppc",
+  "valor": 159,
+  "motivo": "página do cabeçalho 'COMPONENTE CURRICULAR' no PDF atual"
+ },
+ {
+  "curso": "computacao",
+  "ano": 2025,
+  "disciplina": "Introdução ao Blockchain",
+  "op": "definir",
+  "campo": "pagina_ppc",
+  "valor": 149,
+  "motivo": "página do cabeçalho 'COMPONENTE CURRICULAR' no PDF atual"
+ },
+ {
+  "curso": "computacao",
+  "ano": 2025,
+  "disciplina": "Línguas Brasileiras de Sinais (LIBRAS) na Formação de Professores",
+  "op": "definir",
+  "campo": "pagina_ppc",
+  "valor": 161,
+  "motivo": "página do cabeçalho 'COMPONENTE CURRICULAR' no PDF atual"
+ },
+ {
+  "curso": "computacao",
+  "ano": 2025,
+  "disciplina": "Materiais e Sustentabilidade na Engenharia da Computação",
+  "op": "definir",
+  "campo": "pagina_ppc",
+  "valor": 163,
+  "motivo": "página do cabeçalho 'COMPONENTE CURRICULAR' no PDF atual"
+ },
+ {
+  "curso": "computacao",
+  "ano": 2025,
+  "disciplina": "Métodos Quantitativos de Pesquisa Experimental",
+  "op": "definir",
+  "campo": "pagina_ppc",
+  "valor": 165,
+  "motivo": "página do cabeçalho 'COMPONENTE CURRICULAR' no PDF atual"
+ },
+ {
+  "curso": "computacao",
+  "ano": 2025,
+  "disciplina": "Processamento Digital de Imagens",
+  "op": "definir",
+  "campo": "pagina_ppc",
+  "valor": 172,
+  "motivo": "página do cabeçalho 'COMPONENTE CURRICULAR' no PDF atual"
+ },
+ {
+  "curso": "computacao",
+  "ano": 2025,
+  "disciplina": "Programação Competitiva I",
+  "op": "definir",
+  "campo": "pagina_ppc",
+  "valor": 167,
+  "motivo": "página do cabeçalho 'COMPONENTE CURRICULAR' no PDF atual"
+ },
+ {
+  "curso": "computacao",
+  "ano": 2025,
+  "disciplina": "Programação Competitiva II",
+  "op": "definir",
+  "campo": "pagina_ppc",
+  "valor": 168,
+  "motivo": "página do cabeçalho 'COMPONENTE CURRICULAR' no PDF atual"
+ },
+ {
+  "curso": "computacao",
+  "ano": 2025,
+  "disciplina": "Programação Competitiva III",
+  "op": "definir",
+  "campo": "pagina_ppc",
+  "valor": 170,
+  "motivo": "página do cabeçalho 'COMPONENTE CURRICULAR' no PDF atual"
+ },
+ {
+  "curso": "computacao",
+  "ano": 2025,
+  "disciplina": "Redes Veiculares",
+  "op": "definir",
+  "campo": "pagina_ppc",
+  "valor": 173,
+  "motivo": "página do cabeçalho 'COMPONENTE CURRICULAR' no PDF atual"
+ },
+ {
+  "curso": "computacao",
+  "ano": 2025,
+  "disciplina": "Robótica II",
+  "op": "definir",
+  "campo": "pagina_ppc",
+  "valor": 174,
+  "motivo": "página do cabeçalho 'COMPONENTE CURRICULAR' no PDF atual"
+ },
+ {
+  "curso": "computacao",
+  "ano": 2025,
+  "disciplina": "Teoria da Informação e da Codificação",
+  "op": "definir",
+  "campo": "pagina_ppc",
+  "valor": 175,
+  "motivo": "página do cabeçalho 'COMPONENTE CURRICULAR' no PDF atual"
+ },
+ {
+  "curso": "computacao",
+  "ano": 2025,
+  "disciplina": "Teoria dos Jogos",
+  "op": "definir",
+  "campo": "pagina_ppc",
+  "valor": 176,
+  "motivo": "página do cabeçalho 'COMPONENTE CURRICULAR' no PDF atual"
+ },
+ {
+  "curso": "computacao",
+  "ano": 2025,
+  "disciplina": "Tópicos Especiais em Engenharia da Computação I",
+  "op": "definir",
+  "campo": "pagina_ppc",
+  "valor": 177,
+  "motivo": "página do cabeçalho 'COMPONENTE CURRICULAR' no PDF atual"
+ },
+ {
+  "curso": "computacao",
+  "ano": 2025,
+  "disciplina": "Tópicos Especiais em Engenharia da Computação II",
+  "op": "definir",
+  "campo": "pagina_ppc",
+  "valor": 178,
+  "motivo": "página do cabeçalho 'COMPONENTE CURRICULAR' no PDF atual"
+ },
+ {
+  "curso": "computacao",
+  "ano": 2025,
+  "disciplina": "Tópicos Especiais em Engenharia da Computação III",
+  "op": "definir",
+  "campo": "pagina_ppc",
+  "valor": 179,
+  "motivo": "página do cabeçalho 'COMPONENTE CURRICULAR' no PDF atual"
+ },
+ {
+  "curso": "computacao",
+  "ano": 2025,
+  "disciplina": "Tópicos Especiais em Engenharia da Computação IV",
+  "op": "definir",
+  "campo": "pagina_ppc",
+  "valor": 180,
+  "motivo": "página do cabeçalho 'COMPONENTE CURRICULAR' no PDF atual"
+ },
+ {
+  "curso": "computacao",
+  "ano": 2025,
+  "disciplina": "Tópicos Especiais em Engenharia da Computação V",
+  "op": "definir",
+  "campo": "pagina_ppc",
+  "valor": 181,
+  "motivo": "página do cabeçalho 'COMPONENTE CURRICULAR' no PDF atual"
+ },
+ {
+  "curso": "computacao",
+  "ano": 2025,
+  "disciplina": "Tópicos Especiais em Engenharia da Computação VI",
+  "op": "definir",
+  "campo": "pagina_ppc",
+  "valor": 182,
+  "motivo": "página do cabeçalho 'COMPONENTE CURRICULAR' no PDF atual"
+ },
+ {
+  "curso": "computacao",
+  "ano": 2025,
+  "disciplina": "Visão Computacional",
+  "op": "definir",
+  "campo": "pagina_ppc",
+  "valor": 183,
+  "motivo": "página do cabeçalho 'COMPONENTE CURRICULAR' no PDF atual"
+ }
+]

@@ -1,0 +1,53 @@
+[
+ {
+  "curso": "telecom",
+  "ano": 2024,
+  "disciplina": "Laboratório de Fenômenos Mecânicos - Prática",
+  "op": "definir",
+  "campo": "ch_teorica",
+  "valor": 0,
+  "motivo": "pág. 81 do PDF: TEÓRICA: 0h, PRÁTICA: 15h, TOTAL: 15h; banco está NULL."
+ },
+ {
+  "curso": "telecom",
+  "ano": 2024,
+  "disciplina": "Laboratório de Fenômenos Mecânicos - Prática",
+  "op": "definir",
+  "campo": "ch_pratica",
+  "valor": 15,
+  "motivo": "pág. 81 do PDF: PRÁTICA: 15h (banco NULL)."
+ },
+ {
+  "curso": "telecom",
+  "ano": 2024,
+  "disciplina": "Eletrônica Aplicada",
+  "op": "definir",
+  "campo": "bibliografia_basica",
+  "valor": [
+   "CLAYTON, George; WINDER, Steve. Operational amplifiers. 5th. ed. Oxford: Newnes, 2003. 386 p.",
+   "BEASLEY, J Efrey S; MILLER, Gary M. Modern electronic communication. 9th. ed. Upper Saddle River, N.J: Pearson Prentice Hall, 2008. 950 p.",
+   "SEDRA, Adel S; SMITH, Kenneth C. Microeletrônica. 5. ed. São Paulo: Pearson Makron Books, 2000. 848 p."
+  ],
+  "motivo": "pág. 125 do PDF: três referências (Clayton/Winder; Beasley/Miller; Sedra/Smith); as duas primeiras estavam fundidas no item 1 do banco."
+ },
+ {
+  "curso": "telecom",
+  "ano": 2024,
+  "disciplina": "Fenômenos térmicos, ondulatórios e fluidos",
+  "op": "substituir_texto",
+  "campo": "bibliografia_complementar",
+  "de": "v. 2.’",
+  "para": "v. 2.",
+  "motivo": "pág. 100 do PDF: \"v. 2.\" (caractere ’ sobrando no banco)."
+ },
+ {
+  "curso": "telecom",
+  "ano": 2024,
+  "disciplina": "Laboratório de Fenômenos térmicos, ondulatórios e fluidos",
+  "op": "substituir_texto",
+  "campo": "bibliografia_complementar",
+  "de": "v. 2.’",
+  "para": "v. 2.",
+  "motivo": "pág. 102 do PDF: \"v. 2.\" (caractere ’ sobrando no banco)."
+ }
+]

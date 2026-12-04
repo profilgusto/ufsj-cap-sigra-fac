@@ -291,6 +291,9 @@ def horas(campo, formato):
     c = campo.strip()
     if c in ("", "-", "–"):
         return 0
+    m = re.match(r"^(\d+(?:,\d+)?)\s*h?\s*/\s*(\d+)\s*h?a?$", c, re.I)  # bio 2018: "66h/72ha" -> 72 (horas-aula)
+    if m:
+        return int(m.group(2))
     m = re.match(r"^(\d+(?:,\d+)?)\s*/\s*(\d+(?:,\d+)?)$", c)  # civil 2017: horas/horas-aula
     if m:
         return round(float(m.group(2).replace(",", ".")))

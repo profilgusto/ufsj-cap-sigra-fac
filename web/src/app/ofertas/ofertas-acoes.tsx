@@ -18,9 +18,12 @@ import { CabecalhoPainel } from "@/components/dica-ajuda";
 import { BarraModoEdicao, Colapsavel } from "@/components/barra-modo-edicao";
 
 const OfertasContext = createContext<{
-  /** Coluna "Professores" editável (botão "Atribuir" da barra). */
+  /** Coluna "Professores" editável (botão "Atribuir Professor" da barra). */
   atribuindo: boolean;
   setAtribuindo: (atribuindo: boolean) => void;
+  /** Coluna "Ofertada em" editável (botão "Alterar Oferta" da barra). */
+  alterando: boolean;
+  setAlterando: (alterando: boolean) => void;
 } | null>(null);
 
 function useOfertasModo() {
@@ -36,12 +39,33 @@ export function useAtribuirProfessores() {
   return atribuindo && enabled;
 }
 
-/** Compartilha o estado do modo "Atribuir" entre a barra e a tabela. */
+/** Alteração de ofertas ligada? Só vale com o modo edição ativo. */
+export function useAlterarOferta() {
+  const { alterando } = useOfertasModo();
+  const { enabled } = useEditMode();
+  return alterando && enabled;
+}
+
+/**
+ * Compartilha o estado dos modos "Atribuir" e "Alterar Oferta" entre a barra e
+ * a tabela. Os modos são exclusivos: ligar um desliga o outro.
+ */
 export function ModoOfertasProvider({ children }: { children: ReactNode }) {
-  const [atribuindo, setAtribuindo] = useState(false);
+  const [atribuindo, setAtribuindoRaw] = useState(false);
+  const [alterando, setAlterandoRaw] = useState(false);
+  const setAtribuindo = (v: boolean) => {
+    setAtribuindoRaw(v);
+    if (v) setAlterandoRaw(false);
+  };
+  const setAlterando = (v: boolean) => {
+    setAlterandoRaw(v);
+    if (v) setAtribuindoRaw(false);
+  };
   useResetEditModeOnMount();
   return (
-    <OfertasContext.Provider value={{ atribuindo, setAtribuindo }}>
+    <OfertasContext.Provider
+      value={{ atribuindo, setAtribuindo, alterando, setAlterando }}
+    >
       {children}
     </OfertasContext.Provider>
   );
@@ -55,7 +79,7 @@ export function AcoesOfertas({ podeEditar }: { podeEditar: boolean }) {
 
 /**
  * Barra do modo edição de /ofertas: expande logo abaixo da topbar e abriga o
- * botão "Atribuir", cujo painel explica o que o modo libera na tabela.
+ * botão "Atribuir Professor", cujo painel explica o que o modo libera na tabela.
  */
 export function BarraEdicaoOfertas({
   podeEditar,
@@ -65,18 +89,39 @@ export function BarraEdicaoOfertas({
   /** Semestre exibido, no formato "2027/1". */
   semestre: string;
 }) {
-  const { atribuindo, setAtribuindo } = useOfertasModo();
+  const { atribuindo, setAtribuindo, alterando, setAlterando } =
+    useOfertasModo();
   const { enabled } = useEditMode();
 
-  // Ao sair do modo edição (por qualquer caminho), a atribuição também termina.
+  // Ao sair do modo edição (por qualquer caminho), os modos também terminam.
   useEffect(() => {
-    if (!enabled) setAtribuindo(false);
-  }, [enabled, setAtribuindo]);
+    if (!enabled) {
+      setAtribuindo(false);
+      setAlterando(false);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [enabled]);
 
   return (
     <BarraModoEdicao
       podeEditar={podeEditar}
       paineis={
+        <>
+        <Colapsavel aberto={alterando}>
+          <div className="mx-auto max-w-6xl px-6">
+            <hr className="border-ufsj-gray/30" />
+            <CabecalhoPainel
+              titulo={
+                <>
+                  Alterar a oferta das disciplinas no semestre{" "}
+                  <strong className="text-lg font-bold">{semestre}</strong>
+                </>
+              }
+              ajuda="Na coluna “Ofertada em”, clique no chip da disciplina e escolha “ofertada” ou “não ofertada”. Atribuir um professor a uma disciplina não ofertada também a torna ofertada. Não é possível desfazer a oferta de uma disciplina cujo plano de ensino já foi iniciado."
+              direita={<BotaoFechar rotulo="Fechar alteração de oferta" onClick={() => setAlterando(false)} />}
+            />
+          </div>
+        </Colapsavel>
         <Colapsavel aberto={atribuindo}>
           <div className="mx-auto max-w-6xl px-6">
             <hr className="border-ufsj-gray/30" />
@@ -87,13 +132,25 @@ export function BarraEdicaoOfertas({
                   <strong className="text-lg font-bold">{semestre}</strong>
                 </>
               }
-              ajuda="Na coluna “Professores”, escolha um(a) docente na lista de cada disciplina e clique em “+” para atribuí-lo(a) à oferta do semestre. Para remover uma atribuição, clique no nome do(a) docente."
+              ajuda="Na coluna “Professores”, escolha um(a) docente na lista de cada disciplina e clique em “+” para atribuí-lo(a) à oferta do semestre. Atribuir um(a) docente a uma disciplina “não ofertada” a torna automaticamente “ofertada” no semestre. Para remover uma atribuição, clique no nome do(a) docente (a disciplina continua ofertada)."
               direita={<BotaoFechar rotulo="Fechar atribuição" onClick={() => setAtribuindo(false)} />}
             />
           </div>
         </Colapsavel>
+        </>
       }
     >
+      <button
+        type="button"
+        onClick={() => setAlterando(!alterando)}
+        aria-pressed={alterando}
+        className={classesBotao({
+          tom: alterando ? "critico" : "neutro",
+          tamanho: "md",
+        })}
+      >
+        Alterar Oferta
+      </button>
       <button
         type="button"
         onClick={() => setAtribuindo(!atribuindo)}
@@ -103,7 +160,7 @@ export function BarraEdicaoOfertas({
           tamanho: "md",
         })}
       >
-        Atribuir
+        Atribuir Professor
       </button>
     </BarraModoEdicao>
   );

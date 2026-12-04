@@ -102,11 +102,11 @@ export function montarGruposEquivalencia(
       .map(item)
       .sort(porNome);
     const novos = grupo
-      .filter((d) => d.ano === 2023)
+      .filter((d) => d.ano >= 2023)
       .map(item)
       .sort(porNome);
     // Chave de ordenação: prioriza o lado 2023 (currículo vigente).
-    const rep = grupo.find((d) => d.ano === 2023) ?? grupo[0];
+    const rep = grupo.find((d) => d.ano >= 2023) ?? grupo[0];
     return {
       linha: { antigos, novos } satisfies LinhaEquivalencia,
       chave: [ordemPeriodo(rep.periodo), rep.nome] as const,

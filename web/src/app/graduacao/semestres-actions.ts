@@ -5,7 +5,12 @@ import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import { db, tables } from "@/db";
 import { registrarEvento } from "@/lib/log";
-import { aplicarGradeNoPpc, gradeEfetiva, gravarGrade } from "@/lib/ppc-grade-db";
+import {
+  aplicarGradeNoPpc,
+  gradeEfetiva,
+  gravarGrade,
+  ofertarObrigatorias,
+} from "@/lib/ppc-grade-db";
 import { avancarGrade } from "@/lib/ppc-grade";
 import { exigirUsuario } from "@/lib/auth";
 import { proximoSemestre, sincronizarSemestres } from "@/lib/semestre";
@@ -47,6 +52,9 @@ export async function criarProximoSemestre(): Promise<{ ano?: number; numero?: n
     await gravarGrade(c.cursoId, c.id, avancarGrade(grade.anos));
   }
 
+  // Por padrão, as obrigatórias da grade do novo semestre já nascem ofertadas.
+  for (const c of criadas) await ofertarObrigatorias(c.cursoId, c.id);
+
   await registrarEvento({
     acao: "semestre.criado",
     entidade: "semestre",
@@ -69,10 +77,13 @@ export async function ativarSemestre(ano: number, numero: number) {
   const usuario = await exigirUsuario("sigra");
 
   const cursos = await db.select({ id: tables.curso.id }).from(tables.curso);
-  await db
+  const novos = await db
     .insert(tables.semestre)
     .values(cursos.map((c) => ({ cursoId: c.id, ...parsed.data })))
-    .onConflictDoNothing();
+    .onConflictDoNothing()
+    .returning({ id: tables.semestre.id, cursoId: tables.semestre.cursoId });
+  // Semestre criado aqui também nasce com as obrigatórias ofertadas.
+  for (const n of novos) await ofertarObrigatorias(n.cursoId, n.id);
 
   await db.transaction(async (tx) => {
     for (const c of cursos) {

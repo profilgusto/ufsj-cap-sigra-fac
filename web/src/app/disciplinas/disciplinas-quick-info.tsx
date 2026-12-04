@@ -478,7 +478,7 @@ export function QuickInfoProvider({
             "",
             "Desbloqueia",
             anoPpc,
-            anoPpc !== 2023,
+            !(anoPpc !== undefined && anoPpc >= 2023),
           )}
         </div>
 
@@ -595,7 +595,7 @@ export function LinhaDisciplina({
           e.currentTarget.click();
         }
       }}
-      className={`cursor-pointer transition-colors hover:bg-blue-500/15 focus-visible:bg-blue-500/15 focus-visible:outline-none ${className}`}
+      className={`cursor-pointer transition-colors hover:bg-ufsj-red/15 focus-visible:bg-ufsj-red/15 focus-visible:outline-none ${className}`}
     >
       {children}
     </tr>

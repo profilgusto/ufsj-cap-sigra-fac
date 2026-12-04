@@ -30,6 +30,7 @@ export function EditarBotao() {
     <button
       type="button"
       onClick={() => setEditando(!editando)}
+      data-descartar={editando ? "" : undefined}
       className={classesBotao({ tamanho: "xs", tom: "atencao-hover" })}
     >
       {editando ? "cancelar edição" : "editar extração"}

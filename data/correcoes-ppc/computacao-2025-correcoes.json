@@ -1,0 +1,214 @@
+[
+ {
+  "curso": "computacao",
+  "ano": 2025,
+  "disciplina": "Algoritmos II",
+  "op": "definir",
+  "campo": "bibliografia_complementar",
+  "valor": [
+   "DROZDEK, Adam. Estrutura de dados e algoritmos em c++. 2. ed. São Paulo: Cengage Learning, 2018. 144 p. E-book.",
+   "FORBELLONE, André Luiz Villar; EBERSPÄCHER, Henri Frederico. Lógica de programação: a construção de algoritmos e estruturas de dados. 3. ed. São Paulo: Pearson Prentice Hall, 2005. 218 p.",
+   "MORAIS, Izabelly S.; LEON, Jeferson F.; SARAIVA, Maurício O. Algoritmo e programação. Porto Alegre: SAGAH, 2018. E-book.",
+   "DEITEL, Harvey M.; DEITEL, Paul J. C++: como programar. 5. ed. São Paulo: Pearson Prentice Hall, 2006. 1163 p.",
+   "DROZDEK, Adam. Estrutura de dados e algoritmos em c++. 2. ed. São Paulo: Cengage Learning, 2018. E-book."
+  ],
+  "motivo": "pág. 88 do PDF (ficha Algoritmos II): item 1 (DROZDEK) cortado e fundido com o item 2 (FORBELLONE); o item 5 da ficha é DROZDEK 2. ed. 2018 E-book, e o banco tem BRANNON, que não consta na ficha"
+ },
+ {
+  "curso": "computacao",
+  "ano": 2025,
+  "disciplina": "Física Geral",
+  "op": "definir",
+  "campo": "bibliografia_basica",
+  "valor": [
+   "HALLIDAY, David; KRANE, Kenneth S; RESNICK, Robert. Física. 5. ed. Rio de Janeiro: LTC, 2017. v. 2. E-book.",
+   "HALLIDAY, David; WALKER, Jearl; RESNICK, Robert. Fundamentos de física. 12. ed. Rio de Janeiro: LTC, 2023. v. 3. E-book.",
+   "NUSSENZVEIG, Herch Moysés. Curso de física básica. 5. ed. São Paulo: Blucher, 2013. 356 p. v. 1. E-book.",
+   "TIPLER, Paul Allen; MOSCA, Gene. Física para cientistas e engenheiros. 6. ed. Rio de Janeiro: LTC, 2009. 402 p. v. 1. E-book.",
+   "SERWAY, Raymond A.; JEWWETT., John W. Física para cientistas e engenheiros: oscilações, ondas e termodinâmica. 2. ed. São Paulo: Cengage Learning, 2018. 220 p. v. 2. E-book.",
+   "SERWAY, Raymond A.; JEWWETT., John W. Física para cientistas e engenheiros: luz, óptica e física moderna. 2. ed. São Paulo: Cengage Learning, 2019. 480 p. v. 4. E-book."
+  ],
+  "motivo": "pág. 100 do PDF (ficha Física Geral): \"v. 2.\" quebrou em duas linhas e virou item; item 1 termina em \"v. 2. E-book.\" e item 2 é Fundamentos de física v. 3"
+ },
+ {
+  "curso": "computacao",
+  "ano": 2025,
+  "disciplina": "Equação Diferencial Ordinária",
+  "op": "definir",
+  "campo": "bibliografia_complementar",
+  "valor": [
+   "VIANNA JUNIOR, Ardson dos Santos. Equações diferenciais: uma visão intuitiva usando exemplos. São Paulo: Blucher, 2021. E-book.",
+   "BRANNAN, James R; BOYCE, William E. Equações diferenciais: uma introdução a métodos modernos e suas aplicações. Rio de Janeiro: LTC, 2008. E-book.",
+   "ZILL, Dennis G.; CULLEN, Michael R. Matemática avançada para engenharia: 3: equações diferenciais parciais, métodos de Fourier e variáveis complexas. 3. ed. Porto Alegre: Bookman, 2009. 419 p."
+  ],
+  "motivo": "pág. 99 do PDF (ficha Equação Diferencial Ordinária): lista da ficha com 3 itens; o banco contém referências que não estão na ficha (ou itens a mais); valor = lista da ficha, itens iguais com o texto do banco"
+ },
+ {
+  "curso": "computacao",
+  "ano": 2025,
+  "disciplina": "Introdução à Inteligência Artificial",
+  "op": "definir",
+  "campo": "bibliografia_complementar",
+  "valor": [
+   "ENGELBRECHT, Andries P. Computational intelligence: an introduction. 2nd ed. Chichester: John Wiley & Sons, c2007. 597 p.",
+   "NICOLETTI, Maria do Carmo. Fundamentos da teoria dos grafos para computação. 3. ed. Rio de Janeiro: LTC, 2018. 448 p. E-book.",
+   "BRAGA, Newton C. Robotics, mechatronics, and artificial intelligence: experimental circuit blocks for designers. Boston: Newnes 2002 297 p.",
+   "DORIGO, Tommaso et al. Artificial intelligence in science and society: the vision of USERN. IEEE Access, v. 13, p. 15993–16054, 2025. DOI: 10.1109/ACCESS.2025.3529357. Disponível em: https://ieeexplore.ieee.org/document/10839366. Acesso em: 01 dez. 2025.",
+   "COZMAN, Fabio G.; PLONSKI, Guilherme Ary; NERI, Hugo (org). Inteligência artificial: avanços e tendências. São Paulo: Universidade de São Paulo, 2021. DOI: https://doi.org/10.11606/9786587773131. Disponível em: https://www.livrosabertos.abcd.usp.br/portaldelivrosUSP/catalog/book/650. Acesso em: 01 dez. 2025."
+  ],
+  "motivo": "pág. 102 do PDF (ficha Introdução à Inteligência Artificial): lista da ficha com 5 itens; o banco contém referências que não estão na ficha (ou itens a mais); valor = lista da ficha, itens iguais com o texto do banco"
+ },
+ {
+  "curso": "computacao",
+  "ano": 2025,
+  "disciplina": "Química Geral",
+  "op": "definir",
+  "campo": "bibliografia_complementar",
+  "valor": [
+   "SPENCER, J. N.; BODNER, G. M.; RICHARD, L. H. Química: estrutura e dinâmica. 3. ed. Rio de Janeiro: LTC, 2007. v. 1.",
+   "SPENCER, James N; BODNER, George M.; RICHARD, Lyman H. Química: estrutura e dinâmica. 3. ed. Rio de Janeiro: LTC, 2007. v. 2.",
+   "BRADY, James E.; HUMISTON, Gerard E. Química geral. 2. ed. Rio de Janeiro: LTC, 2006. 410 p.,v. 1",
+   "BRADY, James E.; HUMISTON, Gerard E. Química geral. 2. ed. Rio de Janeiro: LTC, 2007. v. 2.",
+   "RUSSELL, John Blair. Quimica geral. 2. ed. São Paulo: Makron Books, 1994. v. 1.",
+   "RUSSELL, John Blair. Quimica geral. 2. ed. São Paulo: Makron Books, 1994. v. 2.",
+   "MAHAN, Bruce M. Química, um curso universitário. São Paulo: Blucher, 1995. E-book.",
+   "KOTZ, John C; TOWNSEND, John R; TREICHEL, Paul M. Química geral e reações químicas. 4. ed. São Paulo: Cengage Learning, 2023. v. 1. E-book.",
+   "TREICHEL, David A; KOTZ, John C; TOWNSEND, John R; TREICHEL, Paul M. Química geral e reações químicas. 3. ed. São Paulo: Cengage Learning, 2016. v. 2. E-book."
+  ],
+  "motivo": "pág. 103 do PDF (ficha Química Geral): lista da ficha com 9 itens; o banco contém referências que não estão na ficha (ou itens a mais); valor = lista da ficha, itens iguais com o texto do banco"
+ },
+ {
+  "curso": "computacao",
+  "ano": 2025,
+  "disciplina": "Laboratório de Software Seguro",
+  "op": "definir",
+  "campo": "bibliografia_complementar",
+  "valor": [
+   "BASTA, Alfred; BROWN, Mary; BASTA, Nadine. Segurança de computadores e teste de invasão. São Paulo: Cengage Learning, 2014. E-book.",
+   "ERICKSON, Jon. Hacking: the art of exploitation. 2nd ed. San Francisco, CA: No Starch Press, c2008.",
+   "THE OPEN WEB APPLICATION SECURITY PROJECT (OWASP). A guide to building secure web applications and web services. Versão 2.0.1. OWASP, 2005.",
+   "ANSARI, Juned Ahmed; NAJERA, Gilberto. Web penetration testing with Kali Linux: explore the methods and tools of ethical hacking with Kali Linux. 3rd ed. Reino Unido: Packt Publishing, 2018.",
+   "STALLINGS, William; BROWN, Lawrie. Computer security: principles and practice. 2nd ed. Boston: Pearson, 2012. 788 p."
+  ],
+  "motivo": "pág. 125 do PDF (ficha Laboratório de Software Seguro): lista da ficha com 5 itens; o banco contém referências que não estão na ficha (ou itens a mais); valor = lista da ficha, itens iguais com o texto do banco"
+ },
+ {
+  "curso": "computacao",
+  "ano": 2025,
+  "disciplina": "Compiladores",
+  "op": "definir",
+  "campo": "bibliografia_basica",
+  "valor": [
+   "AHO, Alfred V et al. Compiladores: princípios, técnicas e ferramentas. 2. ed. São Paulo: Pearson, 2008. 634 p.",
+   "LOUDEN, Kenneth C. Compiladores: princípios e práticas. São Paulo: Cengage Learning, 2004. E-book.",
+   "PRICE, Ana Maria de Alencar; TOSCANI, Simão Sirineo. Implementação de linguagens de programação: compiladores. 3.ed. Porto Alegre: Bookman 2008 195 p."
+  ],
+  "motivo": "pág. 151 do PDF (ficha Compiladores): lista da ficha com 3 itens; o banco contém referências que não estão na ficha (ou itens a mais); valor = lista da ficha, itens iguais com o texto do banco"
+ },
+ {
+  "curso": "computacao",
+  "ano": 2025,
+  "disciplina": "Compiladores",
+  "op": "definir",
+  "campo": "bibliografia_complementar",
+  "valor": [
+   "JOSÉ NETO, João. Introdução à compilação. Rio de Janeiro GEN LTC 2016. ISBN 9788595156791.",
+   "BARBOSA, Cynthia da Silva; LENZ, Maikon L; LACERDA, Paulo S. Pádua de. Compiladores. Porto Alegre: SAGAH, 2021. E-book.",
+   "SANTOS, Pedro Reis; LANGLOIS, Thibault. Compiladores. 1. ed. Rio de Janeiro: LTC, 2018. 1 recurso online (0 p.). ISBN 9788521635161.",
+   "SEBESTA, Robert. Conceitos de linguagens de programação. 11. ed. Porto Alegre: Bookman, 2018. E-book.",
+   "GOODFELLOW, I., BENGIO, Y., COURVILLE, A. Deep Learning. The MIT Press. 2016."
+  ],
+  "motivo": "pág. 151 do PDF (ficha Compiladores): lista da ficha com 5 itens; o banco contém referências que não estão na ficha (ou itens a mais); valor = lista da ficha, itens iguais com o texto do banco"
+ },
+ {
+  "curso": "computacao",
+  "ano": 2025,
+  "disciplina": "Conformidade, Segurança e Sustentabilidade em Engenharia",
+  "op": "definir",
+  "campo": "bibliografia_basica",
+  "valor": [
+   "MADUREIRA, Omar Moore de. Metodologia do projeto. 2. ed. São Paulo: Blucher, 2015. E-book.",
+   "BARSANO, Paulo Roberto; BARBOSA, Rildo Pereira. Higiene e segurança do trabalho. São Paulo: Érica, 2014. E-book.",
+   "NBR ISO/IEC 14598-5. Tecnologia de informação – Avaliação de produto de software – Parte 5: Processo para avaliadores. Rio de Janeiro: ABNT, 2001. Recurso online."
+  ],
+  "motivo": "pág. 152 do PDF (ficha Conformidade, Segurança e Sustentabilidade em Engenharia): lista da ficha com 3 itens; o banco contém referências que não estão na ficha (ou itens a mais); valor = lista da ficha, itens iguais com o texto do banco"
+ },
+ {
+  "curso": "computacao",
+  "ano": 2025,
+  "disciplina": "Criptografia e Criptomoedas",
+  "op": "definir",
+  "campo": "bibliografia_complementar",
+  "valor": [
+   "SCHNEIER, Bruce. Applied cryptography: protocols, algorithms, and source code in C. 2nd ed. [S.l.]: Wiley, 1996. 758 p.",
+   "KATZ, Jonathan; LINDELL, Yehuda. Introduction to modern cryptography. 3rd ed. [S.l.]: CRC Press, 2020. 648 p.",
+   "Stallings, William, Cryptography and Network Security: Principles and Practice, Pearson Education, 2022",
+   "DIEDRICH, Henning. Ethereum: blockchains, digital assets, smart contracts, decentralized autonomous organizations. [S.l.]: Wildfire Publishing, 2016. 360 p.",
+   "NAKAMOTO, Satoshi. The book of Satoshi: the collected writings of bitcoin creator Satoshi Nakamoto. [S.l.]: E53 Publishing, 2014. 394 p."
+  ],
+  "motivo": "pág. 153 do PDF (ficha Criptografia e Criptomoedas): lista da ficha com 5 itens; o banco contém referências que não estão na ficha (ou itens a mais); valor = lista da ficha, itens iguais com o texto do banco"
+ },
+ {
+  "curso": "computacao",
+  "ano": 2025,
+  "disciplina": "Geometria Analítica",
+  "op": "definir",
+  "campo": "bibliografia_basica",
+  "valor": [
+   "CAMARGO, Ivan de; BOULOS, Paulo. Geometria analítica: um tratamento vetorial. 3. ed. São Paulo: Prentice Hall, 2005. xiv, 543 p.",
+   "LIMA, Elon Lages. Álgebra linear. 8.ed. Rio de Janeiro: IMPA, c2012. 357 p. (Matemática universitária).",
+   "MACIEL, Tuanny. Vetores e geometria analítica: do seu jeito. São Paulo: Blucher, 2022. E-book.",
+   "STEINBRUCH, Alfredo; WINTERLE, Paulo. Geometria analítica. São Paulo: Pearson Makron Books, 2006. 292 p.",
+   "MELLO, Dorival Antonio de; WATANABE, Renate G. Vetores e geometria analítica: exercícios. [S.l.: s.n], [19-?]. 177 p."
+  ],
+  "motivo": "pág. 156 do PDF (ficha Geometria Analítica): lista da ficha com 5 itens; o banco contém referências que não estão na ficha (ou itens a mais); valor = lista da ficha, itens iguais com o texto do banco"
+ },
+ {
+  "curso": "computacao",
+  "ano": 2025,
+  "disciplina": "Grafos",
+  "op": "definir",
+  "campo": "bibliografia_complementar",
+  "valor": [
+   "NETTO, Paulo Osvaldo Boaventura. Grafos: teoria, modelos, algoritmos. 5. ed. São Paulo: Blucher, 2011. 1 recurso online (0 p.). ISBN 9788521218128.",
+   "SZWARCFITER, Jayme Luiz. Teoria computacional de grafos. 1. ed. Rio de Janeiro: LTC, 2018. 1 recurso online (0 p.). ISBN 9788595155183.",
+   "DIESTEL, R. Graph Theory. Berlin: Springer, 2006.",
+   "STEEN, Maarten Van. Graph theory and complex networks: an introduction. [S.l.]: Editora do Autor, c2010. 285 p.",
+   "HAVLIN, Shlomo; COHEN, Reuven. Complex networks: structure, robustness and function. Cambridge: Cambridge University Press, 2010. 238 p. Disponível em: https://www.researchgate.net/profile/Shlomo-Havlin/publication/258100764_Complex_Networks_Structure_Robustness_and_Function/links/555b2d8d08ae6fd2d8299a66/Complex-Networks-Structure-Robustness-and-Function.pdf. Acesso em: 26 nov. 2025."
+  ],
+  "motivo": "pág. 157 do PDF (ficha Grafos): lista da ficha com 5 itens; o banco contém referências que não estão na ficha (ou itens a mais); valor = lista da ficha, itens iguais com o texto do banco"
+ },
+ {
+  "curso": "computacao",
+  "ano": 2025,
+  "disciplina": "Redes Veiculares",
+  "op": "definir",
+  "campo": "bibliografia_basica",
+  "valor": [
+   "KUROSE, James F.; ROSS, Keith W. Redes de computadores e a internet: uma abordagem top-down. 6. ed. São Paulo: Pearson, 2014. 634 p.",
+   "COMER, Douglas E. Redes de computadores e internet. 6. ed. Porto Alegre: Bookman, 2016. E-book.",
+   "TANENBAUM, Andrew S. Redes de computadores. 4.ed. Rio de Janeiro: Elsevier, 2003. 945 p."
+  ],
+  "motivo": "pág. 173 do PDF (ficha Redes Veiculares): lista da ficha com 3 itens; o banco contém referências que não estão na ficha (ou itens a mais); valor = lista da ficha, itens iguais com o texto do banco"
+ },
+ {
+  "curso": "computacao",
+  "ano": 2025,
+  "disciplina": "Introdução ao Blockchain",
+  "op": "substituir_texto",
+  "campo": "bibliografia_complementar",
+  "de": "?utm_source=chatgpt.com",
+  "para": "",
+  "motivo": "lixo de rastreamento na URL do banco; o PDF nem traz essa URL (pág. 149)"
+ },
+ {
+  "curso": "computacao",
+  "ano": 2025,
+  "disciplina": "Algoritmos I",
+  "op": "substituir_texto",
+  "campo": "bibliografia_basica",
+  "de": "E-book,",
+  "para": "E-book.",
+  "motivo": "pág. 80 do PDF: referência termina em ponto (ISBN.); vírgula final espúria no banco"
+ }
+]

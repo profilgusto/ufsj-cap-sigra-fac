@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import { asc, eq } from "drizzle-orm";
 import { db, tables } from "@/db";
 import { Topbar } from "@/components/topbar";
+import { cursoUsaCompetencias } from "@/lib/competencias";
 import { comBasePath } from "@/lib/base-path";
 import { verificarTokenEdicao } from "@/lib/token";
 import { Bibliografia } from "@/components/bibliografia";
@@ -98,7 +99,28 @@ export default async function EditarPage({
           ofertaAtual={ofertaId}
           docentes={docentes.map((doc) => doc.nome)}
           mostrarTutorial={mostrarTutorial}
+          bibliografia={
+            <section className="rounded-lg border border-ufsj-gray/30 bg-card shadow-sm">
+              <div className="space-y-8 px-5 py-5 text-sm">
+                <section>
+                  <h3 className="mb-2 border-b border-ufsj-gray/30 pb-1 font-bold uppercase">
+                    Bibliografia Básica
+                  </h3>
+                  <Bibliografia refs={d.bibliografiaBasica} />
+                </section>
+                <section>
+                  <h3 className="mb-2 border-b border-ufsj-gray/30 pb-1 font-bold uppercase">
+                    Bibliografia Complementar
+                  </h3>
+                  <Bibliografia refs={d.bibliografiaComplementar} />
+                </section>
+              </div>
+            </section>
+          }
           inicial={{
+            ...(cursoUsaCompetencias(c.sigla)
+              ? { competenciasHabilidades: o.competenciasHabilidades ?? "" }
+              : {}),
             conteudoProgramatico: o.conteudoProgramatico ?? "",
             metodologiaEnsino: o.metodologiaEnsino ?? "",
             controleFreqAvaliacao: o.controleFreqAvaliacao ?? "",
@@ -153,18 +175,6 @@ export default async function EditarPage({
                   Objetivos
                 </h3>
                 <p className="text-justify leading-relaxed">{d.objetivos}</p>
-              </section>
-              <section>
-                <h3 className="mb-2 border-b border-ufsj-gray/30 pb-1 font-bold uppercase">
-                  Bibliografia Básica
-                </h3>
-                <Bibliografia refs={d.bibliografiaBasica} />
-              </section>
-              <section>
-                <h3 className="mb-2 border-b border-ufsj-gray/30 pb-1 font-bold uppercase">
-                  Bibliografia Complementar
-                </h3>
-                <Bibliografia refs={d.bibliografiaComplementar} />
               </section>
               </div>
             </section>

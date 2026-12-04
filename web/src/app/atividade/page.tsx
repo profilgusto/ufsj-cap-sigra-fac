@@ -31,6 +31,7 @@ const ROTULO_ACAO: Record<AcaoLog, string> = {
   "semestre.ativado": "Semestre ativado",
   "semestre.removido": "Semestre removido",
   "oferta.criada": "Oferta criada",
+  "oferta.removida": "Oferta removida",
   "oferta.professor_atribuido": "Docente atribuído",
   "oferta.professor_removido": "Docente removido",
   "oferta.revisor_atribuido": "Analista atribuído",
