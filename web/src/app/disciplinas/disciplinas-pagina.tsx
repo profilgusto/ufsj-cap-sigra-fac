@@ -1,4 +1,6 @@
 import Link from "next/link";
+import { CalendarioAcademico } from "../calendario-academico/calendario";
+import { hojeBrasilia } from "@/lib/brasilia";
 import { asc, eq, inArray } from "drizzle-orm";
 import { LoginPopover } from "@/components/login-popover";
 import { Rodape } from "@/components/rodape";
@@ -263,6 +265,10 @@ export async function DisciplinasPagina({
             {/* Cada bloco da home é um card; mais virão ao lado/abaixo deste. */}
             <div className="space-y-6 rounded-lg border border-ufsj-gray/30 bg-card p-5 shadow-sm">
               {conteudo}
+            </div>
+            <div className="space-y-4 rounded-lg border border-ufsj-gray/30 bg-card p-5 shadow-sm">
+              <h2 className="text-lg font-bold">Calendário acadêmico</h2>
+              <CalendarioAcademico hoje={hojeBrasilia()} embutido />
             </div>
           </section>
         ) : (

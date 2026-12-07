@@ -36,6 +36,11 @@ const dadosDoSistema = [
     descricao:
       "Atribuição de disciplinas do PPC a professores em cada semestre",
   },
+  {
+    href: "/calendario-academico",
+    titulo: "Calendário Acadêmico",
+    descricao: "Datas do calendário acadêmico da graduação da UFSJ (2026 e 2027)",
+  },
 ];
 
 const ferramentas = [
