@@ -907,7 +907,7 @@ export function EditorPlano({
             {inicial.competenciasHabilidades !== undefined && (
               <CampoRico
                 rotulo="Competências e Habilidades"
-                dica="Descreva as competências e habilidades que o aluno deverá desenvolver ao longo desta disciplina. Ex.: aplicar os princípios da mecânica dos sólidos no dimensionamento de elementos estruturais; interpretar projetos e especificações técnicas; trabalhar em equipe na resolução de problemas de engenharia."
+                dica="Descreva as competências e habilidades que o aluno deverá desenvolver ao longo desta disciplina, conforme o quadro de competências do PPC."
                 name="competenciasHabilidades"
                 inicial={inicial.competenciasHabilidades}
                 onChange={onChange}
