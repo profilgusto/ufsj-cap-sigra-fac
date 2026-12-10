@@ -55,7 +55,8 @@ export function LoginPopover({ nome }: { nome?: string }) {
         aria-haspopup="dialog"
         aria-expanded={aberto}
         aria-label={nome ? `Menu de ${nome}` : "Entrar no FAC"}
-        title={nome ?? "Entrar no FAC"}
+        data-dica={nome ?? "Entrar no FAC"}
+        data-dica-fim
         className={`grid h-9 w-9 sm:h-8 sm:w-8 place-items-center rounded-md text-sm font-semibold transition ${
           aberto
             ? "bg-ufsj-white text-ufsj-red"

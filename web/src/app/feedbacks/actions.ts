@@ -6,9 +6,18 @@ import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import { db, tables } from "@/db";
 import { exigirUsuario } from "@/lib/auth";
+import type { PapelUsuario } from "@/db/schema";
+import { verificarTokenEdicao } from "@/lib/token";
+import {
+  excedeuLimite,
+  ipCliente,
+  registrarTentativa,
+} from "@/lib/limite-acesso";
 
 export type FeedbackState = { error?: string; ok?: boolean } | undefined;
 
+const MSG_LIMITE =
+  "Muitos envios em pouco tempo. Aguarde alguns minutos e tente novamente.";
 const MAX_MENSAGEM = 4000;
 const MAX_NOTA = 4000;
 
@@ -47,6 +56,11 @@ export async function enviarFeedback(
   if (!parsed.success) return { error: parsed.error.issues[0].message };
   const { mensagem, pagina, ...cliente } = parsed.data;
 
+  const ip = await ipCliente();
+  if (await excedeuLimite("feedback", usuario.email, ip)) {
+    return { error: MSG_LIMITE };
+  }
+
   let cursoNome: string | null = null;
   if (usuario.cursoId) {
     const [c] = await db
@@ -70,6 +84,78 @@ export async function enviarFeedback(
     pagina: pagina || "(desconhecida)",
     contexto,
   });
+  await registrarTentativa("feedback", usuario.email, ip);
+
+  revalidatePath("/feedbacks");
+  return { ok: true };
+}
+
+/**
+ * Feedback enviado de dentro do link de edição do plano de ensino: o docente
+ * não tem sessão, então a identidade vem do token (professor + oferta), nunca
+ * do cliente. O papel é gravado como "docente" (a coluna é texto livre).
+ */
+export async function enviarFeedbackDocente(
+  token: string,
+  _prev: FeedbackState,
+  formData: FormData,
+): Promise<FeedbackState> {
+  const auth = await verificarTokenEdicao(token);
+  if (!auth) return { error: "Link inválido ou expirado." };
+
+  const parsed = envioSchema.safeParse({
+    mensagem: formData.get("mensagem"),
+    pagina: formData.get("pagina"),
+    viewport: formData.get("viewport"),
+    tela: formData.get("tela"),
+    tema: formData.get("tema"),
+    idioma: formData.get("idioma"),
+    fusoHorario: formData.get("fusoHorario"),
+  });
+  if (!parsed.success) return { error: parsed.error.issues[0].message };
+  // `pagina` do cliente é descartada: conteria o token na URL.
+  const { mensagem, pagina: _pagina, ...cliente } = parsed.data;
+
+  const [prof] = await db
+    .select({ nome: tables.professor.nome, email: tables.professor.email })
+    .from(tables.professor)
+    .where(eq(tables.professor.id, auth.professorId));
+  if (!prof) return { error: "Link inválido ou expirado." };
+
+  const ip = await ipCliente();
+  if (await excedeuLimite("feedback", prof.email, ip)) {
+    return { error: MSG_LIMITE };
+  }
+
+  const [info] = await db
+    .select({
+      curso: tables.curso.nome,
+      disciplina: tables.disciplina.componenteCurricular,
+    })
+    .from(tables.oferta)
+    .innerJoin(tables.disciplina, eq(tables.oferta.disciplinaId, tables.disciplina.id))
+    .innerJoin(tables.semestre, eq(tables.oferta.semestreId, tables.semestre.id))
+    .innerJoin(tables.curso, eq(tables.semestre.cursoId, tables.curso.id))
+    .where(eq(tables.oferta.id, auth.ofertaId));
+
+  const userAgent = (await headers()).get("user-agent")?.slice(0, 400) ?? "";
+  const contexto: Record<string, string> = { userAgent };
+  for (const [k, v] of Object.entries(cliente)) if (v) contexto[k] = v;
+  contexto.ofertaId = auth.ofertaId;
+  if (info?.disciplina) contexto.disciplina = info.disciplina;
+
+  await db.insert(tables.feedback).values({
+    mensagem,
+    usuarioId: null,
+    usuarioNome: prof.nome,
+    usuarioEmail: prof.email,
+    usuarioPapel: "docente" as unknown as PapelUsuario,
+    cursoNome: info?.curso ?? null,
+    // O token é um segredo do link: nunca vai para o registro.
+    pagina: "/editar-plano-ensino (link do docente)",
+    contexto,
+  });
+  await registrarTentativa("feedback", prof.email, ip);
 
   revalidatePath("/feedbacks");
   return { ok: true };

@@ -64,9 +64,9 @@ const TAMANHOS: Record<TamanhoBotao, string> = {
 
 const TONS: Record<TomBotao, string> = {
   neutro:
-    "border-ufsj-gray/40 text-ufsj-gray hover:border-ufsj-red hover:text-accent",
+    "border-ufsj-gray/40 dark:border-ufsj-gray/60 text-ufsj-gray hover:border-ufsj-red hover:text-accent",
   critico:
-    "border-ufsj-red text-accent hover:border-accent hover:bg-ufsj-red/10",
+    "border-ufsj-red dark:border-accent text-accent hover:border-accent hover:bg-ufsj-red/10",
   // Laranja e verde seguem a mesma receita: escuros o bastante para contrastar
   // no claro, clareando no escuro, como o --color-accent faz com o vermelho.
   atencao:
@@ -75,23 +75,23 @@ const TONS: Record<TomBotao, string> = {
     "border-green-700 text-green-700 hover:bg-green-700/10 dark:border-green-500 dark:text-green-400 dark:hover:bg-green-500/10",
   // Neutros em repouso; a cor (verde/vermelho) só aparece ao passar o mouse.
   "confirmar-hover":
-    "border-ufsj-gray/40 text-ufsj-gray enabled:hover:border-green-700 enabled:hover:bg-green-700/10 enabled:hover:text-green-700 dark:enabled:hover:border-green-500 dark:enabled:hover:bg-green-500/10 dark:enabled:hover:text-green-400",
+    "border-ufsj-gray/40 dark:border-ufsj-gray/60 text-ufsj-gray enabled:hover:border-green-700 enabled:hover:bg-green-700/10 enabled:hover:text-green-700 dark:enabled:hover:border-green-500 dark:enabled:hover:bg-green-500/10 dark:enabled:hover:text-green-400",
   "atencao-hover":
-    "border-ufsj-gray/40 text-ufsj-gray not-disabled:hover:border-orange-600 not-disabled:hover:bg-orange-600/10 not-disabled:hover:text-orange-700 dark:not-disabled:hover:border-orange-500 dark:not-disabled:hover:bg-orange-500/10 dark:not-disabled:hover:text-orange-400",
+    "border-ufsj-gray/40 dark:border-ufsj-gray/60 text-ufsj-gray not-disabled:hover:border-orange-600 not-disabled:hover:bg-orange-600/10 not-disabled:hover:text-orange-700 dark:not-disabled:hover:border-orange-500 dark:not-disabled:hover:bg-orange-500/10 dark:not-disabled:hover:text-orange-400",
   "info-hover":
-    "border-ufsj-gray/40 text-ufsj-gray not-disabled:hover:border-blue-700 not-disabled:hover:bg-blue-700/10 not-disabled:hover:text-blue-700 dark:not-disabled:hover:border-blue-500 dark:not-disabled:hover:bg-blue-500/10 dark:not-disabled:hover:text-blue-400",
+    "border-ufsj-gray/40 dark:border-ufsj-gray/60 text-ufsj-gray not-disabled:hover:border-blue-700 not-disabled:hover:bg-blue-700/10 not-disabled:hover:text-blue-700 dark:not-disabled:hover:border-blue-500 dark:not-disabled:hover:bg-blue-500/10 dark:not-disabled:hover:text-blue-400",
   "alerta-hover":
-    "border-ufsj-gray/40 text-ufsj-gray not-disabled:hover:border-yellow-500 not-disabled:hover:bg-yellow-500/10 not-disabled:hover:text-yellow-800 dark:not-disabled:hover:text-yellow-300",
+    "border-ufsj-gray/40 dark:border-ufsj-gray/60 text-ufsj-gray not-disabled:hover:border-yellow-500 not-disabled:hover:bg-yellow-500/10 not-disabled:hover:text-yellow-800 dark:not-disabled:hover:text-yellow-300",
   "critico-hover":
-    "border-ufsj-gray/40 text-ufsj-gray enabled:hover:border-ufsj-red enabled:hover:bg-ufsj-red/10 enabled:hover:text-accent",
+    "border-ufsj-gray/40 dark:border-ufsj-gray/60 text-ufsj-gray enabled:hover:border-ufsj-red enabled:hover:bg-ufsj-red/10 enabled:hover:text-accent",
   // Toggles que pintam as linhas da lista: no hover e quando pressionados
   // (aria-pressed), o botão leva a mesma cor do destaque que causa nas linhas.
   "modo-editar":
-    "border-ufsj-gray/40 text-ufsj-gray hover:border-yellow-500 hover:text-yellow-800 aria-pressed:border-yellow-500 aria-pressed:text-yellow-800 dark:hover:text-yellow-300 dark:aria-pressed:text-yellow-300",
+    "border-ufsj-gray/40 dark:border-ufsj-gray/60 text-ufsj-gray hover:border-yellow-500 hover:text-yellow-800 aria-pressed:border-yellow-500 aria-pressed:text-yellow-800 dark:hover:text-yellow-300 dark:aria-pressed:text-yellow-300",
   "modo-revisar":
-    "border-ufsj-gray/40 text-ufsj-gray hover:border-blue-500 hover:text-blue-700 aria-pressed:border-blue-500 aria-pressed:text-blue-700 dark:hover:text-blue-400 dark:aria-pressed:text-blue-400",
+    "border-ufsj-gray/40 dark:border-ufsj-gray/60 text-ufsj-gray hover:border-blue-500 hover:text-blue-700 aria-pressed:border-blue-500 aria-pressed:text-blue-700 dark:hover:text-blue-400 dark:aria-pressed:text-blue-400",
   "modo-apagar":
-    "border-ufsj-gray/40 text-ufsj-gray hover:border-ufsj-red hover:text-accent aria-pressed:border-ufsj-red aria-pressed:text-accent",
+    "border-ufsj-gray/40 dark:border-ufsj-gray/60 text-ufsj-gray hover:border-ufsj-red hover:text-accent aria-pressed:border-ufsj-red aria-pressed:text-accent",
   ativo: "border-ufsj-red bg-ufsj-red text-ufsj-white hover:opacity-90",
   "atencao-ativo":
     "border-orange-600 bg-orange-600 text-ufsj-white hover:opacity-90",

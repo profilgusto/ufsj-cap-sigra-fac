@@ -18,6 +18,7 @@ import {
 import { BuscaExpansivel } from "@/components/busca-expansivel";
 import { ModalConfirmacao } from "@/components/modal-confirmacao";
 import { excluirDisciplina } from "./actions";
+import { ehDisciplinaOptativa } from "@/lib/disciplina-optativa";
 import { useModoDisciplinas } from "./disciplinas-acoes";
 
 type Visao = "lista" | "mapa" | "equivalencias";
@@ -89,6 +90,7 @@ export function DisciplinasLista({
   visaoPadrao = "lista",
   rota = "/disciplinas",
   somenteLeitura = false,
+  apagarSoOptativas = false,
   seletorCurso,
   tituloCard,
   cursoSigla,
@@ -108,6 +110,8 @@ export function DisciplinasLista({
   rota?: string;
   /** Portal público: sem chips/edição e detalhes sobrepostos (sem login). */
   somenteLeitura?: boolean;
+  /** "Apagar" vale só para optativas (SIGRA e coordenação); o admin apaga todas. */
+  apagarSoOptativas?: boolean;
   /** Seletor de curso, exibido na 1ª linha do layout público (antes dos chips de PPC). */
   seletorCurso?: ReactNode;
   /** Título do card público; divide a 1ª linha com a busca (à direita). */
@@ -152,6 +156,7 @@ export function DisciplinasLista({
     if (editando) router.push(`/disciplinas/${d.id}/editar`);
     else if (revisando) router.push(`/disciplinas/${d.id}/conferir`);
     else {
+      if (apagarSoOptativas && !ehDisciplinaOptativa(d.periodo)) return;
       setErroExclusao(null);
       setParaApagar(d);
     }

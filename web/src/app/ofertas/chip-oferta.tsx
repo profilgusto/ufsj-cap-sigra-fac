@@ -17,11 +17,14 @@ const ROTULO = { true: "ofertada", false: "não ofertada" } as const;
 export function ChipOferta({
   disciplinaId,
   semestreId,
+  ofertaId,
   ofertada,
   editavel,
 }: {
   disciplinaId: string;
   semestreId: string;
+  /** Oferta (turma) da linha; null quando a disciplina não é ofertada. */
+  ofertaId: string | null;
   ofertada: boolean;
   /** Só no modo "Alterar Oferta": fora dele o chip é apenas informativo. */
   editavel: boolean;
@@ -53,7 +56,12 @@ export function ChipOferta({
     if (valor === ofertada) return;
     setErro(null);
     iniciar(async () => {
-      const r = await definirOferta(disciplinaId, semestreId, valor);
+      const r = await definirOferta(
+        disciplinaId,
+        semestreId,
+        valor,
+        ofertaId ?? undefined,
+      );
       if (r.error) setErro(r.error);
     });
   }
@@ -64,7 +72,7 @@ export function ChipOferta({
       onClick={aoClicar}
       disabled={pendente}
       aria-pressed={atual}
-      className={`rounded-full px-3 py-1 text-xs font-medium whitespace-nowrap disabled:opacity-60 ${CLASSE[`${valor}`]} ${
+      className={`rounded-full px-3 py-1 font-medium whitespace-nowrap disabled:opacity-60 ${CLASSE[`${valor}`]} ${
         atual ? "ring-1 ring-current" : "hover:brightness-95"
       }`}
     >
@@ -75,7 +83,7 @@ export function ChipOferta({
   if (!editavel) {
     return (
       <span
-        className={`inline-block rounded-full px-3 py-1 text-xs font-medium whitespace-nowrap ${CLASSE[`${ofertada}`]}`}
+        className={`inline-block rounded-full px-3 py-1 font-medium whitespace-nowrap ${CLASSE[`${ofertada}`]}`}
       >
         {ROTULO[`${ofertada}`]}
       </span>

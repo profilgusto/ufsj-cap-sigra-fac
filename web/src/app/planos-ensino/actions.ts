@@ -29,7 +29,11 @@ import {
   nomeArquivoPlano,
   renderizarPdf,
 } from "@/lib/gerar-pdf";
-import { rotuloOferta } from "@/lib/oferta";
+import {
+  rotuloOferta,
+  sufixoTurmaOferta,
+  sufixosDoSemestre,
+} from "@/lib/oferta";
 import {
   sanitizarNomeArquivo,
   validarPdfAssinado,
@@ -271,6 +275,7 @@ async function prepararLinkOferta(
     .innerJoin(tables.semestre, eq(tables.oferta.semestreId, tables.semestre.id))
     .where(eq(tables.oferta.id, ofertaId));
   if (!info) return null;
+  info.disciplina += await sufixoTurmaOferta(ofertaId);
 
   const professores = (
     await db
@@ -628,6 +633,7 @@ export async function devolverParaRevisao(
     .innerJoin(tables.semestre, eq(tables.oferta.semestreId, tables.semestre.id))
     .where(eq(tables.oferta.id, ofertaId));
   if (!info) return { error: "Oferta não encontrada." };
+  info.disciplina += await sufixoTurmaOferta(ofertaId);
 
   const agora = new Date();
   await db
@@ -1344,7 +1350,13 @@ export async function salvarAtribuicoesRevisao(
         ),
       ),
     );
-  const ofertaPorId = new Map(ofertas.map((o) => [o.id, o]));
+  const sufixosTurma = await sufixosDoSemestre(semestre.id);
+  const ofertaPorId = new Map(
+    ofertas.map((o) => [
+      o.id,
+      { ...o, componente: `${o.componente}${sufixosTurma.get(o.id) ?? ""}` },
+    ]),
+  );
 
   // Revisores elegíveis: colegiado e coordenação ativos do curso, mais admin
   // ativo (que atua em todos os cursos).

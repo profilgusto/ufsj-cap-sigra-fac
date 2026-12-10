@@ -379,8 +379,16 @@ export const oferta = pgTable(
     atualizadoEm: timestamp("atualizado_em", { withTimezone: true })
       .notNull()
       .defaultNow(),
+    /**
+     * Criação da oferta. Uma disciplina pode ter mais de uma oferta (turma) no
+     * semestre; não há coluna de turma: o rótulo "Turma A/B…" é derivado da
+     * ordem de criação (`lib/oferta.ts`), só quando há mais de uma.
+     */
+    criadoEm: timestamp("criado_em", { withTimezone: true })
+      .notNull()
+      .defaultNow(),
   },
-  (t) => [unique().on(t.disciplinaId, t.semestreId)],
+  (t) => [index("oferta_disciplina_semestre_idx").on(t.disciplinaId, t.semestreId)],
 );
 
 /** Docentes responsáveis (N:N). */
@@ -559,7 +567,8 @@ export type AcaoTentativa =
   | "reset_senha"
   | "codigo_cadastro"
   | "codigo_inscricao"
-  | "palpite_codigo";
+  | "palpite_codigo"
+  | "feedback";
 
 /**
  * Registro de tentativas para conter força bruta no login e disparo em massa

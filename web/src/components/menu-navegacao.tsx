@@ -40,7 +40,7 @@ export function MenuNavegacao({ grupos }: { grupos: GrupoNavegacao[] }) {
         aria-haspopup="menu"
         aria-expanded={aberto}
         aria-label="Menu de navegação"
-        title="Navegação"
+        data-dica="Navegação"
         className="grid h-9 w-9 sm:h-8 sm:w-8 place-items-center rounded-md text-ufsj-white/90 transition hover:bg-ufsj-white/15"
       >
         <svg

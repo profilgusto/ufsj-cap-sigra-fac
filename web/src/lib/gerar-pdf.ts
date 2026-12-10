@@ -11,6 +11,7 @@ import {
   type EventoPlano,
 } from "@/lib/plano-html";
 import { planoFinalizado } from "@/lib/plano-status";
+import { sufixoTurmaOferta } from "@/lib/oferta";
 
 const PDF_WORKER_URL = process.env.PDF_WORKER_URL ?? "http://localhost:4000";
 
@@ -58,13 +59,14 @@ export async function coletarDadosPlano(
     .orderBy(asc(tables.professor.nome));
 
   const { disciplina: d, semestre: s, oferta: o, curso: c } = row;
+  const turma = await sufixoTurmaOferta(ofertaId);
   const dados: DadosPlano = {
     curso: {
       nome: c.nome,
       nomeCoordenadoria: c.nomeCoordenadoria,
       nomeCoordenador: c.nomeCoordenador,
     },
-    disciplina: d.componenteCurricular,
+    disciplina: `${d.componenteCurricular}${turma}`,
     periodo: d.periodo,
     curriculo: d.curriculo,
     unidadeAcademica: d.unidadeAcademica,

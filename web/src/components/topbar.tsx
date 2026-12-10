@@ -33,7 +33,10 @@ export async function Topbar({
   logoHref = "/inicio",
   semMenuUsuario = false,
   acaoUsuario,
+  feedbackTokenEdicao,
 }: {
+  /** Link de edição do docente: habilita o feedback sem sessão, autenticado pelo token. */
+  feedbackTokenEdicao?: string;
   titulo?: ReactNode;
   subtitulo?: ReactNode;
   /** Linha acima do título: link "← Voltar" ou uma legenda (ex.: "UFSJ — Eng. Mecatrônica"). */
@@ -82,7 +85,7 @@ export async function Topbar({
     <div className="bg-ufsj-red text-ufsj-white border-b border-white/20">
       <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-3 gap-y-0 px-3 py-1.5 sm:gap-x-6 sm:gap-y-1 sm:px-6 sm:py-1.5">
         <div className="flex min-w-0 flex-1 items-center gap-2 sm:flex-none sm:gap-4">
-          <Link href={logoHref} className="shrink-0 hover:opacity-90" title="FAC — Início">
+          <Link href={logoHref} className="shrink-0 hover:opacity-90" data-dica="FAC — Início">
             <Image
               src={comBasePath("/logo-cap.svg")}
               alt="UFSJ — Campus Alto Paraopeba"
@@ -121,6 +124,9 @@ export async function Topbar({
               <MenuNavegacao grupos={gruposNavegacao(usuario)} />
             )}
             {usuario && !semMenuUsuario && <FeedbackBotao />}
+            {feedbackTokenEdicao && (
+              <FeedbackBotao tokenEdicao={feedbackTokenEdicao} />
+            )}
             <ThemeToggle />
             {usuario && !semMenuUsuario && (
               <UserMenu

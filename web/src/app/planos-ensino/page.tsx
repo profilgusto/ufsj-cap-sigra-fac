@@ -18,6 +18,7 @@ import {
   resolverCursoAtivo,
 } from "@/lib/cursos";
 import { statusPlano } from "@/lib/plano-status";
+import { sufixosDoSemestre } from "@/lib/oferta";
 import { resolverSemestre, semestreParam } from "@/lib/semestre";
 import { SeletorSemestre } from "@/components/seletor-semestre";
 import { assinarTokenEdicao, urlEdicao } from "@/lib/token";
@@ -110,7 +111,9 @@ export default async function PlanosPage({
     .orderBy(
       asc(tables.disciplina.periodo),
       asc(tables.disciplina.componenteCurricular),
+      asc(tables.oferta.criadoEm),
     );
+  const sufixosTurma = await sufixosDoSemestre(ativo.id);
   const ofertaIds = ofertas.map((o) => o.id);
 
   const atribuicoes = ofertaIds.length
@@ -288,7 +291,7 @@ export default async function PlanosPage({
     return {
       id: o.id,
       status: o.status,
-      componente: o.componenteCurricular,
+      componente: `${o.componenteCurricular}${sufixosTurma.get(o.id) ?? ""}`,
       periodo: o.periodo,
       curriculo: o.curriculo,
       docentes,

@@ -302,6 +302,13 @@
       "when": 1796402995845,
       "tag": "0042_ppc_arquivo_pdf",
       "breakpoints": true
+    },
+    {
+      "idx": 43,
+      "version": "7",
+      "when": 1796929900580,
+      "tag": "0043_oferta_varias_turmas",
+      "breakpoints": true
     }
   ]
 }

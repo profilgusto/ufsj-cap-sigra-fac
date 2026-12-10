@@ -176,11 +176,18 @@ export async function ofertarObrigatorias(
     }
   }
 
+  // Sem unique em (disciplina, semestre) — uma disciplina pode ter várias
+  // turmas —, a idempotência é daqui: quem já tem oferta no semestre fica de fora.
+  const jaOfertadas = await db
+    .select({ disciplinaId: tables.oferta.disciplinaId })
+    .from(tables.oferta)
+    .where(eq(tables.oferta.semestreId, semestreId));
+  for (const o of jaOfertadas) ids.delete(o.disciplinaId);
+
   if (ids.size === 0) return 0;
   const criadas = await db
     .insert(tables.oferta)
     .values([...ids].map((disciplinaId) => ({ disciplinaId, semestreId })))
-    .onConflictDoNothing()
     .returning({ id: tables.oferta.id });
   return criadas.length;
 }

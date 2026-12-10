@@ -6,7 +6,7 @@ import { cursoUsaCompetencias } from "@/lib/competencias";
 import { comBasePath } from "@/lib/base-path";
 import { verificarTokenEdicao } from "@/lib/token";
 import { Bibliografia } from "@/components/bibliografia";
-import { ofertasDoDocente } from "@/lib/oferta";
+import { ofertasDoDocente, sufixoTurmaOferta } from "@/lib/oferta";
 import { planoFinalizado } from "@/lib/plano-status";
 import { ProvedorAlteracoes } from "./alteracoes";
 import { EditorPlano } from "./editor-plano";
@@ -60,6 +60,7 @@ export default async function EditarPage({
     .where(eq(tables.professor.id, professorId));
 
   const { disciplina: d, semestre: s, oferta: o, curso: c } = row;
+  const turma = await sufixoTurmaOferta(ofertaId);
   const bloqueado =
     o.status === "aguardando_revisao" || planoFinalizado(o.status);
   const mostrarTutorial = !bloqueado && !prof?.tutorialVistoEm;
@@ -84,6 +85,7 @@ export default async function EditarPage({
         subtitulo={<h2>{c.nomeCoordenadoria}</h2>}
         logoHref="/"
         semMenuUsuario
+        feedbackTokenEdicao={token}
       />
 
       <ProvedorAlteracoes>
@@ -128,7 +130,8 @@ export default async function EditarPage({
         >
           <div data-tour="ementa">
             <h1 className="text-center text-2xl font-bold uppercase tracking-tight">
-              {d.componenteCurricular} - PPC {d.curriculo}
+              {d.componenteCurricular}
+              {turma} - PPC {d.curriculo}
             </h1>
             <h2 className="mt-6 font-bold uppercase">Ementa da disciplina</h2>
             <section className="mt-2 rounded-lg border border-ufsj-gray/30 bg-card shadow-sm">

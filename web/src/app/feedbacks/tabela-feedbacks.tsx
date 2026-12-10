@@ -28,8 +28,8 @@ function ChipFiltro({
       onClick={onClick}
       className={`rounded-full border px-4 py-1.5 text-sm ${
         ativo
-          ? "border-ufsj-red font-bold text-accent"
-          : "border-ufsj-gray/30 text-ufsj-gray/70 hover:border-ufsj-red hover:text-accent"
+          ? "border-ufsj-red dark:border-accent font-bold text-accent"
+          : "border-ufsj-gray/30 dark:border-ufsj-gray/50 text-ufsj-gray/70 dark:text-ufsj-gray hover:border-ufsj-red hover:text-accent"
       }`}
     >
       {children}

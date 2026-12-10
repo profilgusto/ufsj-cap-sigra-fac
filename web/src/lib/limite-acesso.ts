@@ -33,6 +33,9 @@ const LIMITES: Record<AcaoTentativa, { email: number; ip: number }> = {
   // Códigos ERRADOS digitados (qualquer dos dois fluxos): trava a varredura
   // dos 1 milhão de combinações a partir de uma origem ou contra um e-mail.
   palpite_codigo: { email: 15, ip: 40 },
+  // Feedback (logado ou pelo link do docente): 5 envios por pessoa na janela
+  // bastam para relatar vários problemas; o IP contém o disparo automatizado.
+  feedback: { email: 5, ip: 20 },
 };
 
 /**

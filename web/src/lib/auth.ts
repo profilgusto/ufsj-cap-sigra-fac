@@ -101,17 +101,24 @@ export function podeEditarCurso(u: UsuarioSessao, cursoId: string): boolean {
 }
 
 /**
- * Pode APAGAR disciplinas do curso informado? Mais restrito que editar: só o
- * admin ou a coordenação do próprio curso (SIGRA e colegiado não).
+ * Pode APAGAR disciplinas do curso informado? Mais restrito que editar: admin,
+ * SIGRA e a coordenação do próprio curso (colegiado não). Só o admin apaga
+ * qualquer disciplina; SIGRA e coordenação apagam apenas optativas
+ * (ver `apagaApenasOptativas`).
  */
 export function podeApagarDisciplinas(
   u: UsuarioSessao,
   cursoId: string,
 ): boolean {
-  if (u.papel === "admin") return true;
+  if (u.papel === "admin" || u.papel === "sigra") return true;
   return (
     u.papel === "coordenacao" && u.cursoId !== null && u.cursoId === cursoId
   );
+}
+
+/** O usuário só pode apagar disciplinas optativas (todos, exceto o admin)? */
+export function apagaApenasOptativas(u: UsuarioSessao): boolean {
+  return u.papel !== "admin";
 }
 
 /**

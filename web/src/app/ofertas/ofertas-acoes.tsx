@@ -24,6 +24,9 @@ const OfertasContext = createContext<{
   /** Coluna "Ofertada em" editável (botão "Alterar Oferta" da barra). */
   alterando: boolean;
   setAlterando: (alterando: boolean) => void;
+  /** Clicar numa disciplina cria uma nova oferta (botão "Nova turma de disciplina"). */
+  criando: boolean;
+  setCriando: (criando: boolean) => void;
 } | null>(null);
 
 function useOfertasModo() {
@@ -46,25 +49,54 @@ export function useAlterarOferta() {
   return alterando && enabled;
 }
 
+/** Criação de ofertas ligada? Só vale com o modo edição ativo. */
+export function useNovaOferta() {
+  const { criando } = useOfertasModo();
+  const { enabled } = useEditMode();
+  return criando && enabled;
+}
+
 /**
- * Compartilha o estado dos modos "Atribuir" e "Alterar Oferta" entre a barra e
- * a tabela. Os modos são exclusivos: ligar um desliga o outro.
+ * Compartilha o estado dos modos "Atribuir Professor", "Alterar Oferta" e
+ * "Nova turma de disciplina" entre a barra e a tabela. Os modos são exclusivos: ligar um
+ * desliga os outros.
  */
 export function ModoOfertasProvider({ children }: { children: ReactNode }) {
   const [atribuindo, setAtribuindoRaw] = useState(false);
   const [alterando, setAlterandoRaw] = useState(false);
+  const [criando, setCriandoRaw] = useState(false);
   const setAtribuindo = (v: boolean) => {
     setAtribuindoRaw(v);
-    if (v) setAlterandoRaw(false);
+    if (v) {
+      setAlterandoRaw(false);
+      setCriandoRaw(false);
+    }
   };
   const setAlterando = (v: boolean) => {
     setAlterandoRaw(v);
-    if (v) setAtribuindoRaw(false);
+    if (v) {
+      setAtribuindoRaw(false);
+      setCriandoRaw(false);
+    }
+  };
+  const setCriando = (v: boolean) => {
+    setCriandoRaw(v);
+    if (v) {
+      setAtribuindoRaw(false);
+      setAlterandoRaw(false);
+    }
   };
   useResetEditModeOnMount();
   return (
     <OfertasContext.Provider
-      value={{ atribuindo, setAtribuindo, alterando, setAlterando }}
+      value={{
+        atribuindo,
+        setAtribuindo,
+        alterando,
+        setAlterando,
+        criando,
+        setCriando,
+      }}
     >
       {children}
     </OfertasContext.Provider>
@@ -89,8 +121,14 @@ export function BarraEdicaoOfertas({
   /** Semestre exibido, no formato "2027/1". */
   semestre: string;
 }) {
-  const { atribuindo, setAtribuindo, alterando, setAlterando } =
-    useOfertasModo();
+  const {
+    atribuindo,
+    setAtribuindo,
+    alterando,
+    setAlterando,
+    criando,
+    setCriando,
+  } = useOfertasModo();
   const { enabled } = useEditMode();
 
   // Ao sair do modo edição (por qualquer caminho), os modos também terminam.
@@ -98,6 +136,7 @@ export function BarraEdicaoOfertas({
     if (!enabled) {
       setAtribuindo(false);
       setAlterando(false);
+      setCriando(false);
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [enabled]);
@@ -107,6 +146,27 @@ export function BarraEdicaoOfertas({
       podeEditar={podeEditar}
       paineis={
         <>
+        <Colapsavel aberto={criando}>
+          <div className="mx-auto max-w-6xl px-6">
+            <hr className="border-ufsj-gray/30" />
+            <CabecalhoPainel
+              titulo={
+                <>
+                  Nova turma de disciplina no semestre{" "}
+                  <strong className="text-lg font-bold">{semestre}</strong>
+                </>
+              }
+              ajuda="Cada turma tem docentes, link e plano de ensino próprios; quando há mais de uma, o nome da disciplina ganha o sufixo “- Turma A”, “- Turma B”… Para desfazer uma turma, use “Alterar Oferta” (só se o plano ainda não foi iniciado)."
+              direita={<BotaoFechar rotulo="Fechar nova turma de oferta" onClick={() => setCriando(false)} />}
+            />
+            <p className="pb-2 text-sm text-ufsj-gray">
+              Clique em uma disciplina da tabela: será criada a oferta de uma
+              nova turma daquela disciplina no semestre. Para deletar uma
+              turma ofertada, basta acessar a ferramenta “Alterar Oferta” e
+              marcá-la como “não ofertada”.
+            </p>
+          </div>
+        </Colapsavel>
         <Colapsavel aberto={alterando}>
           <div className="mx-auto max-w-6xl px-6">
             <hr className="border-ufsj-gray/30" />
@@ -142,6 +202,17 @@ export function BarraEdicaoOfertas({
     >
       <button
         type="button"
+        onClick={() => setAtribuindo(!atribuindo)}
+        aria-pressed={atribuindo}
+        className={classesBotao({
+          tom: atribuindo ? "critico" : "neutro",
+          tamanho: "md",
+        })}
+      >
+        Atribuir Professor
+      </button>
+      <button
+        type="button"
         onClick={() => setAlterando(!alterando)}
         aria-pressed={alterando}
         className={classesBotao({
@@ -153,14 +224,14 @@ export function BarraEdicaoOfertas({
       </button>
       <button
         type="button"
-        onClick={() => setAtribuindo(!atribuindo)}
-        aria-pressed={atribuindo}
+        onClick={() => setCriando(!criando)}
+        aria-pressed={criando}
         className={classesBotao({
-          tom: atribuindo ? "critico" : "neutro",
+          tom: criando ? "critico" : "neutro",
           tamanho: "md",
         })}
       >
-        Atribuir Professor
+        Nova turma de disciplina
       </button>
     </BarraModoEdicao>
   );

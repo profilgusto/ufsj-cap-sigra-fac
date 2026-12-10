@@ -1,6 +1,6 @@
 "use server";
 
-import { and, eq } from "drizzle-orm";
+import { and, asc, eq } from "drizzle-orm";
 import { revalidatePath } from "next/cache";
 import { db, tables } from "@/db";
 import { registrarEvento } from "@/lib/log";
@@ -13,27 +13,18 @@ import { gradeEfetiva } from "@/lib/ppc-grade-db";
 import { disciplinaNaGrade } from "@/lib/ppc-grade";
 
 /**
- * Garante a oferta (disciplina × semestre escolhido) e retorna seu id. O
- * semestre precisa ser do curso DA DISCIPLINA (o id vem do cliente).
+ * Cria uma oferta (disciplina × semestre escolhido) e retorna seu id. Uma
+ * disciplina pode ter várias ofertas (turmas) no mesmo semestre, então não
+ * procura por existente: quem chama decide. O semestre precisa ser do curso DA
+ * DISCIPLINA (o id vem do cliente).
  */
-async function garantirOferta(
+async function criarOferta(
   disciplinaId: string,
   cursoId: string,
   semestreId: string,
 ): Promise<string | null> {
   const ativo = await semestreDoCurso(cursoId, semestreId);
   if (!ativo) return null;
-
-  const [existente] = await db
-    .select({ id: tables.oferta.id })
-    .from(tables.oferta)
-    .where(
-      and(
-        eq(tables.oferta.disciplinaId, disciplinaId),
-        eq(tables.oferta.semestreId, ativo.id),
-      ),
-    );
-  if (existente) return existente.id;
 
   // Só se oferta disciplina do PPC que a grade "PPC por período" define para o
   // período dela neste semestre (o id vem do cliente).
@@ -62,8 +53,55 @@ async function garantirOferta(
 }
 
 /**
+ * Oferta da disciplina no semestre — a primeira (por criação), se houver mais
+ * de uma turma — ou, não havendo, uma nova. Usada por quem não distingue turmas.
+ */
+async function garantirOferta(
+  disciplinaId: string,
+  cursoId: string,
+  semestreId: string,
+): Promise<string | null> {
+  const ativo = await semestreDoCurso(cursoId, semestreId);
+  if (!ativo) return null;
+  const [existente] = await db
+    .select({ id: tables.oferta.id })
+    .from(tables.oferta)
+    .where(
+      and(
+        eq(tables.oferta.disciplinaId, disciplinaId),
+        eq(tables.oferta.semestreId, ativo.id),
+      ),
+    )
+    .orderBy(asc(tables.oferta.criadoEm))
+    .limit(1);
+  if (existente) return existente.id;
+  return criarOferta(disciplinaId, cursoId, semestreId);
+}
+
+/**
+ * "Nova turma de disciplina": cria mais uma oferta (turma) da disciplina no semestre, mesmo
+ * que ela já tenha outra. Cada oferta tem plano, docentes e link próprios.
+ */
+export async function novaOferta(
+  disciplinaId: string,
+  semestreId: string,
+): Promise<{ error?: string; ofertaId?: string }> {
+  if (!ehUuid(disciplinaId) || !ehUuid(semestreId)) {
+    return { error: "Dados inválidos." };
+  }
+  const cursoId = await cursoDaDisciplina(disciplinaId);
+  await exigirEdicaoCurso(cursoId);
+  const id = await criarOferta(disciplinaId, cursoId, semestreId);
+  if (!id) return { error: "Disciplina fora da grade deste semestre." };
+  revalidatePath("/ofertas");
+  // O id deixa a tela destacar a linha recém-criada.
+  return { ofertaId: id };
+}
+
+/**
  * Marca a disciplina como ofertada (cria a oferta do semestre) ou não ofertada
- * (apaga a oferta, com as atribuições de docentes). Recusa desfazer uma oferta
+ * (apaga A oferta indicada por `ofertaId`, com as atribuições de docentes — a
+ * disciplina pode ter outras turmas, que ficam). Recusa desfazer uma oferta
  * cujo plano de ensino já andou (link enviado, rascunho, PDF…), para não
  * perder esse trâmite.
  */
@@ -71,8 +109,12 @@ export async function definirOferta(
   disciplinaId: string,
   semestreId: string,
   ofertada: boolean,
+  ofertaId?: string,
 ): Promise<{ error?: string }> {
   if (!ehUuid(disciplinaId) || !ehUuid(semestreId)) {
+    return { error: "Dados inválidos." };
+  }
+  if (ofertaId !== undefined && !ehUuid(ofertaId)) {
     return { error: "Dados inválidos." };
   }
   const cursoId = await cursoDaDisciplina(disciplinaId);
@@ -87,11 +129,14 @@ export async function definirOferta(
 
   const ativo = await semestreDoCurso(cursoId, semestreId);
   if (!ativo) return { error: "Semestre inválido." };
+  if (!ofertaId) return { error: "Dados inválidos." };
+  // A oferta tem de ser desta disciplina e deste semestre (o id vem do cliente).
   const [existente] = await db
     .select({ id: tables.oferta.id, status: tables.oferta.status })
     .from(tables.oferta)
     .where(
       and(
+        eq(tables.oferta.id, ofertaId),
         eq(tables.oferta.disciplinaId, disciplinaId),
         eq(tables.oferta.semestreId, ativo.id),
       ),
@@ -128,13 +173,33 @@ export async function atribuirProfessor(formData: FormData) {
   const disciplinaId = String(formData.get("disciplinaId") ?? "");
   const professorId = String(formData.get("professorId") ?? "");
   const semestreId = String(formData.get("semestreId") ?? "");
+  const ofertaIdForm = String(formData.get("ofertaId") ?? "");
   if (!disciplinaId || !professorId || !semestreId) return;
+  if (!ehUuid(disciplinaId) || !ehUuid(professorId) || !ehUuid(semestreId))
+    return;
 
   const cursoId = await cursoDaDisciplina(disciplinaId);
   const usuario = await exigirEdicaoCurso(cursoId);
-  // Atribuir docente a disciplina ainda não ofertada a torna ofertada: a oferta
-  // é criada na hora (respeitando a grade do semestre).
-  const ofertaId = await garantirOferta(disciplinaId, cursoId, semestreId);
+  let ofertaId: string | null;
+  if (ofertaIdForm) {
+    // Turma específica: a oferta tem de ser desta disciplina e deste semestre.
+    if (!ehUuid(ofertaIdForm)) return;
+    const [o] = await db
+      .select({ id: tables.oferta.id })
+      .from(tables.oferta)
+      .where(
+        and(
+          eq(tables.oferta.id, ofertaIdForm),
+          eq(tables.oferta.disciplinaId, disciplinaId),
+          eq(tables.oferta.semestreId, semestreId),
+        ),
+      );
+    ofertaId = o?.id ?? null;
+  } else {
+    // Atribuir docente a disciplina ainda não ofertada a torna ofertada: a
+    // oferta é criada na hora (respeitando a grade do semestre).
+    ofertaId = await garantirOferta(disciplinaId, cursoId, semestreId);
+  }
   if (!ofertaId) return;
 
   const [inserida] = await db

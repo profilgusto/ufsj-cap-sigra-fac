@@ -35,6 +35,57 @@
   --color-card: #262425;
   --color-ink: #ecebeb;
   --color-accent: #ef7176;
+  /* O cinza de marca (#727376) dá só ~3,5:1 sobre o fundo escuro e fazia
+     botões/chips de contorno cinza parecerem desabilitados. Clareado aqui, vale
+     para todo text-/border-/bg-ufsj-gray do tema escuro (~7:1 no texto). */
+  --color-ufsj-gray: #a9a8ab;
+}
+
+/* As subbars (modo edição e painéis) expandem/retraem com animação de altura e
+   devem EMPURRAR o conteúdo de trás. Com a página rolada, o "scroll anchoring"
+   do navegador compensava o scroll para manter o conteúdo parado, e a barra
+   sticky acabava cobrindo-o. Desligado, o conteúdo desce/sobe junto com a barra. */
+html {
+  overflow-anchor: none;
+}
+
+/* Dica (balão) instantânea dos botões da topbar: o `title` nativo demora ~1 s
+   para aparecer; `data-dica` mostra o texto assim que o mouse passa (ou o foco
+   chega por teclado). `data-dica-fim` ancora o balão à borda direita. */
+@layer components {
+  [data-dica] {
+    position: relative;
+  }
+  [data-dica]::after {
+    content: attr(data-dica);
+    position: absolute;
+    top: calc(100% + 6px);
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 60;
+    padding: 0.25rem 0.5rem;
+    border-radius: 0.375rem;
+    background: #373435;
+    color: #fefefe;
+    font-size: 0.75rem;
+    font-weight: 500;
+    line-height: 1.2;
+    white-space: nowrap;
+    pointer-events: none;
+    box-shadow: 0 2px 8px rgb(0 0 0 / 0.25);
+    opacity: 0;
+    visibility: hidden;
+  }
+  [data-dica][data-dica-fim]::after {
+    left: auto;
+    right: 0;
+    transform: none;
+  }
+  [data-dica]:hover::after,
+  [data-dica]:focus-visible::after {
+    opacity: 1;
+    visibility: visible;
+  }
 }
 
 body {
@@ -56,6 +107,21 @@ body {
   animation-name: barra-toque;
   animation-timing-function: linear;
   animation-fill-mode: forwards;
+}
+
+/* Linha recém-criada (ex.: nova turma em /ofertas): destaca em verde e volta,
+   em 2s, ao fundo normal da tabela. Segura o verde no começo e desbota no
+   resto. Sem keyframe final, o último quadro é o fundo real da linha (inclusive
+   o tom de faixa por período). É só troca de cor, sem movimento: por isso não
+   é desligada por prefers-reduced-motion. */
+@keyframes destaque-linha-nova {
+  0%,
+  30% {
+    background-color: rgb(34 197 94 / 0.55);
+  }
+}
+.destaque-linha-nova {
+  animation: destaque-linha-nova 2s linear;
 }
 
 /* `color-scheme` sozinho não é suficiente em todo navegador/SO para o popup

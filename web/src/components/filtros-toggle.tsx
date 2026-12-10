@@ -102,8 +102,8 @@ export function ChipToggle({
       title={rotulo}
       className={`flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-medium transition-colors ${
         aberto || destacado
-          ? "border-ufsj-red font-bold text-accent"
-          : "border-ufsj-gray/40 text-ufsj-gray hover:border-ufsj-red hover:text-accent"
+          ? "border-ufsj-red dark:border-accent font-bold text-accent"
+          : "border-ufsj-gray/40 dark:border-ufsj-gray/60 text-ufsj-gray hover:border-ufsj-red hover:text-accent"
       }`}
     >
       {icone}

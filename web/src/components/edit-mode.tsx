@@ -81,7 +81,7 @@ export function EditModeToggle() {
         role="switch"
         aria-checked={enabled}
         aria-label="Modo edição"
-        title={enabled ? "Modo edição ativado" : "Ativar modo edição"}
+        data-dica={enabled ? "Modo edição ativado" : "Ativar modo edição"}
         onClick={aoClicar}
         className={`grid h-9 w-9 sm:h-8 sm:w-8 place-items-center rounded-md transition ${
           enabled

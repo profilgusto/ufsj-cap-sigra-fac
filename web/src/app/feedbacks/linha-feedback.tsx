@@ -121,7 +121,7 @@ function ChipEstado({
       className={`rounded-full border px-3 py-1 text-sm transition-colors ${
         ativo
           ? `font-medium ${ATIVO_STATUS[status]}`
-          : `border-ufsj-gray/30 text-ufsj-gray/70 ${HOVER_STATUS[status]}`
+          : `border-ufsj-gray/30 dark:border-ufsj-gray/50 text-ufsj-gray/70 dark:text-ufsj-gray ${HOVER_STATUS[status]}`
       }`}
     >
       {children}

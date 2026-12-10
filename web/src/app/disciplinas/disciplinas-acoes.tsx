@@ -72,7 +72,7 @@ export function BarraEdicaoDisciplinas({
   /** Sigla do curso selecionado, propagada ao cadastro de nova disciplina. */
   cursoSigla?: string;
   podeEditar: boolean;
-  /** Só coordenação do curso e admin veem/usam "Apagar". */
+  /** Admin, SIGRA e coordenação do curso veem/usam "Apagar" (os dois últimos, só optativas). */
   podeApagar: boolean;
 }) {
   const ctx = useContext(ModoContext);

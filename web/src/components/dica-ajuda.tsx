@@ -25,7 +25,7 @@ export function BotaoAjuda({
       title={rotulo}
       className={`grid size-5 shrink-0 place-items-center rounded-full border text-xs font-bold leading-none transition-colors ${
         aberto
-          ? "border-ufsj-red text-accent"
+          ? "border-ufsj-red dark:border-accent text-accent"
           : "border-ufsj-gray/60 text-ufsj-gray hover:border-ufsj-red hover:text-accent"
       }`}
     >

@@ -18,6 +18,7 @@ Convenções que não se quebram:
 - IDs vindos da URL passam por `ehUuid` (`src/lib/uuid.ts`) antes de ir ao Postgres.
 - HTML do professor só entra no banco via `sanitizarHtmlEditor`.
 - O JWT do link de edição **não é guardado**: só `jwt_jti` + `expira_em`; o link é reassinado por `assinarTokenEdicao` (`src/lib/token.ts`).
+- Uma disciplina pode ter **várias ofertas** (turmas) no semestre: `oferta` não tem unique em (disciplina, semestre) nem coluna de turma. O rótulo " - Turma A/B…" é derivado da ordem de `criado_em` (`sufixosDeTurma` em `src/lib/oferta.ts`) e só aparece com mais de uma; sempre ache a oferta por `ofertaId`, nunca por (disciplina, semestre). A idempotência de `ofertarObrigatorias` é feita no código (a migration `0043` removeu a unique).
 - Fluxos públicos com código por e-mail usam `conferirCodigoAtomico` + `excedeuLimite`/`registrarTentativa`.
 
 ---

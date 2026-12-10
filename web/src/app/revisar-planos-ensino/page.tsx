@@ -13,6 +13,7 @@ import {
 } from "@/lib/cursos";
 import { SeletorCurso } from "@/components/seletor-curso";
 import { statusPlano } from "@/lib/plano-status";
+import { sufixosDoSemestre } from "@/lib/oferta";
 import { resolverSemestre, semestreParam } from "@/lib/semestre";
 import type { LinhaPlano } from "@/app/planos-ensino/tabela-planos";
 import { TabelaRevisao } from "./tabela-revisao";
@@ -110,7 +111,9 @@ export default async function RevisarPlanosEnsinoPage({
     .orderBy(
       asc(tables.disciplina.periodo),
       asc(tables.disciplina.componenteCurricular),
+      asc(tables.oferta.criadoEm),
     );
+  const sufixosTurma = await sufixosDoSemestre(ativo.id);
   const ofertaIds = ofertas.map((o) => o.id);
 
   const atribuicoes = ofertaIds.length
@@ -174,7 +177,7 @@ export default async function RevisarPlanosEnsinoPage({
     return {
       id: o.id,
       status: o.status,
-      componente: o.componenteCurricular,
+      componente: `${o.componenteCurricular}${sufixosTurma.get(o.id) ?? ""}`,
       periodo: o.periodo,
       curriculo: o.curriculo,
       docentes: docentesPorOferta.get(o.id) ?? [],

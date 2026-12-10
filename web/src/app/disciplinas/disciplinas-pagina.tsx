@@ -11,6 +11,7 @@ import { db, tables } from "@/db";
 import {
   getUsuarioSessao,
   podeApagarDisciplinas,
+  apagaApenasOptativas,
   podeEditarCurso,
   temAcessoTodosCursos,
 } from "@/lib/auth";
@@ -67,6 +68,7 @@ export async function DisciplinasPagina({
     !publico && usuario !== null && podeEditarCurso(usuario, cursoAtivo.id);
   const podeApagar =
     !publico && usuario !== null && podeApagarDisciplinas(usuario, cursoAtivo.id);
+  const apagarSoOptativas = usuario !== null && apagaApenasOptativas(usuario);
   const visaoPadrao = "mapa";
   const visao =
     visaoParam === "mapa" ||
@@ -202,6 +204,7 @@ export async function DisciplinasPagina({
         visaoPadrao={visaoPadrao}
         rota={publico ? "/" : "/disciplinas"}
         somenteLeitura={publico}
+        apagarSoOptativas={apagarSoOptativas}
         cursoSigla={cursoAtivo.sigla}
         equivalentesPorId={equivalentesPorId}
         departamentoPorId={departamentoPorId}

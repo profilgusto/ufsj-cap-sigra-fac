@@ -1,6 +1,6 @@
 "use server";
 
-import { and, eq } from "drizzle-orm";
+import { and, asc, eq } from "drizzle-orm";
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import { db, tables } from "@/db";
@@ -190,7 +190,10 @@ async function buscarOferta(
         eq(tables.oferta.disciplinaId, disciplinaId),
         eq(tables.oferta.semestreId, semestreId),
       ),
-    );
+    )
+    // Com várias turmas, vale a primeira (este fluxo não distingue turmas).
+    .orderBy(asc(tables.oferta.criadoEm))
+    .limit(1);
   return existente?.id ?? null;
 }
 
@@ -245,7 +248,9 @@ export async function removerDisciplinaLecionada(
         eq(tables.oferta.disciplinaId, disciplinaId),
         eq(tables.oferta.semestreId, semestreId),
       ),
-    );
+    )
+    .orderBy(asc(tables.oferta.criadoEm))
+    .limit(1);
   if (!oferta) return;
 
   const [removida] = await db

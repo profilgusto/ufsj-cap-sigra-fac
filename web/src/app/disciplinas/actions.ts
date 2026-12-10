@@ -13,9 +13,11 @@ import {
   exigirEdicaoCurso,
   exigirUsuario,
   podeApagarDisciplinas,
+  apagaApenasOptativas,
   podeEditarCurso,
 } from "@/lib/auth";
 import { cursoDaDisciplina } from "@/lib/cursos";
+import { ehDisciplinaOptativa } from "@/lib/disciplina-optativa";
 import { renderizarPdf } from "@/lib/gerar-pdf";
 import type { DadosPlano } from "@/lib/plano-html";
 import { candidatasDe } from "./requisitos";
@@ -567,14 +569,22 @@ export async function excluirDisciplina(
   _formData: FormData,
 ): Promise<ExcluirState> {
   const [disc] = await db
-    .select({ nome: tables.disciplina.componenteCurricular })
+    .select({
+      nome: tables.disciplina.componenteCurricular,
+      periodo: tables.disciplina.periodo,
+    })
     .from(tables.disciplina)
     .where(eq(tables.disciplina.id, disciplinaId));
   if (!disc) return { error: "disciplina não encontrada" };
   const cursoId = await cursoDaDisciplina(disciplinaId);
   const usuario = await exigirUsuario("coordenacao");
   if (!podeApagarDisciplinas(usuario, cursoId)) {
-    return { error: "ação restrita à coordenação do curso ou ao admin" };
+    return {
+      error: "ação restrita à SIGRA, à coordenação do curso ou ao admin",
+    };
+  }
+  if (apagaApenasOptativas(usuario) && !ehDisciplinaOptativa(disc.periodo)) {
+    return { error: "somente disciplinas optativas podem ser apagadas" };
   }
 
   try {

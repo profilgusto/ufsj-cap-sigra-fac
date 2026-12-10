@@ -58,7 +58,8 @@ export function UserMenu({
         aria-haspopup="menu"
         aria-expanded={aberto}
         aria-label={`Menu de ${nome}`}
-        title={nome}
+        data-dica={nome}
+        data-dica-fim
         className="grid h-9 w-9 sm:h-8 sm:w-8 place-items-center rounded-md text-sm font-semibold text-ufsj-white/90 transition hover:bg-ufsj-white/15"
       >
         {inicial}

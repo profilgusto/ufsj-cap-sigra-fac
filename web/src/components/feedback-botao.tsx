@@ -4,6 +4,7 @@ import { useActionState, useEffect, useState } from "react";
 import { classesBotao } from "@/components/botao";
 import {
   enviarFeedback,
+  enviarFeedbackDocente,
   type FeedbackState,
 } from "@/app/feedbacks/actions";
 
@@ -12,7 +13,7 @@ import {
  * usuário relata bugs, erros ou pede funcionalidades. O envio leva junto a
  * página atual e dados do navegador; nome e papel vêm da sessão, no servidor.
  */
-export function FeedbackBotao() {
+export function FeedbackBotao({ tokenEdicao }: { tokenEdicao?: string } = {}) {
   const [aberto, setAberto] = useState(false);
 
   return (
@@ -21,7 +22,7 @@ export function FeedbackBotao() {
         type="button"
         onClick={() => setAberto(true)}
         aria-label="Enviar feedback"
-        title="Enviar feedback"
+        data-dica="Enviar feedback"
         className="grid h-9 w-9 sm:h-8 sm:w-8 place-items-center rounded-md text-ufsj-white/90 transition hover:bg-ufsj-white/15"
       >
         <svg
@@ -40,12 +41,23 @@ export function FeedbackBotao() {
           <line x1="8" y1="13" x2="13" y2="13" />
         </svg>
       </button>
-      {aberto && <ModalFeedback onFechar={() => setAberto(false)} />}
+      {aberto && (
+        <ModalFeedback
+          tokenEdicao={tokenEdicao}
+          onFechar={() => setAberto(false)}
+        />
+      )}
     </>
   );
 }
 
-function ModalFeedback({ onFechar }: { onFechar: () => void }) {
+function ModalFeedback({
+  onFechar,
+  tokenEdicao,
+}: {
+  onFechar: () => void;
+  tokenEdicao?: string;
+}) {
   // O modal só monta após um clique, então `window` já existe aqui.
   const [contexto] = useState<Record<string, string>>(() => ({
     pagina: window.location.pathname + window.location.search,
@@ -56,7 +68,7 @@ function ModalFeedback({ onFechar }: { onFechar: () => void }) {
     fusoHorario: Intl.DateTimeFormat().resolvedOptions().timeZone,
   }));
   const [estado, acao, pendente] = useActionState<FeedbackState, FormData>(
-    enviarFeedback,
+    tokenEdicao ? enviarFeedbackDocente.bind(null, tokenEdicao) : enviarFeedback,
     undefined,
   );
 

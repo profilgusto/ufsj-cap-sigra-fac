@@ -130,7 +130,7 @@ export function CelulaCurso({
 }
 
 const CHIP_PPC =
-  "inline-flex items-center gap-1 rounded-full border border-ufsj-gray/40 px-2.5 py-0.5 text-xs text-ufsj-gray";
+  "inline-flex items-center gap-1 rounded-full border border-ufsj-gray/40 dark:border-ufsj-gray/60 px-2.5 py-0.5 text-xs text-ufsj-gray";
 
 /** Chips de PPC de um curso (somente leitura). */
 export function ChipsPpc({

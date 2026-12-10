@@ -138,12 +138,13 @@ export function TutorialGuiado({
 
   // Caixa de texto: abaixo do alvo se couber, senão acima — sempre presa dentro
   // da viewport (com folga estimada). Sem alvo, centraliza (boas-vindas).
-  const ALT_CAIXA = 190;
+  const ALT_CAIXA = 290;
+  const LARG_CAIXA = 416; // w-[26rem]
   const clamp = (v: number, min: number, max: number) => Math.min(Math.max(v, min), max);
   const estiloCaixa: React.CSSProperties = alvo
     ? {
         position: "fixed",
-        left: clamp(alvo.left, 16, Math.max(window.innerWidth - 336, 16)),
+        left: clamp(alvo.left, 16, Math.max(window.innerWidth - LARG_CAIXA - 16, 16)),
         top: clamp(
           alvo.top + alvo.height + 12 < window.innerHeight * 0.6
             ? alvo.top + alvo.height + 12
@@ -208,12 +209,12 @@ export function TutorialGuiado({
         aria-modal="true"
         aria-label={titulo}
         style={estiloCaixa}
-        className="z-[62] w-80 max-w-[calc(100vw-2rem)] rounded-lg border border-ufsj-gray/30 bg-card p-4 text-ink shadow-xl"
+        className="z-[62] w-[26rem] max-w-[calc(100vw-2rem)] rounded-lg border border-ufsj-gray/30 bg-card p-5 text-ink shadow-xl"
       >
-        <h2 className="text-base font-bold text-accent">{titulo}</h2>
-        <p className="mt-2 text-sm leading-relaxed text-ink/80">{texto}</p>
-        <div className="mt-4 flex items-center justify-between gap-3">
-          <span className="text-xs text-ufsj-gray">
+        <h2 className="text-xl font-bold text-accent">{titulo}</h2>
+        <p className="mt-3 text-base leading-relaxed text-ink/80">{texto}</p>
+        <div className="mt-5 flex items-center justify-between gap-3">
+          <span className="text-sm text-ufsj-gray">
             {passo + 1} / {PASSOS.length}
           </span>
           <div className="flex gap-2">
@@ -221,7 +222,7 @@ export function TutorialGuiado({
               <button
                 type="button"
                 onClick={() => setPasso((p) => Math.max(p - 1, 0))}
-                className={classesBotao()}
+                className={classesBotao({ tamanho: "md" })}
               >
                 Anterior
               </button>
@@ -229,7 +230,7 @@ export function TutorialGuiado({
             <button
               type="button"
               onClick={() => (ultimo ? encerrar() : setPasso((p) => p + 1))}
-              className={classesBotao({ tamanho: "sm" })}
+              className={classesBotao({ tamanho: "md" })}
             >
               {ultimo ? "Concluir" : "Próximo"}
             </button>

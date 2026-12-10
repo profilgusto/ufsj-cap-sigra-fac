@@ -187,6 +187,21 @@ export function montarHtmlPlano(d: DadosPlano, opts: OpcoesPlano = {}): string {
     vertical-align: top;
   }
   .rotulo { font-weight: bold; }
+  /* Células rótulo/valor da linha de C.H.: rótulo no canto superior esquerdo e
+     valor no inferior direito. Cabendo tudo numa linha, ficam lado a lado; se o
+     valor não couber, desce para a linha de baixo. Como as células da linha têm
+     a mesma altura, as que ficaram com uma linha só também alinham o valor
+     embaixo. (O worker roda sem JS, então é só CSS: o "height: 1px" na célula é
+     o truque que permite ao .campo-box ocupar 100% da altura da linha.) */
+  td.campo { height: 1px; }
+  .campo-box {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: 4pt;
+    height: 100%;
+  }
+  .campo-box .rotulo { align-self: flex-start; white-space: nowrap; }
+  .campo-box .valor { align-self: flex-end; margin-left: auto; text-align: right; }
   .secao {
     font-weight: bold;
     text-align: center;
@@ -266,12 +281,12 @@ ${faixaPreliminar}
     <td colspan="3"><span class="rotulo">Correquisito:</span> ${esc(d.correquisito)}</td>
   </tr>
   <tr>
-    <td><span class="rotulo">C.H. Total:</span> ${d.chTotal}</td>
-    <td><span class="rotulo">C.H. Prática:</span> ${d.chPratica ?? "—"}</td>
-    <td><span class="rotulo">C.H. Teórica:</span> ${d.chTeorica ?? "—"}</td>
-    <td><span class="rotulo">Grau:</span> ${esc(d.grau)}</td>
-    <td><span class="rotulo">Ano:</span> ${d.ano}</td>
-    <td><span class="rotulo">Semestre:</span> ${d.semestre}º</td>
+    <td class="campo"><div class="campo-box"><span class="rotulo">C.H. Total:</span><span class="valor">${d.chTotal}</span></div></td>
+    <td class="campo"><div class="campo-box"><span class="rotulo">C.H. Prática:</span><span class="valor">${d.chPratica ?? "—"}</span></div></td>
+    <td class="campo"><div class="campo-box"><span class="rotulo">C.H. Teórica:</span><span class="valor">${d.chTeorica ?? "—"}</span></div></td>
+    <td class="campo"><div class="campo-box"><span class="rotulo">Grau:</span><span class="valor">${esc(d.grau)}</span></div></td>
+    <td class="campo"><div class="campo-box"><span class="rotulo">Ano:</span><span class="valor">${d.ano}</span></div></td>
+    <td class="campo"><div class="campo-box"><span class="rotulo">Semestre:</span><span class="valor">${d.semestre}º</span></div></td>
   </tr>
   <tr class="secao-linha"><td class="secao" colspan="6">EMENTA</td></tr>
   <tr><td class="conteudo" colspan="6">${esc(d.ementa)}</td></tr>

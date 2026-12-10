@@ -10,6 +10,7 @@ import { sanitizarHtmlEditor } from "@/lib/sanitize";
 import { verificarTokenEdicao } from "@/lib/token";
 import { registrarEvento } from "@/lib/log";
 import { formatarCarimbo } from "@/lib/carimbo";
+import { sufixoTurmaOferta } from "@/lib/oferta";
 
 /**
  * Rótulo da oferta e ator para a auditoria do fluxo de edição via link mágico.
@@ -30,8 +31,9 @@ async function contextoAuditoria(ofertaId: string, professorId: string) {
     .select({ nome: tables.professor.nome })
     .from(tables.professor)
     .where(eq(tables.professor.id, professorId));
+  const turma = await sufixoTurmaOferta(ofertaId);
   const rotulo = info
-    ? `"${info.disciplina}" em ${info.ano}/${info.numero}`
+    ? `"${info.disciplina}${turma}" em ${info.ano}/${info.numero}`
     : "oferta desconhecida";
   const ator = docente ? `${docente.nome} (via link)` : "docente (via link)";
   return { rotulo, ator };

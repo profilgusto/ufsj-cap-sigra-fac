@@ -16,6 +16,7 @@ import {
 } from "@/lib/cursos";
 import { resolverSemestre, semestreParam } from "@/lib/semestre";
 import { gradeEfetiva } from "@/lib/ppc-grade-db";
+import { sufixosDeTurma } from "@/lib/oferta";
 import { disciplinaNaGrade } from "@/lib/ppc-grade";
 import { SeletorSemestre } from "@/components/seletor-semestre";
 import {
@@ -23,7 +24,7 @@ import {
   BarraEdicaoOfertas,
   ModoOfertasProvider,
 } from "./ofertas-acoes";
-import { TabelaOfertas } from "./tabela-ofertas";
+import { TabelaOfertas, type LinhaOferta } from "./tabela-ofertas";
 import type { ConjuntoDisciplinas } from "../disciplinas/disciplinas-quick-info";
 import type { ItemEquivalencia } from "../disciplinas/equivalencias";
 
@@ -145,8 +146,17 @@ export default async function OfertasPage({
   const ofertas = await db
     .select()
     .from(tables.oferta)
-    .where(eq(tables.oferta.semestreId, ativo.id));
-  const ofertaPorDisciplina = new Map(ofertas.map((o) => [o.disciplinaId, o]));
+    .where(eq(tables.oferta.semestreId, ativo.id))
+    .orderBy(asc(tables.oferta.criadoEm), asc(tables.oferta.id));
+  // Uma disciplina pode ter várias ofertas (turmas) no semestre; já em ordem
+  // de criação, que é a ordem de "Turma A", "Turma B"…
+  const ofertasPorDisciplina = new Map<string, (typeof ofertas)[number][]>();
+  for (const o of ofertas) {
+    const arr = ofertasPorDisciplina.get(o.disciplinaId);
+    if (arr) arr.push(o);
+    else ofertasPorDisciplina.set(o.disciplinaId, [o]);
+  }
+  const sufixosTurma = sufixosDeTurma(ofertas);
 
   // "PPC por período" do semestre: cada período oferta as disciplinas do PPC
   // vigente nele (ex.: 9º período no PPC 2010 em 2026/2). Optativas valem
@@ -156,7 +166,7 @@ export default async function OfertasPage({
     .filter(
       (r) =>
         disciplinaNaGrade(r.disciplina.periodo, r.ppcAno, grade.anos) ||
-        ofertaPorDisciplina.has(r.disciplina.id),
+        ofertasPorDisciplina.has(r.disciplina.id),
     )
     .map((r) => r.disciplina);
 
@@ -217,24 +227,39 @@ export default async function OfertasPage({
             conjuntosInfo={conjuntosInfo}
             equivalentesPorId={equivalentesPorId}
             professores={professores.map((p) => ({ id: p.id, nome: p.nome }))}
-            linhas={disciplinas.map((d) => {
-              const oferta = ofertaPorDisciplina.get(d.id);
-              return {
+            linhas={disciplinas.flatMap((d): LinhaOferta[] => {
+              const doDisciplina = ofertasPorDisciplina.get(d.id);
+              const base = {
                 disciplinaId: d.id,
                 componenteCurricular: d.componenteCurricular,
                 periodo: d.periodo,
                 curriculo: d.curriculo,
-                ofertaId: oferta?.id ?? null,
-                ofertada: oferta !== undefined,
-                docentes: oferta
-                  ? atribuicoes
-                      .filter((a) => a.ofertaId === oferta.id)
-                      .map((a) => ({
-                        professorId: a.professorId,
-                        nome: a.nome,
-                      }))
-                  : [],
               };
+              // Não ofertada: uma linha só, sem oferta.
+              if (!doDisciplina) {
+                return [
+                  {
+                    ...base,
+                    turma: "",
+                    ofertaId: null,
+                    ofertada: false,
+                    docentes: [],
+                  },
+                ];
+              }
+              // Ofertada: uma linha por oferta (turma).
+              return doDisciplina.map((oferta) => ({
+                ...base,
+                turma: sufixosTurma.get(oferta.id) ?? "",
+                ofertaId: oferta.id,
+                ofertada: true,
+                docentes: atribuicoes
+                  .filter((a) => a.ofertaId === oferta.id)
+                  .map((a) => ({
+                    professorId: a.professorId,
+                    nome: a.nome,
+                  })),
+              }));
             })}
           />
         </section>
