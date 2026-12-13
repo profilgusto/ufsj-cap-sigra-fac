@@ -162,34 +162,34 @@ export default async function EditarPage({
             <section className="mt-2 rounded-lg border border-ufsj-gray/30 bg-card shadow-sm">
               <div className="space-y-8 px-5 py-5 text-sm">
               <dl className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-                <div className="rounded-lg border border-ufsj-gray/20 bg-ufsj-gray/5 px-3 py-2">
+                <div className="flex flex-col rounded-lg border border-ufsj-gray/20 bg-ufsj-gray/5 px-3 py-2">
                   <dt className="text-center text-xs font-medium uppercase tracking-wide text-ufsj-gray">
                     Período
                   </dt>
-                  <dd className="mt-0.5 text-center">{d.periodo}</dd>
+                  <dd className="mt-0.5 flex flex-1 items-center justify-center text-center">{d.periodo}</dd>
                 </div>
-                <div className="rounded-lg border border-ufsj-gray/20 bg-ufsj-gray/5 px-3 py-2">
+                <div className="flex flex-col rounded-lg border border-ufsj-gray/20 bg-ufsj-gray/5 px-3 py-2">
                   <dt className="text-center text-xs font-medium uppercase tracking-wide text-ufsj-gray">
                     Carga horária
                   </dt>
-                  <dd className="mt-0.5 text-center">
+                  <dd className="mt-0.5 flex flex-1 items-center justify-center text-center">
                     {d.chTotal}h
                     <span className="ml-1 text-xs text-ufsj-gray">
                       ({d.chTeorica ?? "—"}T + {d.chPratica ?? "—"}P)
                     </span>
                   </dd>
                 </div>
-                <div className="rounded-lg border border-ufsj-gray/20 bg-ufsj-gray/5 px-3 py-2">
+                <div className="flex flex-col rounded-lg border border-ufsj-gray/20 bg-ufsj-gray/5 px-3 py-2">
                   <dt className="text-center text-xs font-medium uppercase tracking-wide text-ufsj-gray">
                     Pré-requisito
                   </dt>
-                  <dd className="mt-0.5 text-center">{d.preRequisito}</dd>
+                  <dd className="mt-0.5 flex flex-1 items-center justify-center text-center">{d.preRequisito}</dd>
                 </div>
-                <div className="rounded-lg border border-ufsj-gray/20 bg-ufsj-gray/5 px-3 py-2">
+                <div className="flex flex-col rounded-lg border border-ufsj-gray/20 bg-ufsj-gray/5 px-3 py-2">
                   <dt className="text-center text-xs font-medium uppercase tracking-wide text-ufsj-gray">
                     Correquisito
                   </dt>
-                  <dd className="mt-0.5 text-center">{d.correquisito}</dd>
+                  <dd className="mt-0.5 flex flex-1 items-center justify-center text-center">{d.correquisito}</dd>
                 </div>
               </dl>
               <section>
