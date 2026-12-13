@@ -16,10 +16,11 @@ import type { OfertaDoDocente } from "@/lib/oferta";
 import { enviarPlano, salvarRascunho, type EditarFormState } from "./actions";
 import { AvisoCoedicao } from "./aviso-coedicao";
 import { Recuo } from "./recuo";
+import { Competencia } from "./competencia-node";
 import { useAlteracoes } from "./alteracoes";
 import { SeletorDisciplinas } from "./seletor-disciplinas";
 import { TutorialGuiado } from "./tutorial-guiado";
-import { PreviewPdf } from "./preview-pdf";
+import { PdfModal } from "@/components/pdf-preview";
 import { classesBotao } from "@/components/botao";
 import { DicaHover } from "@/components/dica-hover";
 import { useToast } from "@/components/toast";
@@ -122,6 +123,59 @@ function aplicar(editor: Editor, comando: (c: ChainedCommands) => ChainedCommand
   comando(editor.chain().focus())
     .command(({ tr, dispatch }) => {
       if (dispatch) tr.setSelection(TextSelection.near(tr.doc.resolve(tr.selection.from)));
+      return true;
+    })
+    .run();
+}
+
+/** Textos das competências (cards) hoje presentes no campo. */
+function textosInseridos(editor: Editor): string[] {
+  const textos: string[] = [];
+  editor.state.doc.descendants((node) => {
+    if (node.type.name === "competencia") textos.push(node.attrs.texto as string);
+  });
+  return textos;
+}
+
+/**
+ * Deixa no campo exatamente as competências escolhidas: remove os cards
+ * desmarcados e acrescenta, ao final, os recém-marcados (na ordem do PPC). O
+ * texto digitado pelo professor e os cards que continuam marcados não mudam de
+ * lugar. Tudo numa transação só, para um único "desfazer".
+ */
+function sincronizarCompetencias(editor: Editor, selecionadas: string[]) {
+  const { schema } = editor.state;
+  const tipo = schema.nodes.competencia;
+  const jaTem = new Set(textosInseridos(editor));
+  const novas = selecionadas.filter((t) => !jaTem.has(t));
+  const manter = new Set(selecionadas);
+
+  editor
+    .chain()
+    .command(({ tr, state }) => {
+      // Remove de trás para frente para as posições não se deslocarem.
+      const remover: { from: number; to: number }[] = [];
+      state.doc.descendants((node, pos) => {
+        if (node.type === tipo && !manter.has(node.attrs.texto as string)) {
+          remover.push({ from: pos, to: pos + node.nodeSize });
+        }
+      });
+      for (const r of remover.reverse()) tr.delete(r.from, r.to);
+
+      if (novas.length > 0) {
+        const cards = novas.map((texto) => tipo.create({ texto }));
+        const doc = tr.doc;
+        const ultimo = doc.lastChild;
+        const ultimoVazio =
+          !!ultimo && ultimo.type.name === "paragraph" && ultimo.content.size === 0;
+        if (ultimoVazio) {
+          // Os cards entram antes do parágrafo vazio final, que segue para
+          // o professor continuar digitando (sem acumular linhas em branco).
+          tr.insert(doc.content.size - ultimo.nodeSize, cards);
+        } else {
+          tr.insert(doc.content.size, [...cards, schema.nodes.paragraph.create()]);
+        }
+      }
       return true;
     })
     .run();
@@ -254,6 +308,117 @@ function IconApagarTabela() {
       <line x1="6.5" y1="6.5" x2="6.5" y2="12" />
       <line x1="9.5" y1="6.5" x2="9.5" y2="12" />
     </svg>
+  );
+}
+
+/**
+ * Modal do botão "Selecionar competências": lista as competências do PPC da
+ * disciplina (numeração romana) e devolve as marcadas, na ordem do PPC.
+ */
+function ModalCompetencias({
+  competencias,
+  jaInseridas,
+  onAdicionar,
+  onFechar,
+}: {
+  competencias: string[];
+  /** Textos já presentes no campo: abrem marcados. */
+  jaInseridas: string[];
+  onAdicionar: (selecionadas: string[]) => void;
+  onFechar: () => void;
+}) {
+  const [marcadas, setMarcadas] = useState<Set<number>>(
+    () =>
+      new Set(
+        competencias.flatMap((t, i) => (jaInseridas.includes(t) ? [i] : [])),
+      ),
+  );
+
+  useEffect(() => {
+    function aoTeclar(e: KeyboardEvent) {
+      if (e.key === "Escape") onFechar();
+    }
+    document.addEventListener("keydown", aoTeclar);
+    return () => document.removeEventListener("keydown", aoTeclar);
+  }, [onFechar]);
+
+  // Card que acabou de ser clicado (pulso de cor); zera ao fim da animação.
+  const [piscando, setPiscando] = useState<number | null>(null);
+
+  // Card recém-desmarcado com o mouse ainda em cima: sem o realce de hover, para
+  // o fundo voltar ao tom de "não selecionado" já no clique. O hover retorna
+  // quando o mouse sai do card.
+  const [semHover, setSemHover] = useState<number | null>(null);
+
+  function alternar(i: number) {
+    setPiscando(i);
+    setSemHover(marcadas.has(i) ? i : null);
+    setMarcadas((atual) => {
+      const novo = new Set(atual);
+      if (!novo.delete(i)) novo.add(i);
+      return novo;
+    });
+  }
+
+  return (
+    <div
+      className="fixed inset-0 z-[80] flex items-center justify-center bg-ufsj-gray/40 p-4 backdrop-blur-sm"
+      onClick={onFechar}
+    >
+      <div
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="titulo-selecionar-competencias"
+        className="flex max-h-[85vh] w-full max-w-2xl flex-col rounded-lg border border-ufsj-gray/30 bg-card p-6 text-ink shadow-xl"
+        onClick={(e) => e.stopPropagation()}
+      >
+        <h3 id="titulo-selecionar-competencias" className="text-lg font-bold text-accent">
+          Selecionar competências
+        </h3>
+        <p className="mt-1 text-sm text-ufsj-gray">
+          Marque as competências do PPC que a disciplina desenvolve. Cada uma será
+          adicionada em uma linha ao final do campo.
+        </p>
+        <ul className="mt-4 space-y-2 overflow-y-auto pr-1 text-sm">
+          {competencias.map((texto, i) => (
+            <li key={texto}>
+              {/* Card: neutro em repouso, mais escuro no hover; selecionado
+                  (aria-pressed) mantém o tom escuro. */}
+              <button
+                type="button"
+                aria-pressed={marcadas.has(i)}
+                onClick={() => alternar(i)}
+                onAnimationEnd={() => setPiscando(null)}
+                onMouseLeave={() => setSemHover((atual) => (atual === i ? null : atual))}
+                className={`w-full cursor-pointer rounded-md border border-ufsj-gray/20 bg-ufsj-gray/5 px-3 py-2.5 text-left leading-relaxed transition-colors aria-pressed:border-ufsj-gray/40 aria-pressed:bg-ufsj-gray/20${
+                  semHover === i ? "" : " hover:bg-ufsj-gray/20"
+                }${piscando === i ? " card-clicado" : ""}`}
+              >
+                {texto}
+              </button>
+            </li>
+          ))}
+        </ul>
+        <div className="mt-6 flex justify-center gap-2">
+          <button
+            type="button"
+            onClick={onFechar}
+            className={classesBotao({ tom: "critico-hover", tamanho: "md" })}
+          >
+            Cancelar
+          </button>
+          <button
+            type="button"
+            onClick={() =>
+              onAdicionar(competencias.filter((_, i) => marcadas.has(i)))
+            }
+            className={classesBotao({ tom: "info-hover", tamanho: "md" })}
+          >
+            Selecionar
+          </button>
+        </div>
+      </div>
+    </div>
   );
 }
 
@@ -450,6 +615,44 @@ function Barra({ editor }: { editor: Editor | null }) {
   );
 }
 
+/**
+ * Barra do campo "Competências e Habilidades": sem formatação nem digitação
+ * livre, só o botão que abre a lista de competências do PPC.
+ */
+function BarraCompetencias({
+  editor,
+  competencias,
+}: {
+  editor: Editor | null;
+  competencias: string[];
+}) {
+  const [aberto, setAberto] = useState(false);
+  if (!editor) return null;
+  return (
+    <div className="flex items-center border-b border-ufsj-gray/20 p-1.5">
+      <button
+        type="button"
+        onClick={() => setAberto(true)}
+        title="Escolher competências do PPC"
+        className={classesBotao({ tom: "neutro", tamanho: "xs" })}
+      >
+        Selecionar competências
+      </button>
+      {aberto && (
+        <ModalCompetencias
+          competencias={competencias}
+          jaInseridas={textosInseridos(editor)}
+          onFechar={() => setAberto(false)}
+          onAdicionar={(selecionadas) => {
+            sincronizarCompetencias(editor, selecionadas);
+            setAberto(false);
+          }}
+        />
+      )}
+    </div>
+  );
+}
+
 // Fora do componente de propósito: o `useEditor` compara as opções a cada
 // render e, se `editorProps` for um objeto novo, refaz `view.setProps` +
 // `updateState` — trabalho à toa a cada tecla digitada, já que estas opções
@@ -461,7 +664,13 @@ const PROPS_EDITOR = {
   },
 };
 
-const EXTENSOES = [StarterKit, TableKit, Recuo];
+const PROPS_EDITOR_SELECAO = {
+  attributes: {
+    class: "editor-rico max-h-96 overflow-y-auto p-3 focus:outline-none",
+  },
+};
+
+const EXTENSOES = [StarterKit, TableKit, Recuo, Competencia];
 
 function CampoRico({
   rotulo,
@@ -470,6 +679,7 @@ function CampoRico({
   inicial,
   onChange,
   dataTour,
+  competencias,
 }: {
   rotulo: string;
   dica?: string;
@@ -477,13 +687,23 @@ function CampoRico({
   inicial: string;
   onChange: (name: string, html: string) => void;
   dataTour?: string;
+  /** Competências do PPC para o botão "Selecionar competências" (só Civil). */
+  competencias?: string[];
 }) {
+  // Com `competencias` o campo não aceita digitação: só os cards escolhidos no
+  // modal (o texto antigo, escrito à mão, aparece mas não se edita).
+  const porSelecao = competencias !== undefined;
   const editor = useEditor({
     extensions: EXTENSOES,
     content: inicial,
+    editable: !porSelecao,
     immediatelyRender: false,
     onUpdate: ({ editor }) => onChange(name, editor.getHTML()),
-    editorProps: PROPS_EDITOR,
+    editorProps: porSelecao ? PROPS_EDITOR_SELECAO : PROPS_EDITOR,
+  });
+  const vazio = useEditorState({
+    editor,
+    selector: ({ editor }) => !editor || !temTexto(editor.getHTML()),
   });
 
   return (
@@ -491,7 +711,16 @@ function CampoRico({
       <h2 className="font-bold uppercase">{rotulo}</h2>
       {dica && <p className="mb-2 text-sm text-ufsj-gray">{dica}</p>}
       <div className="rounded-lg border border-ufsj-gray/40 bg-card">
-        <Barra editor={editor} />
+        {porSelecao ? (
+          <BarraCompetencias editor={editor} competencias={competencias} />
+        ) : (
+          <Barra editor={editor} />
+        )}
+        {porSelecao && vazio && (
+          <p className="px-3 pt-3 text-sm text-ufsj-gray/70">
+            Nenhuma competência selecionada.
+          </p>
+        )}
         <EditorContent editor={editor} />
       </div>
     </div>
@@ -595,12 +824,15 @@ export function EditorPlano({
   enviadoEm,
   parecerRevisao,
   disciplinas,
+  competenciasPpc,
   ofertaAtual,
   docentes,
   mostrarTutorial,
   bibliografia,
   children,
 }: {
+  /** Competências do PPC da disciplina (só Engenharia Civil). */
+  competenciasPpc?: string[];
   token: string;
   previewHref: string;
   inicial: {
@@ -643,7 +875,7 @@ export function EditorPlano({
   >(null);
   const [pedidoTutorial, setPedidoTutorial] = useState(0);
   // URL da prévia aberta no modal. Guarda a href com um sufixo de tempo para
-  // que cada abertura regenere o PDF em vez de reaproveitar o cache do iframe.
+  // que cada abertura regenere o PDF em vez de reaproveitar cache.
   const [previewUrl, setPreviewUrl] = useState<string | null>(null);
   const abrirPreview = useCallback(
     () =>
@@ -907,9 +1139,10 @@ export function EditorPlano({
             {inicial.competenciasHabilidades !== undefined && (
               <CampoRico
                 rotulo="Competências e Habilidades"
-                dica="Descreva as competências e habilidades que o aluno deverá desenvolver ao longo desta disciplina, conforme o quadro de competências do PPC."
+                dica="Selecione, na lista do PPC, as competências que o aluno deverá desenvolver ao longo desta disciplina."
                 name="competenciasHabilidades"
                 inicial={inicial.competenciasHabilidades}
+                competencias={competenciasPpc?.length ? competenciasPpc : undefined}
                 onChange={onChange}
               />
             )}
@@ -1078,10 +1311,11 @@ export function EditorPlano({
       )}
 
       {previewUrl && (
-        <PreviewPdf
-          href={previewUrl}
-          hrefDownload={`${previewUrl}&download=1`}
+        <PdfModal
+          url={previewUrl}
+          downloadHref={`${previewUrl}&download=1`}
           titulo={bloqueado ? "PDF do plano enviado" : "Prévia do PDF do plano"}
+          subtitulo="Gerado com os dados já salvos do plano."
           onClose={() => setPreviewUrl(null)}
         />
       )}

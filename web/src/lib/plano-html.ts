@@ -116,7 +116,28 @@ function tabelaHistorico(historico: EventoPlano[]): string {
   </table>`;
 }
 
+/**
+ * Data da validação do plano ("Plano validado" no trâmite), no formato
+ * dd/mm/aaaa e no fuso de Brasília, para o campo "Aprovado pelo Colegiado em".
+ * Só vale para o PDF oficial: enquanto o plano é preliminar o campo fica em
+ * branco, para preenchimento manual. Vale a validação mais recente.
+ */
+function dataAprovacaoColegiado(opts: OpcoesPlano): string | null {
+  if (opts.preliminar) return null;
+  const validado = [...(opts.historico ?? [])]
+    .reverse()
+    .find((e) => e.evento === "Plano validado");
+  if (!validado) return null;
+  return new Intl.DateTimeFormat("pt-BR", {
+    timeZone: "America/Sao_Paulo",
+    day: "2-digit",
+    month: "2-digit",
+    year: "numeric",
+  }).format(new Date(validado.data));
+}
+
 export function montarHtmlPlano(d: DadosPlano, opts: OpcoesPlano = {}): string {
+  const aprovadoEm = dataAprovacaoColegiado(opts);
   // O carimbo na tarja distingue duas cópias preliminares do mesmo plano: sem
   // ele, uma prévia antiga impressa é indistinguível da versão atual; a tabela
   // ao lado resume em que ponto do trâmite essa cópia foi tirada.
@@ -200,7 +221,12 @@ export function montarHtmlPlano(d: DadosPlano, opts: OpcoesPlano = {}): string {
     column-gap: 4pt;
     height: 100%;
   }
-  .campo-box .rotulo { align-self: flex-start; white-space: nowrap; }
+  /* Rótulo e valor nunca se partem no meio da palavra: overflow-wrap: normal
+     anula o anywhere do body, que deixava a coluna encolher até quebrar
+     Bacharelado em Bacharelad/o. A coluna passa a ter a largura do valor. */
+  .campo-box .rotulo,
+  .campo-box .valor { white-space: nowrap; overflow-wrap: normal; }
+  .campo-box .rotulo { align-self: flex-start; }
   .campo-box .valor { align-self: flex-end; margin-left: auto; text-align: right; }
   .secao {
     font-weight: bold;
@@ -243,18 +269,24 @@ export function montarHtmlPlano(d: DadosPlano, opts: OpcoesPlano = {}): string {
   ol.bib li { margin-bottom: 2pt; text-align: justify; }
   /* Quebras de página: o título de seção nunca fica órfão no pé da folha (vai
      junto com o começo do conteúdo), e uma referência não se parte no meio. */
-  tr.secao-linha { break-after: avoid; }
   ol.bib li, .conteudo table tr { break-inside: avoid; }
   /* O bloco de assinaturas é uma unidade: partido entre folhas, a linha do
      coordenador aparece solta no topo da página seguinte. */
   tr.assinaturas { break-inside: avoid; }
-  .assinaturas td { height: 76pt; vertical-align: bottom !important; }
+  /* Cada campo de assinatura deixa uma área livre acima da linha para o carimbo
+     da assinatura eletrônica (sou.gov/gov.br: caixa de ~7 cm x 2 cm com nome,
+     data e código de verificação). Nada é impresso nessa área. */
+  .assinaturas td { height: 132pt; vertical-align: bottom !important; }
   .linha-assinatura {
     border-top: 0.75pt solid #000;
     margin: 0 12pt;
     padding-top: 2pt;
     text-align: center;
+    /* Mesma altura nos dois campos (o do coordenador tem uma linha a mais), para
+       as linhas de assinatura ficarem na mesma altura. */
+    min-height: 44pt;
   }
+  .linha-assinatura .papel { display: block; }
   .aprovado { vertical-align: top !important; }
 </style>
 </head>
@@ -310,12 +342,20 @@ ${faixaPreliminar}
   <tr><td class="conteudo" colspan="6">${bibliografiaHtml(d.bibliografiaComplementar)}</td></tr>
   <tr class="assinaturas">
     <td colspan="3">
-      <div class="linha-assinatura">Docente Responsável</div>
+      <div class="linha-assinatura">${
+        d.docentes.length > 0
+          ? `${d.docentes.map((n) => esc(n)).join("<br>")}<br>`
+          : ""
+      }<span class="papel">Docente Responsável</span></div>
     </td>
     <td colspan="3" class="aprovado">
       <div style="height:100%; display:flex; flex-direction:column; justify-content:space-between;">
-        <div>Aprovado pelo Colegiado em&nbsp;&nbsp;&nbsp;&nbsp;/&nbsp;&nbsp;&nbsp;&nbsp;/</div>
-        <div class="linha-assinatura">${d.curso.nomeCoordenador ? `${esc(d.curso.nomeCoordenador)}<br>` : ""}Coordenador(a) do Curso de ${esc(d.curso.nome)}</div>
+        <div>Aprovado pelo Colegiado em ${
+          aprovadoEm
+            ? `<b>${esc(aprovadoEm)}</b>`
+            : "&nbsp;&nbsp;&nbsp;&nbsp;/&nbsp;&nbsp;&nbsp;&nbsp;/"
+        }</div>
+        <div class="linha-assinatura">${d.curso.nomeCoordenador ? `${esc(d.curso.nomeCoordenador)}<br>` : ""}<span class="papel">Coordenador(a) do Curso de ${esc(d.curso.nome)}</span></div>
       </div>
     </td>
   </tr>

@@ -459,10 +459,9 @@ export const tokenEdicao = pgTable("token_edicao", {
 });
 
 /**
- * PDF gerado: snapshot congelado de todos os campos + arquivo no Garage (S3).
- * Retenção: o ARQUIVO é apagado 1 ano após `geradoEm` (lib/retencao-pdf.ts) e
- * `arquivoRemovidoEm` é preenchido; o registro e o snapshot permanecem, então o
- * PDF pode ser gerado de novo a qualquer momento.
+ * LEGADO: o FAC não armazena mais PDFs gerados (preliminares/validados); eles
+ * são renderizados a cada pedido. Nada grava aqui; `lib/retencao-pdf.ts` apaga
+ * do Garage os arquivos restantes e preenche `arquivoRemovidoEm`.
  */
 export const planoPdf = pgTable("plano_pdf", {
   id: uuid("id").primaryKey().defaultRandom(),

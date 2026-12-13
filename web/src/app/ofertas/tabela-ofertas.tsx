@@ -3,6 +3,8 @@
 import { useMemo, useState, useTransition, type ReactNode } from "react";
 import { useBuscaUrl } from "@/components/use-busca-url";
 import { BuscaExpansivel } from "@/components/busca-expansivel";
+import { ChipCoringa } from "@/components/chips-filtro";
+import { FiltrosToggle } from "@/components/filtros-toggle";
 import { umDentre, useEstadoPersistido } from "@/components/estado-persistido";
 import { BotaoOrdenacao, DIRECOES, type Dir } from "@/components/ordenacao";
 import { novaOferta, removerAtribuicao } from "./actions";
@@ -59,9 +61,12 @@ export function TabelaOfertas({
   seletorCurso,
   semestreId,
   semestreRotulo,
+  cursoNome,
   conjuntosInfo,
   equivalentesPorId,
 }: {
+  /** Nome abreviado do curso, exibido no título da tabela. */
+  cursoNome: string;
   /** Disciplinas de cada PPC do curso, para a caixa de informações rápidas. */
   conjuntosInfo: ConjuntoDisciplinas[];
   equivalentesPorId: Record<string, ItemEquivalencia[]>;
@@ -104,6 +109,11 @@ export function TabelaOfertas({
   // Oferta recém-criada: a linha dela pisca em verde por 2s (ver globals.css).
   const [destaqueId, setDestaqueId] = useState<string | null>(null);
   const [busca, setBusca] = useBuscaUrl();
+  // Filtros (não persistidos): situação da oferta e períodos (null = todos).
+  const [situacao, setSituacao] = useState<"todas" | "ofertadas" | "nao">(
+    "todas",
+  );
+  const filtroAtivo = situacao !== "todas";
 
   // Modo "Nova turma de disciplina": clicar na linha de uma disciplina cria outra oferta dela.
   function criarOferta(l: LinhaOferta) {
@@ -126,13 +136,15 @@ export function TabelaOfertas({
   // As não ofertadas aparecem sempre (a coluna de oferta as distingue).
   const filtradas = useMemo(() => {
     const termo = normalizar(busca.trim());
-    if (!termo) return linhas;
-    return linhas.filter((l) =>
-      normalizar(
-        `${l.componenteCurricular}${l.turma} ${l.docentes.map((d) => d.nome).join(" ")}`,
-      ).includes(termo),
+    return linhas.filter(
+      (l) =>
+        (situacao === "todas" || l.ofertada === (situacao === "ofertadas")) &&
+        (!termo ||
+          normalizar(
+            `${l.componenteCurricular}${l.turma} ${l.docentes.map((d) => d.nome).join(" ")}`,
+          ).includes(termo)),
     );
-  }, [linhas, busca]);
+  }, [linhas, busca, situacao]);
 
   // Turmas da mesma disciplina ficam juntas e em ordem (A, B…).
   const porNome = (a: LinhaOferta, b: LinhaOferta) =>
@@ -194,6 +206,52 @@ export function TabelaOfertas({
             <col className="w-[16%]" />
           </colgroup>
           <thead>
+            <FiltrosToggle
+              tituloDestacado
+              titulo={`Ofertas do Semestre · ${cursoNome} · ${semestreRotulo}`}
+              colSpan={colunas + 1}
+              ativo={filtroAtivo}
+              aoFecharFiltros={() => {
+                setSituacao("todas");
+              }}
+              buscaTitulo={
+                <BuscaExpansivel
+                  valor={busca}
+                  onChange={setBusca}
+                  rotulo="Buscar oferta"
+                  placeholder="Buscar por disciplina ou professor…"
+                  larguraAberta="w-[min(18rem,calc(100vw-4rem))]"
+                />
+              }
+            >
+              <div className="space-y-1.5 text-center">
+                <span className="block text-xs font-medium uppercase tracking-wide text-ufsj-gray">
+                  Filtros - Situação da Oferta
+                </span>
+                <div className="flex flex-col items-center gap-2">
+                  <div className="flex flex-wrap items-center justify-center gap-1.5">
+                    <ChipCoringa
+                      ativo={situacao === "todas"}
+                      onClick={() => setSituacao("todas")}
+                    >
+                      Todas
+                    </ChipCoringa>
+                    <ChipCoringa
+                      ativo={situacao === "ofertadas"}
+                      onClick={() => setSituacao("ofertadas")}
+                    >
+                      Ofertadas
+                    </ChipCoringa>
+                    <ChipCoringa
+                      ativo={situacao === "nao"}
+                      onClick={() => setSituacao("nao")}
+                    >
+                      Não ofertadas
+                    </ChipCoringa>
+                  </div>
+                </div>
+              </div>
+            </FiltrosToggle>
             <tr className="border-b border-ufsj-gray/20 text-left text-xs uppercase tracking-wide text-ufsj-gray">
               <th className="px-4 py-3 font-semibold col-desktop">PPC</th>
               <th className="px-4 py-3 font-semibold">
@@ -277,7 +335,7 @@ export function TabelaOfertas({
                     {l.curriculo}
                   </td>
                   <td data-label="Período" className="inline-mobile whitespace-nowrap px-4 py-3 font-medium text-ink">
-                    {l.periodo}
+                    {/^\d/.test(l.periodo) ? l.periodo : "Optativa"}
                   </td>
                   <td className="px-4 py-3 font-medium">
                     {criando ? (
@@ -390,16 +448,6 @@ export function TabelaOfertas({
     >
       <div className="flex flex-wrap items-center gap-x-4 gap-y-3">
         {seletorCurso}
-        {/* Lupa à direita da linha dos seletores; ao expandir cresce para a esquerda. */}
-        <div className="ml-auto">
-          <BuscaExpansivel
-            valor={busca}
-            onChange={setBusca}
-            rotulo="Buscar oferta"
-            placeholder="Buscar por disciplina ou professor…"
-            larguraAberta="w-[min(24rem,calc(100vw-4rem))]"
-          />
-        </div>
       </div>
 
       {erroCriacao && (

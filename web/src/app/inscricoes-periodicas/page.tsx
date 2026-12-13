@@ -121,7 +121,7 @@ export default async function SolicitacoesPage({
     <>
       <main className="flex-1">
         <Topbar
-          titulo={`FAC - Inscrição Periódica${ativo ? ` - ${ativo.ano}/${ativo.numero}` : ""} - ${nomeCursoAbreviado(cursoAtivo.nome)}`}
+          titulo="FAC · Inscrição Periódica"
           subtitulo={
             <Link href="/inicio" className="hover:underline">
               ← Início
@@ -227,6 +227,8 @@ export default async function SolicitacoesPage({
             catalogoDisciplinas={catalogoDisciplinas}
             infoDisciplinas={infoDisciplinas}
             cursoSigla={cursoAtivo.sigla}
+            cursoNome={nomeCursoAbreviado(cursoAtivo.nome)}
+            semestreRotulo={ativo ? `${ativo.ano}/${ativo.numero}` : null}
           />
         </section>
       </main>

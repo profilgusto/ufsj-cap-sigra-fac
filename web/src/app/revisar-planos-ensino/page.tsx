@@ -54,9 +54,9 @@ export default async function RevisarPlanosEnsinoPage({
     semestreUrl,
   );
 
-  const cabecalho = (rotulo: string) => (
+  const cabecalho = () => (
     <Topbar
-      titulo={`FAC - Analisar Planos de Ensino${rotulo} - ${nomeCursoAbreviado(cursoAtivo.nome)}`}
+      titulo="FAC · Analisar Planos de Ensino"
       subtitulo={
         <Link href="/inicio" className="hover:underline">
           ← Início
@@ -69,7 +69,7 @@ export default async function RevisarPlanosEnsinoPage({
     return (
       <>
         <main className="flex-1">
-          {cabecalho("")}
+          {cabecalho()}
           <section className="mx-auto max-w-3xl space-y-6 px-6 py-16 text-center">
             <div className="flex justify-center">{seletorCurso}</div>
             <p className="text-ufsj-gray">
@@ -198,7 +198,7 @@ export default async function RevisarPlanosEnsinoPage({
   return (
     <>
       <main className="flex-1">
-        {cabecalho(` - ${ativo.ano}/${ativo.numero}`)}
+        {cabecalho()}
 
         {/* Só avisa quando há plano atribuído ao usuário na lista. */}
         {linhas.some((l) =>
@@ -233,6 +233,7 @@ export default async function RevisarPlanosEnsinoPage({
             usuarioId={usuario.id}
             semPdf={usuario.papel === "colegiado"}
             semestreRotulo={`${ativo.ano}/${ativo.numero}`}
+            cursoNome={nomeCursoAbreviado(cursoAtivo.nome)}
           />
         </section>
       </main>

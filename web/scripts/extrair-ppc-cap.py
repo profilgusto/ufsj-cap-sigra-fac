@@ -556,7 +556,7 @@ def principal():
             natureza = "Obrigatória" if re.match(r"^\d+º$", periodo) else "Optativa"
             avisos.append(f"p.{f['page']}: {nome}: natureza '{f.get('natureza')}' inválida; usei {natureza}")
         if natureza == "Optativa":
-            periodo = "–"
+            periodo = "-"
         d = {
             "componente_curricular": nome,
             "periodo": periodo or "–",

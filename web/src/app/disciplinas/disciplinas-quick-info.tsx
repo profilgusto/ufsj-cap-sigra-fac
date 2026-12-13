@@ -285,7 +285,6 @@ export function QuickInfoProvider({
     anoPpc: number | undefined,
     mostrarEquivalentes = true,
   ) => {
-    const outroAno = anoPpc === 2010 ? 2023 : 2010;
     const vazio =
       ids.length === 0 && (!bruto.trim() || chaveNome(bruto) === "nao ha");
     return (
@@ -323,7 +322,7 @@ export function QuickInfoProvider({
                         onClick={() => navegar(e.id)}
                         className="text-left text-ufsj-gray/60 hover:text-ufsj-gray hover:underline"
                       >
-                        {`${e.nome} - PPC ${outroAno}`}
+                        {`${e.nome} - PPC ${metaPpc.get(e.id) ?? ""}`}
                       </button>
                     </div>
                   ))}
@@ -342,7 +341,6 @@ export function QuickInfoProvider({
     if (!d) return null;
     const req = requisitos.get(caixa.id);
     const anoPpc = metaPpc.get(caixa.id);
-    const outroAno = anoPpc === 2010 ? 2023 : 2010;
     // Equivalentes da própria disciplina, exibidas sob o título.
     const equivalentes = anoPpc ? equivalentesPorId[caixa.id] ?? [] : [];
     const BOX_W = 288; // w-72
@@ -418,7 +416,7 @@ export function QuickInfoProvider({
                       onClick={() => navegar(e.id)}
                       className="text-center text-ufsj-gray hover:text-accent hover:underline"
                     >
-                      {`Equiv. PPC ${outroAno}: ${e.nome}`}
+                      {`Equiv. PPC ${metaPpc.get(e.id) ?? ""}: ${e.nome}`}
                     </button>
                   </li>
                 ))}

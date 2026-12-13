@@ -7,6 +7,7 @@ import { db, tables } from "@/db";
 import type { AcaoLog, EntidadeLog } from "@/db/schema";
 import { getUsuarioSessao, temPapel } from "@/lib/auth";
 import { classesBotao } from "@/components/botao";
+import { FiltrosToggle } from "@/components/filtros-toggle";
 
 
 export const metadata = { title: "Log de atividades" };
@@ -160,7 +161,7 @@ export default async function AtividadePage({
     <>
       <main className="flex-1">
         <Topbar
-          titulo="FAC - Log de atividades"
+          titulo="FAC · Log de atividades"
           subtitulo={
             <Link href="/inicio" className="hover:underline">
               ← Início
@@ -169,36 +170,47 @@ export default async function AtividadePage({
         />
 
         <section className="mx-auto max-w-5xl space-y-4 px-6 py-8">
-          <div className="flex flex-wrap items-center gap-2">
-            <Link
-              href={comParams(base, { entidade: null, pagina: 1 })}
-              className={`rounded-full border px-3 py-1 text-sm ${
-                entidade
-                  ? "border-ufsj-gray/40 text-ufsj-gray hover:border-ufsj-red hover:text-accent"
-                  : "border-ufsj-red font-bold text-accent"
-              }`}
-            >
-              Todas
-            </Link>
-            {ENTIDADES.map((e) => (
-              <Link
-                key={e.valor}
-                href={comParams(base, { entidade: e.valor, pagina: 1 })}
-                className={`rounded-full border px-3 py-1 text-sm ${
-                  entidade === e.valor
-                    ? "border-ufsj-red font-bold text-accent"
-                    : "border-ufsj-gray/40 text-ufsj-gray hover:border-ufsj-red hover:text-accent"
-                }`}
-              >
-                {e.rotulo}
-              </Link>
-            ))}
-          </div>
-
           <div className="overflow-x-auto rounded-lg border border-ufsj-gray/30 bg-card shadow-sm">
             <table className="tabela-cards w-full text-sm">
-              <thead className="col-desktop border-b border-ufsj-gray/20 text-left text-ufsj-gray">
-                <tr>
+              <thead className="border-b border-ufsj-gray/20 text-left text-ufsj-gray">
+                <FiltrosToggle
+                  tituloDestacado
+                  titulo="Log de atividades"
+                  colSpan={4}
+                  ativo={Boolean(entidade)}
+                >
+                  <div className="space-y-1.5 text-center">
+                    <span className="block text-xs font-medium uppercase tracking-wide text-ufsj-gray">
+                      Filtros - Tipo de registro
+                    </span>
+                    <div className="flex flex-wrap items-center justify-center gap-1.5">
+                      <Link
+                        href={comParams(base, { entidade: null, pagina: 1 })}
+                        className={`rounded-full border px-4 py-1.5 text-sm transition-colors ${
+                          entidade
+                            ? "border-ufsj-gray/30 bg-transparent text-ink hover:bg-ufsj-gray/10"
+                            : "border-ufsj-gray bg-ufsj-gray font-bold text-surface"
+                        }`}
+                      >
+                        Todas
+                      </Link>
+                      {ENTIDADES.map((e) => (
+                        <Link
+                          key={e.valor}
+                          href={comParams(base, { entidade: e.valor, pagina: 1 })}
+                          className={`rounded-full border px-4 py-1.5 text-sm transition-colors ${
+                            entidade === e.valor
+                              ? "border-ufsj-gray bg-ufsj-gray font-bold text-surface"
+                              : "border-ufsj-gray/30 bg-transparent text-ink hover:bg-ufsj-gray/10"
+                          }`}
+                        >
+                          {e.rotulo}
+                        </Link>
+                      ))}
+                    </div>
+                  </div>
+                </FiltrosToggle>
+                <tr className="col-desktop">
                   <th className="whitespace-nowrap px-4 py-3 font-medium">
                     Quando
                   </th>
@@ -209,7 +221,7 @@ export default async function AtividadePage({
               </thead>
               <tbody className="divide-y divide-ufsj-gray/15">
                 {eventos.map((e) => (
-                  <tr key={e.id} className="align-top">
+                  <tr key={e.id} className="align-top hover:bg-titulo-tabela">
                     <td className="inline-mobile whitespace-nowrap px-4 py-3 text-ufsj-gray">
                       {fmtData.format(e.criadoEm)}
                     </td>

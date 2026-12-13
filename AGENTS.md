@@ -19,6 +19,7 @@ Convenções que não se quebram:
 - HTML do professor só entra no banco via `sanitizarHtmlEditor`.
 - O JWT do link de edição **não é guardado**: só `jwt_jti` + `expira_em`; o link é reassinado por `assinarTokenEdicao` (`src/lib/token.ts`).
 - Uma disciplina pode ter **várias ofertas** (turmas) no semestre: `oferta` não tem unique em (disciplina, semestre) nem coluna de turma. O rótulo " - Turma A/B…" é derivado da ordem de `criado_em` (`sufixosDeTurma` em `src/lib/oferta.ts`) e só aparece com mais de uma; sempre ache a oferta por `ofertaId`, nunca por (disciplina, semestre). A idempotência de `ofertarObrigatorias` é feita no código (a migration `0043` removeu a unique).
+- **PDFs**: o FAC não armazena PDF preliminar nem validado; só os assinados enviados pelos usuários (`plano_assinado`). Todo pedido de PDF é renderizado na hora (`gerarPdfAoVivo` em `src/lib/gerar-pdf.ts`). `plano_pdf` é tabela legada, sem novas escritas.
 - Fluxos públicos com código por e-mail usam `conferirCodigoAtomico` + `excedeuLimite`/`registrarTentativa`.
 
 ---
@@ -128,6 +129,16 @@ $OFERTAR            # grava
 #       node scripts/corrigir-extracoes-ppc.ts --dry && node scripts/corrigir-extracoes-ppc.ts
 #       node scripts/gravar-equivalencias-ppc.ts
 #     (a imagem fac-tools precisa de data/ montado em /data → ajuste o caminho ../../data)
+#
+# 4d. Equivalências de TODOS os cursos com dois PPCs (Bioprocessos 2018↔2023, Civil
+#     2018↔2023, Química 2017↔2023, Telecom 2010↔2024; Mecatrônica vem do
+#     `seed:equivalencias`). Sem isto a visão "Equivalências" de /disciplinas fica
+#     vazia. Lê data/equivalencias-ppc/*.json (commitados); idempotente. Aborta sem
+#     gravar nada se algum nome não existir no PPC do banco. Rode --dry antes:
+#       node scripts/gravar-equivalencias-ppc.ts --dry
+#       node scripts/gravar-equivalencias-ppc.ts
+#     (Computação só tem o PPC 2025: sem equivalências por enquanto. Ao cadastrar um
+#     novo PPC, crie o JSON data/equivalencias-ppc/<curso>-<antigo>-<novo>.json.)
 
 # 5. subir tudo
 $COMPOSE up -d pdf-worker web
@@ -173,7 +184,7 @@ O restore **apaga e recria** as tabelas e sobrescreve objetos do bucket com a me
 - **Antivírus dos anexos** (recomendado): `ANTIVIRUS_ENABLED=true` no `.env` e `$COMPOSE --profile antivirus up -d` (~1 GB de RAM). `ANTIVIRUS_REQUIRED=true` faz o envio falhar se o ClamAV cair (padrão: fail-open com aviso no log).
 - **Dependências**: `cd web && npm audit --omit=dev` a cada release; atualize `next` com prioridade (já houve CVEs críticos de RCE).
 - **Logs**: `$COMPOSE logs -f web`. A trilha de auditoria da app fica em `log_atividade` (tela `/atividade`); contém e-mail e matrícula de discentes — defina retenção (LGPD).
-- **PDFs** são apagados do Garage após 1 ano (agendador); o registro e o snapshot permanecem.
+- **PDFs** gerados não são armazenados; o agendador só apaga do Garage os resquícios legados de `plano_pdf`.
 - **Imagens `latest`** (`clamav`, `mailpit` no dev): fixe uma tag testada antes de depender delas em produção.
 
 ## 7. Pendências conhecidas (não bloqueiam o deploy)

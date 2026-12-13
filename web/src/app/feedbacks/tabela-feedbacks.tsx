@@ -1,5 +1,6 @@
 "use client";
 
+import { ChipCoringa } from "@/components/chips-filtro";
 import { FiltrosToggle } from "@/components/filtros-toggle";
 import { useEstadoPersistido } from "@/components/estado-persistido";
 import type { StatusFeedback } from "@/db/schema";
@@ -12,30 +13,6 @@ type Filtro = "todos" | StatusFeedback;
 
 const ehFiltro = (v: unknown) =>
   v === "todos" || STATUS.some((s) => s === v);
-
-function ChipFiltro({
-  ativo,
-  onClick,
-  children,
-}: {
-  ativo: boolean;
-  onClick: () => void;
-  children: React.ReactNode;
-}) {
-  return (
-    <button
-      type="button"
-      onClick={onClick}
-      className={`rounded-full border px-4 py-1.5 text-sm ${
-        ativo
-          ? "border-ufsj-red dark:border-accent font-bold text-accent"
-          : "border-ufsj-gray/30 dark:border-ufsj-gray/50 text-ufsj-gray/70 dark:text-ufsj-gray hover:border-ufsj-red hover:text-accent"
-      }`}
-    >
-      {children}
-    </button>
-  );
-}
 
 /**
  * Tabela de feedbacks. O chip "Filtros" da linha de título expande os chips de
@@ -63,6 +40,7 @@ export function TabelaFeedbacks({
       <table className="w-full text-sm">
         <thead>
           <FiltrosToggle
+            tituloDestacado
             titulo="Feedbacks"
             colSpan={4}
             ativo={filtro !== "todos"}
@@ -72,20 +50,20 @@ export function TabelaFeedbacks({
                 Filtros - Estado
               </span>
               <div className="flex flex-wrap items-center justify-center gap-1.5">
-                <ChipFiltro
+                <ChipCoringa
                   ativo={filtro === "todos"}
                   onClick={() => setFiltro("todos")}
                 >
                   Todos ({feedbacks.length})
-                </ChipFiltro>
+                </ChipCoringa>
                 {STATUS.map((s) => (
-                  <ChipFiltro
+                  <ChipCoringa
                     key={s}
                     ativo={filtro === s}
                     onClick={() => setFiltro(s)}
                   >
                     {ROTULO_STATUS[s]} ({contagem(s)})
-                  </ChipFiltro>
+                  </ChipCoringa>
                 ))}
               </div>
             </div>

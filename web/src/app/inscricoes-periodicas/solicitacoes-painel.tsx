@@ -32,7 +32,12 @@ export function SolicitacoesPainel({
   catalogoDisciplinas,
   infoDisciplinas,
   cursoSigla,
+  cursoNome,
+  semestreRotulo,
 }: {
+  /** Nome abreviado do curso e semestre exibido, no título da tabela. */
+  cursoNome: string;
+  semestreRotulo: string | null;
   solicitacoes: Solicitacao[];
   statusSel: Selecao<StatusSolicitacao>;
   tipoSel: Selecao<TipoSolicitacao>;
@@ -70,10 +75,10 @@ export function SolicitacoesPainel({
               key={valor}
               type="button"
               onClick={() => setAba(valor)}
-              className={`rounded-full border px-4 py-1.5 text-sm font-medium ${
+              className={`rounded-full border px-4 py-1.5 text-sm font-medium transition-colors ${
                 aba === valor
-                  ? "border-ufsj-red font-bold text-accent"
-                  : "border-ufsj-gray/40 text-ufsj-gray hover:border-ufsj-red hover:text-accent"
+                  ? "border-ufsj-gray bg-ufsj-gray font-bold text-surface"
+                  : "border-ufsj-gray/40 text-ufsj-gray hover:border-ufsj-gray hover:text-ink"
               }`}
             >
               {rotulo}
@@ -86,6 +91,7 @@ export function SolicitacoesPainel({
             solicitacoes={solicitacoes}
             statusSel={statusSel}
             tipoSel={tipoSel}
+            titulo={`Inscrição Periódica · ${cursoNome}${semestreRotulo ? ` · ${semestreRotulo}` : ""}`}
           />
         ) : (
           <VisaoDisciplinas

@@ -38,7 +38,7 @@ export function iniciarAgendadorProgramacao() {
     } catch (erro) {
       console.error("[agendador] falha ao purgar tentativas de acesso:", erro);
     }
-    // Retenção de 1 ano dos PDFs gerados (os assinados são permanentes).
+    // Limpa do Garage os PDFs gerados legados (só os assinados são guardados).
     if (Date.now() - ultimaRetencao >= INTERVALO_RETENCAO_MS) {
       ultimaRetencao = Date.now();
       try {

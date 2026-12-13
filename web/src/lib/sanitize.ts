@@ -18,7 +18,9 @@ export function sanitizarHtmlEditor(html: string): string {
       td: ["colspan", "rowspan"],
       // único estilo inline aceito: o recuo de parágrafo feito com TAB, que
       // precisa chegar até o HTML do PDF (ver a extensão `Recuo` do editor)
-      p: ["style"],
+      // `data-competencia` marca o parágrafo que o editor mostra como card de
+      // competência do PPC (extensão `Competencia`)
+      p: ["style", "data-competencia"],
     },
     allowedStyles: {
       p: { "padding-left": [/^\d+(\.\d+)?ch$/] },

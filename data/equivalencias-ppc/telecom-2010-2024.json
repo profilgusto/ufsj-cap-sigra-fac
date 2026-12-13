@@ -1,0 +1,419 @@
+{
+ "curso": "telecom",
+ "anoAntigo": 2010,
+ "anoNovo": 2024,
+ "pares": [
+  {
+   "antigos": [
+    "Algoritmos e Estruturas de Dados I"
+   ],
+   "novos": [
+    "Algoritmos e Estruturas de Dados I"
+   ]
+  },
+  {
+   "antigos": [
+    "Algoritmos e Estruturas de Dados II"
+   ],
+   "novos": [
+    "Algoritmos e Estruturas de Dados II"
+   ]
+  },
+  {
+   "antigos": [
+    "Análise de sinais e sistemas"
+   ],
+   "novos": [
+    "Análise de sinais e sistemas"
+   ]
+  },
+  {
+   "antigos": [
+    "Antenas"
+   ],
+   "novos": [
+    "Antenas"
+   ]
+  },
+  {
+   "antigos": [
+    "Cálculo diferencial e integral I"
+   ],
+   "novos": [
+    "Cálculo diferencial e integral I"
+   ]
+  },
+  {
+   "antigos": [
+    "Cálculo diferencial e integral II"
+   ],
+   "novos": [
+    "Cálculo diferencial e integral II"
+   ]
+  },
+  {
+   "antigos": [
+    "Cálculo diferencial e integral III"
+   ],
+   "novos": [
+    "Cálculo diferencial e integral III"
+   ]
+  },
+  {
+   "antigos": [
+    "Cálculo Numérico"
+   ],
+   "novos": [
+    "Cálculo Numérico"
+   ]
+  },
+  {
+   "antigos": [
+    "Ciência, tecnologia e sociedade"
+   ],
+   "novos": [
+    "Ciência, tecnologia e sociedade"
+   ]
+  },
+  {
+   "antigos": [
+    "Circuitos Elétricos I"
+   ],
+   "novos": [
+    "Circuitos Elétricos I"
+   ]
+  },
+  {
+   "antigos": [
+    "Circuitos Elétricos II"
+   ],
+   "novos": [
+    "Circuitos Elétricos II"
+   ]
+  },
+  {
+   "antigos": [
+    "Eletromagnetismo"
+   ],
+   "novos": [
+    "Eletromagnetismo"
+   ]
+  },
+  {
+   "antigos": [
+    "Eletrônica I"
+   ],
+   "novos": [
+    "Eletrônica I"
+   ]
+  },
+  {
+   "antigos": [
+    "Eletrônica II"
+   ],
+   "novos": [
+    "Eletrônica II"
+   ]
+  },
+  {
+   "antigos": [
+    "Eletrônica aplicada"
+   ],
+   "novos": [
+    "Eletrônica aplicada"
+   ]
+  },
+  {
+   "antigos": [
+    "Estatística e probabilidade"
+   ],
+   "novos": [
+    "Estatística e probabilidade"
+   ]
+  },
+  {
+   "antigos": [
+    "Fundamentos de física moderna"
+   ],
+   "novos": [
+    "Fundamentos de física moderna"
+   ]
+  },
+  {
+   "antigos": [
+    "Geometria Analítica e Álgebra Linear"
+   ],
+   "novos": [
+    "Geometria Analítica e Álgebra Linear"
+   ]
+  },
+  {
+   "antigos": [
+    "Introdução a Engenharia de Telecomunicações"
+   ],
+   "novos": [
+    "Introdução a Engenharia de Telecomunicações"
+   ]
+  },
+  {
+   "antigos": [
+    "Materiais Elétricos e Magnéticos"
+   ],
+   "novos": [
+    "Materiais Elétricos e Magnéticos"
+   ]
+  },
+  {
+   "antigos": [
+    "Medidas elétricas para telecomunicações"
+   ],
+   "novos": [
+    "Medidas elétricas para telecomunicações"
+   ]
+  },
+  {
+   "antigos": [
+    "Metodologia Científica"
+   ],
+   "novos": [
+    "Metodologia Científica"
+   ]
+  },
+  {
+   "antigos": [
+    "Microprocessadores"
+   ],
+   "novos": [
+    "Microprocessadores"
+   ]
+  },
+  {
+   "antigos": [
+    "Processamento de áudio e vídeo"
+   ],
+   "novos": [
+    "Processamento de áudio e vídeo"
+   ]
+  },
+  {
+   "antigos": [
+    "Processamento digital de sinais"
+   ],
+   "novos": [
+    "Processamento digital de sinais"
+   ]
+  },
+  {
+   "antigos": [
+    "Processamento e transmissão digital de informação"
+   ],
+   "novos": [
+    "Processamento e transmissão digital de informação"
+   ]
+  },
+  {
+   "antigos": [
+    "Processos estocásticos para engenheiro"
+   ],
+   "novos": [
+    "Processos estocásticos para engenheiro"
+   ]
+  },
+  {
+   "antigos": [
+    "Propagação"
+   ],
+   "novos": [
+    "Propagação"
+   ]
+  },
+  {
+   "antigos": [
+    "Química Geral"
+   ],
+   "novos": [
+    "Química Geral"
+   ]
+  },
+  {
+   "antigos": [
+    "Química Geral Experimental"
+   ],
+   "novos": [
+    "Química Geral Experimental"
+   ]
+  },
+  {
+   "antigos": [
+    "Redes de computadores"
+   ],
+   "novos": [
+    "Redes de computadores"
+   ]
+  },
+  {
+   "antigos": [
+    "Sistemas digitais"
+   ],
+   "novos": [
+    "Sistemas digitais"
+   ]
+  },
+  {
+   "antigos": [
+    "Telefonia"
+   ],
+   "novos": [
+    "Telefonia"
+   ]
+  },
+  {
+   "antigos": [
+    "Telefonia celular"
+   ],
+   "novos": [
+    "Telefonia celular"
+   ]
+  },
+  {
+   "antigos": [
+    "Comunicações ópticas"
+   ],
+   "novos": [
+    "Comunicações Ópticas"
+   ]
+  },
+  {
+   "antigos": [
+    "Economia e Administração para Engenheiros"
+   ],
+   "novos": [
+    "Empreendedorismo, administração e economia para engenheiros"
+   ]
+  },
+  {
+   "antigos": [
+    "Equações diferenciais A"
+   ],
+   "novos": [
+    "Equações diferenciais"
+   ]
+  },
+  {
+   "antigos": [
+    "Fenômenos Mecânicos"
+   ],
+   "novos": [
+    "Fenômenos Mecânicos",
+    "Laboratório de Fenômenos Mecânicos - Prática"
+   ]
+  },
+  {
+   "antigos": [
+    "Fenômenos Eletromagnéticos"
+   ],
+   "novos": [
+    "Fenômenos eletromagnéticos",
+    "Laboratório de Fenômenos Eletromagnéticos"
+   ]
+  },
+  {
+   "antigos": [
+    "Fenômenos térmicos ondulatórios e fluídos"
+   ],
+   "novos": [
+    "Fenômenos térmicos, ondulatórios e fluidos",
+    "Laboratório de Fenômenos térmicos, ondulatórios e fluidos"
+   ]
+  },
+  {
+   "antigos": [
+    "Indivíduos, grupos e sociedade global"
+   ],
+   "novos": [
+    "Filosofia da Ciência"
+   ]
+  },
+  {
+   "antigos": [
+    "Meio ambiente e gestão para sustentabilidade"
+   ],
+   "novos": [
+    "Meio ambiente e gestão para a sustentabilidade"
+   ]
+  },
+  {
+   "antigos": [
+    "Microondas"
+   ],
+   "novos": [
+    "Micro-ondas"
+   ]
+  },
+  {
+   "antigos": [
+    "Princípios de comunicações"
+   ],
+   "novos": [
+    "Princípios de Comunicações"
+   ]
+  },
+  {
+   "antigos": [
+    "Programação orientada a objeto"
+   ],
+   "novos": [
+    "Programação orientada a objetos"
+   ]
+  },
+  {
+   "antigos": [
+    "Projeto e Computação gráfica I"
+   ],
+   "novos": [
+    "Projeto e computação gráfica"
+   ]
+  },
+  {
+   "antigos": [
+    "Redes de comunicações de dados"
+   ],
+   "novos": [
+    "Redes de comunicações de dados"
+   ]
+  },
+  {
+   "antigos": [
+    "Redes de comunicações sem fio"
+   ],
+   "novos": [
+    "Redes de comunicação sem fio"
+   ]
+  },
+  {
+   "antigos": [
+    "Sistemas de rádiodifuão e radioenlace"
+   ],
+   "novos": [
+    "Sistemas de radiodifusão e radioenlace"
+   ]
+  },
+  {
+   "antigos": [
+    "Teoria da informação e da codificação"
+   ],
+   "novos": [
+    "Teoria da informação e codificação"
+   ]
+  },
+  {
+   "antigos": [
+    "Métodos matemáticos",
+    "Equações diferenciais B"
+   ],
+   "novos": [
+    "Métodos matemáticos"
+   ]
+  }
+ ]
+}

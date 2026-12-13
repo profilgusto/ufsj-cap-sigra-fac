@@ -17,7 +17,10 @@ import {
   podeEditarCurso,
 } from "@/lib/auth";
 import { cursoDaDisciplina } from "@/lib/cursos";
-import { ehDisciplinaOptativa } from "@/lib/disciplina-optativa";
+import {
+  ehDisciplinaOptativa,
+  periodoDaDisciplina,
+} from "@/lib/disciplina-optativa";
 import { renderizarPdf } from "@/lib/gerar-pdf";
 import type { DadosPlano } from "@/lib/plano-html";
 import { candidatasDe } from "./requisitos";
@@ -380,7 +383,7 @@ export async function previsualizarPlanoDisciplina(
       nomeCoordenador: linha.curso.nomeCoordenador,
     },
     disciplina: texto("componenteCurricular"),
-    periodo: texto("periodo"),
+    periodo: periodoDaDisciplina(texto("natureza"), texto("periodo")),
     curriculo: String(linha.ppc.ano),
     unidadeAcademica: texto("unidadeAcademica"),
     grau: texto("grau"),
@@ -448,6 +451,7 @@ export async function criarDisciplina(
       .insert(tables.disciplina)
       .values({
         ...rest,
+        periodo: periodoDaDisciplina(rest.natureza, rest.periodo),
         ...normalizarCh(chTeorica, chPratica),
         curriculo: String(ppcRow.ano),
         paginaPpc: null,
@@ -519,6 +523,7 @@ export async function atualizarDisciplina(
       .update(tables.disciplina)
       .set({
         ...rest,
+        periodo: periodoDaDisciplina(rest.natureza, rest.periodo),
         ...normalizarCh(chTeorica, chPratica),
         curriculo: String(ppcRow.ano),
       })

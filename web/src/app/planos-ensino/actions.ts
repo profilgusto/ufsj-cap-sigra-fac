@@ -23,8 +23,6 @@ import { cursoUsaCompetencias } from "@/lib/competencias";
 import { cursoDaOferta, cursoPorId } from "@/lib/cursos";
 import {
   coletarDadosPlano,
-  garantirPdfOferta,
-  gerarPdfOferta,
   historicoPlano,
   nomeArquivoPlano,
   renderizarPdf,
@@ -195,6 +193,7 @@ export async function reinicializarSelecionados(
  */
 async function zerarOferta(ofertaId: string) {
   const agora = new Date();
+  // PDFs gerados não são armazenados; nada a apagar além de resquícios legados.
   const pdfs = await db
     .select({ minioKey: tables.planoPdf.minioKey })
     .from(tables.planoPdf)
@@ -716,7 +715,6 @@ export async function finalizarPlano(
     descricao: `Plano finalizado — ${await rotuloOferta(ofertaId)}`,
   });
 
-  await gerarPdfOferta(ofertaId);
   await avisarDocentesPlanoValidado(ofertaId, cursoId);
 
   revalidatePath("/planos-ensino");
@@ -726,9 +724,8 @@ export async function finalizarPlano(
 /**
  * Avisa cada docente da oferta de que o plano foi validado, anexando o PDF
  * PRELIMINAR — é a versão que traz a tarja com o histórico completo do trâmite
- * (submissões, devoluções e a validação). O PDF é renderizado aqui, e não
- * reaproveitado do arquivado, porque o snapshot guardado é o oficial (sem
- * tarja), que segue para a coleta de assinaturas.
+ * (submissões, devoluções e a validação). O PDF é renderizado aqui na
+ * hora: o FAC não armazena PDFs gerados.
  *
  * Uma falha no email (SMTP fora do ar, PDF que não renderiza) não desfaz a
  * validação, que já está gravada: fica só no log do servidor.
@@ -903,10 +900,8 @@ export async function coletarLoteParaAssinatura(
     });
   }
 
-  // Sem isso o ZIP poderia servir um PDF anterior à validação/coleta (ou nem
-  // existir, se ninguém tivesse baixado o plano ainda).
+  // O ZIP é renderizado na hora pela rota do lote (PDFs não são armazenados).
   const paraZip = [...coletadas, ...jaColetados];
-  for (const id of paraZip) await garantirPdfOferta(id);
 
   revalidatePath("/planos-ensino");
   return { ok: true, ofertaIds: paraZip };

@@ -9,6 +9,10 @@ import { BibliografiaEditor } from "./bibliografia-editor";
 import { classesBotao } from "@/components/botao";
 import { PreviaPlano } from "./previa-plano";
 import { ConfirmarSaida } from "@/components/confirmar-saida";
+import {
+  PERIODO_OPTATIVA,
+  periodoDaDisciplina,
+} from "@/lib/disciplina-optativa";
 
 type PpcOption = { id: string; ano: number; rotulo: string };
 
@@ -139,7 +143,12 @@ export function DisciplinaForm({
   // Valores do formulário capturados ao pedir a prévia do plano de ensino.
   const [previa, setPrevia] = useState<FormData | null>(null);
   const [natureza, setNatureza] = useState(defaults?.natureza ?? "Optativa");
-  const [periodo, setPeriodo] = useState(defaults?.periodo ?? "Optativa");
+  const [periodo, setPeriodo] = useState(
+    periodoDaDisciplina(
+      defaults?.natureza ?? "Optativa",
+      defaults?.periodo ?? PERIODO_OPTATIVA,
+    ),
+  );
   // O PPC é controlado para filtrar os equivalentes ao currículo oposto.
   const [ppcId, setPpcId] = useState(
     defaults?.ppcId ?? ppcSelecionado ?? ppcs.at(-1)?.id ?? "",
@@ -201,11 +210,11 @@ export function DisciplinaForm({
             onChange={(e) => {
               const nova = e.target.value;
               setNatureza(nova);
-              // Optativa não tem período fixo — seleciona "Optativa" automaticamente.
-              // Obrigatória precisa de um período numérico: sai do "Optativa".
+              // Optativa não tem período: grava "-" automaticamente.
+              // Obrigatória precisa de um período numérico: sai do "-".
               setPeriodo(
                 nova === "Optativa"
-                  ? "Optativa"
+                  ? PERIODO_OPTATIVA
                   : /^\d/.test(periodo)
                     ? periodo
                     : "1º",
@@ -226,9 +235,9 @@ export function DisciplinaForm({
             className={inputCls}
           >
             {natureza === "Optativa" ? (
-              // Optativa não tem período: o valor gravado continua "Optativa"
-              // (é o que agrupa a disciplina em "Optativas"), exibido como "-".
-              <option value="Optativa">-</option>
+              // Optativa não tem período: o valor gravado é "-" (o servidor
+              // também força, independentemente do que vier do formulário).
+              <option value={PERIODO_OPTATIVA}>-</option>
             ) : (
               PERIODOS.filter((p) => /^\d/.test(p)).map((p) => (
                 <option key={p} value={p}>

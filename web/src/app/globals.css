@@ -17,6 +17,7 @@
   --color-card: #ffffff; /* superfícies elevadas (cartões, painéis) */
   --color-ink: #373435; /* texto principal */
   --color-accent: #c2393e; /* vermelho UFSJ como texto/link */
+  --color-titulo-tabela: #f1f0f0; /* fundo da barra de título das tabelas: um pouco além do card (#fff) */
 }
 
 /* Sem isto, controles nativos (o popup de opções do <select>, scrollbars)
@@ -35,6 +36,7 @@
   --color-card: #262425;
   --color-ink: #ecebeb;
   --color-accent: #ef7176;
+  --color-titulo-tabela: #302e2f; /* um pouco acima do card (#262425) */
   /* O cinza de marca (#727376) dá só ~3,5:1 sobre o fundo escuro e fazia
      botões/chips de contorno cinza parecerem desabilitados. Clareado aqui, vale
      para todo text-/border-/bg-ufsj-gray do tema escuro (~7:1 no texto). */
@@ -122,6 +124,17 @@ body {
 }
 .destaque-linha-nova {
   animation: destaque-linha-nova 2s linear;
+}
+
+/* Card de competência clicado no modal de seleção: pulso rápido de cor no
+   fundo, que volta sozinho ao fundo real do card (sem keyframe final). */
+@keyframes card-clicado {
+  0% {
+    background-color: color-mix(in srgb, var(--color-ufsj-gray) 50%, transparent);
+  }
+}
+.card-clicado {
+  animation: card-clicado 0.35s ease-out;
 }
 
 /* `color-scheme` sozinho não é suficiente em todo navegador/SO para o popup

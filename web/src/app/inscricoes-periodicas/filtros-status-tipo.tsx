@@ -51,10 +51,10 @@ function Pill({
   return (
     <Link
       href={href}
-      className={`rounded-full border px-2.5 py-0.5 text-xs ${
+      className={`rounded-full border px-2.5 py-0.5 text-xs transition-colors ${
         ativo
-          ? "border-ufsj-red font-bold text-accent"
-          : "border-ufsj-gray/40 text-ufsj-gray hover:border-ufsj-red hover:text-accent"
+          ? "border-ufsj-gray bg-ufsj-gray font-bold text-surface"
+          : "border-ufsj-gray/30 bg-transparent text-ink hover:bg-ufsj-gray/10"
       }`}
     >
       {children}
@@ -76,10 +76,10 @@ function PillCoringa({
   return (
     <Link
       href={href}
-      className={`rounded-full border px-2 py-0.5 text-xs ${
+      className={`rounded-full border px-2 py-0.5 text-xs transition-colors ${
         ativo
-          ? "border-ufsj-red font-bold text-accent"
-          : "border-ufsj-gray/30 text-ufsj-gray/70 hover:border-ufsj-red hover:text-accent"
+          ? "border-ufsj-gray bg-ufsj-gray font-bold text-surface"
+          : "border-ufsj-gray/30 bg-transparent text-ink hover:bg-ufsj-gray/10"
       }`}
     >
       {children}

@@ -33,7 +33,7 @@ export default async function FeedbacksPage() {
     <>
       <main className="flex-1">
         <Topbar
-          titulo="FAC - Feedbacks"
+          titulo="FAC · Feedbacks"
           subtitulo={
             <Link href="/inicio" className="hover:underline">
               ← Início

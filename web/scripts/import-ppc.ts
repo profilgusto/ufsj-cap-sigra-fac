@@ -83,7 +83,7 @@ for (const d of data.disciplinas) {
   const values = {
     ppcId: ppcRow.id,
     componenteCurricular: d.componente_curricular,
-    periodo: d.periodo,
+    periodo: d.natureza === "Optativa" ? "-" : d.periodo,
     curriculo: d.curriculo,
     unidadeAcademica: d.unidade_academica,
     grau: d.grau,

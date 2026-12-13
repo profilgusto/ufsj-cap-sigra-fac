@@ -11,6 +11,7 @@ import {
   ROTULO_STATUS,
   tipoLabel,
 } from "@/lib/solicitacoes";
+import { BuscaExpansivel } from "@/components/busca-expansivel";
 import { FiltrosToggle } from "@/components/filtros-toggle";
 import { useToast } from "@/components/toast";
 import { AcoesSolicitacao } from "./acoes-solicitacao";
@@ -80,7 +81,10 @@ export function TabelaSolicitacoes({
   solicitacoes,
   statusSel,
   tipoSel,
+  titulo,
 }: {
+  /** Título da barra da tabela (curso e semestre). */
+  titulo: string;
   solicitacoes: Solicitacao[];
   statusSel: Selecao<StatusSolicitacao>;
   tipoSel: Selecao<TipoSolicitacao>;
@@ -151,30 +155,19 @@ export function TabelaSolicitacoes({
         <table className="tabela-cards w-full text-sm">
           <thead className="border-b border-ufsj-gray/20 text-left text-ufsj-gray">
             <FiltrosToggle
-              titulo="Solicitações recebidas"
+              tituloDestacado
+              titulo={titulo}
               colSpan={6}
               ativo={filtroAtivo}
-              busca={{
-                rotulo: "Busca discente",
-                ativo: busca.trim() !== "",
-                children: (
-                  <div className="space-y-1.5">
-                    <span className="block text-xs font-medium uppercase tracking-wide text-ufsj-gray">
-                      Busca por discente
-                    </span>
-                    <input
-                      id="busca-discente"
-                      name="q"
-                      aria-label="Busca por discente"
-                      type="search"
-                      value={busca}
-                      onChange={(e) => setBusca(e.target.value)}
-                      placeholder="Nome, matrícula ou e-mail do discente…"
-                      className="w-full max-w-md rounded border border-ufsj-gray/40 px-3 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-ufsj-red/40"
-                    />
-                  </div>
-                ),
-              }}
+              buscaTitulo={
+                <BuscaExpansivel
+                  valor={busca}
+                  onChange={setBusca}
+                  rotulo="Buscar discente"
+                  placeholder="Nome, matrícula ou e-mail do discente…"
+                  larguraAberta="w-[min(18rem,calc(100vw-4rem))]"
+                />
+              }
             >
               <FiltrosStatusTipo statusSel={statusSel} tipoSel={tipoSel} />
             </FiltrosToggle>
@@ -225,7 +218,7 @@ export function TabelaSolicitacoes({
             {ordenadas.map((s) => (
               <tr
                 key={s.id}
-                className={`align-top ${s.respondidaEm ? "bg-ufsj-gray/10 opacity-60" : ""}`}
+                className={`align-top ${s.respondidaEm ? "bg-ufsj-gray/10 opacity-60" : "hover:bg-titulo-tabela"}`}
               >
                 <td data-label="Protocolo" className="inline-mobile whitespace-nowrap px-4 py-3 font-mono text-xs">
                   <button

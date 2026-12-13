@@ -102,8 +102,8 @@ export function ChipToggle({
       title={rotulo}
       className={`flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-medium transition-colors ${
         aberto || destacado
-          ? "border-ufsj-red dark:border-accent font-bold text-accent"
-          : "border-ufsj-gray/40 dark:border-ufsj-gray/60 text-ufsj-gray hover:border-ufsj-red hover:text-accent"
+          ? "border-ufsj-gray bg-ufsj-gray font-bold text-surface"
+          : "border-ufsj-gray/40 dark:border-ufsj-gray/60 text-ufsj-gray hover:border-ufsj-gray hover:text-ink"
       }`}
     >
       {icone}
@@ -185,7 +185,10 @@ export function FiltrosToggle({
   buscaTitulo,
   abrirFiltros,
   aoFecharFiltros,
+  tituloDestacado,
 }: {
+  /** Barra de título com fundo da marca e texto branco, alinhado à esquerda. */
+  tituloDestacado?: boolean;
   /** Chamado quando o usuário recolhe a área de filtros pelo chip "Filtros". */
   aoFecharFiltros?: () => void;
   /**
@@ -265,7 +268,9 @@ export function FiltrosToggle({
       <tr>
         <th
           colSpan={colSpan}
-          className="relative border-b border-ufsj-gray/20 px-4 py-3 text-left text-base font-semibold text-ufsj-gray"
+          className={`relative border-b border-ufsj-gray/20 px-4 py-3 text-left text-base font-semibold ${
+            tituloDestacado ? "bg-titulo-tabela text-ink" : "text-ufsj-gray"
+          }`}
         >
           {titulo}
           <div className="absolute right-4 top-1/2 flex -translate-y-1/2 items-center gap-1.5">

@@ -6,7 +6,7 @@ import { useEffect, useId, useRef, useState } from "react";
 const SEM_X_NATIVO =
   "[&::-webkit-search-cancel-button]:hidden [&::-webkit-search-cancel-button]:appearance-none";
 
-/** "x" vermelho discreto, sempre visível, que limpa o campo de busca. */
+/** "x" neutro discreto, sempre visível, que limpa o campo de busca. */
 function BotaoLimparBusca({
   onLimpar,
   className = "",
@@ -22,7 +22,7 @@ function BotaoLimparBusca({
       // Evita tirar o foco do input (o campo expansível recolheria vazio).
       onMouseDown={(e) => e.preventDefault()}
       onClick={onLimpar}
-      className={`grid size-6 shrink-0 place-items-center rounded text-ufsj-red/60 transition hover:bg-ufsj-red/10 hover:text-ufsj-red ${className}`}
+      className={`grid size-6 shrink-0 place-items-center rounded text-ufsj-gray transition hover:bg-ufsj-gray/15 hover:text-ink ${className}`}
     >
       <svg
         viewBox="0 0 24 24"
@@ -70,11 +70,13 @@ export function BuscaExpansivel({
   }, [aberta]);
 
   return (
+    // Mesmo visual do chip "Filtros" (borda arredondada, lupa + "Busca"); ao
+    // abrir, a própria borda cresce na horizontal e vira o campo de busca.
     <div
-      className={`flex h-9 items-center overflow-hidden rounded-md transition-[width] duration-200 ${
+      className={`flex h-7 items-center overflow-hidden rounded-full border bg-transparent transition-[width,border-color] duration-200 ${
         expandida
-          ? `${larguraAberta} max-w-full border border-ufsj-gray/40 bg-card focus-within:border-ufsj-red`
-          : "w-9"
+          ? `${larguraAberta} max-w-full border-ufsj-gray focus-within:border-ink`
+          : "w-[5.25rem] border-ufsj-gray/40 hover:border-ufsj-gray dark:border-ufsj-gray/60"
       }`}
     >
       <button
@@ -85,11 +87,13 @@ export function BuscaExpansivel({
         onClick={() =>
           expandida ? inputRef.current?.focus() : setAberta(true)
         }
-        className="grid h-9 w-9 shrink-0 place-items-center rounded-md text-ufsj-gray transition hover:text-accent"
+        className={`flex h-full shrink-0 items-center gap-1.5 pl-3 text-xs font-medium text-ufsj-gray transition hover:text-ink ${
+          expandida ? "pr-1.5" : "pr-3"
+        }`}
       >
         <svg
           viewBox="0 0 24 24"
-          className="h-5 w-5"
+          className="h-4 w-4"
           fill="none"
           stroke="currentColor"
           strokeWidth={2}
@@ -100,6 +104,7 @@ export function BuscaExpansivel({
           <circle cx="11" cy="11" r="7" />
           <path d="m20 20-3.5-3.5" />
         </svg>
+        {!expandida && "Busca"}
       </button>
       <input
         ref={inputRef}
@@ -121,15 +126,17 @@ export function BuscaExpansivel({
           }
         }}
         placeholder={placeholder}
-        className={`min-w-0 flex-1 bg-transparent pr-1 text-sm normal-case tracking-normal text-ink focus:outline-none ${SEM_X_NATIVO}`}
+        className={`min-w-0 flex-1 bg-transparent pr-1 text-xs normal-case tracking-normal text-ink focus:outline-none ${SEM_X_NATIVO}`}
       />
-      <BotaoLimparBusca
-        className="mr-1.5"
-        onLimpar={() => {
-          onChange("");
-          inputRef.current?.focus();
-        }}
-      />
+      {expandida && (
+        <BotaoLimparBusca
+          className="mr-1.5"
+          onLimpar={() => {
+            onChange("");
+            inputRef.current?.focus();
+          }}
+        />
+      )}
     </div>
   );
 }

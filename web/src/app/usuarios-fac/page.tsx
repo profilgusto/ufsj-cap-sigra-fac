@@ -39,7 +39,7 @@ export default async function UsuariosPage() {
     <CadastroUsuarioProvider>
       <main className="flex-1">
         <Topbar
-          titulo="FAC - Usuários"
+          titulo="FAC · Usuários"
           subtitulo={
             <Link href="/inicio" className="hover:underline">
               ← Início

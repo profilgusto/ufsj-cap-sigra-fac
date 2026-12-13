@@ -1,20 +1,19 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { ehUuid } from "@/lib/uuid";
 import { GetObjectCommand } from "@aws-sdk/client-s3";
-import { and, desc, eq, inArray } from "drizzle-orm";
+import { and, eq, inArray } from "drizzle-orm";
 import JSZip from "jszip";
 import { db, tables } from "@/db";
 import { getUsuarioSessao, podeLerFerramentaDoCurso } from "@/lib/auth";
 import { cursoPorSigla } from "@/lib/cursos";
-import { nomeArquivoPlano } from "@/lib/gerar-pdf";
-import type { DadosPlano } from "@/lib/plano-html";
+import { coletarDadosPlano, nomeArquivoPlano } from "@/lib/gerar-pdf";
 import { s3, S3_BUCKET } from "@/lib/s3";
 import { semestreDoCurso } from "@/lib/semestre";
 
 /**
  * ZIP com os PDFs JÁ ASSINADOS arquivados no FAC para o semestre do
  * curso (`?curso=<sigla>&semestreId=<id>`; `&ofertas=<id>,<id>` restringe às
- * ofertas dadas). Espelha a rota do lote de PDFs gerados, mas lê a
+ * ofertas dadas). Espelha a rota do lote de PDFs, mas lê a
  * tabela `plano_assinado` (uma linha por oferta).
  */
 export async function GET(request: NextRequest) {
@@ -73,19 +72,13 @@ export async function GET(request: NextRequest) {
   }
 
   // Nome dentro do ZIP: o mesmo do PDF oficial (disciplina + docente), com o
-  // sufixo "-assinado", para que os dois lotes casem na conferência. O nome
-  // original do arquivo enviado só entra se a oferta não tiver PDF gerado.
-  const gerados = await db
-    .select({ plano: tables.planoPdf })
-    .from(tables.planoPdf)
-    .innerJoin(tables.oferta, eq(tables.planoPdf.ofertaId, tables.oferta.id))
-    .where(eq(tables.oferta.semestreId, ativo.id))
-    .orderBy(desc(tables.planoPdf.geradoEm));
-  const snapshots = new Map<string, DadosPlano>();
-  for (const g of gerados) {
-    if (!snapshots.has(g.plano.ofertaId)) {
-      snapshots.set(g.plano.ofertaId, g.plano.snapshot as DadosPlano);
-    }
+  // sufixo "-assinado", para que os dois lotes casem na conferência. Os dados
+  // vêm do estado atual da oferta (PDFs gerados não são armazenados); o nome
+  // original do arquivo enviado é o reserva.
+  const nomes = new Map<string, string>();
+  for (const { assinado } of assinados) {
+    const alvo = await coletarDadosPlano(assinado.ofertaId);
+    if (alvo) nomes.set(assinado.ofertaId, nomeArquivoPlano(alvo.dados));
   }
 
   const zip = new JSZip();
@@ -96,9 +89,9 @@ export async function GET(request: NextRequest) {
     const obj = await s3.send(
       new GetObjectCommand({ Bucket: S3_BUCKET, Key: assinado.minioKey }),
     );
-    const snapshot = snapshots.get(assinado.ofertaId);
-    const nome = snapshot
-      ? nomeArquivoPlano(snapshot).replace(/\.pdf$/, " - assinado.pdf")
+    const base = nomes.get(assinado.ofertaId);
+    const nome = base
+      ? base.replace(/\.pdf$/, " - assinado.pdf")
       : assinado.nomeOriginal;
     const repetido = usados.get(nome) ?? 0;
     usados.set(nome, repetido + 1);

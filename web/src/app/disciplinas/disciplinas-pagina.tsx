@@ -141,14 +141,18 @@ export async function DisciplinasPagina({
     if (deps.size > 0) departamentoPorId[d.id] = [...deps].join(", ");
   }
 
+  // A visão de equivalências cruza o PPC mais antigo com o mais novo do curso
+  // (ex.: 2010 ↔ 2024, 2018 ↔ 2023). Com um único PPC não há o que cruzar.
+  const anoAntigo = ppcs.length >= 2 ? ppcs[0].ano : null;
+  const anoNovo = ppcs.length >= 2 ? ppcs[ppcs.length - 1].ano : null;
+
   // Grupos (componentes conexos) que alimentam a visão de equivalências.
   const gruposEquivalencia = montarGruposEquivalencia(
     todas
-      .filter(
-        (d) =>
-          anoPorPpcId.get(d.ppcId) === 2010 ||
-          (anoPorPpcId.get(d.ppcId) ?? 0) >= 2023,
-      )
+      .filter((d) => {
+        const a = anoPorPpcId.get(d.ppcId);
+        return a === anoAntigo || a === anoNovo;
+      })
       .map((d) => ({
         id: d.id,
         nome: d.componenteCurricular,
@@ -157,6 +161,7 @@ export async function DisciplinasPagina({
         periodo: d.periodo,
       })),
     pares,
+    anoAntigo ?? 0,
   );
 
   // Disciplinas completas de cada PPC, para a caixa de informações rápidas e o
@@ -173,12 +178,13 @@ export async function DisciplinasPagina({
     preRequisito: d.preRequisito,
     correquisito: d.correquisito,
   });
-  const disciplinasEquiv2010: ReturnType<typeof paraInfo>[] = [];
-  const disciplinasEquiv2023: ReturnType<typeof paraInfo>[] = [];
+  const disciplinasEquivAntigo: ReturnType<typeof paraInfo>[] = [];
+  const disciplinasEquivNovo: ReturnType<typeof paraInfo>[] = [];
   for (const d of todas) {
     const ano = anoPorPpcId.get(d.ppcId);
-    if (ano === 2010) disciplinasEquiv2010.push(paraInfo(d));
-    else if (ano !== undefined && ano >= 2023) disciplinasEquiv2023.push(paraInfo(d));
+    if (ano === undefined) continue;
+    if (ano === anoAntigo) disciplinasEquivAntigo.push(paraInfo(d));
+    else if (ano === anoNovo) disciplinasEquivNovo.push(paraInfo(d));
   }
 
   const seletor = verSeletor ? (
@@ -206,11 +212,14 @@ export async function DisciplinasPagina({
         somenteLeitura={publico}
         apagarSoOptativas={apagarSoOptativas}
         cursoSigla={cursoAtivo.sigla}
+        cursoNome={nomeCursoAbreviado(cursoAtivo.nome)}
         equivalentesPorId={equivalentesPorId}
         departamentoPorId={departamentoPorId}
         gruposEquivalencia={gruposEquivalencia}
-        disciplinasEquiv2010={disciplinasEquiv2010}
-        disciplinasEquiv2023={disciplinasEquiv2023}
+        disciplinasEquivAntigo={disciplinasEquivAntigo}
+        disciplinasEquivNovo={disciplinasEquivNovo}
+        anoAntigo={anoAntigo}
+        anoNovo={anoNovo}
         disciplinas={disciplinas.map((d) => ({
           id: d.id,
           componenteCurricular: d.componenteCurricular,
@@ -245,7 +254,7 @@ export async function DisciplinasPagina({
           />
         ) : (
           <Topbar
-            titulo={`FAC - Disciplinas - ${nomeCursoAbreviado(cursoAtivo.nome)}`}
+            titulo={"FAC · Disciplinas"}
             subtitulo={
               <Link href="/inicio" className="hover:underline">
                 ← Início

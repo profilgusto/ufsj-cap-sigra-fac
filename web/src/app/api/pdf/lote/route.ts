@@ -1,17 +1,15 @@
 import { NextResponse, type NextRequest } from "next/server";
-import { GetObjectCommand } from "@aws-sdk/client-s3";
-import { and, desc, eq, isNull } from "drizzle-orm";
+import { and, eq, inArray } from "drizzle-orm";
 import JSZip from "jszip";
 import { db, tables } from "@/db";
 import { getUsuarioSessao, podeLerFerramentaDoCurso } from "@/lib/auth";
 import { cursoPorSigla } from "@/lib/cursos";
-import { nomeArquivoPlano } from "@/lib/gerar-pdf";
-import type { DadosPlano } from "@/lib/plano-html";
-import { s3, S3_BUCKET } from "@/lib/s3";
+import { gerarPdfAoVivo, nomeArquivoPlano } from "@/lib/gerar-pdf";
+import { ehUuid } from "@/lib/uuid";
 import { semestreDoCurso } from "@/lib/semestre";
 
 /**
- * ZIP com o PDF mais recente de cada oferta do semestre do curso
+ * ZIP com o PDF (gerado na hora) de cada plano validado do semestre do curso
  * (`?curso=<sigla>&semestreId=<id>`). Com `?ofertas=<id>,<id>,…` restringe às ofertas dadas.
  */
 export async function GET(request: NextRequest) {
@@ -42,57 +40,47 @@ export async function GET(request: NextRequest) {
     );
   }
 
-  const planos = await db
-    .select({ plano: tables.planoPdf })
-    .from(tables.planoPdf)
-    .innerJoin(tables.oferta, eq(tables.planoPdf.ofertaId, tables.oferta.id))
+  // Restringe às ofertas pedidas, quando informadas (`?ofertas=id1,id2,…`);
+  // sem o parâmetro, vale todo plano já validado do semestre.
+  const idsParam = request.nextUrl.searchParams.get("ofertas");
+  const filtro = idsParam
+    ? [...new Set(idsParam.split(",").map((s) => s.trim()).filter(ehUuid))]
+    : null;
+
+  const ofertas = await db
+    .select({ id: tables.oferta.id })
+    .from(tables.oferta)
     .where(
       and(
         eq(tables.oferta.semestreId, ativo.id),
-        // Arquivos expirados (retenção de 1 ano) já não existem no Garage.
-        isNull(tables.planoPdf.arquivoRemovidoEm),
+        filtro
+          ? inArray(tables.oferta.id, filtro)
+          : inArray(tables.oferta.status, ["finalizado", "coletado_assinatura"]),
       ),
-    )
-    .orderBy(desc(tables.planoPdf.geradoEm));
+    );
 
-  // Restringe às ofertas pedidas, quando informadas (`?ofertas=id1,id2,…`).
-  const idsParam = request.nextUrl.searchParams.get("ofertas");
-  const filtro = idsParam
-    ? new Set(idsParam.split(",").map((s) => s.trim()).filter(Boolean))
-    : null;
-
-  // apenas o mais recente por oferta
-  const vistos = new Set<string>();
-  const recentes = planos
-    .map((p) => p.plano)
-    .filter((p) => {
-      if (filtro && !filtro.has(p.ofertaId)) return false;
-      if (vistos.has(p.ofertaId)) return false;
-      vistos.add(p.ofertaId);
-      return true;
-    });
-
-  if (recentes.length === 0) {
+  if (ofertas.length === 0) {
     return NextResponse.json(
-      { error: "nenhum PDF gerado neste semestre" },
+      { error: "nenhum plano para gerar neste semestre" },
       { status: 404 },
     );
   }
 
+  // PDFs não são armazenados: cada um é renderizado agora, um por vez para não
+  // sobrecarregar o pdf-worker.
   const zip = new JSZip();
   // Duas ofertas da mesma disciplina com o mesmo docente dariam o mesmo nome;
   // o sufixo numérico evita que uma sobrescreva a outra dentro do ZIP.
   const usados = new Map<string, number>();
-  for (const p of recentes) {
-    const obj = await s3.send(
-      new GetObjectCommand({ Bucket: S3_BUCKET, Key: p.minioKey }),
-    );
-    const nome = nomeArquivoPlano(p.snapshot as DadosPlano);
+  for (const { id } of ofertas) {
+    const gerado = await gerarPdfAoVivo(id);
+    if (!gerado) continue;
+    const nome = nomeArquivoPlano(gerado.dados);
     const repetido = usados.get(nome) ?? 0;
     usados.set(nome, repetido + 1);
     zip.file(
       repetido ? nome.replace(/\.pdf$/, `-${repetido + 1}.pdf`) : nome,
-      await obj.Body!.transformToByteArray(),
+      gerado.pdf,
     );
   }
 

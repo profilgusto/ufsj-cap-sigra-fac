@@ -1,0 +1,431 @@
+{
+ "curso": "civil",
+ "anoAntigo": 2018,
+ "anoNovo": 2023,
+ "pares": [
+  {
+   "antigos": [
+    "Cálculo Diferencial e Integral I"
+   ],
+   "novos": [
+    "Cálculo Diferencial e Integral I"
+   ]
+  },
+  {
+   "antigos": [
+    "Geometria Analítica e Álgebra Linear"
+   ],
+   "novos": [
+    "Geometria Analítica e Álgebra Linear"
+   ]
+  },
+  {
+   "antigos": [
+    "Introdução à Engenharia Civil"
+   ],
+   "novos": [
+    "Introdução à Engenharia Civil"
+   ]
+  },
+  {
+   "antigos": [
+    "Química Geral"
+   ],
+   "novos": [
+    "Química Geral"
+   ]
+  },
+  {
+   "antigos": [
+    "Química Geral Experimental"
+   ],
+   "novos": [
+    "Química Geral Experimental"
+   ]
+  },
+  {
+   "antigos": [
+    "Cálculo Diferencial e Integral II"
+   ],
+   "novos": [
+    "Cálculo Diferencial e Integral II"
+   ]
+  },
+  {
+   "antigos": [
+    "Ciência, Tecnologia e Sociedade"
+   ],
+   "novos": [
+    "Ciência, Tecnologia e Sociedade"
+   ]
+  },
+  {
+   "antigos": [
+    "Estatística e Probabilidade"
+   ],
+   "novos": [
+    "Estatística e Probabilidade"
+   ]
+  },
+  {
+   "antigos": [
+    "Fenômenos Mecânicos"
+   ],
+   "novos": [
+    "Fenômenos Mecânicos"
+   ]
+  },
+  {
+   "antigos": [
+    "Cálculo Diferencial e Integral III"
+   ],
+   "novos": [
+    "Cálculo Diferencial e Integral III"
+   ]
+  },
+  {
+   "antigos": [
+    "Equações Diferenciais A"
+   ],
+   "novos": [
+    "Equações Diferenciais A"
+   ]
+  },
+  {
+   "antigos": [
+    "Fenômenos Térmicos e Fluidos"
+   ],
+   "novos": [
+    "Fenômenos Térmicos e Fluidos"
+   ]
+  },
+  {
+   "antigos": [
+    "Física Experimental"
+   ],
+   "novos": [
+    "Física Experimental"
+   ]
+  },
+  {
+   "antigos": [
+    "Geologia de Engenharia"
+   ],
+   "novos": [
+    "Geologia de Engenharia"
+   ]
+  },
+  {
+   "antigos": [
+    "Cálculo Numérico"
+   ],
+   "novos": [
+    "Cálculo Numérico"
+   ]
+  },
+  {
+   "antigos": [
+    "Fenômenos Eletromagnéticos"
+   ],
+   "novos": [
+    "Fenômenos Eletromagnéticos"
+   ]
+  },
+  {
+   "antigos": [
+    "Mecânica dos Fluidos"
+   ],
+   "novos": [
+    "Mecânica dos Fluidos"
+   ]
+  },
+  {
+   "antigos": [
+    "Mecânica Vetorial"
+   ],
+   "novos": [
+    "Mecânica Vetorial"
+   ]
+  },
+  {
+   "antigos": [
+    "Topografia Básica"
+   ],
+   "novos": [
+    "Topografia Básica"
+   ]
+  },
+  {
+   "antigos": [
+    "Estruturas Isostáticas"
+   ],
+   "novos": [
+    "Estruturas Isostáticas"
+   ]
+  },
+  {
+   "antigos": [
+    "Eletrotécnica"
+   ],
+   "novos": [
+    "Eletrotécnica"
+   ]
+  },
+  {
+   "antigos": [
+    "Hidráulica"
+   ],
+   "novos": [
+    "Hidráulica"
+   ]
+  },
+  {
+   "antigos": [
+    "Meio Ambiente e Gestão para a Sustentabilidade"
+   ],
+   "novos": [
+    "Meio Ambiente e Gestão para a Sustentabilidade"
+   ]
+  },
+  {
+   "antigos": [
+    "Fundamentos dos Sistemas de Transportes"
+   ],
+   "novos": [
+    "Fundamentos dos Sistemas de Transportes"
+   ]
+  },
+  {
+   "antigos": [
+    "Resistência dos Materiais I"
+   ],
+   "novos": [
+    "Resistência dos Materiais I"
+   ]
+  },
+  {
+   "antigos": [
+    "Estruturas Hiperestáticas"
+   ],
+   "novos": [
+    "Estruturas Hiperestáticas"
+   ]
+  },
+  {
+   "antigos": [
+    "Hidrologia Aplicada"
+   ],
+   "novos": [
+    "Hidrologia Aplicada"
+   ]
+  },
+  {
+   "antigos": [
+    "Estruturas de Madeira"
+   ],
+   "novos": [
+    "Estruturas de Madeira"
+   ]
+  },
+  {
+   "antigos": [
+    "Resistência dos Materiais II"
+   ],
+   "novos": [
+    "Resistência dos Materiais II"
+   ]
+  },
+  {
+   "antigos": [
+    "Mecânica dos Solos I"
+   ],
+   "novos": [
+    "Mecânica dos Solos I"
+   ]
+  },
+  {
+   "antigos": [
+    "Materiais de Construção Civil I"
+   ],
+   "novos": [
+    "Materiais de Construção Civil I"
+   ]
+  },
+  {
+   "antigos": [
+    "Sistemas de Abastecimento de Água"
+   ],
+   "novos": [
+    "Sistemas de Abastecimento de Água"
+   ]
+  },
+  {
+   "antigos": [
+    "Materiais de Construção Civil II"
+   ],
+   "novos": [
+    "Materiais de Construção Civil II"
+   ]
+  },
+  {
+   "antigos": [
+    "Mecânica dos Solos II"
+   ],
+   "novos": [
+    "Mecânica dos Solos II"
+   ]
+  },
+  {
+   "antigos": [
+    "Sistemas de Esgoto Sanitário e Pluvial"
+   ],
+   "novos": [
+    "Sistemas de Esgoto Sanitário e Pluvial"
+   ]
+  },
+  {
+   "antigos": [
+    "Instalações Hidráulicas e Sanitárias"
+   ],
+   "novos": [
+    "Instalações Hidráulicas e Sanitárias"
+   ]
+  },
+  {
+   "antigos": [
+    "Pavimentação"
+   ],
+   "novos": [
+    "Pavimentação"
+   ]
+  },
+  {
+   "antigos": [
+    "Fundações"
+   ],
+   "novos": [
+    "Fundações"
+   ]
+  },
+  {
+   "antigos": [
+    "Algoritmos e Estrutura de Dados I"
+   ],
+   "novos": [
+    "Algoritmos e Estruturas de Dados I"
+   ]
+  },
+  {
+   "antigos": [
+    "Metodologia Científica"
+   ],
+   "novos": [
+    "Filosofia da Ciência"
+   ]
+  },
+  {
+   "antigos": [
+    "Projeto Arquitetônico e Computação Gráfica"
+   ],
+   "novos": [
+    "Desenho arquitetônico e de engenharia"
+   ]
+  },
+  {
+   "antigos": [
+    "Economia e Administração para Engenheiros"
+   ],
+   "novos": [
+    "Empreendedorismo, Administração e Economia para Engenheiros"
+   ]
+  },
+  {
+   "antigos": [
+    "Instalações Prediais: Elétrica e Telefonia"
+   ],
+   "novos": [
+    "Instalações Elétricas"
+   ]
+  },
+  {
+   "antigos": [
+    "Infraestrutura de Vias de Terrestres"
+   ],
+   "novos": [
+    "Projeto Geométrico de Vias Terrestres"
+   ]
+  },
+  {
+   "antigos": [
+    "Estruturas de Concreto Armado I"
+   ],
+   "novos": [
+    "Concreto Armado I"
+   ]
+  },
+  {
+   "antigos": [
+    "Estruturas de Concreto Armado II"
+   ],
+   "novos": [
+    "Concreto Armado II"
+   ]
+  },
+  {
+   "antigos": [
+    "Elementos Estruturais de Aço I"
+   ],
+   "novos": [
+    "Estruturas de Aço I"
+   ]
+  },
+  {
+   "antigos": [
+    "Elementos Estruturais de Aço II"
+   ],
+   "novos": [
+    "Estruturas de Aço II"
+   ]
+  },
+  {
+   "antigos": [
+    "Edifícios Industriais em Estruturas de Aço"
+   ],
+   "novos": [
+    "Edifícios Industriais"
+   ]
+  },
+  {
+   "antigos": [
+    "Técnicas Construtivas I"
+   ],
+   "novos": [
+    "Técnicas Construtivas"
+   ]
+  },
+  {
+   "antigos": [
+    "Edifícios de Andares Múltiplos em Estruturas de Aço e Mistas de Aço e Concreto"
+   ],
+   "novos": [
+    "Edifícios de Andares Múltiplos"
+   ]
+  },
+  {
+   "antigos": [
+    "Pontes com Estruturas de Concreto, Aço e Mistas de Aço e Concreto"
+   ],
+   "novos": [
+    "Pontes"
+   ]
+  },
+  {
+   "antigos": [
+    "Técnicas Construtivas II"
+   ],
+   "novos": [
+    "Orçamento e custos de Obras"
+   ]
+  }
+ ]
+}

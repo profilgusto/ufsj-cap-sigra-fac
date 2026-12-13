@@ -195,7 +195,7 @@ export default async function OfertasPage({
     <ModoOfertasProvider>
       <main className="flex-1">
         <Topbar
-          titulo={`FAC - Ofertas do semestre ${ativo.ano}/${ativo.numero} - ${nomeCursoAbreviado(cursoAtivo.nome)}`}
+          titulo="FAC · Ofertas do Semestre"
           subtitulo={
             <Link href="/inicio" className="hover:underline">
               ← Início
@@ -224,6 +224,7 @@ export default async function OfertasPage({
             seletorCurso={seletor}
             semestreId={ativo.id}
             semestreRotulo={`${ativo.ano}/${ativo.numero}`}
+            cursoNome={nomeCursoAbreviado(cursoAtivo.nome)}
             conjuntosInfo={conjuntosInfo}
             equivalentesPorId={equivalentesPorId}
             professores={professores.map((p) => ({ id: p.id, nome: p.nome }))}

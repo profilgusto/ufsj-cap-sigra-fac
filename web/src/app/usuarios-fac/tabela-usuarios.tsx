@@ -2,6 +2,10 @@
 
 import { useMemo, useState, useTransition } from "react";
 import { BotaoOrdenacao, type Dir } from "@/components/ordenacao";
+import { BuscaExpansivel } from "@/components/busca-expansivel";
+import { Chip, ChipCoringa } from "@/components/chips-filtro";
+import { FiltrosToggle } from "@/components/filtros-toggle";
+import { ROTULO_PAPEL_UI } from "./celula-editavel";
 import { ModalConfirmacao } from "@/components/modal-confirmacao";
 import { useToast } from "@/components/toast";
 import { excluirUsuario, reenviarLinkSenha } from "./actions";
@@ -41,6 +45,9 @@ export function TabelaUsuarios({
   const alvoEnvio = enviando ? paraEnviar : null;
   const { notificar, toast } = useToast();
 
+  const [busca, setBusca] = useState("");
+  // Filtro por papel (exclusivo; null = todos; não persistido).
+  const [papelSel, setPapelSel] = useState<string | null>(null);
   const [campo, setCampo] = useState<Campo>("nome");
   const [dir, setDir] = useState<Dir>("asc");
 
@@ -61,7 +68,22 @@ export function TabelaUsuarios({
   const ordenados = useMemo(() => {
     const sinal = dir === "asc" ? 1 : -1;
     const cmp = (a: string, b: string) => a.localeCompare(b, "pt-BR");
-    return [...usuarios].sort((a, b) => {
+    const termo = busca
+      .normalize("NFD")
+      .replace(/[̀-ͯ]/g, "")
+      .toLowerCase()
+      .trim();
+    const visiveis = usuarios.filter(
+      (u) =>
+        (papelSel === null || u.papel === papelSel) &&
+        (!termo ||
+          `${u.nome} ${u.email}`
+            .normalize("NFD")
+            .replace(/[̀-ͯ]/g, "")
+            .toLowerCase()
+            .includes(termo)),
+    );
+    return visiveis.sort((a, b) => {
       switch (campo) {
         case "email":
           return sinal * cmp(a.email, b.email);
@@ -81,7 +103,7 @@ export function TabelaUsuarios({
           return sinal * cmp(a.nome, b.nome);
       }
     });
-  }, [usuarios, campo, dir, nomeCurso]);
+  }, [usuarios, campo, dir, nomeCurso, busca, papelSel]);
 
   return (
     // Na edição de campos, o overflow é liberado para os botões "Salvar" /
@@ -91,6 +113,49 @@ export function TabelaUsuarios({
     >
       <table className="tabela-cards w-full text-sm">
         <thead>
+          <FiltrosToggle
+            tituloDestacado
+            titulo="Usuários"
+            colSpan={5}
+            ativo={papelSel !== null}
+            aoFecharFiltros={() => setPapelSel(null)}
+            buscaTitulo={
+              <BuscaExpansivel
+                valor={busca}
+                onChange={setBusca}
+                rotulo="Buscar usuário"
+                placeholder="Buscar por nome ou e-mail…"
+                larguraAberta="w-[min(18rem,calc(100vw-4rem))]"
+              />
+            }
+          >
+            <div className="space-y-1.5 text-center">
+              <span className="block text-xs font-medium uppercase tracking-wide text-ufsj-gray">
+                Filtros - Papel
+              </span>
+              <div className="flex flex-col items-center gap-2">
+                <div className="flex flex-wrap items-center justify-center gap-1.5">
+                  <ChipCoringa
+                    ativo={papelSel === null}
+                    onClick={() => setPapelSel(null)}
+                  >
+                    Todos
+                  </ChipCoringa>
+                </div>
+                <div className="flex flex-wrap items-center justify-center gap-2">
+                  {Object.entries(ROTULO_PAPEL_UI).map(([papel, rotulo]) => (
+                    <Chip
+                      key={papel}
+                      ativo={papelSel === papel}
+                      onClick={() => setPapelSel(papelSel === papel ? null : papel)}
+                    >
+                      {rotulo}
+                    </Chip>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </FiltrosToggle>
           <tr className="border-b border-ufsj-gray/20 text-left text-xs uppercase tracking-wide text-ufsj-gray">
             <th className="px-4 py-3 font-semibold">
               <BotaoOrdenacao
@@ -157,10 +222,12 @@ export function TabelaUsuarios({
               }}
             />
           ))}
-          {usuarios.length === 0 && (
+          {ordenados.length === 0 && (
             <tr>
               <td colSpan={5} className="px-4 py-6 text-center text-ufsj-gray">
-                Nenhum usuário cadastrado.
+                {usuarios.length === 0
+                  ? "Nenhum usuário cadastrado."
+                  : "Nenhum usuário encontrado para os filtros atuais."}
               </td>
             </tr>
           )}

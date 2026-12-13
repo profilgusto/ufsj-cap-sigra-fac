@@ -246,7 +246,11 @@ await db.transaction(async (tx) => {
     }
     aplicadas++;
     if (dry) console.log(`  ~ ${rotulo}`);
-    else await tx.update(disciplina).set({ [chave]: novo }).where(eq(disciplina.id, row.d.id));
+    else {
+      // Optativa não tem período: ao marcar a natureza como Optativa, o período vira "-".
+      const extra = chave === "natureza" && novo === "Optativa" ? { periodo: "-" } : {};
+      await tx.update(disciplina).set({ [chave]: novo, ...extra }).where(eq(disciplina.id, row.d.id));
+    }
   }
   if (erros.length > 0) {
     // desfaz tudo: relata e aborta a transação

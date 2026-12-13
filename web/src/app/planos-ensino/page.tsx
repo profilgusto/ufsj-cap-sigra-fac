@@ -319,7 +319,7 @@ export default async function PlanosPage({
     <ModoPlanosProvider>
       <main className="flex-1">
         <Topbar
-          titulo={`FAC - Planos de Ensino - ${ativo.ano}/${ativo.numero} - ${nomeCursoAbreviado(cursoAtivo.nome)}`}
+          titulo={"FAC · Planos de Ensino"}
           subtitulo={
             <Link href="/inicio" className="hover:underline">
               ← Início
@@ -366,6 +366,7 @@ export default async function PlanosPage({
               cursoSigla={cursoAtivo.sigla}
               semestreId={ativo.id}
               semestreRotulo={`${ativo.ano}/${ativo.numero}`}
+              cursoNome={nomeCursoAbreviado(cursoAtivo.nome)}
               podeSubstituirAssinado={podeSubstituirAssinado}
               opcoesRevisor={opcoesRevisor}
             />

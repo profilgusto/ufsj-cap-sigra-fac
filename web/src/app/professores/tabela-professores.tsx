@@ -7,6 +7,8 @@ import { removerProfessor } from "./actions";
 import { umDentre, useEstadoPersistido } from "@/components/estado-persistido";
 import { BotaoOrdenacao, DIRECOES, type Dir } from "@/components/ordenacao";
 import { BuscaExpansivel } from "@/components/busca-expansivel";
+import { Chip, ChipCoringa } from "@/components/chips-filtro";
+import { FiltrosToggle } from "@/components/filtros-toggle";
 import { CelulaEditavel } from "./celula-editavel";
 import { useApagarRegistros, useEdicaoRegistros } from "./professores-acoes";
 
@@ -63,15 +65,25 @@ export function TabelaProfessores({
   }
 
   const [busca, setBusca] = useBuscaUrl();
+  // Filtro por departamento (exclusivo; null = todos; não persistido).
+  const [depSel, setDepSel] = useState<string | null>(null);
+  const departamentosEmUso = useMemo(
+    () =>
+      [...new Set(professores.map((p) => p.departamento).filter(Boolean))].sort(
+        (a, b) => a.localeCompare(b, "pt-BR"),
+      ),
+    [professores],
+  );
 
   const ordenados = useMemo(() => {
     const sinal = dir === "asc" ? 1 : -1;
     const termo = normalizar(busca.trim());
-    const filtrados = termo
-      ? professores.filter((p) =>
-          normalizar(`${p.nome} ${p.departamento} ${p.email}`).includes(termo),
-        )
-      : professores;
+    const filtrados = professores.filter(
+      (p) =>
+        (depSel === null || p.departamento === depSel) &&
+        (!termo ||
+          normalizar(`${p.nome} ${p.departamento} ${p.email}`).includes(termo)),
+    );
     return [...filtrados].sort((a, b) => {
       if (campo === "departamento") {
         const c = a.departamento.localeCompare(b.departamento, "pt-BR");
@@ -79,7 +91,7 @@ export function TabelaProfessores({
       }
       return sinal * a.nome.localeCompare(b.nome, "pt-BR");
     });
-  }, [professores, campo, dir, busca]);
+  }, [professores, campo, dir, busca, depSel]);
 
   return (
     // Na edição de campos, o overflow é liberado para os botões "Salvar" /
@@ -87,6 +99,49 @@ export function TabelaProfessores({
     <div className={`${editando ? "" : "overflow-x-auto"} rounded-lg border border-ufsj-gray/30 bg-card shadow-sm`}>
       <table className="tabela-cards w-full text-sm">
         <thead>
+          <FiltrosToggle
+            tituloDestacado
+            titulo="Professores"
+            colSpan={3}
+            ativo={depSel !== null}
+            aoFecharFiltros={() => setDepSel(null)}
+            buscaTitulo={
+              <BuscaExpansivel
+                valor={busca}
+                onChange={setBusca}
+                rotulo="Buscar professor"
+                placeholder="Buscar por nome, departamento ou e-mail…"
+                larguraAberta="w-[min(18rem,calc(100vw-4rem))]"
+              />
+            }
+          >
+            <div className="space-y-1.5 text-center">
+              <span className="block text-xs font-medium uppercase tracking-wide text-ufsj-gray">
+                Filtros - Departamento
+              </span>
+              <div className="flex flex-col items-center gap-2">
+                <div className="flex flex-wrap items-center justify-center gap-1.5">
+                  <ChipCoringa
+                    ativo={depSel === null}
+                    onClick={() => setDepSel(null)}
+                  >
+                    Todos
+                  </ChipCoringa>
+                </div>
+                <div className="flex flex-wrap items-center justify-center gap-2">
+                  {departamentosEmUso.map((d) => (
+                    <Chip
+                      key={d}
+                      ativo={depSel === d}
+                      onClick={() => setDepSel(depSel === d ? null : d)}
+                    >
+                      {d}
+                    </Chip>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </FiltrosToggle>
           <tr className="border-b border-ufsj-gray/20 text-left text-xs uppercase tracking-wide text-ufsj-gray">
             <th className="px-4 py-3 font-semibold">
               <BotaoOrdenacao
@@ -107,19 +162,6 @@ export function TabelaProfessores({
               </BotaoOrdenacao>
             </th>
             <th className="px-4 py-3 font-semibold col-desktop">E-mail</th>
-            {/* Lupa à direita; ao expandir cresce para a esquerda, por cima
-                do cabeçalho, sem alterar a largura das colunas. */}
-            <th className="relative w-12 px-2">
-              <div className="absolute right-2 top-1/2 z-10 -translate-y-1/2 rounded-md bg-card">
-                <BuscaExpansivel
-                  valor={busca}
-                  onChange={setBusca}
-                  rotulo="Buscar professor"
-                  placeholder="Buscar por nome, departamento ou e-mail…"
-                  larguraAberta="w-[min(24rem,calc(100vw-4rem))]"
-                />
-              </div>
-            </th>
           </tr>
         </thead>
         <tbody className="divide-y divide-ufsj-gray/15">
@@ -128,7 +170,9 @@ export function TabelaProfessores({
               key={p.id}
               onClick={apagando ? () => setParaApagar(p) : undefined}
               className={`align-top ${
-                apagando ? "cursor-pointer hover:bg-ufsj-red/15" : ""
+                apagando
+                  ? "cursor-pointer hover:bg-ufsj-red/15"
+                  : "hover:bg-titulo-tabela"
               }`}
             >
               <td className="px-4 py-3 font-medium">
@@ -169,7 +213,7 @@ export function TabelaProfessores({
           {ordenados.length === 0 && (
             <tr>
               <td
-                colSpan={4}
+                colSpan={3}
                 className="px-4 py-6 text-center text-ufsj-gray"
               >
                 {busca.trim()

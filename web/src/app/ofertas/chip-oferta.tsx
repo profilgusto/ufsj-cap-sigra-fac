@@ -4,8 +4,8 @@ import { useEffect, useRef, useState, useTransition } from "react";
 import { definirOferta } from "./actions";
 
 const CLASSE = {
-  true: "bg-green-100 text-green-800",
-  false: "bg-ufsj-red/10 text-accent",
+  true: "bg-green-100 text-green-800 dark:bg-green-400/15 dark:text-green-300",
+  false: "bg-ufsj-red/10 text-ufsj-red dark:bg-ufsj-red/25 dark:text-accent",
 } as const;
 
 const ROTULO = { true: "ofertada", false: "não ofertada" } as const;

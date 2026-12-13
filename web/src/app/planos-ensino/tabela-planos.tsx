@@ -6,6 +6,7 @@ import { createPortal } from "react-dom";
 import { FiltrosToggle } from "@/components/filtros-toggle";
 import { BotaoOrdenacao, type Dir } from "@/components/ordenacao";
 import { BuscaExpansivel } from "@/components/busca-expansivel";
+import { Chip, ChipCoringa } from "@/components/chips-filtro";
 import type { StatusOferta } from "@/db/schema";
 import { ETAPAS_PLANO, planoSubmetido } from "@/lib/plano-status";
 import { AcoesLinkDocente } from "./acoes-link-docente";
@@ -135,55 +136,6 @@ function presetAtivo(atual: number[] | null, preset: readonly number[]): boolean
   );
 }
 
-function Chip({
-  ativo,
-  onClick,
-  children,
-}: {
-  ativo: boolean;
-  onClick: () => void;
-  children: React.ReactNode;
-}) {
-  return (
-    <button
-      type="button"
-      onClick={onClick}
-      className={`rounded-full border px-2.5 py-0.5 text-[11px] ${
-        ativo
-          ? "border-ufsj-red font-bold text-accent"
-          : "border-ufsj-gray/40 text-ufsj-gray hover:border-ufsj-red hover:text-accent"
-      }`}
-    >
-      {children}
-    </button>
-  );
-}
-
-/** Chip coringa (Todos/Nenhum): mesma lógica, porém discreto. */
-function ChipCoringa({
-  ativo,
-  onClick,
-  children,
-}: {
-  ativo: boolean;
-  onClick: () => void;
-  children: React.ReactNode;
-}) {
-  return (
-    <button
-      type="button"
-      onClick={onClick}
-      className={`rounded-full border px-4 py-1.5 text-sm ${
-        ativo
-          ? "border-ufsj-red font-bold text-accent"
-          : "border-ufsj-gray/30 text-ufsj-gray/70 hover:border-ufsj-red hover:text-accent"
-      }`}
-    >
-      {children}
-    </button>
-  );
-}
-
 const AVISO_SEM_DOCENTE =
   "A oferta ainda não tem docente cadastrado, então não há a quem enviar o link";
 
@@ -246,9 +198,12 @@ export function TabelaPlanos({
   cursoSigla,
   semestreId,
   semestreRotulo,
+  cursoNome,
   podeSubstituirAssinado,
   opcoesRevisor,
 }: {
+  /** Nome abreviado do curso ativo, exibido no título da tabela. */
+  cursoNome: string;
   /** Colegiado e coordenação do curso, mais admin, elegíveis a revisor. */
   opcoesRevisor: OpcaoAtribuicao[];
   /** Semestre exibido, em texto (ex.: "2027/1") — aparece no centro da barra de título. */
@@ -653,14 +608,8 @@ export function TabelaPlanos({
       <table className="tabela-cards w-full text-sm">
         <thead>
           <FiltrosToggle
-            titulo={
-              <>
-                Planos de Ensino
-                <span className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 text-2xl font-bold text-ink max-md:static max-md:translate-x-0 max-md:translate-y-0">
-                  {semestreRotulo}
-                </span>
-              </>
-            }
+            tituloDestacado
+            titulo={`Planos de Ensino · ${cursoNome} · ${semestreRotulo}`}
             colSpan={colSpan}
             ativo={filtroAtivo}
             abrirFiltros={sinalFiltros}

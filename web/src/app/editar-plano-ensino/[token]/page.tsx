@@ -2,8 +2,9 @@ import { notFound } from "next/navigation";
 import { asc, eq } from "drizzle-orm";
 import { db, tables } from "@/db";
 import { Topbar } from "@/components/topbar";
-import { cursoUsaCompetencias } from "@/lib/competencias";
+import { competenciasDoPpc, cursoUsaCompetencias } from "@/lib/competencias";
 import { comBasePath } from "@/lib/base-path";
+import { maiusculasPrimeiro } from "@/lib/texto";
 import { verificarTokenEdicao } from "@/lib/token";
 import { Bibliografia } from "@/components/bibliografia";
 import { ofertasDoDocente, sufixoTurmaOferta } from "@/lib/oferta";
@@ -16,6 +17,22 @@ import { formatarCarimbo } from "@/lib/carimbo";
 export const metadata = { title: "Plano de ensino" };
 
 export const dynamic = "force-dynamic";
+
+/**
+ * O campo Competências e Habilidades agora só aceita competências escolhidas
+ * na lista do PPC (cards, marcados com `data-competencia`). O que o professor
+ * escreveu à mão antes fica intacto no banco e no histórico dos envios; mas,
+ * sempre que o editor está aberto (rascunho ainda não enviado ou plano devolvido
+ * para revisão), o campo reabre vazio para ele escolher da lista. O texto
+ * antigo só é trocado no banco quando ele salvar ou reenviar.
+ */
+function competenciasParaEditor(html: string | null): string {
+  const atual = html ?? "";
+  const textoManual =
+    atual.replace(/<[^>]*>/g, "").trim().length > 0 &&
+    !atual.includes("data-competencia");
+  return textoManual ? "" : atual;
+}
 
 export default async function EditarPage({
   params,
@@ -98,6 +115,7 @@ export default async function EditarPage({
           enviadoEm={enviadoEm}
           parecerRevisao={o.parecerRevisao}
           disciplinas={disciplinasDoDocente}
+          competenciasPpc={competenciasDoPpc(c.sigla, d.curriculo)}
           ofertaAtual={ofertaId}
           docentes={docentes.map((doc) => doc.nome)}
           mostrarTutorial={mostrarTutorial}
@@ -121,7 +139,11 @@ export default async function EditarPage({
           }
           inicial={{
             ...(cursoUsaCompetencias(c.sigla)
-              ? { competenciasHabilidades: o.competenciasHabilidades ?? "" }
+              ? {
+                  competenciasHabilidades: competenciasParaEditor(
+                    o.competenciasHabilidades,
+                  ),
+                }
               : {}),
             conteudoProgramatico: o.conteudoProgramatico ?? "",
             metodologiaEnsino: o.metodologiaEnsino ?? "",
@@ -129,25 +151,28 @@ export default async function EditarPage({
           }}
         >
           <div data-tour="ementa">
-            <h1 className="text-center text-2xl font-bold uppercase tracking-tight">
-              {d.componenteCurricular}
-              {turma} - PPC {d.curriculo}
+            <h1 className="text-center text-2xl font-bold tracking-tight">
+              {maiusculasPrimeiro(c.nome)}
             </h1>
+            <p className="mt-1 text-center text-2xl font-bold tracking-tight">
+              {d.componenteCurricular}
+              {turma} &middot; PPC {d.curriculo}
+            </p>
             <h2 className="mt-6 font-bold uppercase">Ementa da disciplina</h2>
             <section className="mt-2 rounded-lg border border-ufsj-gray/30 bg-card shadow-sm">
               <div className="space-y-8 px-5 py-5 text-sm">
               <dl className="grid grid-cols-2 gap-3 sm:grid-cols-4">
                 <div className="rounded-lg border border-ufsj-gray/20 bg-ufsj-gray/5 px-3 py-2">
-                  <dt className="text-xs font-medium uppercase tracking-wide text-ufsj-gray">
+                  <dt className="text-center text-xs font-medium uppercase tracking-wide text-ufsj-gray">
                     Período
                   </dt>
-                  <dd className="mt-0.5">{d.periodo}</dd>
+                  <dd className="mt-0.5 text-center">{d.periodo}</dd>
                 </div>
                 <div className="rounded-lg border border-ufsj-gray/20 bg-ufsj-gray/5 px-3 py-2">
-                  <dt className="text-xs font-medium uppercase tracking-wide text-ufsj-gray">
+                  <dt className="text-center text-xs font-medium uppercase tracking-wide text-ufsj-gray">
                     Carga horária
                   </dt>
-                  <dd className="mt-0.5">
+                  <dd className="mt-0.5 text-center">
                     {d.chTotal}h
                     <span className="ml-1 text-xs text-ufsj-gray">
                       ({d.chTeorica ?? "—"}T + {d.chPratica ?? "—"}P)
@@ -155,16 +180,16 @@ export default async function EditarPage({
                   </dd>
                 </div>
                 <div className="rounded-lg border border-ufsj-gray/20 bg-ufsj-gray/5 px-3 py-2">
-                  <dt className="text-xs font-medium uppercase tracking-wide text-ufsj-gray">
+                  <dt className="text-center text-xs font-medium uppercase tracking-wide text-ufsj-gray">
                     Pré-requisito
                   </dt>
-                  <dd className="mt-0.5">{d.preRequisito}</dd>
+                  <dd className="mt-0.5 text-center">{d.preRequisito}</dd>
                 </div>
                 <div className="rounded-lg border border-ufsj-gray/20 bg-ufsj-gray/5 px-3 py-2">
-                  <dt className="text-xs font-medium uppercase tracking-wide text-ufsj-gray">
+                  <dt className="text-center text-xs font-medium uppercase tracking-wide text-ufsj-gray">
                     Correquisito
                   </dt>
-                  <dd className="mt-0.5">{d.correquisito}</dd>
+                  <dd className="mt-0.5 text-center">{d.correquisito}</dd>
                 </div>
               </dl>
               <section>

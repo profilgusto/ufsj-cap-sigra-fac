@@ -18,7 +18,7 @@ export const referenciaSchema = z.object({
 
 export const disciplinaJsonSchema = z.object({
   componente_curricular: z.string().min(1),
-  periodo: z.string().min(1), // "1º", "Optativa", ...
+  periodo: z.string().min(1), // "1º", ...; optativas: "-"
   curriculo: z.string().min(1), // "2010" | "2023"
   unidade_academica: z.string().min(1),
   grau: z.string().min(1),

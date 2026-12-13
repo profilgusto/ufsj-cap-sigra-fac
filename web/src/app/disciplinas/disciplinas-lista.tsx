@@ -16,6 +16,8 @@ import {
   type Disciplina as DisciplinaInfo,
 } from "./disciplinas-quick-info";
 import { BuscaExpansivel } from "@/components/busca-expansivel";
+import { Chip, ChipCoringa } from "@/components/chips-filtro";
+import { FiltrosToggle } from "@/components/filtros-toggle";
 import { ModalConfirmacao } from "@/components/modal-confirmacao";
 import { excluirDisciplina } from "./actions";
 import { ehDisciplinaOptativa } from "@/lib/disciplina-optativa";
@@ -43,6 +45,14 @@ type Ppc = { id: string; ano: number };
 function ordemPeriodo(p: string): number {
   const n = parseInt(p, 10);
   return Number.isNaN(n) ? 999 : n;
+}
+
+/**
+ * Chave do grupo de período: o dado traz as optativas como "–", "-" ou
+ * "Optativa" conforme o PPC; na lista todas viram um único grupo "Optativas".
+ */
+function grupoDoPeriodo(p: string): string {
+  return /^\d/.test(p) ? p : "Optativas";
 }
 
 /** Normaliza para busca acento-insensível e caixa-insensível. */
@@ -94,11 +104,14 @@ export function DisciplinasLista({
   seletorCurso,
   tituloCard,
   cursoSigla,
+  cursoNome,
   equivalentesPorId,
   departamentoPorId,
   gruposEquivalencia,
-  disciplinasEquiv2010,
-  disciplinasEquiv2023,
+  disciplinasEquivAntigo,
+  disciplinasEquivNovo,
+  anoAntigo,
+  anoNovo,
 }: {
   ppcs: Ppc[];
   ppcAtivoId: string | null;
@@ -118,6 +131,8 @@ export function DisciplinasLista({
   tituloCard?: ReactNode;
   /** Sigla do curso ativo, usada para a cor das disciplinas no mapa. */
   cursoSigla: string;
+  /** Nome abreviado do curso, no título da tabela da visão Lista. */
+  cursoNome: string;
   /** id da disciplina → equivalentes no outro currículo (para a caixa de infos). */
   equivalentesPorId: Record<string, ItemEquivalencia[]>;
   /** id da disciplina de 2010 → departamento inferido da equivalente de 2023. */
@@ -125,8 +140,11 @@ export function DisciplinasLista({
   /** Linhas derivadas da Tabela 2, para a visão de equivalências. */
   gruposEquivalencia: LinhaEquivalencia[];
   /** Disciplinas completas de cada PPC, para a caixa de infos das equivalências. */
-  disciplinasEquiv2010: DisciplinaInfo[];
-  disciplinasEquiv2023: DisciplinaInfo[];
+  disciplinasEquivAntigo: DisciplinaInfo[];
+  disciplinasEquivNovo: DisciplinaInfo[];
+  /** Anos do PPC mais antigo e do mais novo do curso (null: só há um PPC). */
+  anoAntigo: number | null;
+  anoNovo: number | null;
 }) {
   const [busca, setBusca] = useBuscaUrl();
   // Curso selecionado no seletor (?curso=<sigla>), preservado nos links de PPC
@@ -162,20 +180,32 @@ export function DisciplinasLista({
     }
   }
 
+  // Filtro de períodos da visão Lista (null = todos; não persistido).
+  const [periodosSel, setPeriodosSel] = useState<string[] | null>(null);
+  const periodosDisponiveis = useMemo(
+    () =>
+      [...new Set(disciplinas.map((d) => grupoDoPeriodo(d.periodo)))].sort(
+        (a, b) => ordemPeriodo(a) - ordemPeriodo(b) || a.localeCompare(b),
+      ),
+    [disciplinas],
+  );
+
   const filtradas = useMemo(() => {
     const termo = normalizar(busca.trim());
-    if (!termo) return disciplinas;
-    return disciplinas.filter((d) =>
-      normalizar(d.componenteCurricular).includes(termo),
+    return disciplinas.filter(
+      (d) =>
+        (periodosSel === null || periodosSel.includes(grupoDoPeriodo(d.periodo))) &&
+        (!termo || normalizar(d.componenteCurricular).includes(termo)),
     );
-  }, [busca, disciplinas]);
+  }, [busca, disciplinas, periodosSel]);
 
   const porPeriodo = useMemo(() => {
     const mapa = new Map<string, Disciplina[]>();
     for (const d of filtradas) {
-      const grupo = mapa.get(d.periodo) ?? [];
+      const chave = grupoDoPeriodo(d.periodo);
+      const grupo = mapa.get(chave) ?? [];
       grupo.push(d);
-      mapa.set(d.periodo, grupo);
+      mapa.set(chave, grupo);
     }
     return mapa;
   }, [filtradas]);
@@ -215,15 +245,15 @@ export function DisciplinasLista({
     anoPpc: anoAtivo,
   };
   const conjuntosEquiv: ConjuntoDisciplinas[] = [
-    { disciplinas: disciplinasEquiv2010, anoPpc: 2010 },
-    { disciplinas: disciplinasEquiv2023, anoPpc: 2023 },
+    { disciplinas: disciplinasEquivAntigo, anoPpc: anoAntigo ?? undefined },
+    { disciplinas: disciplinasEquivNovo, anoPpc: anoNovo ?? undefined },
   ];
 
   const classeChip = (ativo: boolean) =>
-    `rounded-full border px-4 py-1.5 text-sm font-medium ${
+    `rounded-full border px-4 py-1.5 text-sm font-medium transition-colors ${
       ativo
-        ? "border-ufsj-red font-bold text-accent"
-        : "border-ufsj-gray/40 text-ufsj-gray hover:border-ufsj-red hover:text-accent"
+        ? "border-ufsj-gray bg-ufsj-gray font-bold text-surface"
+        : "border-ufsj-gray/40 text-ufsj-gray hover:border-ufsj-gray hover:text-ink"
     }`;
   const chipsPpc = ppcs.map((p) => (
     <Link
@@ -236,8 +266,8 @@ export function DisciplinasLista({
   ));
   const chipsVisao = (
     [
-      ["lista", "Lista"],
       ["mapa", "Mapa"],
+      ["lista", "Lista"],
       ["equivalencias", "Equivalências"],
     ] as const
   ).map(([valor, rotulo]) => (
@@ -254,14 +284,16 @@ export function DisciplinasLista({
   const linhaBusca = (
     <div className="flex items-center justify-between gap-3">
       {tituloCard}
-      <div className="ml-auto">
-        <BuscaExpansivel
-          valor={busca}
-          onChange={setBusca}
-          rotulo="Buscar disciplina"
-          placeholder="Buscar disciplina pelo nome…"
-        />
-      </div>
+      {visao === "mapa" && (
+        <div className="ml-auto">
+          <BuscaExpansivel
+            valor={busca}
+            onChange={setBusca}
+            rotulo="Buscar disciplina"
+            placeholder="Buscar disciplina pelo nome…"
+          />
+        </div>
+      )}
     </div>
   );
 
@@ -270,24 +302,27 @@ export function DisciplinasLista({
       {seletorCurso}
       {ppcs.length > 0 && (
         <>
-          {seletorCurso && (
+          {seletorCurso && visao !== "equivalencias" && (
             <span
               aria-hidden
               className="hidden h-6 border-l border-ufsj-gray/30 sm:block"
             />
           )}
-          <nav aria-label="PPC" className="flex flex-wrap items-center gap-2 max-sm:w-full max-sm:justify-center">
-            {chipsPpc}
-          </nav>
+          {/* Em Equivalências a tabela já cruza os dois PPCs: sem seletor. */}
+          {visao !== "equivalencias" && (
+            <nav aria-label="PPC" className="flex flex-wrap items-center gap-2 max-sm:w-full max-sm:justify-center">
+              {chipsPpc}
+            </nav>
+          )}
           <nav
             aria-label="Visão"
             className="ml-auto flex flex-wrap items-center gap-2 max-sm:ml-0 max-sm:w-full max-sm:justify-center"
           >
             {/* Lupa na linha dos chips, à esquerda de "Lista"; ao expandir
                 cresce para a esquerda, sem empurrar os chips. */}
-            {!somenteLeitura && (
+            {!somenteLeitura && visao === "mapa" && (
               <div className="relative size-9">
-                <div className="absolute right-0 top-0 z-10 rounded-md">
+                <div className="absolute right-0 top-1/2 z-10 -translate-y-1/2 rounded-md">
                   <BuscaExpansivel
                     valor={busca}
                     onChange={setBusca}
@@ -297,7 +332,7 @@ export function DisciplinasLista({
                 </div>
               </div>
             )}
-            {!somenteLeitura && (
+            {!somenteLeitura && visao === "mapa" && (
               <span
                 aria-hidden
                 className="hidden h-6 border-l border-ufsj-gray/30 sm:block"
@@ -377,17 +412,21 @@ export function DisciplinasLista({
         >
           <DisciplinasEquivalencias
             grupos={gruposEquivalencia}
-            opcoes2010={disciplinasEquiv2010.map((d) => ({
+            opcoesAntigo={disciplinasEquivAntigo.map((d) => ({
               id: d.id,
               nome: d.componenteCurricular,
             }))}
-            opcoes2023={disciplinasEquiv2023.map((d) => ({
+            opcoesNovo={disciplinasEquivNovo.map((d) => ({
               id: d.id,
               nome: d.componenteCurricular,
             }))}
             equivalentesPorId={equivalentesPorId}
             filtro={busca}
+            onFiltro={setBusca}
+            cursoNome={cursoNome}
             somenteLeitura={somenteLeitura}
+            anoAntigo={anoAntigo}
+            anoNovo={anoNovo}
           />
         </QuickInfoProvider>
       )}
@@ -405,35 +444,82 @@ export function DisciplinasLista({
             </p>
           )}
 
-          {periodos.map((periodo) => (
-            <div key={periodo}>
-              <h2 className="mb-2 border-b border-ufsj-gray/30 pb-1 font-bold">
-                {/^\d/.test(periodo) ? `${periodo} período` : "Optativas"}
-              </h2>
-              <div className="overflow-x-auto rounded-lg border border-ufsj-gray/30 bg-card shadow-sm">
-                <table className="tabela-cards w-full table-fixed text-sm">
-                  <colgroup>
-                    <col className="w-[26%]" />
-                    <col className="w-[6%]" />
-                    <col className="w-[10%]" />
-                    <col className="w-[23%]" />
-                    <col className="w-[23%]" />
-                    {mostrarChips && <col className="w-[12%]" />}
-                  </colgroup>
-                  <thead className="col-desktop">
-                    <tr className="border-b border-ufsj-gray/20 text-left text-xs uppercase tracking-wide text-ufsj-gray">
-                      <th className="px-4 py-3 font-semibold">
-                        Nome da Disciplina
-                      </th>
-                      <th className="px-4 py-3 font-semibold">CH</th>
-                      <th className="px-4 py-3 font-semibold">Dep.</th>
-                      <th className="px-4 py-3 font-semibold">Pré-requisito</th>
-                      <th className="px-4 py-3 font-semibold">Correquisito</th>
-                      {mostrarChips && <th className="px-4 py-3 font-semibold" />}
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y divide-ufsj-gray/15">
-                    {porPeriodo.get(periodo)!.map((d) => (
+          <div className="overflow-x-auto rounded-lg border border-ufsj-gray/30 bg-card shadow-sm">
+            <table className="tabela-cards w-full table-fixed text-sm">
+              <colgroup>
+                <col className="w-[26%]" />
+                <col className="w-[6%]" />
+                <col className="w-[10%]" />
+                <col className="w-[23%]" />
+                <col className="w-[23%]" />
+                {mostrarChips && <col className="w-[12%]" />}
+              </colgroup>
+              <thead>
+                <FiltrosToggle
+                  tituloDestacado
+                  titulo={`Disciplinas · ${cursoNome}${anoAtivo ? ` · PPC ${anoAtivo}` : ""}`}
+                  colSpan={mostrarChips ? 6 : 5}
+                  ativo={periodosSel !== null}
+                  aoFecharFiltros={() => setPeriodosSel(null)}
+                  buscaTitulo={
+                    <BuscaExpansivel
+                      valor={busca}
+                      onChange={setBusca}
+                      rotulo="Buscar disciplina"
+                      placeholder="Buscar disciplina pelo nome…"
+                      larguraAberta="w-[min(18rem,calc(100vw-4rem))]"
+                    />
+                  }
+                >
+                  <div className="space-y-1.5 text-center">
+                    <span className="block text-xs font-medium uppercase tracking-wide text-ufsj-gray">
+                      Filtros - Período
+                    </span>
+                    <div className="flex flex-col items-center gap-2">
+                      <div className="flex flex-wrap items-center justify-center gap-1.5">
+                        <ChipCoringa
+                          ativo={periodosSel === null}
+                          onClick={() => setPeriodosSel(null)}
+                        >
+                          Todos
+                        </ChipCoringa>
+                      </div>
+                      <div className="flex flex-wrap items-center justify-center gap-2">
+                        {periodosDisponiveis.map((p) => (
+                          <Chip
+                            key={p}
+                            ativo={periodosSel?.[0] === p}
+                            onClick={() =>
+                              setPeriodosSel(periodosSel?.[0] === p ? null : [p])
+                            }
+                          >
+                            {/^\d/.test(p) ? `${p} período` : "Optativas"}
+                          </Chip>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+                </FiltrosToggle>
+                <tr className="col-desktop border-b border-ufsj-gray/20 text-left text-xs uppercase tracking-wide text-ufsj-gray">
+                  <th className="px-4 py-3 font-semibold">Nome da Disciplina</th>
+                  <th className="px-4 py-3 font-semibold">CH</th>
+                  <th className="px-4 py-3 font-semibold">Dep.</th>
+                  <th className="px-4 py-3 font-semibold">Pré-requisito</th>
+                  <th className="px-4 py-3 font-semibold">Correquisito</th>
+                  {mostrarChips && <th className="px-4 py-3 font-semibold" />}
+                </tr>
+              </thead>
+              {periodos.map((periodo) => (
+                <tbody key={periodo} className="divide-y divide-ufsj-gray/15">
+                  <tr>
+                    <td
+                      colSpan={mostrarChips ? 6 : 5}
+                      className="bg-titulo-tabela px-4 py-1 text-center text-sm font-bold"
+                    >
+                      {/^\d/.test(periodo) ? `${periodo} período` : "Optativas"}
+                    </td>
+                  </tr>
+                  {porPeriodo.get(periodo)!.map((d) => (
                       <LinhaDisciplina
                         key={d.id}
                         id={d.id}
@@ -445,7 +531,7 @@ export function DisciplinasLista({
                               ? "hover:!bg-blue-400/25"
                               : apagando
                                 ? "hover:!bg-ufsj-red/15"
-                                : ""
+                                : "hover:!bg-titulo-tabela focus-visible:!bg-titulo-tabela"
                         }`}
                       >
                         <td className="px-4 py-3 font-medium">
@@ -485,12 +571,11 @@ export function DisciplinasLista({
                           </td>
                         )}
                       </LinhaDisciplina>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-            </div>
-          ))}
+                  ))}
+                </tbody>
+              ))}
+            </table>
+          </div>
         </QuickInfoProvider>
       )}
 

@@ -85,7 +85,7 @@ Semestre (2026/2)   │
         └────► Oferta ◄──── N:N ────► Professor
                  │  (campos variáveis + status)
                  └── TokenEdicao (link mágico expirável)
-                 └── PlanoPDF (snapshot congelado + arquivo no Garage (S3))
+                 └── PlanoAssinado (PDF assinado enviado pela coordenação, no Garage (S3))
 ```
 
 - **PPC** — currículo (2010 ou 2023). Regra de uso (item 4 das informações importantes):
@@ -96,8 +96,8 @@ Semestre (2026/2)   │
 - **Oferta** — entidade central: `Disciplina × Semestre`, com os campos variáveis e o status.
   Relaciona-se N:N com Professor (docentes responsáveis).
 - **TokenEdicao** — JWT assinado e expirável atrelado a uma Oferta; dá acesso de edição sem login.
-- **PlanoPDF** — ao gerar o PDF, congela-se um **snapshot** de todos os campos (fixos+variáveis+especiais)
-  e guarda-se o arquivo no Garage (S3). Protege o histórico caso o PPC mude no futuro.
+- **PlanoAssinado** — único PDF guardado no Garage (S3): o assinado, enviado pela coordenação.
+  PDFs preliminares/validados são gerados na hora, sem armazenamento.
 
 ---
 
@@ -349,19 +349,15 @@ template HTML (paleta UFSJ + logo inline, réplica do template oficial)
 Chromium headless (Playwright) → PDF A4
         │
         ▼
-snapshot congelado (plano_pdf.snapshot) + arquivo no Garage (S3)
-        │
-        ▼
-link de download (individual) / ZIP (lote)
+entrega direta (individual) / ZIP (lote) — nada é gravado no Garage
 ```
 
 ### Retenção de PDFs
 
-- **PDFs gerados** (`plano_pdf`, preliminares e anteriores à assinatura): o arquivo no
-  Garage é apagado **1 ano** após `gerado_em` (`lib/retencao-pdf.ts`, disparado pelo
-  agendador em processo, no máximo 1×/hora). O registro e o snapshot **permanecem**
-  (`arquivo_removido_em` marca a expiração); o PDF pode ser gerado de novo a qualquer
-  momento pelo download da oferta.
+- **PDFs gerados** (preliminares e validados): **não são armazenados**. Cada pedido de
+  visualização/download (`/api/pdf/oferta/<id>`, ZIP do lote) renderiza o PDF na hora a partir
+  do estado atual da oferta (`gerarPdfAoVivo`). A tabela `plano_pdf` é legado: nada mais grava
+  nela e `lib/retencao-pdf.ts` apaga do Garage os arquivos que ainda restarem.
 - **Planos assinados** (`plano_assinado`): **permanentes**. Reenviar torna o mais recente o
   titular e preserva o anterior (`plano_assinado_anterior`, objeto mantido no Garage).
   Ofertas com plano assinado **não podem ser reinicializadas**.

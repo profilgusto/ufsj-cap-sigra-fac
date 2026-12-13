@@ -57,7 +57,7 @@ export default async function AlunosPage({
     <SyncAlunosProvider cursoId={cursoAtivo.id}>
       <main className="flex-1">
         <Topbar
-          titulo={`FAC - Alunos - ${nomeCursoAbreviado(cursoAtivo.nome)}`}
+          titulo="FAC · Alunos"
           subtitulo={
             <Link href="/inicio" className="hover:underline">
               ← Início
@@ -71,6 +71,7 @@ export default async function AlunosPage({
         <section className="mx-auto max-w-6xl space-y-4 px-6 py-8">
           <TabelaAlunos
             alunos={alunos}
+            cursoNome={nomeCursoAbreviado(cursoAtivo.nome)}
             seletorCurso={
               !travadoNoProprio && (
                 <SeletorCurso

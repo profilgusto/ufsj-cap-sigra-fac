@@ -3,6 +3,8 @@
 import { useMemo, useState, useTransition, type ReactNode } from "react";
 import { useBuscaUrl } from "@/components/use-busca-url";
 import { BuscaExpansivel } from "@/components/busca-expansivel";
+import { Chip, ChipCoringa } from "@/components/chips-filtro";
+import { FiltrosToggle } from "@/components/filtros-toggle";
 import { ModalConfirmacao } from "@/components/modal-confirmacao";
 import { removerAluno } from "./actions";
 import { useApagarRegistros, useEdicaoRegistros } from "./alunos-acoes";
@@ -24,9 +26,12 @@ function normalizar(s: string): string {
 
 export function TabelaAlunos({
   alunos,
+  cursoNome,
   seletorCurso,
 }: {
   alunos: Aluno[];
+  /** Nome abreviado do curso, no título da tabela. */
+  cursoNome: string;
   /** Seletor de curso, renderizado acima da tabela. */
   seletorCurso?: ReactNode;
 }) {
@@ -37,6 +42,15 @@ export function TabelaAlunos({
   // Sair do modo "Apagar" fecha o modal pendente.
   const alvoModal = apagando ? paraApagar : null;
   const [busca, setBusca] = useBuscaUrl();
+  // Filtro por período de ingresso (exclusivo; null = todos; não persistido).
+  const [ingressoSel, setIngressoSel] = useState<string | null>(null);
+  const ingressos = useMemo(
+    () =>
+      [...new Set(alunos.map((a) => a.periodoIngresso).filter(Boolean))]
+        .map(String)
+        .sort((a, b) => b.localeCompare(a)),
+    [alunos],
+  );
   const [campo, setCampo] = useState<Campo>("nome");
   const [dir, setDir] = useState<Dir>("asc");
 
@@ -54,6 +68,7 @@ export function TabelaAlunos({
   const filtrados = useMemo(() => {
     const q = normalizar(busca.trim());
     const lista = alunos.filter((a) => {
+      if (ingressoSel !== null && a.periodoIngresso !== ingressoSel) return false;
       if (!q) return true;
       return [a.nome, a.matricula, a.email]
         .filter(Boolean)
@@ -75,7 +90,7 @@ export function TabelaAlunos({
       }
       return sinal * porNome(a, b);
     });
-  }, [alunos, busca, campo, dir]);
+  }, [alunos, busca, campo, dir, ingressoSel]);
 
   let faixa = 0;
 
@@ -89,6 +104,49 @@ export function TabelaAlunos({
       <div className={`${editando ? "" : "overflow-x-auto"} rounded-lg border border-ufsj-gray/30 bg-card shadow-sm`}>
         <table className="tabela-cards w-full text-sm">
           <thead>
+            <FiltrosToggle
+              tituloDestacado
+              titulo={`Alunos · ${cursoNome}`}
+              colSpan={4}
+              ativo={ingressoSel !== null}
+              aoFecharFiltros={() => setIngressoSel(null)}
+              buscaTitulo={
+                <BuscaExpansivel
+                  valor={busca}
+                  onChange={setBusca}
+                  rotulo="Buscar aluno"
+                  placeholder="Buscar por nome, matrícula ou e-mail…"
+                  larguraAberta="w-[min(18rem,calc(100vw-4rem))]"
+                />
+              }
+            >
+              <div className="space-y-1.5 text-center">
+                <span className="block text-xs font-medium uppercase tracking-wide text-ufsj-gray">
+                  Filtros - Ingresso
+                </span>
+                <div className="flex flex-col items-center gap-2">
+                  <div className="flex flex-wrap items-center justify-center gap-1.5">
+                    <ChipCoringa
+                      ativo={ingressoSel === null}
+                      onClick={() => setIngressoSel(null)}
+                    >
+                      Todos
+                    </ChipCoringa>
+                  </div>
+                  <div className="flex flex-wrap items-center justify-center gap-2">
+                    {ingressos.map((i) => (
+                      <Chip
+                        key={i}
+                        ativo={ingressoSel === i}
+                        onClick={() => setIngressoSel(ingressoSel === i ? null : i)}
+                      >
+                        {i}
+                      </Chip>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            </FiltrosToggle>
             <tr className="border-b border-ufsj-gray/20 text-left text-xs uppercase tracking-wide text-ufsj-gray">
               <th className="px-4 py-3 font-semibold">
                 <BotaoOrdenacao
@@ -110,19 +168,6 @@ export function TabelaAlunos({
                 </BotaoOrdenacao>
               </th>
               <th className="px-4 py-3 font-semibold col-desktop">E-mail</th>
-              {/* Lupa à direita; ao expandir cresce para a esquerda, por cima
-                  do cabeçalho, sem alterar a largura das colunas. */}
-              <th className="relative w-12 px-2">
-                <div className="absolute right-2 top-1/2 z-10 -translate-y-1/2 rounded-md bg-card">
-                  <BuscaExpansivel
-                    valor={busca}
-                    onChange={setBusca}
-                    rotulo="Buscar aluno"
-                    placeholder="Buscar por nome, matrícula ou e-mail…"
-                    larguraAberta="w-[min(24rem,calc(100vw-4rem))]"
-                  />
-                </div>
-              </th>
             </tr>
           </thead>
           <tbody className="divide-y divide-ufsj-gray/15">
@@ -139,7 +184,11 @@ export function TabelaAlunos({
                   campo === "ingresso" && faixa % 2 === 1
                     ? "bg-ufsj-gray/10"
                     : ""
-                } ${apagando ? "cursor-pointer hover:bg-ufsj-red/15" : ""}`}
+                } ${
+                  apagando
+                    ? "cursor-pointer hover:bg-ufsj-red/15"
+                    : "hover:bg-titulo-tabela"
+                }`}
               >
                 <td className="px-4 py-3 font-medium">
                   {editando ? (
@@ -184,13 +233,12 @@ export function TabelaAlunos({
                     <span className="text-ufsj-gray/70">—</span>
                   )}
                 </td>
-                <td />
               </tr>
               );
             })}
             {filtrados.length === 0 && (
               <tr>
-                <td colSpan={5} className="px-4 py-6 text-center text-ufsj-gray">
+                <td colSpan={4} className="px-4 py-6 text-center text-ufsj-gray">
                   Nenhum aluno encontrado.
                 </td>
               </tr>

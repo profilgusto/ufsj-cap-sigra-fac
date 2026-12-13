@@ -32,7 +32,7 @@ export type DisciplinaEquiv = {
   id: string;
   nome: string;
   ch: number;
-  ano: number; // 2010 | 2023
+  ano: number; // ano do PPC de origem
   periodo: string; // "1º" | "Optativa" | ...
 };
 
@@ -48,13 +48,14 @@ function ordemPeriodo(p: string): number {
 /**
  * Agrupa as disciplinas em componentes conexos do grafo de equivalências
  * (union-find sobre os ids) e devolve uma linha por componente, com os itens de
- * cada lado (2010/2023) ordenados por nome. Disciplinas sem equivalente viram um
+ * cada lado (antigo/novo) ordenados por nome. Disciplinas sem equivalente viram um
  * componente unitário com o outro lado vazio. As linhas são ordenadas pelo
  * período/nome do item representativo, aproximando a ordem curricular.
  */
 export function montarGruposEquivalencia(
   disciplinas: DisciplinaEquiv[],
   pares: ParEquivalencia[],
+  anoAntigo: number,
 ): LinhaEquivalencia[] {
   const parent = new Map<string, string>();
   for (const d of disciplinas) parent.set(d.id, d.id);
@@ -98,15 +99,15 @@ export function montarGruposEquivalencia(
 
   const linhas = [...porRaiz.values()].map((grupo) => {
     const antigos = grupo
-      .filter((d) => d.ano === 2010)
+      .filter((d) => d.ano === anoAntigo)
       .map(item)
       .sort(porNome);
     const novos = grupo
-      .filter((d) => d.ano >= 2023)
+      .filter((d) => d.ano !== anoAntigo)
       .map(item)
       .sort(porNome);
     // Chave de ordenação: prioriza o lado 2023 (currículo vigente).
-    const rep = grupo.find((d) => d.ano >= 2023) ?? grupo[0];
+    const rep = grupo.find((d) => d.ano !== anoAntigo) ?? grupo[0];
     return {
       linha: { antigos, novos } satisfies LinhaEquivalencia,
       chave: [ordemPeriodo(rep.periodo), rep.nome] as const,

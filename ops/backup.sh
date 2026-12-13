@@ -2,8 +2,8 @@
 #
 # backup.sh — Gera um pacote de migração com o estado da aplicação:
 #   1) dump lógico do Postgres  (disciplinas, ofertas, professores, tokens…)
-#   2) espelho do bucket S3 (Garage) — PDFs gerados, anexos, etc.
-#      (referenciados por plano_pdf.minio_key e colunas análogas)
+#   2) espelho do bucket S3 (Garage) — PDFs assinados, anexos, etc.
+#      (PDFs preliminares/validados não são armazenados: são gerados na hora)
 #
 # Uso (a partir da raiz do repositório):
 #   ./ops/backup.sh                 # ambos (db + bucket) — detecta o compose de dev automaticamente

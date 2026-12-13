@@ -4,7 +4,8 @@ import { useMemo, useState } from "react";
 import { useBuscaUrl } from "@/components/use-busca-url";
 import { BotaoOrdenacao, type Dir } from "@/components/ordenacao";
 import { BuscaExpansivel } from "@/components/busca-expansivel";
-import { ChipToggle, IconeFunil } from "@/components/filtros-toggle";
+import { ChipCoringa } from "@/components/chips-filtro";
+import { FiltrosToggle } from "@/components/filtros-toggle";
 import { RevisaoModal } from "@/app/planos-ensino/revisao-modal";
 import type { LinhaPlano } from "@/app/planos-ensino/tabela-planos";
 
@@ -27,14 +28,17 @@ export function TabelaRevisao({
   linhas,
   usuarioId,
   semestreRotulo,
+  cursoNome,
   semPdf = false,
 }: {
+  /** Nome abreviado do curso, no título da tabela. */
+  cursoNome: string;
   /** Colegiado: o modal de revisão não oferece nenhum acesso a PDF. */
   semPdf?: boolean;
   linhas: LinhaPlano[];
   /** Usuário logado: planos atribuídos a ele ganham fundo amarelo. */
   usuarioId: string;
-  /** Semestre exibido (ex.: "2027/1") — aparece no centro da barra de título. */
+  /** Semestre exibido (ex.: "2027/1") — aparece na barra de título. */
   semestreRotulo: string;
 }) {
   const [campo, setCampo] = useState<Campo | null>(null);
@@ -97,33 +101,36 @@ export function TabelaRevisao({
       <div className="overflow-x-auto rounded-lg border border-ufsj-gray/30 bg-card shadow-sm">
         <table className="tabela-cards w-full text-sm">
           <thead>
-            <tr>
-              <th
-                colSpan={4}
-                className="relative border-b border-ufsj-gray/20 px-4 py-3 text-left text-base font-semibold text-ufsj-gray"
-              >
-                Planos de Ensino
-                <span className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 text-2xl font-bold text-ink">
-                  {semestreRotulo}
+            <FiltrosToggle
+              tituloDestacado
+              titulo={`Analisar Planos de Ensino · ${cursoNome} · ${semestreRotulo}`}
+              colSpan={4}
+              ativo={soMeus}
+              aoFecharFiltros={() => setSoMeus(false)}
+              buscaTitulo={
+                <BuscaExpansivel
+                  valor={busca}
+                  onChange={setBusca}
+                  rotulo="Buscar disciplina ou docente"
+                  placeholder="Buscar por disciplina ou docente…"
+                  larguraAberta="w-[min(18rem,calc(100vw-4rem))]"
+                />
+              }
+            >
+              <div className="space-y-1.5 text-center">
+                <span className="block text-xs font-medium uppercase tracking-wide text-ufsj-gray">
+                  Filtros - Atribuição
                 </span>
-                <div className="absolute right-4 top-1/2 flex -translate-y-1/2 items-center gap-1.5">
-                  <BuscaExpansivel
-                    valor={busca}
-                    onChange={setBusca}
-                    rotulo="Buscar disciplina ou docente"
-                    placeholder="Buscar por disciplina ou docente…"
-                    larguraAberta="w-[min(18rem,calc(100vw-4rem))]"
-                  />
-                  <ChipToggle
-                    rotulo="Atribuídos a mim"
-                    icone={<IconeFunil />}
-                    aberto={soMeus}
-                    destacado={soMeus}
-                    onClick={() => setSoMeus((v) => !v)}
-                  />
+                <div className="flex flex-wrap items-center justify-center gap-1.5">
+                  <ChipCoringa ativo={!soMeus} onClick={() => setSoMeus(false)}>
+                    Todos
+                  </ChipCoringa>
+                  <ChipCoringa ativo={soMeus} onClick={() => setSoMeus(true)}>
+                    Atribuídos a mim
+                  </ChipCoringa>
                 </div>
-              </th>
-            </tr>
+              </div>
+            </FiltrosToggle>
             <tr className="border-b border-ufsj-gray/20 text-left text-xs uppercase tracking-wide text-ufsj-gray">
               <th className="px-4 py-3 font-semibold">
                 <BotaoOrdenacao
@@ -182,7 +189,7 @@ export function TabelaRevisao({
                 className={`cursor-pointer select-none align-middle transition-colors ${
                   o.revisores.some((r) => r.usuarioId === usuarioId)
                     ? "bg-amber-500/15 hover:bg-amber-500/25"
-                    : "hover:bg-ufsj-gray/10"
+                    : "hover:bg-titulo-tabela"
                 }`}
               >
                 <td className="px-4 py-3">
