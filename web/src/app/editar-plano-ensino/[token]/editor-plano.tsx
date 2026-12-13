@@ -390,9 +390,13 @@ function ModalCompetencias({
                 onClick={() => alternar(i)}
                 onAnimationEnd={() => setPiscando(null)}
                 onMouseLeave={() => setSemHover((atual) => (atual === i ? null : atual))}
-                className={`w-full cursor-pointer rounded-md border border-ufsj-gray/20 bg-ufsj-gray/5 px-3 py-2.5 text-left leading-relaxed transition-colors aria-pressed:border-ufsj-gray/40 aria-pressed:bg-ufsj-gray/20${
-                  semHover === i ? "" : " hover:bg-ufsj-gray/20"
-                }${piscando === i ? " card-clicado" : ""}`}
+                // Atenção: não deixe uma classe do Tailwind colada ao `${` — o
+                // scanner não a reconhece e ela some do CSS de produção.
+                className={[
+                  "w-full cursor-pointer rounded-md border border-ufsj-gray/20 bg-ufsj-gray/5 px-3 py-2.5 text-left leading-relaxed transition-colors aria-pressed:border-ufsj-gray/40 aria-pressed:bg-ufsj-gray/20",
+                  semHover === i ? "" : "hover:bg-ufsj-gray/20",
+                  piscando === i ? "card-clicado" : "",
+                ].join(" ")}
               >
                 {texto}
               </button>
