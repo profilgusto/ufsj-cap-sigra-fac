@@ -4,6 +4,7 @@ import { COOKIE_SESSAO, verificarTokenSessao } from "@/lib/sessao";
 /**
  * Prefixos acessíveis sem login:
  * - /: portal público (disciplinas do curso, somente leitura, com botão "Entrar no FAC");
+ * - /privacidade: aviso de privacidade (LGPD);
  * - /login, /esqueci-senha, /redefinir-senha: fluxo de autenticação;
  * - /inscricao-periodica-formulario: fluxo público do discente (verificação por código de email);
  * - /editar-plano-ensino: link mágico do professor (token próprio na URL);
@@ -12,6 +13,7 @@ import { COOKIE_SESSAO, verificarTokenSessao } from "@/lib/sessao";
 const PREFIXOS_PUBLICOS = [
   "/",
   "/login",
+  "/privacidade",
   "/esqueci-senha",
   "/redefinir-senha",
   "/inscricao-periodica-formulario",

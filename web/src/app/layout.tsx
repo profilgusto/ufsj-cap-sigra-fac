@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import Script from "next/script";
 import "./globals.css";
 
@@ -27,7 +28,14 @@ export default function RootLayout({
           {`(function(){try{var t=localStorage.getItem("tema");if(!t){t=window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.setAttribute("data-theme",t);}catch(e){}})();`}
         </Script>
       </head>
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="min-h-full flex flex-col">
+        {children}
+        <footer className="px-6 py-4 text-center text-xs text-ufsj-gray">
+          <Link href="/privacidade" className="underline hover:opacity-80">
+            Aviso de Privacidade
+          </Link>
+        </footer>
+      </body>
     </html>
   );
 }
