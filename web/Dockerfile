@@ -30,6 +30,10 @@ ENV HOSTNAME=0.0.0.0
 COPY --from=build --chown=node:node /app/.next/standalone ./
 COPY --from=build --chown=node:node /app/.next/static ./.next/static
 COPY --from=build --chown=node:node /app/public ./public
+# O pdfjs carrega o binário nativo @napi-rs/canvas, que exige AVX e mata o Node
+# com SIGILL em CPUs antigas (servidor: Xeon X5660). A app só extrai texto de
+# PDF, então ele é removido (src/lib/pdfjs.ts fornece os stubs necessários).
+RUN rm -rf node_modules/@napi-rs
 # Sem privilégios de root no container.
 USER node
 EXPOSE 3000
