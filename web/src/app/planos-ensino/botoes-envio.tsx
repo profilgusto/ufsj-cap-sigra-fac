@@ -389,12 +389,12 @@ export function BotaoEnviarLembrete({
       titulo={`Enviar lembrete (${quantidade})?`}
       aviso={
         <TabelaDestinatarios
-          texto="Ao continuar, um e-mail de lembrete, com o link de preenchimento, será disparado aos docentes cujos planos de ensino já receberam o link, mas ainda não foram submetidos. Os links já enviados continuam válidos."
+          texto="Ao continuar, um e-mail de lembrete, com o link de preenchimento, será disparado aos docentes cujos planos de ensino já receberam o link e ainda têm submissão pendente (inclusive os devolvidos para revisão). Os links já enviados continuam válidos."
           itens={destinatarios}
         />
       }
       desabilitado={quantidade === 0}
-      motivoDesabilitado="Botão desabilitado pois não há planos com link enviado e ainda não submetidos"
+      motivoDesabilitado="Botão desabilitado pois não há planos com link enviado e submissão pendente"
     />
   );
 }

@@ -178,7 +178,8 @@ function podeReceberLembrete(o: LinhaPlano): boolean {
   return (
     (o.status === "link_enviado" ||
       o.status === "link_aberto" ||
-      o.status === "em_preenchimento") &&
+      o.status === "em_preenchimento" ||
+      o.status === "em_revisao") &&
     o.docentes.length > 0
   );
 }

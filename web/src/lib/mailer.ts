@@ -790,9 +790,9 @@ Prezado(a) Prof(a). ${esc(opts.nomeProfessor)}, lembramos que ${
     varias
       ? `os planos de ensino das disciplinas abaixo`
       : `o plano de ensino da disciplina abaixo`
-  } do semestre ${esc(opts.semestre)} ainda não ${
-    varias ? "foram submetidos" : "foi submetido"
-  }. Para sua comodidade, segue novamente o link de preenchimento. Caso precise de apoio, basta responder a este email.
+  } do semestre ${esc(opts.semestre)} ainda ${
+    varias ? "estão pendentes" : "está pendente"
+  } de submissão. Para sua comodidade, segue novamente o link de preenchimento. Caso precise de apoio, basta responder a este email.
 </p>
 </td></tr>
 
@@ -834,9 +834,9 @@ Agradecemos imensamente pela sua contribuição com o curso.
         varias
           ? `os planos de ensino das disciplinas abaixo`
           : `o plano de ensino da disciplina abaixo`
-      } do semestre ${opts.semestre} ainda não ${
-        varias ? "foram submetidos" : "foi submetido"
-      }:`,
+      } do semestre ${opts.semestre} ainda ${
+        varias ? "estão pendentes" : "está pendente"
+      } de submissão:`,
       ``,
       ...disciplinas.map((d) => `- ${d.disciplina}`),
       ``,

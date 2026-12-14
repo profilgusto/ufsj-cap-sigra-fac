@@ -543,11 +543,12 @@ async function enviarLinkDeOfertas(
   return { ok: true, docentes: emails.size };
 }
 
-/** Status em que o docente já tem o link, mas ainda não submeteu o plano. */
+/** Status em que o docente já tem o link e há submissão pendente (inclui plano devolvido para revisão). */
 const STATUS_SEM_SUBMISSAO: StatusOferta[] = [
   "link_enviado",
   "link_aberto",
   "em_preenchimento",
+  "em_revisao",
 ];
 
 /**
