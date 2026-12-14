@@ -211,7 +211,7 @@ export function AcoesAlunos({ podeEditar }: { podeEditar: boolean }) {
 type Alvo = "cadastro" | "edicao" | "apagar" | "modo";
 
 /**
- * Barra do modo edição, sob a topbar: "Atualizar lista (PDF)" e os painéis de
+ * Barra do modo edição, sob a topbar: "Atualizar lista completa (PDF)" e os painéis de
  * cadastro, edição e exclusão de registros (mesmo esquema de /professores).
  */
 export function BarraEdicaoAlunos({ podeEditar }: { podeEditar: boolean }) {
@@ -405,7 +405,7 @@ export function BarraEdicaoAlunos({ podeEditar }: { podeEditar: boolean }) {
         onClick={abrirUpload}
         className={classesBotao({ tom: "neutro", tamanho: "md" })}
       >
-        Atualizar lista (PDF)
+        Atualizar lista completa (PDF)
       </button>
     </BarraModoEdicao>
   );

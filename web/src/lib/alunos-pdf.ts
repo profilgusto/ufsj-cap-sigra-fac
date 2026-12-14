@@ -31,7 +31,7 @@ const RE_PERIODO = /Ano-Período de Ingresso:\s*(\d{4}\.\d)/;
 const RE_EMAIL = /^[^@\s]+@[^@\s]+\.[a-z]+$/;
 /** Cabeçalho/rodapé do documento e preâmbulo — fora das linhas de dados. */
 const RE_RUIDO =
-  /Sistema Integrado de Gestão|^Acadêmicas$|^https?:\/\/|Page \d+ of \d+|EMITIDO EM|UNIVERSIDADE FEDERAL|LISTA DE EMAIL|^Curso:|Status dos Alunos|Portal do|^Coordenador$|^Matrícula Discente Email$|NTInf|Copyright|^sigaa\d/i;
+  /Sistema Integrado de Gestão|^Acadêmicas$|^https?:\/\/|Page \d+ of \d+|^\d+ of \d+(\s|$)|^\d+ de \d+(\s|$)|EMITIDO EM|UNIVERSIDADE FEDERAL|LISTA DE EMAIL|^Curso:|Status dos Alunos|Portal do|^Coordenador$|^Matrícula Discente Email$|NTInf|Copyright|^sigaa\d/i;
 /** Total declarado no rodapé do relatório — conferido contra a extração. */
 const RE_TOTAL = /^(\d+) discente\(s\) encontrado\(s\)$/;
 
