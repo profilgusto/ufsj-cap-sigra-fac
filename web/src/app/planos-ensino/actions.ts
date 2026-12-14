@@ -4,7 +4,11 @@ import { DeleteObjectCommand, PutObjectCommand } from "@aws-sdk/client-s3";
 import { and, asc, desc, eq, gt, inArray, isNull, or } from "drizzle-orm";
 import { revalidatePath } from "next/cache";
 import { db, tables } from "@/db";
-import type { AcaoLog, ReferenciaBibliografica } from "@/db/schema";
+import type {
+  AcaoLog,
+  ReferenciaBibliografica,
+  StatusOferta,
+} from "@/db/schema";
 import {
   assinarTokenEdicao,
   criarTokenEdicao,
@@ -13,6 +17,7 @@ import {
 } from "@/lib/token";
 import {
   enviarLinkEdicao,
+  enviarLembretePreenchimento,
   enviarPlanoDevolvido,
   enviarPlanoValidado,
   enviarRevisaoAtribuida,
@@ -536,6 +541,88 @@ async function enviarLinkDeOfertas(
     preparadas.flatMap((p) => p.docentes.map((d) => d.email.trim().toLowerCase())),
   );
   return { ok: true, docentes: emails.size };
+}
+
+/** Status em que o docente já tem o link, mas ainda não submeteu o plano. */
+const STATUS_SEM_SUBMISSAO: StatusOferta[] = [
+  "link_enviado",
+  "link_aberto",
+  "em_preenchimento",
+];
+
+/**
+ * Lembrete aos docentes cujos planos do semestre já receberam o link mas ainda
+ * não foram submetidos. Reaproveita o link ativo de cada docente (sem
+ * invalidá-lo nem mexer no status) e manda UM email por docente.
+ */
+export async function enviarLembretes(
+  cursoId: string,
+  semestreId: string,
+  _prev: EnvioEstado,
+  _formData: FormData,
+): Promise<EnvioEstado> {
+  const usuario = await exigirEdicaoCurso(cursoId);
+  const ativo = await semestreDoCurso(cursoId, semestreId);
+  if (!ativo) return { ok: true, docentes: 0 };
+
+  const ofertas = await db
+    .select({
+      id: tables.oferta.id,
+      disciplina: tables.disciplina.componenteCurricular,
+    })
+    .from(tables.oferta)
+    .innerJoin(tables.disciplina, eq(tables.oferta.disciplinaId, tables.disciplina.id))
+    .where(
+      and(
+        eq(tables.oferta.semestreId, ativo.id),
+        inArray(tables.oferta.status, STATUS_SEM_SUBMISSAO),
+      ),
+    );
+
+  const semestre = `${ativo.ano}/${ativo.numero}`;
+  const porDocente = new Map<
+    string,
+    { nome: string; email: string; disciplinas: { disciplina: string; url: string }[] }
+  >();
+  for (const o of ofertas) {
+    const nomeDisciplina = o.disciplina + (await sufixoTurmaOferta(o.id));
+    for (const p of await docentesDaOferta(o.id)) {
+      const chave = p.email.trim().toLowerCase();
+      let dest = porDocente.get(chave);
+      if (!dest) {
+        dest = { nome: p.nome, email: p.email, disciplinas: [] };
+        porDocente.set(chave, dest);
+      }
+      dest.disciplinas.push({
+        disciplina: nomeDisciplina,
+        url: urlEdicao(await tokenAtivoOuNovo(o.id, p.id)),
+      });
+    }
+  }
+
+  const curso = await cursoPorId(cursoId);
+  for (const dest of porDocente.values()) {
+    await enviarLembretePreenchimento({
+      para: dest.email,
+      nomeProfessor: dest.nome,
+      semestre,
+      disciplinas: dest.disciplinas,
+      curso: curso
+        ? { nome: curso.nome, emailCoordenacao: curso.emailCoordenacao }
+        : undefined,
+    });
+  }
+
+  await registrarEvento({
+    acao: "oferta.lembrete_enviado",
+    entidade: "semestre",
+    entidadeId: ativo.id,
+    cursoId,
+    ator: usuario.nome,
+    descricao: `Lembrete de preenchimento enviado a ${porDocente.size} docente(s) — ${semestre}`,
+    dados: { destinatarios: [...porDocente.values()].map((d) => d.email) },
+  });
+  return { ok: true, docentes: porDocente.size };
 }
 
 /**

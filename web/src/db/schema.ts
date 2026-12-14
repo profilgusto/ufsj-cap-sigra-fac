@@ -726,6 +726,7 @@ export type AcaoLog =
   | "oferta.revisor_removido"
   | "oferta.pdf_gerado"
   | "oferta.link_enviado"
+  | "oferta.lembrete_enviado"
   | "oferta.preenchimento_reiniciado"
   | "plano.rascunho_salvo"
   | "plano.enviado"

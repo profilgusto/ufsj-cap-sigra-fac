@@ -6,6 +6,7 @@ import { Botao } from "@/components/botao";
 import { DicaHover } from "@/components/dica-hover";
 import { ModalConfirmacao } from "@/components/modal-confirmacao";
 import {
+  enviarLembretes,
   enviarLinkParaSelecionados,
   enviarLinkParaTodos,
   gerarEnviarLink,
@@ -364,6 +365,36 @@ export function BotaoEnviarTodos({
       }
       desabilitado={quantidade === 0}
       motivoDesabilitado="Botão desabilitado pois todas as disciplinas já receberam o link de preenchimento"
+    />
+  );
+}
+
+/** Lembrete (com o link de preenchimento) a quem ainda não submeteu o plano. */
+export function BotaoEnviarLembrete({
+  cursoId,
+  semestreId,
+  quantidade,
+  destinatarios,
+}: {
+  cursoId: string;
+  semestreId: string;
+  quantidade: number;
+  destinatarios: DestinatarioLink[];
+}) {
+  return (
+    <BotaoEnvioEmMassa
+      tomHover="alerta-hover"
+      acaoLigada={enviarLembretes.bind(null, cursoId, semestreId)}
+      rotulo="Enviar lembrete"
+      titulo={`Enviar lembrete (${quantidade})?`}
+      aviso={
+        <TabelaDestinatarios
+          texto="Ao continuar, um e-mail de lembrete, com o link de preenchimento, será disparado aos docentes cujos planos de ensino já receberam o link, mas ainda não foram submetidos. Os links já enviados continuam válidos."
+          itens={destinatarios}
+        />
+      }
+      desabilitado={quantidade === 0}
+      motivoDesabilitado="Botão desabilitado pois não há planos com link enviado e ainda não submetidos"
     />
   );
 }

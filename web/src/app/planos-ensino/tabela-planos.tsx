@@ -19,6 +19,7 @@ import {
 } from "./botao-assinados";
 import {
   BotaoEnviarSelecionados,
+  BotaoEnviarLembrete,
   BotaoEnviarTodos,
 } from "./botoes-envio";
 import {
@@ -163,6 +164,16 @@ function podeSerReinicializado(o: LinhaPlano): boolean {
  */
 function podeReceberLink(o: LinhaPlano): boolean {
   return o.status === "aguardando_link" && o.docentes.length > 0;
+}
+
+/** Já recebeu o link, mas o docente ainda não submeteu o plano → cabe lembrete. */
+function podeReceberLembrete(o: LinhaPlano): boolean {
+  return (
+    (o.status === "link_enviado" ||
+      o.status === "link_aberto" ||
+      o.status === "em_preenchimento") &&
+    o.docentes.length > 0
+  );
 }
 
 /** Mesma regra da coleta individual: só entra quem já foi validado na revisão. */
@@ -998,6 +1009,14 @@ export function TabelaPlanos({
             ofertaIds={idsSelecionadosLink}
             destinatarios={linhas
               .filter((o) => idsSelecionadosLink.includes(o.id))
+              .map((o) => ({ disciplina: o.componente, docentes: o.docentes }))}
+          />
+          <BotaoEnviarLembrete
+            cursoId={cursoId}
+            semestreId={semestreId}
+            quantidade={linhas.filter(podeReceberLembrete).length}
+            destinatarios={linhas
+              .filter(podeReceberLembrete)
               .map((o) => ({ disciplina: o.componente, docentes: o.docentes }))}
           />
         </div>,

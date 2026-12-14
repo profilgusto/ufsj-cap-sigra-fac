@@ -762,6 +762,101 @@ Agradecemos imensamente pela sua contribuição com o curso. Seu trabalho é fun
 }
 
 /**
+ * Lembrete de preenchimento: o docente já recebeu o link, mas ainda não
+ * submeteu o plano. Um email por docente, com todas as disciplinas pendentes e
+ * o link de preenchimento de novo (mesmo formato do convite original).
+ */
+export async function enviarLembretePreenchimento(opts: {
+  para: string;
+  nomeProfessor: string;
+  semestre: string;
+  disciplinas: { disciplina: string; url: string }[];
+  curso?: CursoEmail;
+}) {
+  if (opts.disciplinas.length === 0) return;
+  const varias = opts.disciplinas.length > 1;
+  const disciplinas = [...opts.disciplinas].sort((a, b) =>
+    a.disciplina.localeCompare(b.disciplina, "pt-BR"),
+  );
+  const url = disciplinas[0].url;
+
+  const corpo = `
+<tr><td style="padding:36px 32px 8px;">
+<h1 style="margin:0;font-family:${FONTE};font-size:20px;font-weight:700;color:#373435;">Lembrete: ${
+    varias ? "planos de ensino pendentes" : "plano de ensino pendente"
+  }</h1>
+<p style="margin:12px 0 0;font-family:${FONTE};font-size:15px;line-height:1.6;color:#514e4f;">
+Prezado(a) Prof(a). ${esc(opts.nomeProfessor)}, lembramos que ${
+    varias
+      ? `os planos de ensino das disciplinas abaixo`
+      : `o plano de ensino da disciplina abaixo`
+  } do semestre ${esc(opts.semestre)} ainda não ${
+    varias ? "foram submetidos" : "foi submetido"
+  }. Para sua comodidade, segue novamente o link de preenchimento. Caso precise de apoio, basta responder a este email.
+</p>
+</td></tr>
+
+${
+  varias
+    ? `${blocoLista(
+        "Disciplinas",
+        disciplinas.map((d) => d.disciplina),
+      )}
+<tr><td style="padding:24px 32px 0;" align="center">
+${botaoEmail("Preencher plano de ensino", url)}
+<p style="margin:12px 0 0;font-family:${FONTE};font-size:11px;line-height:1.5;color:#727376;">
+<a href="${esc(url)}" style="color:#c2393e;word-break:break-all;">${esc(url)}</a>
+</p>
+</td></tr>`
+    : cartaoDisciplinaLink(disciplinas[0].disciplina, url)
+}
+
+<tr><td style="padding:20px 32px 8px;">
+<p style="margin:0;font-family:${FONTE};font-size:13px;line-height:1.6;color:#5c595a;">
+O link expira automaticamente. Se você já concluiu o envio, desconsidere este lembrete.
+</p>
+<p style="margin:14px 0 0;font-family:${FONTE};font-size:15px;line-height:1.6;color:#514e4f;">
+Agradecemos imensamente pela sua contribuição com o curso.
+</p>
+</td></tr>`;
+
+  await enviar({
+    from: remetenteDe(opts.curso),
+    to: opts.para,
+    replyTo: opts.curso?.emailCoordenacao ?? undefined,
+    subject: varias
+      ? `Lembrete: Planos de Ensino ${opts.semestre} — ${disciplinas.length} disciplinas`
+      : `Lembrete: Plano de Ensino ${opts.semestre} — ${disciplinas[0].disciplina}`,
+    text: [
+      `Prezado(a) Prof(a). ${opts.nomeProfessor},`,
+      ``,
+      `Lembramos que ${
+        varias
+          ? `os planos de ensino das disciplinas abaixo`
+          : `o plano de ensino da disciplina abaixo`
+      } do semestre ${opts.semestre} ainda não ${
+        varias ? "foram submetidos" : "foi submetido"
+      }:`,
+      ``,
+      ...disciplinas.map((d) => `- ${d.disciplina}`),
+      ``,
+      `Link de preenchimento:`,
+      url,
+      ``,
+      `O link expira automaticamente. Se você já concluiu o envio, desconsidere`,
+      `este lembrete. Caso precise de apoio, basta responder a este e-mail.`,
+      ``,
+      assinaturaDe(opts.curso),
+    ].join("\n"),
+    html: shellEmail({
+      subtitulo: varias ? "Planos de Ensino" : "Plano de Ensino",
+      corpo,
+      curso: opts.curso,
+    }),
+  });
+}
+
+/**
  * Devolução de um plano de ensino para ajustes: a coordenação revisou e pediu
  * correções (parecer), reabrindo a edição pelo mesmo link. Ao reenviar, o plano
  * volta para a fila de revisão.

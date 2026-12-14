@@ -39,6 +39,7 @@ const ROTULO_ACAO: Record<AcaoLog, string> = {
   "oferta.revisor_removido": "Analista removido",
   "oferta.pdf_gerado": "PDF gerado",
   "oferta.link_enviado": "Link enviado",
+  "oferta.lembrete_enviado": "Lembrete enviado",
   "oferta.preenchimento_reiniciado": "Preenchimento reinicializado",
   "plano.rascunho_salvo": "Rascunho salvo",
   "plano.enviado": "Plano enviado",
