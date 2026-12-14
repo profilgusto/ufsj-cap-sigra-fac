@@ -88,6 +88,13 @@ const TODAS_ETAPAS = ETAPAS_PLANO.map((e) => e.ordem);
 /** Etapa "Aguardando link": plano que ainda não recebeu o primeiro link. */
 const ETAPA_AGUARDANDO_LINK = 0;
 
+/**
+ * Filtro automático do modo Link Preenchimento: aguardando link, mais os que já
+ * receberam o link e ainda não submeteram (link enviado/aberto, rascunho salvo,
+ * rascunho de revisão salvo).
+ */
+const ETAPAS_LINK = [ETAPA_AGUARDANDO_LINK, 1, 2, 3, 5];
+
 /** Etapas "Plano submetido" e "Revisão submetida": esperam análise da coordenação. */
 const ETAPAS_AGUARDANDO_REVISAO = [6, 7];
 
@@ -302,7 +309,7 @@ export function TabelaPlanos({
   const [sinalFiltros, setSinalFiltros] = useState(0);
   // `etapas: null` = modo que desliga os filtros (mostra todos os planos).
   const presetDoModo: { etapas: readonly number[] | null } | null = selecaoLink
-    ? { etapas: [ETAPA_AGUARDANDO_LINK] }
+    ? { etapas: ETAPAS_LINK }
     : modoRevisao
       ? { etapas: ETAPAS_AGUARDANDO_REVISAO }
       : modoBaixar
