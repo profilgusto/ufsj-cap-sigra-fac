@@ -72,12 +72,18 @@ export async function extrairAlunosDoPdf(
     const fragmentos: Fragmento[] = [];
     for (const item of conteudo.items) {
       if (!("str" in item) || !item.str.trim()) continue;
-      fragmentos.push({
-        texto: item.str.trim(),
-        x: item.transform[4],
-        y: item.transform[5],
-        largura: item.width,
-      });
+      const texto = item.str.trim();
+      const x = item.transform[4];
+      const y = item.transform[5];
+      // Alguns PDFs trazem nome e e-mail no mesmo fragmento: separa o último
+      // token com "@" para o restante da lógica tratá-lo como a coluna Email.
+      const mJunto = texto.match(/^(.*\S)\s+([^@\s]+@[^@\s]+)$/);
+      if (mJunto) {
+        fragmentos.push({ texto: mJunto[1], x, y, largura: 0 });
+        fragmentos.push({ texto: mJunto[2], x: x + 1, y, largura: 0 });
+      } else {
+        fragmentos.push({ texto, x, y, largura: item.width });
+      }
     }
 
     for (const itens of linhasDaPagina(fragmentos)) {
@@ -95,6 +101,11 @@ export async function extrairAlunosDoPdf(
         periodo = mPeriodo[1];
         continue;
       }
+
+      // Preâmbulo (título/cabeçalho) antes da 1ª seção de período: em alguns
+      // PDFs a fonte em versalete sai com glifos embaralhados e não dá para
+      // reconhecer por texto. Só linhas que começam com matrícula interessam.
+      if (!periodo && !/^\d{6,10}(\s|$)/.test(itens[0].texto)) continue;
 
       // Linha de dados: começa com a matrícula, às vezes colada ao início do
       // nome no mesmo fragmento ("2022001859 EVA MOREIRA BARBERINO").
