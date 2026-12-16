@@ -21,12 +21,13 @@ import { IconeReinicio } from "./botoes-reinicio";
 
 /**
  * Funcionalidade ativa na barra: coluna de links, análise dos planos
- * submetidos, download dos validados em PDF, envio dos PDFs assinados ou
- * seleção para reinicializar o preenchimento.
+ * submetidos, aprovação dos validados, download dos aprovados em PDF, envio dos
+ * PDFs assinados ou seleção para reinicializar o preenchimento.
  */
 type Modo =
   | "link"
   | "revisao"
+  | "aprovacao"
   | "baixar"
   | "subir"
   | "finalizados"
@@ -53,6 +54,8 @@ const ModoContext = createContext<{
   setSlotLink: (el: HTMLElement | null) => void;
   slotBaixar: HTMLElement | null;
   setSlotBaixar: (el: HTMLElement | null) => void;
+  slotAprovacao: HTMLElement | null;
+  setSlotAprovacao: (el: HTMLElement | null) => void;
   slotFinalizados: HTMLElement | null;
   setSlotFinalizados: (el: HTMLElement | null) => void;
   slotReinicio: HTMLElement | null;
@@ -89,6 +92,7 @@ export function ModoPlanosProvider({ children }: { children: ReactNode }) {
   };
   const [slotLink, setSlotLink] = useState<HTMLElement | null>(null);
   const [slotBaixar, setSlotBaixar] = useState<HTMLElement | null>(null);
+  const [slotAprovacao, setSlotAprovacao] = useState<HTMLElement | null>(null);
   const [slotFinalizados, setSlotFinalizados] = useState<HTMLElement | null>(
     null,
   );
@@ -114,6 +118,8 @@ export function ModoPlanosProvider({ children }: { children: ReactNode }) {
         setSlotLink,
         slotBaixar,
         setSlotBaixar,
+        slotAprovacao,
+        setSlotAprovacao,
         slotFinalizados,
         setSlotFinalizados,
         slotReinicio,
@@ -144,6 +150,7 @@ export function useSlotsPlanos() {
   const {
     slotLink,
     slotBaixar,
+    slotAprovacao,
     slotFinalizados,
     slotReinicio,
     slotAtribuicao,
@@ -152,6 +159,7 @@ export function useSlotsPlanos() {
   return {
     slotLink,
     slotBaixar,
+    slotAprovacao,
     slotFinalizados,
     slotReinicio,
     slotAtribuicao,
@@ -194,6 +202,7 @@ export function BarraEdicaoPlanos({
     setSlotSorteio,
     setSlotLink,
     setSlotBaixar,
+    setSlotAprovacao,
     setSlotFinalizados,
     setSlotReinicio,
   } = useModoContext();
@@ -269,7 +278,8 @@ export function BarraEdicaoPlanos({
             >
               Os planos que aguardam análise ficam em amarelo. Clique na linha
               (ou no título da disciplina) para abrir o plano, devolvê-lo ao
-              docente para revisão ou marcá-lo como válido.
+              docente para revisão ou marcá-lo como válido (a aprovação vem
+              depois, no modo “Aprovação”).
             </PainelModo>
             {/* Sub-painel da Análise: atribuição manual e sorteio das análises. */}
             <div className="mx-auto max-w-6xl px-6 pb-2">
@@ -312,17 +322,32 @@ export function BarraEdicaoPlanos({
               <div ref={setSlotAtribuicao} className="mt-3 empty:hidden" />
             </div>
           </Colapsavel>
+          <Colapsavel aberto={modo === "aprovacao"}>
+            <PainelModo
+              titulo="Aprovação"
+              rotuloFechar="Fechar aprovação"
+              onFechar={() => setModo(null)}
+              slotRef={setSlotAprovacao}
+            >
+              Depois de validado na análise, o plano precisa ser aprovado em
+              reunião de colegiado. Na coluna “Aprovação”, clique em “Aprovar”
+              para registrar a aprovação de um plano validado; para aprovar
+              vários de uma vez, clique nas linhas dos planos validados (elas
+              ficam em azul) e use o botão abaixo. Só planos aprovados têm o
+              PDF oficial liberado para download e assinatura.
+            </PainelModo>
+          </Colapsavel>
           <Colapsavel aberto={modo === "baixar"}>
             <PainelModo
-              titulo="Baixar Validado em PDF"
+              titulo="Baixar Aprovados em PDF"
               rotuloFechar="Fechar download"
               onFechar={() => setModo(null)}
               slotRef={setSlotBaixar}
             >
-              Na coluna “Baixar PDF do Plano”, baixe o PDF de um plano validado
-              (ele é marcado como coletado para assinatura). Para baixar em
-              massa, use os botões abaixo — e, para baixar só alguns, clique
-              nas linhas dos planos validados (elas ficam em azul).
+              Na coluna “Baixar PDF do Plano”, baixe o PDF oficial de um plano
+              aprovado (ele é marcado como coletado para assinatura). Para
+              baixar em massa, use os botões abaixo — e, para baixar só alguns,
+              clique nas linhas dos planos aprovados (elas ficam em azul).
             </PainelModo>
           </Colapsavel>
           <Colapsavel aberto={modo === "subir"}>
@@ -332,7 +357,7 @@ export function BarraEdicaoPlanos({
               onFechar={() => setModo(null)}
             >
               Na coluna “Subir plano assinado”, arquive o PDF assinado de cada plano já
-              coletado. Os planos ainda não baixados como validados aguardam a
+              coletado. Os planos ainda não baixados como aprovados aguardam a
               coleta.
             </PainelModo>
           </Colapsavel>
@@ -390,6 +415,17 @@ export function BarraEdicaoPlanos({
       </button>
       <button
         type="button"
+        onClick={() => alternar("aprovacao")}
+        aria-pressed={modo === "aprovacao"}
+        className={classesBotao({
+          tom: modo === "aprovacao" ? "critico" : "neutro",
+          tamanho: "md",
+        })}
+      >
+        Aprovação
+      </button>
+      <button
+        type="button"
         onClick={() => alternar("baixar")}
         aria-pressed={modo === "baixar"}
         className={classesBotao({
@@ -397,7 +433,7 @@ export function BarraEdicaoPlanos({
           tamanho: "md",
         })}
       >
-        Baixar Validado em PDF
+        Baixar Aprovados em PDF
       </button>
       <button
         type="button"

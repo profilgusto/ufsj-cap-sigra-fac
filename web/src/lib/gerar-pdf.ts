@@ -8,19 +8,19 @@ import {
   type DadosPlano,
   type EventoPlano,
 } from "@/lib/plano-html";
-import { planoFinalizado } from "@/lib/plano-status";
+import { planoAprovado } from "@/lib/plano-status";
 import { sufixoTurmaOferta } from "@/lib/oferta";
 
 const PDF_WORKER_URL = process.env.PDF_WORKER_URL ?? "http://localhost:4000";
 
 /**
- * Enquanto o plano não é finalizado pelo revisor, todo PDF sai como preliminar
- * (com a tarja "PLANO DE ENSINO PRELIMINAR"). Só os status já validados pelo
- * revisor ("finalizado" e "coletado_assinatura") produzem a versão oficial,
- * sem a tarja.
+ * Enquanto o plano não é APROVADO, todo PDF sai como preliminar (com a tarja
+ * "PLANO DE ENSINO PRELIMINAR") — inclusive o já validado pelo revisor, que
+ * ainda aguarda a reunião de colegiado. Só os status "aprovado" e
+ * "coletado_assinatura" produzem a versão oficial, sem a tarja.
  */
 function ehPreliminar(status: StatusOferta): boolean {
-  return !planoFinalizado(status);
+  return !planoAprovado(status);
 }
 
 /** Dados de uma oferta + o status, que decide se o PDF é preliminar ou oficial. */
@@ -78,7 +78,7 @@ export async function coletarDadosPlano(
     objetivos: d.objetivos,
     bibliografiaBasica: d.bibliografiaBasica,
     bibliografiaComplementar: d.bibliografiaComplementar,
-    ...(cursoUsaCompetencias(c.sigla)
+    ...(cursoUsaCompetencias(c.sigla, d)
       ? { competenciasHabilidades: o.competenciasHabilidades ?? "" }
       : {}),
     conteudoProgramatico: o.conteudoProgramatico ?? "",
@@ -121,6 +121,7 @@ export async function historicoPlano(ofertaId: string): Promise<EventoPlano[]> {
           "plano.enviado",
           "plano.devolvido",
           "plano.finalizado",
+          "plano.aprovado",
         ]),
         ...(o?.reinicializadoEm
           ? [gt(tables.logAtividade.criadoEm, o.reinicializadoEm)]
@@ -136,7 +137,9 @@ export async function historicoPlano(ofertaId: string): Promise<EventoPlano[]> {
         ? `${ordinal(++submissoes)} submissão`
         : acao === "plano.devolvido"
           ? "Solicitação de revisão"
-          : "Plano validado";
+          : acao === "plano.aprovado"
+            ? "Plano aprovado"
+            : "Plano validado";
     return { evento, data: criadoEm.toISOString() };
   });
 }

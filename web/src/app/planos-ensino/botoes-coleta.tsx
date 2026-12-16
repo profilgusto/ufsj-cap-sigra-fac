@@ -70,7 +70,7 @@ function BotaoColetaEmMassa({
   /** Sigla do curso — a rota do ZIP a usa, com o semestre, para achar as ofertas. */
   cursoSigla: string;
   semestreId: string;
-  /** `null` = todos os validados do semestre (resolvido no servidor). */
+  /** `null` = todos os aprovados do semestre (resolvido no servidor). */
   ofertaIds: string[] | null;
   /** Quantos planos a ação deve coletar — zero desabilita o botão. */
   quantidade: number;
@@ -104,7 +104,7 @@ function BotaoColetaEmMassa({
       return;
     }
     if (estado.ofertaIds.length === 0) {
-      notificar("Nenhum plano validado para baixar.", "erro");
+      notificar("Nenhum plano aprovado para baixar.", "erro");
       return;
     }
     baixarZip(cursoSigla, semestreId, estado.ofertaIds);
@@ -159,7 +159,7 @@ function BotaoColetaEmMassa({
   );
 }
 
-/** Coleta de uma vez todos os planos já validados do semestre exibido. */
+/** Coleta de uma vez todos os planos já aprovados do semestre exibido. */
 export function BotaoColetarTodos({
   cursoId,
   cursoSigla,
@@ -169,7 +169,7 @@ export function BotaoColetarTodos({
   cursoId: string;
   cursoSigla: string;
   semestreId: string;
-  /** Planos validados (coletados ou não) — o mesmo conjunto que a action baixa. */
+  /** Planos aprovados (coletados ou não) — o mesmo conjunto que a action baixa. */
   quantidade: number;
 }) {
   return (
@@ -181,15 +181,15 @@ export function BotaoColetarTodos({
       somenteNaoColetados={false}
       quantidade={quantidade}
       tomHover="alerta-hover"
-      rotulo={`Baixar PDF de todos os planos validados (${quantidade})`}
-      titulo={`Baixar o PDF dos ${quantidade} plano(s) validado(s)?`}
-      aviso="Ao continuar, um ZIP com os PDFs oficiais de todos os planos validados será baixado. Os que ainda não tinham sido coletados serão marcados como coletados para assinatura."
-      motivoDesabilitado="Botão desabilitado pois nenhum plano foi validado ainda"
+      rotulo={`Baixar PDF de todos os planos aprovados (${quantidade})`}
+      titulo={`Baixar o PDF dos ${quantidade} plano(s) aprovado(s)?`}
+      aviso="Ao continuar, um ZIP com os PDFs oficiais de todos os planos aprovados será baixado. Os que ainda não tinham sido coletados serão marcados como coletados para assinatura."
+      motivoDesabilitado="Botão desabilitado pois nenhum plano foi aprovado ainda"
     />
   );
 }
 
-/** Baixa só os planos validados que ainda não foram coletados para assinatura. */
+/** Baixa só os planos aprovados que ainda não foram coletados para assinatura. */
 export function BotaoColetarNaoColetados({
   cursoId,
   cursoSigla,
@@ -199,7 +199,7 @@ export function BotaoColetarNaoColetados({
   cursoId: string;
   cursoSigla: string;
   semestreId: string;
-  /** Planos em "Plano validado" (ainda não coletados). */
+  /** Planos em "Plano aprovado" (ainda não coletados). */
   quantidade: number;
 }) {
   return (
@@ -213,8 +213,8 @@ export function BotaoColetarNaoColetados({
       tomHover="alerta-hover"
       rotulo={`Baixar PDF de todos não coletados para assinatura (${quantidade})`}
       titulo={`Baixar o PDF dos ${quantidade} plano(s) ainda não coletado(s)?`}
-      aviso="Ao continuar, um ZIP com os PDFs oficiais dos planos validados que ainda não foram coletados será baixado, e eles serão marcados como coletados para assinatura."
-      motivoDesabilitado="Botão desabilitado pois todos os planos validados já foram coletados para assinatura"
+      aviso="Ao continuar, um ZIP com os PDFs oficiais dos planos aprovados que ainda não foram coletados será baixado, e eles serão marcados como coletados para assinatura."
+      motivoDesabilitado="Botão desabilitado pois todos os planos aprovados já foram coletados para assinatura"
     />
   );
 }
@@ -244,7 +244,7 @@ export function BotaoColetarSelecionados({
       rotulo={`Baixar PDF de selecionados (${quantidade})`}
       titulo={`Baixar o PDF dos ${quantidade} plano(s) selecionado(s)?`}
       aviso="Ao continuar, um ZIP com os PDFs oficiais dos planos selecionados será baixado. Os que ainda não tinham sido coletados serão marcados como coletados para assinatura."
-      motivoDesabilitado="Selecione um ou mais planos validados na tabela abaixo para habilitar este botão"
+      motivoDesabilitado="Selecione um ou mais planos aprovados na tabela abaixo para habilitar este botão"
     />
   );
 }

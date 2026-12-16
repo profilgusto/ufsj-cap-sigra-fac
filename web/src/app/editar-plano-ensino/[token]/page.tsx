@@ -138,7 +138,7 @@ export default async function EditarPage({
             </section>
           }
           inicial={{
-            ...(cursoUsaCompetencias(c.sigla)
+            ...(cursoUsaCompetencias(c.sigla, d)
               ? {
                   competenciasHabilidades: competenciasParaEditor(
                     o.competenciasHabilidades,

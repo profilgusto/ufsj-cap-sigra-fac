@@ -316,6 +316,13 @@
       "when": 1797170351651,
       "tag": "0044_optativa_periodo_hifen",
       "breakpoints": true
+    },
+    {
+      "idx": 45,
+      "version": "7",
+      "when": 1797451762305,
+      "tag": "0045_oferta_aprovacao",
+      "breakpoints": true
     }
   ]
 }

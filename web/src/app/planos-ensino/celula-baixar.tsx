@@ -32,7 +32,7 @@ function IconeBaixar() {
 }
 
 const AVISO_NAO_FINALIZADO =
-  "Só é possível baixar depois que o plano estiver validado na análise.";
+  "Só é possível baixar depois que o plano for aprovado (modo “Aprovação”).";
 
 /**
  * Célula da coluna "Baixar PDF do Plano": um botão-ícone que baixa o PDF
@@ -74,7 +74,7 @@ export function CelulaBaixar({
   }, [estado, ofertaId, componente, notificar]);
 
   const jaColetado = status === "coletado_assinatura";
-  const habilitado = status === "finalizado" && !coletando;
+  const habilitado = status === "aprovado" && !coletando;
 
   return (
     <>

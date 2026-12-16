@@ -4,7 +4,7 @@ import type { StatusOferta } from "@/db/schema";
 import { BotaoPlanoAssinado, type PlanoAssinadoInfo } from "./plano-assinado";
 
 const AVISO_NAO_COLETADO =
-  "Baixe o PDF validado (modo “Baixar Validado em PDF”) antes de subir o assinado.";
+  "Baixe o PDF do plano aprovado (modo “Baixar Aprovados em PDF”) antes de subir o assinado.";
 
 /**
  * Célula da coluna "Plano assinado" (modo "Subir Plano Assinado"): só o plano já

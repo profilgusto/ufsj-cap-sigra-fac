@@ -28,6 +28,7 @@ import {
   PlanosAcoes,
 } from "./planos-acoes";
 import { type PlanoAssinadoInfo } from "./plano-assinado";
+import { EstatisticasPlanos } from "./estatisticas-planos";
 import { TabelaPlanos, type LinhaPlano } from "./tabela-planos";
 
 
@@ -97,6 +98,7 @@ export default async function PlanosPage({
       rascunhoSalvoEm: tables.oferta.rascunhoSalvoEm,
       submetidoEm: tables.oferta.submetidoEm,
       revisaoAtualizadaEm: tables.oferta.revisaoAtualizadaEm,
+      aprovadoEm: tables.oferta.aprovadoEm,
       coletadoEm: tables.oferta.coletadoEm,
       componenteCurricular: tables.disciplina.componenteCurricular,
       periodo: tables.disciplina.periodo,
@@ -285,6 +287,7 @@ export default async function PlanosPage({
       rascunhoSalvoEm: o.rascunhoSalvoEm,
       submetidoEm: o.submetidoEm,
       revisaoAtualizadaEm: o.revisaoAtualizadaEm,
+      aprovadoEm: o.aprovadoEm,
       coletadoEm: o.coletadoEm,
       assinadoEm: assinadoEmPorOferta.get(o.id) ?? null,
     });
@@ -344,6 +347,10 @@ export default async function PlanosPage({
               valorAtivo={semestreParam(ativo)}
             />
           </div>
+
+          {linhas.length > 0 && (
+            <EstatisticasPlanos ordens={dadosLinhas.map((l) => l.statusOrdem)} />
+          )}
 
           {linhas.length === 0 ? (
             <p className="rounded border border-ufsj-gray/30 bg-card px-4 py-6 text-center text-sm text-ufsj-gray">

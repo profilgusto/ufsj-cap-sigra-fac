@@ -1,0 +1,1 @@
+ALTER TABLE "oferta" ADD COLUMN "aprovado_em" timestamp with time zone;

@@ -23,6 +23,7 @@ export function rotuloStatus(status: StatusOferta): string {
     case "em_revisao":
       return "ajustes solicitados";
     case "finalizado":
+    case "aprovado":
     case "coletado_assinatura":
       return "finalizado";
   }

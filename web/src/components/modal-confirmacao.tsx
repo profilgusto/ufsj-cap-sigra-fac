@@ -15,12 +15,15 @@ export function ModalConfirmacao({
   children,
   rotuloConfirmar,
   tomConfirmar = "critico",
+  itens,
   onCancelar,
   onConfirmar,
 }: {
   titulo: string;
   /** Texto que explica o efeito da ação. */
   children: React.ReactNode;
+  /** Lista opcional dos itens afetados, exibida (com rolagem) sob o texto. */
+  itens?: string[];
   rotuloConfirmar: string;
   /** Cor da confirmação: vermelho por padrão, verde quando faz avançar. */
   tomConfirmar?: TomBotao;
@@ -40,6 +43,13 @@ export function ModalConfirmacao({
       >
         <h3 className="text-lg font-bold text-accent">{titulo}</h3>
         <p className="mt-3 text-sm leading-relaxed text-ink/80">{children}</p>
+        {itens && itens.length > 0 && (
+          <ul className="mt-3 max-h-56 list-disc space-y-0.5 overflow-y-auto rounded border border-ufsj-gray/20 py-2 pl-8 pr-3 text-sm text-ink">
+            {itens.map((item, i) => (
+              <li key={i}>{item}</li>
+            ))}
+          </ul>
+        )}
         <div className="mt-6 flex justify-end gap-3">
           <button
             type="button"

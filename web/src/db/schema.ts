@@ -313,7 +313,11 @@ export const semestrePpc = pgTable(
  *   (`submetidoEm`). Editável só volta em `em_revisao`.
  * - em_revisao — revisor devolveu para ajustes, com `parecerRevisao`; o link
  *   reabre para o docente e, ao reenviar, retorna a `aguardando_revisao`.
- * - finalizado — revisor validou; gera o PDF oficial (sem banner "preliminar").
+ * - finalizado — revisor validou ("Plano validado"); a edição do docente fecha,
+ *   mas o PDF continua preliminar até a aprovação em reunião de colegiado.
+ * - aprovado — coordenação/SIGRA/admin registrou a aprovação do plano validado
+ *   (`aprovadoEm`); só a partir daqui existe o PDF oficial (sem banner
+ *   "preliminar") e a coleta para assinatura.
  * - coletado_assinatura — a coordenação baixou o PDF oficial para colher as
  *   assinaturas fora do sistema (`coletadoEm`). Etapa terminal: continua
  *   valendo como plano finalizado (PDF oficial, edição fechada), só registra
@@ -328,6 +332,7 @@ export type StatusOferta =
   | "aguardando_revisao"
   | "em_revisao"
   | "finalizado"
+  | "aprovado"
   | "coletado_assinatura";
 
 /**
@@ -367,6 +372,8 @@ export const oferta = pgTable(
     }),
     /** Parecer da última devolução do revisor; exibido ao docente e no email. */
     parecerRevisao: text("parecer_revisao"),
+    /** Aprovação do plano validado (avança a `aprovado`). */
+    aprovadoEm: timestamp("aprovado_em", { withTimezone: true }),
     /** Coleta do PDF oficial para assinatura (avança a `coletado_assinatura`). */
     coletadoEm: timestamp("coletado_em", { withTimezone: true }),
     /**
@@ -732,6 +739,7 @@ export type AcaoLog =
   | "plano.enviado"
   | "plano.devolvido"
   | "plano.finalizado"
+  | "plano.aprovado"
   | "plano.coletado_assinatura"
   | "plano.assinado_arquivado"
   | "plano.assinado_substituido"

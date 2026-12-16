@@ -9,7 +9,7 @@ import { ehUuid } from "@/lib/uuid";
 import { semestreDoCurso } from "@/lib/semestre";
 
 /**
- * ZIP com o PDF (gerado na hora) de cada plano validado do semestre do curso
+ * ZIP com o PDF (gerado na hora) de cada plano aprovado do semestre do curso
  * (`?curso=<sigla>&semestreId=<id>`). Com `?ofertas=<id>,<id>,…` restringe às ofertas dadas.
  */
 export async function GET(request: NextRequest) {
@@ -41,7 +41,7 @@ export async function GET(request: NextRequest) {
   }
 
   // Restringe às ofertas pedidas, quando informadas (`?ofertas=id1,id2,…`);
-  // sem o parâmetro, vale todo plano já validado do semestre.
+  // sem o parâmetro, vale todo plano já aprovado do semestre.
   const idsParam = request.nextUrl.searchParams.get("ofertas");
   const filtro = idsParam
     ? [...new Set(idsParam.split(",").map((s) => s.trim()).filter(ehUuid))]
@@ -55,7 +55,7 @@ export async function GET(request: NextRequest) {
         eq(tables.oferta.semestreId, ativo.id),
         filtro
           ? inArray(tables.oferta.id, filtro)
-          : inArray(tables.oferta.status, ["finalizado", "coletado_assinatura"]),
+          : inArray(tables.oferta.status, ["aprovado", "coletado_assinatura"]),
       ),
     );
 

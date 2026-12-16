@@ -241,7 +241,7 @@ export function RevisaoModal({
     (estDevolver && "error" in estDevolver ? estDevolver.error : null) ??
     (estFinalizar && "error" in estFinalizar ? estFinalizar.error : null) ??
     (estColetar && "error" in estColetar ? estColetar.error : null);
-  // Depois de validado o PDF oficial já é o da tabela (e o do e-mail); aqui só
+  // Depois de validado o PDF oficial já é o da tabela; aqui só
   // faz sentido a prévia de quem ainda está revisando.
   const preverPdf = submetido && !finalizado && !semPdf;
 
@@ -321,9 +321,10 @@ export function RevisaoModal({
                 Download PDF do Plano Assinado
               </a>
             )}
-            {/* Plano validado (ainda não coletado): baixa o PDF oficial e o
-                marca como "Coletado para assinatura". */}
-            {status === "finalizado" && !semPdf && (
+            {/* Plano aprovado (ainda não coletado): baixa o PDF oficial e o
+                marca como "Coletado para assinatura". Plano só validado ainda
+                não tem PDF oficial: aguarda a aprovação. */}
+            {status === "aprovado" && !semPdf && (
               <form action={actColetar} className="inline-flex">
                 <button
                   type="submit"
@@ -549,10 +550,11 @@ export function RevisaoModal({
           >
             <h3 className="text-lg font-bold text-accent">Marcar plano como válido?</h3>
             <p className="mt-3 text-sm leading-relaxed text-ink/80">
-              O plano será <strong>finalizado</strong> e o <strong>PDF oficial</strong>{" "}
-              (sem a tarja "preliminar") será gerado. O docente não poderá mais
-              editá-lo e receberá um <strong>e-mail</strong> com o PDF do plano
-              validado, com o histórico do trâmite.
+              O plano será marcado como <strong>validado</strong> e aguardará a{" "}
+              <strong>aprovação</strong> em reunião de colegiado; só depois dela
+              o <strong>PDF oficial</strong> (sem a tarja "preliminar") poderá ser
+              baixado. O docente não poderá mais editá-lo (nenhum e-mail
+              é enviado nesta etapa).
             </p>
             <div className="mt-6 flex justify-end gap-3">
               <button

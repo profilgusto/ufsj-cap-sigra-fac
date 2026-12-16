@@ -10,6 +10,11 @@ import { Chip, ChipCoringa } from "@/components/chips-filtro";
 import type { StatusOferta } from "@/db/schema";
 import { ETAPAS_PLANO, planoSubmetido } from "@/lib/plano-status";
 import { AcoesLinkDocente } from "./acoes-link-docente";
+import {
+  BotaoAprovarSelecionados,
+  BotaoAprovarTodos,
+} from "./botao-aprovar-selecionados";
+import { CelulaAprovacao } from "./celula-aprovacao";
 import { CelulaAssinatura } from "./celula-assinatura";
 import { CelulaBaixar } from "./celula-baixar";
 import type { PlanoAssinadoInfo } from "./plano-assinado";
@@ -67,7 +72,7 @@ export type LinhaPlano = {
   /** Mensagem e cor da faixa de status do modal de revisão. */
   statusBanner: string;
   statusBannerCls: string;
-  /** Etapa do processo (0 = aguardando link … 10 = assinado). Ordena e filtra. */
+  /** Etapa do processo (0 = aguardando link … 11 = assinado). Ordena e filtra. */
   statusOrdem: number;
   /**
    * Link já enviado ao docente → há ao menos histórico para ver: o nome da
@@ -101,14 +106,17 @@ const ETAPAS_AGUARDANDO_REVISAO = [6, 7];
 /** Só planos aguardando análise podem receber (ou perder) analista. */
 const podeAtribuirAnalise = (o: LinhaPlano) => o.status === "aguardando_revisao";
 
-/** Etapas "Plano validado" e "Coletado p/ assinatura": os que têm PDF validado a baixar. */
-const ETAPAS_BAIXAR = [8, 9];
+/** Etapas "Plano validado" e "Plano aprovado": os que aguardam (ou já têm) a aprovação. */
+const ETAPAS_APROVACAO = [8, 9];
+
+/** Etapas "Plano aprovado" e "Coletado p/ assinatura": os que têm PDF oficial a baixar. */
+const ETAPAS_BAIXAR = [9, 10];
 
 /** Etapa "Coletado p/ assinatura": os que já podem receber o plano assinado. */
-const ETAPAS_SUBIR = [9];
+const ETAPAS_SUBIR = [10];
 
 /** Etapa "Plano finalizado": plano assinado já arquivado. */
-const ETAPAS_FINALIZADOS = [10];
+const ETAPAS_FINALIZADOS = [11];
 
 function normalizar(s: string): string {
   return s
@@ -130,9 +138,10 @@ function alternar(atual: number[] | null, valor: number): number[] {
  * não precisar montá-las chip a chip.
  */
 const PRESETS = [
-  { rotulo: "Ação necessária", etapas: [0, 4, 7, 8] },
+  { rotulo: "Ação necessária", etapas: [0, 4, 7, 8, 9] },
   { rotulo: "Validados", etapas: [8] },
-  { rotulo: "Finalizados", etapas: [10] },
+  { rotulo: "Aprovados", etapas: [9] },
+  { rotulo: "Finalizados", etapas: [11] },
 ] as const;
 
 /** Preset ativo = seleção atual tem exatamente as mesmas etapas. */
@@ -184,8 +193,13 @@ function podeReceberLembrete(o: LinhaPlano): boolean {
   );
 }
 
-/** Mesma regra da coleta individual: só entra quem já foi validado na revisão. */
+/** Mesma regra da coleta individual: só entra quem já foi aprovado. */
 function podeSerColetado(o: LinhaPlano): boolean {
+  return o.status === "aprovado";
+}
+
+/** Plano validado na análise, à espera de aprovação. */
+function podeSerAprovado(o: LinhaPlano): boolean {
   return o.status === "finalizado";
 }
 
@@ -194,9 +208,9 @@ function podeSerFinalizado(o: LinhaPlano): boolean {
   return o.assinado !== null;
 }
 
-/** Tem PDF validado para baixar: validado ou já coletado para assinatura. */
+/** Tem PDF oficial para baixar: aprovado ou já coletado para assinatura. */
 function podeSerBaixado(o: LinhaPlano): boolean {
-  return o.status === "finalizado" || o.status === "coletado_assinatura";
+  return o.status === "aprovado" || o.status === "coletado_assinatura";
 }
 
 /** Atualizador de `Set` que marca/desmarca um id (para o `setState`). */
@@ -259,6 +273,7 @@ export function TabelaPlanos({
   const {
     slotLink,
     slotBaixar,
+    slotAprovacao,
     slotFinalizados,
     slotReinicio,
     slotAtribuicao,
@@ -268,6 +283,8 @@ export function TabelaPlanos({
   const selecaoLink = podeEditar && modoPlanos === "link";
   const modoBaixar = podeEditar && modoPlanos === "baixar";
   const modoSubir = podeEditar && modoPlanos === "subir";
+  // Modo Aprovação: coluna "Aprovação" (botão "Aprovar") — a mais à direita.
+  const modoAprovacao = podeEditar && modoPlanos === "aprovacao";
   const modoFinalizados = podeEditar && modoPlanos === "finalizados";
   // Só o modo Subir tem coluna própria (PDF assinado); o Baixar trabalha
   // clicando nas linhas e pelos botões em massa.
@@ -313,15 +330,17 @@ export function TabelaPlanos({
     ? { etapas: ETAPAS_LINK }
     : modoRevisao
       ? { etapas: ETAPAS_AGUARDANDO_REVISAO }
-      : modoBaixar
-        ? { etapas: ETAPAS_BAIXAR }
-        : modoSubir
-          ? { etapas: ETAPAS_SUBIR }
-          : modoFinalizados
-            ? { etapas: ETAPAS_FINALIZADOS }
-            : modoReinicio
-              ? { etapas: null }
-              : null;
+      : modoAprovacao
+        ? { etapas: ETAPAS_APROVACAO }
+        : modoBaixar
+          ? { etapas: ETAPAS_BAIXAR }
+          : modoSubir
+            ? { etapas: ETAPAS_SUBIR }
+            : modoFinalizados
+              ? { etapas: ETAPAS_FINALIZADOS }
+              : modoReinicio
+                ? { etapas: null }
+                : null;
   const chavePreset = presetDoModo
     ? presetDoModo.etapas
       ? presetDoModo.etapas.join(",")
@@ -368,6 +387,10 @@ export function TabelaPlanos({
   // Seleção do modo assinatura, separada da do link: aqui elegível é o plano
   // já validado, e os dois modos nunca aparecem juntos.
   const [selecionadosAssinatura, setSelecionadosAssinatura] = useState<
+    Set<string>
+  >(new Set());
+  // Seleção do modo Aprovação (elegível: plano validado, ainda não aprovado).
+  const [selecionadosAprovacao, setSelecionadosAprovacao] = useState<
     Set<string>
   >(new Set());
   // Seleção do modo Planos Finalizados (elegível: plano com assinado arquivado).
@@ -440,6 +463,7 @@ export function TabelaPlanos({
     (selecaoLink ? 1 : 0) +
     (colunaAssinatura ? 1 : 0) +
     (colunaBaixar ? 1 : 0) +
+    (modoAprovacao ? 1 : 0) +
     (mostrarAnalistas ? 1 : 0);
   // Hover nos botões de "Planos Finalizados": amarelo realça todos os
   // finalizados; azul, só os selecionados.
@@ -453,7 +477,7 @@ export function TabelaPlanos({
   const [realceReinicio, setRealceReinicio] = useState<
     "todos" | "selecionados" | null
   >(null);
-  // Hover nos botões de "Baixar Validado em PDF": amarelo realça todos os
+  // Hover nos botões de "Baixar Aprovados em PDF": amarelo realça todos os
   // validados; azul, só os selecionados.
   const [realceBaixar, setRealceBaixar] = useState<
     "todos" | "nao_coletados" | "selecionados" | null
@@ -616,6 +640,12 @@ export function TabelaPlanos({
     });
   }
 
+  // Só entram na aprovação em massa os planos ainda validados e listados (a
+  // seleção pode ter sobrado de um plano que já foi aprovado).
+  const idsSelecionadosAprovacao = linhas
+    .filter((o) => selecionadosAprovacao.has(o.id) && podeSerAprovado(o))
+    .map((o) => o.id);
+
   const idsSelecionadosFinalizados = linhas
     .filter((o) => selecionadosFinalizados.has(o.id) && podeSerFinalizado(o))
     .map((o) => o.id);
@@ -733,6 +763,11 @@ export function TabelaPlanos({
                 Subir plano assinado
               </th>
             )}
+            {modoAprovacao && (
+              <th className="w-px whitespace-nowrap px-4 py-3 text-center font-semibold normal-case col-desktop">
+                Aprovação
+              </th>
+            )}
           </tr>
         </thead>
         <tbody className="divide-y divide-ufsj-gray/15">
@@ -742,6 +777,7 @@ export function TabelaPlanos({
             const linhaSelecionavel =
               (selecaoLink && podeReceberLink(o)) ||
               (modoBaixar && podeSerBaixado(o)) ||
+              (modoAprovacao && podeSerAprovado(o)) ||
               (modoFinalizados && podeSerFinalizado(o)) ||
               (modoReinicio && podeSerReinicializado(o));
             const linhaSelecionada =
@@ -750,9 +786,11 @@ export function TabelaPlanos({
                 ? selecionadosLink
                 : modoFinalizados
                   ? selecionadosFinalizados
-                  : modoReinicio
-                    ? selecionadosReinicio
-                    : selecionadosAssinatura
+                  : modoAprovacao
+                    ? selecionadosAprovacao
+                    : modoReinicio
+                      ? selecionadosReinicio
+                      : selecionadosAssinatura
               ).has(o.id);
             // Modo Análise: planos à espera de análise ficam em amarelo e a
             // linha inteira abre o modal de análise. Na atribuição de análise
@@ -792,6 +830,8 @@ export function TabelaPlanos({
                       else if (modoBaixar) alternarSelecaoAssinatura(o.id);
                       else if (modoFinalizados)
                         setSelecionadosFinalizados(alternarNoConjunto(o.id));
+                      else if (modoAprovacao)
+                        setSelecionadosAprovacao(alternarNoConjunto(o.id));
                       else if (modoReinicio) alternarSelecaoReinicio(o.id);
                       else alternarSelecaoLink(o.id);
                     }
@@ -975,6 +1015,17 @@ export function TabelaPlanos({
                       status={o.status}
                       assinado={o.assinado}
                       podeSubstituir={podeSubstituirAssinado}
+                    />
+                  )}
+                </td>
+              )}
+              {modoAprovacao && (
+                <td data-label="Aprovação" className="px-4 py-3 text-center">
+                  {podeEditar && (
+                    <CelulaAprovacao
+                      ofertaId={o.id}
+                      componente={o.componente}
+                      status={o.status}
                     />
                   )}
                 </td>
@@ -1176,6 +1227,28 @@ export function TabelaPlanos({
           </div>
         </div>,
         slotBaixar,
+      )}
+    {podeEditar &&
+      slotAprovacao &&
+      createPortal(
+        <div className="flex flex-wrap items-center gap-2">
+          <BotaoAprovarTodos
+            cursoId={cursoId}
+            semestreId={semestreId}
+            nomes={linhas.filter(podeSerAprovado).map((o) => o.componente)}
+            aoAprovar={() => setSelecionadosAprovacao(new Set())}
+          />
+          <BotaoAprovarSelecionados
+            cursoId={cursoId}
+            semestreId={semestreId}
+            ofertaIds={idsSelecionadosAprovacao}
+            nomes={linhas
+              .filter((o) => idsSelecionadosAprovacao.includes(o.id))
+              .map((o) => o.componente)}
+            aoAprovar={() => setSelecionadosAprovacao(new Set())}
+          />
+        </div>,
+        slotAprovacao,
       )}
     {podeEditar &&
       slotFinalizados &&

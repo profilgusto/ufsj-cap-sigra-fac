@@ -117,16 +117,18 @@ function tabelaHistorico(historico: EventoPlano[]): string {
 }
 
 /**
- * Data da validação do plano ("Plano validado" no trâmite), no formato
+ * Data da aprovação do plano ("Plano aprovado" no trâmite), no formato
  * dd/mm/aaaa e no fuso de Brasília, para o campo "Aprovado pelo Colegiado em".
  * Só vale para o PDF oficial: enquanto o plano é preliminar o campo fica em
- * branco, para preenchimento manual. Vale a validação mais recente.
+ * branco, para preenchimento manual. Vale a aprovação mais recente; planos
+ * oficiais anteriores à etapa de aprovação (sem esse marco) caem na validação.
  */
 function dataAprovacaoColegiado(opts: OpcoesPlano): string | null {
   if (opts.preliminar) return null;
-  const validado = [...(opts.historico ?? [])]
-    .reverse()
-    .find((e) => e.evento === "Plano validado");
+  const marcos = [...(opts.historico ?? [])].reverse();
+  const validado =
+    marcos.find((e) => e.evento === "Plano aprovado") ??
+    marcos.find((e) => e.evento === "Plano validado");
   if (!validado) return null;
   return new Intl.DateTimeFormat("pt-BR", {
     timeZone: "America/Sao_Paulo",

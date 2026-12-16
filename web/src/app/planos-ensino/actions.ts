@@ -19,19 +19,12 @@ import {
   enviarLinkEdicao,
   enviarLembretePreenchimento,
   enviarPlanoDevolvido,
-  enviarPlanoValidado,
   enviarRevisaoAtribuida,
 } from "@/lib/mailer";
 import { registrarEvento } from "@/lib/log";
 import { exigirEdicaoCurso, exigirRevisaoCurso, temPapel } from "@/lib/auth";
 import { cursoUsaCompetencias } from "@/lib/competencias";
 import { cursoDaOferta, cursoPorId } from "@/lib/cursos";
-import {
-  coletarDadosPlano,
-  historicoPlano,
-  nomeArquivoPlano,
-  renderizarPdf,
-} from "@/lib/gerar-pdf";
 import {
   rotuloOferta,
   sufixoTurmaOferta,
@@ -42,6 +35,7 @@ import {
   validarPdfAssinado,
 } from "@/lib/plano-assinado";
 import { s3, S3_BUCKET } from "@/lib/s3";
+import { ehUuid } from "@/lib/uuid";
 import { semestreDoCurso, semestreParam } from "@/lib/semestre";
 
 /**
@@ -240,6 +234,7 @@ async function zerarOferta(ofertaId: string) {
       submetidoEm: null,
       parecerRevisao: null,
       revisaoAtualizadaEm: null,
+      aprovadoEm: null,
       coletadoEm: null,
       // Corta o histórico do plano: o trâmite anterior some do PDF e das telas.
       reinicializadoEm: agora,
@@ -768,11 +763,10 @@ export async function devolverParaRevisao(
 }
 
 /**
- * Marca o plano como válido: status "finalizado" e geração do PDF oficial (sem
- * o banner "preliminar"). A ordem importa — o status é atualizado antes de
- * gerar o PDF, para que o snapshot saia como versão definitiva, e o evento
- * "plano.finalizado" é registrado ANTES da geração, para que a validação já
- * apareça no histórico congelado no snapshot (e no anexo do email ao docente).
+ * Marca o plano como válido: status "finalizado" (edição fechada). O PDF segue
+ * preliminar até a aprovação (`aprovarPlano`), que é o que libera o oficial. O
+ * evento "plano.finalizado" entra no histórico do trâmite exibido no PDF. Não
+ * há e-mail automático ao docente nesta etapa.
  */
 export async function finalizarPlano(
   ofertaId: string,
@@ -800,55 +794,124 @@ export async function finalizarPlano(
     entidadeId: ofertaId,
     cursoId,
     ator: usuario.nome,
-    descricao: `Plano finalizado — ${await rotuloOferta(ofertaId)}`,
+    descricao: `Plano validado — ${await rotuloOferta(ofertaId)}`,
   });
-
-  await avisarDocentesPlanoValidado(ofertaId, cursoId);
 
   revalidatePath("/planos-ensino");
   return { ok: true };
 }
 
+/** Resultado da aprovação do plano, consumido pela tabela. */
+export type AprovacaoEstado = { ok: true } | { error: string };
+
 /**
- * Avisa cada docente da oferta de que o plano foi validado, anexando o PDF
- * PRELIMINAR — é a versão que traz a tarja com o histórico completo do trâmite
- * (submissões, devoluções e a validação). O PDF é renderizado aqui na
- * hora: o FAC não armazena PDFs gerados.
+ * Aprova um plano já validado ("finalizado" → "aprovado"), depois da reunião de
+ * colegiado. Restrita a quem edita o curso (coordenação do curso, SIGRA e
+ * admin — o colegiado, que valida, não aprova). Só planos validados são
+ * aprováveis; a condição de status no UPDATE impede que uma aprovação
+ * concorrente (ou um plano que mudou de etapa) seja sobrescrita.
  *
- * Uma falha no email (SMTP fora do ar, PDF que não renderiza) não desfaz a
- * validação, que já está gravada: fica só no log do servidor.
+ * É a aprovação que libera o PDF oficial e a coleta para assinatura.
  */
-async function avisarDocentesPlanoValidado(ofertaId: string, cursoId: string) {
-  try {
-    const alvo = await coletarDadosPlano(ofertaId);
-    if (!alvo) return;
-    const docentes = await docentesDaOferta(ofertaId);
-    if (docentes.length === 0) return;
+export async function aprovarPlano(ofertaId: string): Promise<AprovacaoEstado> {
+  if (!ehUuid(ofertaId)) return { error: "Oferta não encontrada." };
+  const cursoId = await cursoDaOferta(ofertaId);
+  const usuario = await exigirEdicaoCurso(cursoId);
 
-    const pdf = await renderizarPdf(alvo.dados, {
-      preliminar: true,
-      historico: await historicoPlano(ofertaId),
+  const [o] = await db
+    .select({ status: tables.oferta.status })
+    .from(tables.oferta)
+    .where(eq(tables.oferta.id, ofertaId));
+  if (!o) return { error: "Oferta não encontrada." };
+  if (o.status === "aprovado" || o.status === "coletado_assinatura")
+    return { ok: true };
+  if (o.status !== "finalizado")
+    return { error: "Só planos validados podem ser aprovados." };
+
+  const agora = new Date();
+  const feitas = await db
+    .update(tables.oferta)
+    .set({ status: "aprovado", aprovadoEm: agora, atualizadoEm: agora })
+    .where(
+      and(
+        eq(tables.oferta.id, ofertaId),
+        eq(tables.oferta.status, "finalizado"),
+      ),
+    )
+    .returning({ id: tables.oferta.id });
+  if (feitas.length === 0)
+    return { error: "O plano mudou de etapa; atualize a página e tente de novo." };
+
+  await registrarEvento({
+    acao: "plano.aprovado",
+    entidade: "oferta",
+    entidadeId: ofertaId,
+    cursoId,
+    ator: usuario.nome,
+    descricao: `Plano aprovado — ${await rotuloOferta(ofertaId)}`,
+  });
+  revalidatePath("/planos-ensino");
+  return { ok: true };
+}
+
+/** Resultado da aprovação em lote: quantos planos foram de fato aprovados. */
+export type AprovacaoLoteEstado =
+  | { ok: true; aprovados: number }
+  | { error: string };
+
+/**
+ * Aprova vários planos validados do semestre de uma vez — os escolhidos na
+ * tabela ou, com `ofertaIds` nulo, todos os validados do semestre. Mesma regra de `aprovarPlano`: restrita a quem edita o curso, e só
+ * "finalizado" é aprovado — os ids vêm do cliente, então cada um é conferido
+ * (formato, semestre do curso e status) e quem não se encaixa é ignorado. A
+ * condição de status no UPDATE protege contra mudança concorrente.
+ */
+export async function aprovarLote(
+  cursoId: string,
+  semestreId: string,
+  /** `null` = todos os validados do semestre (resolvido aqui no servidor). */
+  ofertaIds: string[] | null,
+): Promise<AprovacaoLoteEstado> {
+  const usuario = await exigirEdicaoCurso(cursoId);
+  const ids = ofertaIds ? [...new Set(ofertaIds.filter(ehUuid))] : null;
+  if (ids !== null && ids.length === 0) return { ok: true, aprovados: 0 };
+  const ativo = await semestreDoCurso(cursoId, semestreId);
+  if (!ativo) return { error: "Semestre não encontrado." };
+
+  const validadas = await db
+    .select({ id: tables.oferta.id })
+    .from(tables.oferta)
+    .where(
+      and(
+        eq(tables.oferta.semestreId, ativo.id),
+        eq(tables.oferta.status, "finalizado"),
+        ...(ids ? [inArray(tables.oferta.id, ids)] : []),
+      ),
+    );
+
+  const agora = new Date();
+  let aprovados = 0;
+  for (const { id } of validadas) {
+    const feitas = await db
+      .update(tables.oferta)
+      .set({ status: "aprovado", aprovadoEm: agora, atualizadoEm: agora })
+      .where(
+        and(eq(tables.oferta.id, id), eq(tables.oferta.status, "finalizado")),
+      )
+      .returning({ id: tables.oferta.id });
+    if (feitas.length === 0) continue;
+    aprovados++;
+    await registrarEvento({
+      acao: "plano.aprovado",
+      entidade: "oferta",
+      entidadeId: id,
+      cursoId,
+      ator: usuario.nome,
+      descricao: `Plano aprovado — ${await rotuloOferta(id)}`,
     });
-    const nomeArquivo = nomeArquivoPlano(alvo.dados);
-    const curso = await cursoPorId(cursoId);
-    const semestre = `${alvo.dados.ano}/${alvo.dados.semestre}`;
-
-    for (const d of docentes) {
-      await enviarPlanoValidado({
-        para: d.email,
-        nomeProfessor: d.nome,
-        disciplina: alvo.dados.disciplina,
-        semestre,
-        pdf,
-        nomeArquivo,
-        curso: curso
-          ? { nome: curso.nome, emailCoordenacao: curso.emailCoordenacao }
-          : undefined,
-      });
-    }
-  } catch (erro) {
-    console.error("[planos-ensino] falha ao avisar docentes da validação:", erro);
   }
+  revalidatePath("/planos-ensino");
+  return { ok: true, aprovados };
 }
 
 /** Resultado da coleta para assinatura, consumido por `useActionState`. */
@@ -857,7 +920,7 @@ export type ColetaEstado = { ok: true } | { error: string } | null;
 /**
  * Marca o plano como coletado para assinatura: a coordenação baixou o PDF
  * oficial para colher as assinaturas fora do sistema. Só vale a partir de
- * "finalizado" — coletar de novo (já coletado) não faz nada e não reescreve o
+ * "aprovado" — coletar de novo (já coletado) não faz nada e não reescreve o
  * carimbo. O download em si é disparado pela tela, depois desta confirmação.
  */
 export async function coletarParaAssinatura(
@@ -874,8 +937,8 @@ export async function coletarParaAssinatura(
     .where(eq(tables.oferta.id, ofertaId));
   if (!o) return { error: "Oferta não encontrada." };
   if (o.status === "coletado_assinatura") return { ok: true };
-  if (o.status !== "finalizado")
-    return { error: "O plano precisa estar finalizado para ser coletado." };
+  if (o.status !== "aprovado")
+    return { error: "O plano precisa estar aprovado para ser coletado." };
 
   const agora = new Date();
   await db
@@ -884,7 +947,7 @@ export async function coletarParaAssinatura(
     .where(
       and(
         eq(tables.oferta.id, ofertaId),
-        eq(tables.oferta.status, "finalizado"),
+        eq(tables.oferta.status, "aprovado"),
       ),
     );
 
@@ -910,11 +973,12 @@ export type ColetaLoteEstado =
   | null;
 
 /**
- * Coleta para assinatura, de uma vez, os planos JÁ VALIDADOS do semestre
+ * Coleta para assinatura, de uma vez, os planos JÁ APROVADOS do semestre
  * — todos eles (`ofertaIds` nulo) ou apenas os escolhidos na coluna "Seleção".
- * Só "finalizado" é carimbado como coletado (mesma regra da coleta individual);
+ * Só "aprovado" é carimbado como coletado (mesma regra da coleta individual);
  * quem já estava coletado só entra no ZIP, sem mudar, e planos ainda em trâmite
- * são ignorados (o id vem do cliente e nunca dispensa a conferência aqui).
+ * (inclusive os só validados) são ignorados (o id vem do cliente e nunca
+ * dispensa a conferência aqui).
  *
  * Depois de carimbar, garante o PDF vigente de cada oferta: o novo marco entra
  * no histórico do documento, e é esse arquivo que o ZIP entrega.
@@ -922,7 +986,7 @@ export type ColetaLoteEstado =
 export async function coletarLoteParaAssinatura(
   cursoId: string,
   semestreId: string,
-  /** `null` = todos os validados do semestre. */
+  /** `null` = todos os aprovados do semestre. */
   ofertaIds: string[] | null,
   /**
    * `true` = só os ainda não coletados. `false` = também os já coletados:
@@ -947,8 +1011,8 @@ export async function coletarLoteParaAssinatura(
         inArray(
           tables.oferta.status,
           somenteNaoColetados
-            ? ["finalizado"]
-            : ["finalizado", "coletado_assinatura"],
+            ? ["aprovado"]
+            : ["aprovado", "coletado_assinatura"],
         ),
         ...(ofertaIds ? [inArray(tables.oferta.id, ofertaIds)] : []),
       ),
@@ -962,7 +1026,7 @@ export async function coletarLoteParaAssinatura(
     .filter((v) => v.status === "coletado_assinatura")
     .map((v) => v.id);
   for (const { id, status } of validadas) {
-    if (status !== "finalizado") continue;
+    if (status !== "aprovado") continue;
     // A condição de status na cláusula garante que uma coleta concorrente não
     // seja sobrescrita — quem não mudar nada fica de fora do ZIP.
     const feitas = await db
@@ -973,7 +1037,7 @@ export async function coletarLoteParaAssinatura(
         atualizadoEm: agora,
       })
       .where(
-        and(eq(tables.oferta.id, id), eq(tables.oferta.status, "finalizado")),
+        and(eq(tables.oferta.id, id), eq(tables.oferta.status, "aprovado")),
       )
       .returning({ id: tables.oferta.id });
     if (feitas.length === 0) continue;
@@ -1148,6 +1212,7 @@ const ETAPA_POR_ACAO: Partial<Record<AcaoLog, string>> = {
   "plano.rascunho_salvo": "Rascunho salvo",
   "plano.devolvido": "Revisão solicitada",
   "plano.finalizado": "Plano validado",
+  "plano.aprovado": "Plano aprovado",
   "plano.coletado_assinatura": "Coletado para assinatura",
   "plano.assinado_arquivado": "Plano assinado",
   "plano.assinado_substituido": "Plano assinado (substituído)",
@@ -1188,6 +1253,8 @@ export async function carregarHistoricoPlano(
     .select({
       competenciasHabilidades: tables.oferta.competenciasHabilidades,
       sigla: tables.curso.sigla,
+      curriculo: tables.disciplina.curriculo,
+      natureza: tables.disciplina.natureza,
       conteudoProgramatico: tables.oferta.conteudoProgramatico,
       metodologiaEnsino: tables.oferta.metodologiaEnsino,
       controleFreqAvaliacao: tables.oferta.controleFreqAvaliacao,
@@ -1197,11 +1264,15 @@ export async function carregarHistoricoPlano(
       reinicializadoEm: tables.oferta.reinicializadoEm,
     })
     .from(tables.oferta)
+    .innerJoin(
+      tables.disciplina,
+      eq(tables.oferta.disciplinaId, tables.disciplina.id),
+    )
     .innerJoin(tables.semestre, eq(tables.oferta.semestreId, tables.semestre.id))
     .innerJoin(tables.curso, eq(tables.semestre.cursoId, tables.curso.id))
     .where(eq(tables.oferta.id, ofertaId));
   if (!o) return [];
-  const usaCompetencias = cursoUsaCompetencias(o.sigla);
+  const usaCompetencias = cursoUsaCompetencias(o.sigla, o);
 
   const corte = o.reinicializadoEm;
   const linhas = await db
@@ -1359,7 +1430,7 @@ export async function carregarPlanoRevisao(
   if (!o) return null;
   const d = o.disciplina;
   return {
-    ...(cursoUsaCompetencias(o.sigla)
+    ...(cursoUsaCompetencias(o.sigla, d)
       ? { competenciasHabilidades: o.competenciasHabilidades ?? "" }
       : {}),
     conteudoProgramatico: o.conteudoProgramatico ?? "",

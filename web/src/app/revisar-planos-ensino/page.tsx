@@ -92,6 +92,7 @@ export default async function RevisarPlanosEnsinoPage({
       rascunhoSalvoEm: tables.oferta.rascunhoSalvoEm,
       submetidoEm: tables.oferta.submetidoEm,
       revisaoAtualizadaEm: tables.oferta.revisaoAtualizadaEm,
+      aprovadoEm: tables.oferta.aprovadoEm,
       coletadoEm: tables.oferta.coletadoEm,
       componenteCurricular: tables.disciplina.componenteCurricular,
       periodo: tables.disciplina.periodo,
@@ -171,6 +172,7 @@ export default async function RevisarPlanosEnsinoPage({
       rascunhoSalvoEm: o.rascunhoSalvoEm,
       submetidoEm: o.submetidoEm,
       revisaoAtualizadaEm: o.revisaoAtualizadaEm,
+      aprovadoEm: o.aprovadoEm,
       coletadoEm: o.coletadoEm,
       assinadoEm: null,
     });

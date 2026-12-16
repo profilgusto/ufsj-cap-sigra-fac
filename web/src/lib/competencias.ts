@@ -5,8 +5,25 @@
  */
 const CURSOS_COM_COMPETENCIAS = new Set(["civil"]);
 
-export function cursoUsaCompetencias(sigla: string): boolean {
-  return CURSOS_COM_COMPETENCIAS.has(sigla);
+/**
+ * Exceção por PPC: o PPC 2018 da Engenharia Civil não tem o campo, então suas
+ * disciplinas OBRIGATÓRIAS ficam sem a seção (as optativas e o PPC 2023 mantêm).
+ */
+const OBRIGATORIAS_SEM_COMPETENCIAS: Record<string, string[]> = {
+  civil: ["2018"],
+};
+
+/** A disciplina (curso + currículo + natureza) usa a seção de competências? */
+export function cursoUsaCompetencias(
+  sigla: string,
+  disciplina: { curriculo: string; natureza: string },
+): boolean {
+  if (!CURSOS_COM_COMPETENCIAS.has(sigla)) return false;
+  const semCampo = OBRIGATORIAS_SEM_COMPETENCIAS[sigla] ?? [];
+  return !(
+    disciplina.natureza === "Obrigatória" &&
+    semCampo.includes(disciplina.curriculo)
+  );
 }
 
 /**
@@ -47,8 +64,18 @@ const COMPETENCIAS_CIVIL: Record<string, string[]> = {
   ]),
 };
 
-/** Competências do PPC (pelo ano/currículo da disciplina); vazio se não houver. */
+/**
+ * Coringa para o docente que não quer preencher o campo; fica a cargo do
+ * colegiado avaliar. Exclusivo: marcá-lo desmarca as demais, e vice-versa.
+ */
+export const COMPETENCIA_NAO_SE_APLICA = "Não se Aplica";
+
+/**
+ * Competências do PPC (pelo ano/currículo da disciplina) mais o coringa "Não se
+ * Aplica" ao final; vazio se não houver lista.
+ */
 export function competenciasDoPpc(sigla: string, curriculo: string): string[] {
   if (sigla !== "civil") return [];
-  return COMPETENCIAS_CIVIL[curriculo] ?? [];
+  const lista = COMPETENCIAS_CIVIL[curriculo];
+  return lista ? [...lista, COMPETENCIA_NAO_SE_APLICA] : [];
 }

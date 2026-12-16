@@ -110,12 +110,20 @@ export type EditarFormState =
 /** O curso da oferta usa "Competências e Habilidades"? Decidido no servidor. */
 async function ofertaUsaCompetencias(ofertaId: string): Promise<boolean> {
   const [row] = await db
-    .select({ sigla: tables.curso.sigla })
+    .select({
+      sigla: tables.curso.sigla,
+      curriculo: tables.disciplina.curriculo,
+      natureza: tables.disciplina.natureza,
+    })
     .from(tables.oferta)
+    .innerJoin(
+      tables.disciplina,
+      eq(tables.oferta.disciplinaId, tables.disciplina.id),
+    )
     .innerJoin(tables.semestre, eq(tables.oferta.semestreId, tables.semestre.id))
     .innerJoin(tables.curso, eq(tables.semestre.cursoId, tables.curso.id))
     .where(eq(tables.oferta.id, ofertaId));
-  return row ? cursoUsaCompetencias(row.sigla) : false;
+  return row ? cursoUsaCompetencias(row.sigla, row) : false;
 }
 
 function extrairCampos(formData: FormData, usaCompetencias: boolean) {

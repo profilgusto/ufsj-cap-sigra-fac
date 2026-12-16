@@ -13,6 +13,7 @@ import { TextSelection } from "@tiptap/pm/state";
 import { TableKit } from "@tiptap/extension-table";
 import type { StatusOferta } from "@/db/schema";
 import type { OfertaDoDocente } from "@/lib/oferta";
+import { COMPETENCIA_NAO_SE_APLICA } from "@/lib/competencias";
 import { enviarPlano, salvarRascunho, type EditarFormState } from "./actions";
 import { AvisoCoedicao } from "./aviso-coedicao";
 import { Recuo } from "./recuo";
@@ -355,7 +356,12 @@ function ModalCompetencias({
     setSemHover(marcadas.has(i) ? i : null);
     setMarcadas((atual) => {
       const novo = new Set(atual);
-      if (!novo.delete(i)) novo.add(i);
+      if (novo.delete(i)) return novo;
+      // "Não se Aplica" é exclusivo: marcá-lo limpa as demais e vice-versa.
+      const coringa = competencias.indexOf(COMPETENCIA_NAO_SE_APLICA);
+      if (i === coringa) novo.clear();
+      else novo.delete(coringa);
+      novo.add(i);
       return novo;
     });
   }
@@ -809,8 +815,13 @@ const ESTILO_STATUS: Record<
     card: "border-green-500/40 bg-green-500/10",
     texto: "text-green-700 dark:text-green-300",
   },
-  // A coleta para assinatura é um trâmite da coordenação: para o docente o
-  // plano continua simplesmente finalizado.
+  // Aprovação e coleta para assinatura são trâmites da coordenação: para o
+  // docente o plano continua simplesmente validado.
+  aprovado: {
+    rotulo: "Plano validado pela coordenação",
+    card: "border-green-500/40 bg-green-500/10",
+    texto: "text-green-700 dark:text-green-300",
+  },
   coletado_assinatura: {
     rotulo: "Plano validado pela coordenação",
     card: "border-green-500/40 bg-green-500/10",
